@@ -30,6 +30,7 @@ import type { CoreServices } from "./coreServices";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
+import { startHomeDeploys } from "./deploys/homeDeploys";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
@@ -1041,6 +1042,7 @@ export async function createServices(
       projectContributions: () => projectContributions,
       secrets: () => secrets,
       secretBrings: () => secretBrings,
+      deploys: () => deploys,
       fileRules: (repoId) => automationScheduler?.fileRules(repoId) ?? [],
       projectRunbooks,
       projectPanels,
@@ -1063,6 +1065,15 @@ export async function createServices(
   };
   closingResolutionOf = (taskId) => supervisor.cards.newestResolutionForTask(taskId);
   taskFacts.cardStack = supervisor;
+  const deploys = startHomeDeploys({
+    db,
+    paths,
+    tasks,
+    repos,
+    devices,
+    supervisor,
+    secrets: () => secrets,
+  });
   const { secrets, secretBrings } = startHomeSecrets({
     host,
     paths,
@@ -1077,8 +1088,11 @@ export async function createServices(
     devices,
     broadcastEvent,
     alwaysOff: () => policy.current().effective.disableSecretsWithoutAsking === true,
+    deploys,
   });
   integrationSecrets = secrets;
+  secrets.registerBroker(deploys.broker);
+  deploys.resume();
   for (const broker of integrationBrokers.splice(0)) secrets.registerBroker(broker);
   // A Google sign-in an earlier version kept in its own file, the keys an
   // earlier version kept on an MCP server's line, and a decision model's key

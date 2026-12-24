@@ -67690,6 +67690,2226 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Working…`;
   }
+  function deployApprove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `موافقة`;
+      case "cs":
+        return `Schválit`;
+      case "de":
+        return `Genehmigen`;
+      case "es":
+        return `Aprobar`;
+      case "fr":
+        return `Approuver`;
+      case "ja":
+        return `承認`;
+      case "ko":
+        return `승인`;
+      case "pl":
+        return `Zatwierdź`;
+      case "pt-BR":
+        return `Aprovar`;
+      case "ru":
+        return `Одобрить`;
+      case "vi":
+        return `Phê duyệt`;
+      case "zh-Hans":
+        return `批准`;
+      case "zh-Hant":
+        return `核准`;
+      case "en-XA":
+        return `[Åþþŕöṽé ~~~]`;
+      case "ar-XB":
+        return `‮Approve‬`;
+    }
+    return `Approve`;
+  }
+  function deployApprovedNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المعتمد الآن`;
+      case "cs":
+        return `Nyní schváleno`;
+      case "de":
+        return `Jetzt genehmigt`;
+      case "es":
+        return `Aprobada ahora`;
+      case "fr":
+        return `Approuvée actuellement`;
+      case "ja":
+        return `現在承認済みの手順`;
+      case "ko":
+        return `현재 승인된 절차`;
+      case "pl":
+        return `Teraz zatwierdzone`;
+      case "pt-BR":
+        return `Aprovada agora`;
+      case "ru":
+        return `Одобрено сейчас`;
+      case "vi":
+        return `Đang được phê duyệt`;
+      case "zh-Hans":
+        return `当前已批准`;
+      case "zh-Hant":
+        return `目前已核准`;
+      case "en-XA":
+        return `[Åþþŕöṽéð ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Approved now‬`;
+    }
+    return `Approved now`;
+  }
+  function deployAutomaticRollback() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إذا فشل النشر، فالنقرة التي سمحت به تسمح أيضًا بالتراجع عنه.`;
+      case "cs":
+        return `Když nasazení selže, kliknutí, které ho povolilo, povoluje i vrácení zpět.`;
+      case "de":
+        return `Wenn ein Deployment fehlschlägt, erlaubt der Klick dafür auch das Zurückrollen.`;
+      case "es":
+        return `Si un despliegue falla, el clic que lo permitió también permite revertirlo.`;
+      case "fr":
+        return `Si un déploiement échoue, le clic qui l’a autorisé autorise aussi son retour en arrière.`;
+      case "ja":
+        return `デプロイが失敗した場合、それを許可したクリックでロールバックも許可されます。`;
+      case "ko":
+        return `배포가 실패하면, 배포를 허용한 클릭이 롤백도 허용해요.`;
+      case "pl":
+        return `Jeśli wdrożenie się nie powiedzie, kliknięcie, które na nie pozwoliło, pozwala też na wycofanie.`;
+      case "pt-BR":
+        return `Se um deploy falhar, o clique que o permitiu também permite revertê-lo.`;
+      case "ru":
+        return `Если развёртывание не удастся, разрешивший его клик разрешает и откат.`;
+      case "vi":
+        return `Nếu triển khai thất bại, cú nhấp đã cho phép nó cũng cho phép hoàn tác.`;
+      case "zh-Hans":
+        return `如果部署失败，允许该部署的那次点击也允许回滚。`;
+      case "zh-Hant":
+        return `如果部署失敗，允許該部署的那次點擊也允許復原。`;
+      case "en-XA":
+        return `[Îƒ á ðéþļöý ƒáîļš, ţĥé çļîçķ ţĥáţ áļļöŵéð îţ áļšö áļļöŵš îţš ŕöļļƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮If a deploy fails, the click that allowed it also allows its rollback.‬`;
+    }
+    return `If a deploy fails, the click that allowed it also allows its rollback.`;
+  }
+  function deployCardChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت هذه البطاقة، فلم يُشغَّل شيء. اقرأها مجددًا.`;
+      case "cs":
+        return `Tato karta se změnila, takže se nic nespustilo. Přečtěte si ji znovu.`;
+      case "de":
+        return `Diese Karte hat sich geändert, deshalb lief nichts. Lies sie noch einmal.`;
+      case "es":
+        return `Esta tarjeta cambió, así que no se ejecutó nada. Léela de nuevo.`;
+      case "fr":
+        return `Cette carte a changé, donc rien n’a été exécuté. Relisez-la.`;
+      case "ja":
+        return `このカードは変わったため、何も実行されませんでした。もう一度お読みください。`;
+      case "ko":
+        return `이 카드가 바뀌어서 아무것도 실행하지 않았어요. 다시 읽어 주세요.`;
+      case "pl":
+        return `Ta karta się zmieniła, więc nic nie uruchomiono. Przeczytaj ją ponownie.`;
+      case "pt-BR":
+        return `Este cartão mudou, então nada foi executado. Leia de novo.`;
+      case "ru":
+        return `Карточка изменилась, поэтому ничего не выполнено. Прочитайте её ещё раз.`;
+      case "vi":
+        return `Thẻ này đã thay đổi nên chưa có gì chạy. Hãy đọc lại.`;
+      case "zh-Hans":
+        return `这张卡片已更改，因此没有运行任何内容。请重新阅读。`;
+      case "zh-Hant":
+        return `這張卡片已變更，因此沒有執行任何內容。請重新閱讀。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð çĥáñĝéð, šö ñöţĥîñĝ ŕáñ. Ŕéáð îţ áĝáîñ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card changed, so nothing ran. Read it again.‬`;
+    }
+    return `This card changed, so nothing ran. Read it again.`;
+  }
+  function deployChanges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغييرات منذ آخر نشر`;
+      case "cs":
+        return `Změny od posledního nasazení`;
+      case "de":
+        return `Änderungen seit dem letzten Deployment`;
+      case "es":
+        return `Cambios desde el último despliegue`;
+      case "fr":
+        return `Changements depuis le dernier déploiement`;
+      case "ja":
+        return `前回のデプロイ以降の変更`;
+      case "ko":
+        return `지난 배포 이후 변경`;
+      case "pl":
+        return `Zmiany od ostatniego wdrożenia`;
+      case "pt-BR":
+        return `Mudanças desde o último deploy`;
+      case "ru":
+        return `Изменения с последнего развёртывания`;
+      case "vi":
+        return `Thay đổi kể từ lần triển khai trước`;
+      case "zh-Hans":
+        return `自上次部署以来的更改`;
+      case "zh-Hant":
+        return `自上次部署以來的變更`;
+      case "en-XA":
+        return `[Çĥáñĝéš šîñçé ţĥé ļášţ ðéþļöý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changes since the last deploy‬`;
+    }
+    return `Changes since the last deploy`;
+  }
+  function deployChangesMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغييرات أخرى: ${count}`;
+      case "cs":
+        return `Další změny: ${count}`;
+      case "de":
+        return `Weitere Änderungen: ${count}`;
+      case "es":
+        return `Más cambios: ${count}`;
+      case "fr":
+        return `Autres changements : ${count}`;
+      case "ja":
+        return `ほかの変更：${count}`;
+      case "ko":
+        return `추가 변경: ${count}`;
+      case "pl":
+        return `Więcej zmian: ${count}`;
+      case "pt-BR":
+        return `Mais mudanças: ${count}`;
+      case "ru":
+        return `Ещё изменений: ${count}`;
+      case "vi":
+        return `Thay đổi khác: ${count}`;
+      case "zh-Hans":
+        return `更多更改：${count}`;
+      case "zh-Hant":
+        return `更多變更：${count}`;
+      case "en-XA":
+        return `[Ṁöŕé çĥáñĝéš: ${count} ~~~~~]`;
+      case "ar-XB":
+        return `‮More changes: ‬${count}`;
+    }
+    return `More changes: ${count}`;
+  }
+  function deployChangesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تغييرات: هذا الإصدار هو العامل الآن.`;
+      case "cs":
+        return `Žádné změny: tato verze je nyní v provozu.`;
+      case "de":
+        return `Keine Änderungen: Diese Version ist jetzt live.`;
+      case "es":
+        return `Sin cambios: esta versión es la activa ahora.`;
+      case "fr":
+        return `Aucun changement : cette version est déjà en ligne.`;
+      case "ja":
+        return `変更なし：このバージョンが現在公開中です。`;
+      case "ko":
+        return `변경 없음: 이 버전이 지금 운영 중이에요.`;
+      case "pl":
+        return `Brak zmian: ta wersja działa już teraz.`;
+      case "pt-BR":
+        return `Sem mudanças: esta versão já está no ar.`;
+      case "ru":
+        return `Изменений нет: эта версия уже работает.`;
+      case "vi":
+        return `Không có thay đổi: phiên bản này đang chạy.`;
+      case "zh-Hans":
+        return `没有更改：此版本就是当前上线的版本。`;
+      case "zh-Hant":
+        return `沒有變更：此版本就是目前上線的版本。`;
+      case "en-XA":
+        return `[Ñö çĥáñĝéš: ţĥîš ṽéŕšîöñ îš ļîṽé ñöŵ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No changes: this version is live now.‬`;
+    }
+    return `No changes: this version is live now.`;
+  }
+  function deployChangesRemoved(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغييرات عاملة الآن لا يتضمنها هذا الإصدار: ${count}`;
+      case "cs":
+        return `Změny v provozu, které tato verze neobsahuje: ${count}`;
+      case "de":
+        return `Änderungen, die jetzt live sind und in dieser Version fehlen: ${count}`;
+      case "es":
+        return `Cambios activos ahora que esta versión no incluye: ${count}`;
+      case "fr":
+        return `Changements en ligne absents de cette version : ${count}`;
+      case "ja":
+        return `公開中でこのバージョンに含まれない変更：${count}`;
+      case "ko":
+        return `지금 운영 중이지만 이 버전에 없는 변경: ${count}`;
+      case "pl":
+        return `Działające zmiany, których ta wersja nie zawiera: ${count}`;
+      case "pt-BR":
+        return `Mudanças no ar que esta versão deixa de fora: ${count}`;
+      case "ru":
+        return `Работающих изменений, которых нет в этой версии: ${count}`;
+      case "vi":
+        return `Thay đổi đang chạy mà phiên bản này không có: ${count}`;
+      case "zh-Hans":
+        return `当前已上线但此版本不包含的更改：${count}`;
+      case "zh-Hant":
+        return `目前已上線但此版本不包含的變更：${count}`;
+      case "en-XA":
+        return `[Çĥáñĝéš ļîṽé ñöŵ ţĥáţ ţĥîš ṽéŕšîöñ ļéáṽéš öûţ: ${count} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changes live now that this version leaves out: ‬${count}`;
+    }
+    return `Changes live now that this version leaves out: ${count}`;
+  }
+  function deployChangesUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار العامل الآن ليس في نسخة هذا المشروع، فلا يمكن سرد تغييراته.`;
+      case "cs":
+        return `Verze v provozu není v kopii tohoto projektu, takže její změny nelze vypsat.`;
+      case "de":
+        return `Die Live-Version ist nicht in der Kopie dieses Projekts, deshalb lassen sich ihre Änderungen nicht auflisten.`;
+      case "es":
+        return `La versión activa ahora no está en la copia de este proyecto, así que no se pueden listar sus cambios.`;
+      case "fr":
+        return `La version en ligne n’est pas dans la copie de ce projet, donc ses changements ne peuvent pas être listés.`;
+      case "ja":
+        return `公開中のバージョンがこのプロジェクトのコピーにないため、変更を一覧にできません。`;
+      case "ko":
+        return `지금 운영 중인 버전이 이 프로젝트 사본에 없어서 변경을 나열할 수 없어요.`;
+      case "pl":
+        return `Działającej wersji nie ma w kopii tego projektu, więc nie można wypisać jej zmian.`;
+      case "pt-BR":
+        return `A versão no ar não está na cópia deste projeto, então não dá para listar as mudanças.`;
+      case "ru":
+        return `Работающей версии нет в копии этого проекта, поэтому список изменений недоступен.`;
+      case "vi":
+        return `Phiên bản đang chạy không có trong bản sao của dự án này nên không thể liệt kê thay đổi.`;
+      case "zh-Hans":
+        return `当前上线的版本不在此项目的副本中，因此无法列出更改。`;
+      case "zh-Hant":
+        return `目前上線的版本不在此專案的副本中，因此無法列出變更。`;
+      case "en-XA":
+        return `[Ţĥé ṽéŕšîöñ ļîṽé ñöŵ îš ñöţ îñ ţĥîš þŕöĵéçţ'š çöþý, šö îţš çĥáñĝéš çáññöţ ƀé ļîšţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The version live now is not in this project's copy, so its changes cannot be listed.‬`;
+    }
+    return `The version live now is not in this project's copy, so its changes cannot be listed.`;
+  }
+  function deployConfirmButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النشر إلى بيئة الإنتاج`;
+      case "cs":
+        return `Nasadit do produkce`;
+      case "de":
+        return `In Produktion deployen`;
+      case "es":
+        return `Desplegar en producción`;
+      case "fr":
+        return `Déployer en production`;
+      case "ja":
+        return `本番にデプロイ`;
+      case "ko":
+        return `프로덕션에 배포`;
+      case "pl":
+        return `Wdróż na produkcję`;
+      case "pt-BR":
+        return `Fazer deploy em produção`;
+      case "ru":
+        return `Развернуть в рабочей среде`;
+      case "vi":
+        return `Triển khai lên môi trường thật`;
+      case "zh-Hans":
+        return `部署到生产环境`;
+      case "zh-Hant":
+        return `部署到正式環境`;
+      case "en-XA":
+        return `[Ðéþļöý ţö þŕöðûçţîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Deploy to production‬`;
+    }
+    return `Deploy to production`;
+  }
+  function deployConfirmTitle(input2) {
+    const project = input2.project;
+    const server = input2.server;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نشر ${project} ${version2} إلى ${server}؟`;
+      case "cs":
+        return `Nasadit ${project} ${version2} na server ${server}?`;
+      case "de":
+        return `${project} ${version2} auf ${server} deployen?`;
+      case "es":
+        return `¿Desplegar ${project} ${version2} en ${server}?`;
+      case "fr":
+        return `Déployer ${project} ${version2} sur ${server} ?`;
+      case "ja":
+        return `${project} ${version2} を ${server} にデプロイしますか？`;
+      case "ko":
+        return `${project} ${version2}을(를) ${server}에 배포할까요?`;
+      case "pl":
+        return `Wdrożyć ${project} ${version2} na serwer ${server}?`;
+      case "pt-BR":
+        return `Fazer deploy de ${project} ${version2} em ${server}?`;
+      case "ru":
+        return `Развернуть ${project} ${version2} на сервере ${server}?`;
+      case "vi":
+        return `Triển khai ${project} ${version2} lên ${server}?`;
+      case "zh-Hans":
+        return `将 ${project} ${version2} 部署到 ${server}？`;
+      case "zh-Hant":
+        return `將 ${project} ${version2} 部署到 ${server}？`;
+      case "en-XA":
+        return `[Ðéþļöý ${project} ${version2} ţö ${server}? ~~~~~]`;
+      case "ar-XB":
+        return `‮Deploy ‬${project}‮ ‬${version2}‮ to ‬${server}‮?‬`;
+    }
+    return `Deploy ${project} ${version2} to ${server}?`;
+  }
+  function deployConnection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال`;
+      case "cs":
+        return `Připojení`;
+      case "de":
+        return `Verbindung`;
+      case "es":
+        return `Conexión`;
+      case "fr":
+        return `Connexion`;
+      case "ja":
+        return `接続`;
+      case "ko":
+        return `연결`;
+      case "pl":
+        return `Połączenie`;
+      case "pt-BR":
+        return `Conexão`;
+      case "ru":
+        return `Подключение`;
+      case "vi":
+        return `Kết nối`;
+      case "zh-Hans":
+        return `连接`;
+      case "zh-Hant":
+        return `連線`;
+      case "en-XA":
+        return `[Çöññéçţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Connection‬`;
+    }
+    return `Connection`;
+  }
+  function deployDoNotApprove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم الموافقة`;
+      case "cs":
+        return `Neschválit`;
+      case "de":
+        return `Nicht genehmigen`;
+      case "es":
+        return `No aprobar`;
+      case "fr":
+        return `Ne pas approuver`;
+      case "ja":
+        return `承認しない`;
+      case "ko":
+        return `승인 안 함`;
+      case "pl":
+        return `Nie zatwierdzaj`;
+      case "pt-BR":
+        return `Não aprovar`;
+      case "ru":
+        return `Не одобрять`;
+      case "vi":
+        return `Không phê duyệt`;
+      case "zh-Hans":
+        return `不批准`;
+      case "zh-Hant":
+        return `不核准`;
+      case "en-XA":
+        return `[Ðöñ'ţ áþþŕöṽé ~~~~~]`;
+      case "ar-XB":
+        return `‮Don't approve‬`;
+    }
+    return `Don't approve`;
+  }
+  function deployDoNotDeploy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم النشر`;
+      case "cs":
+        return `Nenasazovat`;
+      case "de":
+        return `Nicht deployen`;
+      case "es":
+        return `No desplegar`;
+      case "fr":
+        return `Ne pas déployer`;
+      case "ja":
+        return `デプロイしない`;
+      case "ko":
+        return `배포 안 함`;
+      case "pl":
+        return `Nie wdrażaj`;
+      case "pt-BR":
+        return `Não fazer deploy`;
+      case "ru":
+        return `Не развёртывать`;
+      case "vi":
+        return `Không triển khai`;
+      case "zh-Hans":
+        return `不部署`;
+      case "zh-Hant":
+        return `不部署`;
+      case "en-XA":
+        return `[Ðöñ'ţ ðéþļöý ~~~~]`;
+      case "ar-XB":
+        return `‮Don't deploy‬`;
+    }
+    return `Don't deploy`;
+  }
+  function deployDoNotTrust() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم الوثوق`;
+      case "cs":
+        return `Nedůvěřovat`;
+      case "de":
+        return `Nicht vertrauen`;
+      case "es":
+        return `No confiar`;
+      case "fr":
+        return `Ne pas faire confiance`;
+      case "ja":
+        return `信頼しない`;
+      case "ko":
+        return `신뢰 안 함`;
+      case "pl":
+        return `Nie ufaj`;
+      case "pt-BR":
+        return `Não confiar`;
+      case "ru":
+        return `Не доверять`;
+      case "vi":
+        return `Không tin cậy`;
+      case "zh-Hans":
+        return `不信任`;
+      case "zh-Hant":
+        return `不信任`;
+      case "en-XA":
+        return `[Ðöñ'ţ ţŕûšţ îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Don't trust it‬`;
+    }
+    return `Don't trust it`;
+  }
+  function deployEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمليات النشر السابقة`;
+      case "cs":
+        return `Dřívější nasazení`;
+      case "de":
+        return `Frühere Deployments`;
+      case "es":
+        return `Despliegues anteriores`;
+      case "fr":
+        return `Déploiements précédents`;
+      case "ja":
+        return `以前のデプロイ`;
+      case "ko":
+        return `이전 배포`;
+      case "pl":
+        return `Wcześniejsze wdrożenia`;
+      case "pt-BR":
+        return `Deploys anteriores`;
+      case "ru":
+        return `Прошлые развёртывания`;
+      case "vi":
+        return `Các lần triển khai trước`;
+      case "zh-Hans":
+        return `之前的部署`;
+      case "zh-Hant":
+        return `先前的部署`;
+      case "en-XA":
+        return `[Éáŕļîéŕ ðéþļöýš ~~~~~]`;
+      case "ar-XB":
+        return `‮Earlier deploys‬`;
+    }
+    return `Earlier deploys`;
+  }
+  function deployHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على هذا الحاسوب`;
+      case "cs":
+        return `Na tomto počítači`;
+      case "de":
+        return `Auf diesem Computer`;
+      case "es":
+        return `En esta computadora`;
+      case "fr":
+        return `Sur cet ordinateur`;
+      case "ja":
+        return `このコンピューターで`;
+      case "ko":
+        return `이 컴퓨터에서`;
+      case "pl":
+        return `Na tym komputerze`;
+      case "pt-BR":
+        return `Neste computador`;
+      case "ru":
+        return `На этом компьютере`;
+      case "vi":
+        return `Trên máy tính này`;
+      case "zh-Hans":
+        return `在这台电脑上`;
+      case "zh-Hant":
+        return `在這台電腦上`;
+      case "en-XA":
+        return `[Öñ ţĥîš çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮On this computer‬`;
+    }
+    return `On this computer`;
+  }
+  function deployHostKeyChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ الخادم بمفتاح مضيف مختلف عن الذي وثقت به. ربما أُعيد تثبيته، أو يقف شيء بينك وبينه. لم يُرسَل إليه شيء.`;
+      case "cs":
+        return `Server odpověděl jiným klíčem hostitele, než kterému důvěřujete. Mohl být přeinstalován, nebo mezi vámi a ním něco stojí. Nic se na něj neposlalo.`;
+      case "de":
+        return `Der Server hat mit einem anderen Hostschlüssel geantwortet als dem, dem du vertraut hast. Vielleicht wurde er neu installiert, oder etwas steht zwischen dir und ihm. Es wurde nichts an ihn gesendet.`;
+      case "es":
+        return `El servidor respondió con una clave de host distinta de la que aprobaste. Puede que lo hayan reinstalado o que haya algo entre tú y él. No se le envió nada.`;
+      case "fr":
+        return `Le serveur a répondu avec une autre clé d’hôte que celle que vous aviez acceptée. Il a peut-être été réinstallé, ou quelque chose s’est placé entre vous et lui. Rien ne lui a été envoyé.`;
+      case "ja":
+        return `サーバーが、信頼済みのものとは違うホスト鍵を返しました。再インストールされたか、途中に何かが入り込んでいる可能性があります。サーバーには何も送っていません。`;
+      case "ko":
+        return `서버가 신뢰했던 것과 다른 호스트 키로 응답했어요. 서버를 다시 설치했거나 중간에 무언가가 끼어 있을 수 있어요. 서버에 아무것도 보내지 않았어요.`;
+      case "pl":
+        return `Serwer odpowiedział innym kluczem hosta niż ten, któremu zaufano. Mógł zostać zainstalowany ponownie albo coś stoi między tobą a nim. Nic do niego nie wysłano.`;
+      case "pt-BR":
+        return `O servidor respondeu com uma chave de host diferente da que você aceitou. Ele pode ter sido reinstalado, ou pode haver algo entre você e ele. Nada foi enviado a ele.`;
+      case "ru":
+        return `Сервер ответил не тем ключом хоста, которому вы доверились. Возможно, его переустановили или кто-то встал между вами. Серверу ничего не отправлено.`;
+      case "vi":
+        return `Máy chủ trả lời bằng khóa máy chủ khác với khóa bạn đã tin cậy. Có thể máy đã được cài lại, hoặc có thứ gì đó chen vào giữa. Chưa gửi gì tới máy chủ.`;
+      case "zh-Hans":
+        return `服务器返回的主机密钥与你信任过的不同。它可能被重装过，也可能有人在中间拦截。没有向它发送任何内容。`;
+      case "zh-Hant":
+        return `伺服器回應的主機金鑰與你信任過的不同。它可能被重新安裝過，也可能有人在中間攔截。沒有向它傳送任何內容。`;
+      case "en-XA":
+        return `[Ţĥé šéŕṽéŕ áñšŵéŕéð ŵîţĥ á ðîƒƒéŕéñţ ĥöšţ ķéý ţĥáñ ţĥé öñé ýöû ţŕûšţéð. Îţ ɱáý ĥáṽé ƀééñ ŕéîñšţáļļéð, öŕ šöɱéţĥîñĝ ɱáý šţáñð ƀéţŵééñ ýöû áñð îţ. Ñöţĥîñĝ ŵáš šéñţ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The server answered with a different host key than the one you trusted. It may have been reinstalled, or something may stand between you and it. Nothing was sent to it.‬`;
+    }
+    return `The server answered with a different host key than the one you trusted. It may have been reinstalled, or something may stand between you and it. Nothing was sent to it.`;
+  }
+  function deployHostKeyChangedTitle(input2) {
+    const server = input2.server;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ ${server} بمفتاح مضيف مختلف`;
+      case "cs":
+        return `Server ${server} odpověděl jiným klíčem hostitele`;
+      case "de":
+        return `${server} hat mit einem anderen Hostschlüssel geantwortet`;
+      case "es":
+        return `${server} respondió con otra clave de host`;
+      case "fr":
+        return `${server} a répondu avec une autre clé d’hôte`;
+      case "ja":
+        return `${server} が違うホスト鍵を返しました`;
+      case "ko":
+        return `${server}이(가) 다른 호스트 키로 응답했어요`;
+      case "pl":
+        return `Serwer ${server} odpowiedział innym kluczem hosta`;
+      case "pt-BR":
+        return `${server} respondeu com outra chave de host`;
+      case "ru":
+        return `Сервер ${server} ответил другим ключом хоста`;
+      case "vi":
+        return `${server} trả lời bằng khóa máy chủ khác`;
+      case "zh-Hans":
+        return `${server} 返回了不同的主机密钥`;
+      case "zh-Hant":
+        return `${server} 回應了不同的主機金鑰`;
+      case "en-XA":
+        return `[${server} áñšŵéŕéð ŵîţĥ á ðîƒƒéŕéñţ ĥöšţ ķéý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${server}‮ answered with a different host key‬`;
+    }
+    return `${server} answered with a different host key`;
+  }
+  function deployHostKeyNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتصل Infinitary بهذا الخادم من قبل. تحقق من أن مفتاح المضيف أدناه يخص الخادم فعلًا، مثلًا في لوحة تحكم مزوّد الاستضافة. لم يُرسَل إليه شيء بعد.`;
+      case "cs":
+        return `Infinitary se k tomuto serveru ještě nepřipojilo. Ověřte, že klíč hostitele níže opravdu patří jemu, například v konzoli poskytovatele hostingu. Zatím se na něj nic neposlalo.`;
+      case "de":
+        return `Infinitary war noch nie mit diesem Server verbunden. Prüfe, ob der Hostschlüssel unten wirklich zu ihm gehört, zum Beispiel in der Konsole deines Hosters. Es wurde noch nichts an ihn gesendet.`;
+      case "es":
+        return `Infinitary no se ha conectado antes a este servidor. Comprueba que la clave de host de abajo es la del servidor, por ejemplo en la consola de tu proveedor de alojamiento. Aún no se le envió nada.`;
+      case "fr":
+        return `Infinitary ne s’est jamais connecté à ce serveur. Vérifiez que la clé d’hôte ci-dessous est bien la sienne, par exemple dans la console de votre hébergeur. Rien ne lui a encore été envoyé.`;
+      case "ja":
+        return `Infinitary はこのサーバーに接続したことがありません。下のホスト鍵がサーバー本来のものか、ホスティング会社の管理画面などで確認してください。まだ何も送っていません。`;
+      case "ko":
+        return `Infinitary가 이 서버에 연결한 적이 없어요. 아래 호스트 키가 서버의 것인지 호스팅 업체 콘솔 등에서 확인해 주세요. 아직 아무것도 보내지 않았어요.`;
+      case "pl":
+        return `Infinitary nie łączyło się jeszcze z tym serwerem. Sprawdź, czy klucz hosta poniżej należy do niego, na przykład w panelu dostawcy hostingu. Nic do niego jeszcze nie wysłano.`;
+      case "pt-BR":
+        return `O Infinitary nunca se conectou a este servidor. Confira se a chave de host abaixo é mesmo dele, por exemplo no painel do seu provedor de hospedagem. Nada foi enviado a ele ainda.`;
+      case "ru":
+        return `Infinitary ещё не подключалась к этому серверу. Проверьте, что ключ хоста ниже принадлежит ему, например в панели вашего хостинга. Серверу пока ничего не отправлено.`;
+      case "vi":
+        return `Infinitary chưa từng kết nối tới máy chủ này. Hãy kiểm tra khóa máy chủ bên dưới đúng là của máy, ví dụ trong bảng điều khiển của nhà cung cấp. Chưa gửi gì tới máy chủ.`;
+      case "zh-Hans":
+        return `Infinitary 之前没有连接过这台服务器。请核对下面的主机密钥确实属于该服务器，例如在主机服务商的控制台中查看。目前没有向它发送任何内容。`;
+      case "zh-Hant":
+        return `Infinitary 之前沒有連線過這台伺服器。請核對下面的主機金鑰確實屬於該伺服器，例如在主機供應商的主控台中查看。目前沒有向它傳送任何內容。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥáš ñöţ çöññéçţéð ţö ţĥîš šéŕṽéŕ ƀéƒöŕé. Çĥéçķ ţĥáţ ţĥé ĥöšţ ķéý ƀéļöŵ îš ţĥé šéŕṽéŕ'š öŵñ, ƒöŕ éẋáɱþļé îñ ýöûŕ ĥöšţîñĝ þŕöṽîðéŕ'š çöñšöļé. Ñöţĥîñĝ ŵáš šéñţ ţö îţ ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary has not connected to this server before. Check that the host key below is the server's own, for example in your hosting provider's console. Nothing was sent to it yet.‬`;
+    }
+    return `Infinitary has not connected to this server before. Check that the host key below is the server's own, for example in your hosting provider's console. Nothing was sent to it yet.`;
+  }
+  function deployHostKeyNewTitle(input2) {
+    const server = input2.server;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوثوق بالخادم ${server}؟`;
+      case "cs":
+        return `Důvěřovat serveru ${server}?`;
+      case "de":
+        return `Dem Server ${server} vertrauen?`;
+      case "es":
+        return `¿Confiar en el servidor ${server}?`;
+      case "fr":
+        return `Faire confiance au serveur ${server} ?`;
+      case "ja":
+        return `サーバー ${server} を信頼しますか？`;
+      case "ko":
+        return `서버 ${server}을(를) 신뢰할까요?`;
+      case "pl":
+        return `Zaufać serwerowi ${server}?`;
+      case "pt-BR":
+        return `Confiar no servidor ${server}?`;
+      case "ru":
+        return `Доверять серверу ${server}?`;
+      case "vi":
+        return `Tin cậy máy chủ ${server}?`;
+      case "zh-Hans":
+        return `信任服务器 ${server}？`;
+      case "zh-Hant":
+        return `信任伺服器 ${server}？`;
+      case "en-XA":
+        return `[Ţŕûšţ ţĥé šéŕṽéŕ ${server}? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Trust the server ‬${server}‮?‬`;
+    }
+    return `Trust the server ${server}?`;
+  }
+  function deployHostKeyNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح المضيف الذي ردّ به`;
+      case "cs":
+        return `Přijatý klíč hostitele`;
+      case "de":
+        return `Hostschlüssel der Antwort`;
+      case "es":
+        return `Clave de host con la que respondió`;
+      case "fr":
+        return `Clé d’hôte reçue`;
+      case "ja":
+        return `返されたホスト鍵`;
+      case "ko":
+        return `응답한 호스트 키`;
+      case "pl":
+        return `Otrzymany klucz hosta`;
+      case "pt-BR":
+        return `Chave de host recebida`;
+      case "ru":
+        return `Полученный ключ хоста`;
+      case "vi":
+        return `Khóa máy chủ nhận được`;
+      case "zh-Hans":
+        return `它返回的主机密钥`;
+      case "zh-Hant":
+        return `它回應的主機金鑰`;
+      case "en-XA":
+        return `[Ĥöšţ ķéý îţ áñšŵéŕéð ŵîţĥ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Host key it answered with‬`;
+    }
+    return `Host key it answered with`;
+  }
+  function deployHostKeyTrusted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح المضيف الذي وثقت به`;
+      case "cs":
+        return `Důvěryhodný klíč hostitele`;
+      case "de":
+        return `Hostschlüssel, dem du vertraust`;
+      case "es":
+        return `Clave de host en la que confiaste`;
+      case "fr":
+        return `Clé d’hôte acceptée`;
+      case "ja":
+        return `信頼済みのホスト鍵`;
+      case "ko":
+        return `신뢰한 호스트 키`;
+      case "pl":
+        return `Zaufany klucz hosta`;
+      case "pt-BR":
+        return `Chave de host aceita`;
+      case "ru":
+        return `Ключ хоста, которому вы доверяете`;
+      case "vi":
+        return `Khóa máy chủ bạn đã tin cậy`;
+      case "zh-Hans":
+        return `你信任的主机密钥`;
+      case "zh-Hant":
+        return `你信任的主機金鑰`;
+      case "en-XA":
+        return `[Ĥöšţ ķéý ýöû ţŕûšţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Host key you trusted‬`;
+    }
+    return `Host key you trusted`;
+  }
+  function deployKind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النوع`;
+      case "cs":
+        return `Druh`;
+      case "de":
+        return `Art`;
+      case "es":
+        return `Tipo`;
+      case "fr":
+        return `Type`;
+      case "ja":
+        return `種類`;
+      case "ko":
+        return `종류`;
+      case "pl":
+        return `Rodzaj`;
+      case "pt-BR":
+        return `Tipo`;
+      case "ru":
+        return `Тип`;
+      case "vi":
+        return `Loại`;
+      case "zh-Hans":
+        return `类型`;
+      case "zh-Hant":
+        return `類型`;
+      case "en-XA":
+        return `[Ķîñð ~~]`;
+      case "ar-XB":
+        return `‮Kind‬`;
+    }
+    return `Kind`;
+  }
+  function deployLiveNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العامل الآن`;
+      case "cs":
+        return `Nyní v provozu`;
+      case "de":
+        return `Jetzt live`;
+      case "es":
+        return `Activa ahora`;
+      case "fr":
+        return `En ligne`;
+      case "ja":
+        return `公開中`;
+      case "ko":
+        return `현재 운영 버전`;
+      case "pl":
+        return `Działa teraz`;
+      case "pt-BR":
+        return `No ar agora`;
+      case "ru":
+        return `Работает сейчас`;
+      case "vi":
+        return `Đang chạy`;
+      case "zh-Hans":
+        return `当前上线版本`;
+      case "zh-Hant":
+        return `目前上線版本`;
+      case "en-XA":
+        return `[Ļîṽé ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Live now‬`;
+    }
+    return `Live now`;
+  }
+  function deployLiveUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يسجّل Infinitary أي نشر هنا بعد.`;
+      case "cs":
+        return `Infinitary tu zatím nezaznamenalo žádné nasazení.`;
+      case "de":
+        return `Infinitary hat hier noch kein Deployment aufgezeichnet.`;
+      case "es":
+        return `Infinitary aún no registró ningún despliegue aquí.`;
+      case "fr":
+        return `Infinitary n’a encore enregistré aucun déploiement ici.`;
+      case "ja":
+        return `Infinitary にはまだここへのデプロイの記録がありません。`;
+      case "ko":
+        return `Infinitary에 아직 이곳의 배포 기록이 없어요.`;
+      case "pl":
+        return `Infinitary nie zapisało tu jeszcze żadnego wdrożenia.`;
+      case "pt-BR":
+        return `O Infinitary ainda não registrou nenhum deploy aqui.`;
+      case "ru":
+        return `Infinitary ещё не записала здесь ни одного развёртывания.`;
+      case "vi":
+        return `Infinitary chưa ghi nhận lần triển khai nào ở đây.`;
+      case "zh-Hans":
+        return `Infinitary 还没有在这里记录过部署。`;
+      case "zh-Hant":
+        return `Infinitary 還沒有在這裡記錄過部署。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéçöŕðéð ñö ðéþļöý ĥéŕé ýéţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary recorded no deploy here yet.‬`;
+    }
+    return `Infinitary recorded no deploy here yet.`;
+  }
+  function deployLiveUnproven(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نشرٌ لاحق للإصدار ${version2} لم يُثبت ما هو عامل الآن.`;
+      case "cs":
+        return `Pozdější nasazení ${version2} neprokázalo, co je v provozu.`;
+      case "de":
+        return `Ein späteres Deployment von ${version2} hat nicht belegt, was live ist.`;
+      case "es":
+        return `Un despliegue posterior de ${version2} no demostró qué está activo.`;
+      case "fr":
+        return `Un déploiement ultérieur de ${version2} n’a pas prouvé ce qui est en ligne.`;
+      case "ja":
+        return `その後の ${version2} のデプロイでは、何が公開中か確かめられていません。`;
+      case "ko":
+        return `이후 ${version2} 배포로는 무엇이 운영 중인지 확인되지 않았어요.`;
+      case "pl":
+        return `Późniejsze wdrożenie ${version2} nie potwierdziło, co teraz działa.`;
+      case "pt-BR":
+        return `Um deploy posterior de ${version2} não comprovou o que está no ar.`;
+      case "ru":
+        return `Более позднее развёртывание ${version2} не подтвердило, что работает сейчас.`;
+      case "vi":
+        return `Lần triển khai ${version2} sau đó chưa chứng minh được phiên bản nào đang chạy.`;
+      case "zh-Hans":
+        return `之后对 ${version2} 的部署未能证明当前上线的是什么。`;
+      case "zh-Hant":
+        return `之後對 ${version2} 的部署未能證明目前上線的是什麼。`;
+      case "en-XA":
+        return `[Å ļáţéŕ ðéþļöý öƒ ${version2} ðîð ñöţ þŕöṽé ŵĥáţ îš ļîṽé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A later deploy of ‬${version2}‮ did not prove what is live.‬`;
+    }
+    return `A later deploy of ${version2} did not prove what is live.`;
+  }
+  function deployMinutes(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${minutes} دقيقة`;
+      case "cs":
+        return `${minutes} min`;
+      case "de":
+        return `${minutes} Min.`;
+      case "es":
+        return `${minutes} min`;
+      case "fr":
+        return `${minutes} min`;
+      case "ja":
+        return `${minutes} 分`;
+      case "ko":
+        return `${minutes}분`;
+      case "pl":
+        return `${minutes} min`;
+      case "pt-BR":
+        return `${minutes} min`;
+      case "ru":
+        return `${minutes} мин`;
+      case "vi":
+        return `${minutes} phút`;
+      case "zh-Hans":
+        return `${minutes} 分钟`;
+      case "zh-Hant":
+        return `${minutes} 分鐘`;
+      case "en-XA":
+        return `[${minutes} ɱîñ ~~]`;
+      case "ar-XB":
+        return `${minutes}‮ min‬`;
+    }
+    return `${minutes} min`;
+  }
+  function deployNoConnection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد. تعمل الأوامر على هذا الحاسوب.`;
+      case "cs":
+        return `Žádné. Příkazy běží na tomto počítači.`;
+      case "de":
+        return `Keine. Die Befehle laufen auf diesem Computer.`;
+      case "es":
+        return `Ninguna. Sus comandos se ejecutan en esta computadora.`;
+      case "fr":
+        return `Aucune. Ses commandes s’exécutent sur cet ordinateur.`;
+      case "ja":
+        return `なし。コマンドはこのコンピューターで実行されます。`;
+      case "ko":
+        return `없음. 명령은 이 컴퓨터에서 실행돼요.`;
+      case "pl":
+        return `Brak. Polecenia działają na tym komputerze.`;
+      case "pt-BR":
+        return `Nenhuma. Os comandos rodam neste computador.`;
+      case "ru":
+        return `Нет. Команды выполняются на этом компьютере.`;
+      case "vi":
+        return `Không có. Các lệnh chạy trên máy tính này.`;
+      case "zh-Hans":
+        return `无。命令在这台电脑上运行。`;
+      case "zh-Hant":
+        return `無。指令在這台電腦上執行。`;
+      case "en-XA":
+        return `[Ñöñé. Îţš çöɱɱáñðš ŕûñ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None. Its commands run on this computer.‬`;
+    }
+    return `None. Its commands run on this computer.`;
+  }
+  function deployNoSecrets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد`;
+      case "cs":
+        return `Žádná`;
+      case "de":
+        return `Keine`;
+      case "es":
+        return `Ninguno`;
+      case "fr":
+        return `Aucun`;
+      case "ja":
+        return `なし`;
+      case "ko":
+        return `없음`;
+      case "pl":
+        return `Brak`;
+      case "pt-BR":
+        return `Nenhum`;
+      case "ru":
+        return `Нет`;
+      case "vi":
+        return `Không có`;
+      case "zh-Hans":
+        return `无`;
+      case "zh-Hant":
+        return `無`;
+      case "en-XA":
+        return `[Ñöñé ~~]`;
+      case "ar-XB":
+        return `‮None‬`;
+    }
+    return `None`;
+  }
+  function deployNotProduction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليست بيئة إنتاج. النشر الذي تطلبه يعمل دون سؤال آخر.`;
+      case "cs":
+        return `Není to produkce. Nasazení, o které požádáte, běží bez další otázky.`;
+      case "de":
+        return `Nicht Produktion. Ein Deployment, um das du bittest, läuft ohne weitere Frage.`;
+      case "es":
+        return `No es producción. Un despliegue que pidas se ejecuta sin más preguntas.`;
+      case "fr":
+        return `Pas en production. Un déploiement que vous demandez s’exécute sans autre question.`;
+      case "ja":
+        return `本番ではありません。依頼したデプロイは追加の確認なしで実行されます。`;
+      case "ko":
+        return `프로덕션이 아니에요. 요청한 배포는 더 묻지 않고 실행돼요.`;
+      case "pl":
+        return `To nie produkcja. Wdrożenie, o które prosisz, działa bez dalszych pytań.`;
+      case "pt-BR":
+        return `Não é produção. Um deploy que você pede roda sem outra pergunta.`;
+      case "ru":
+        return `Не рабочая среда. Развёртывание по вашей просьбе идёт без других вопросов.`;
+      case "vi":
+        return `Không phải môi trường thật. Lần triển khai bạn yêu cầu sẽ chạy mà không hỏi thêm.`;
+      case "zh-Hans":
+        return `非生产环境。你要求的部署会直接运行，不再询问。`;
+      case "zh-Hant":
+        return `非正式環境。你要求的部署會直接執行，不再詢問。`;
+      case "en-XA":
+        return `[Ñöţ þŕöðûçţîöñ. Å ðéþļöý ýöû ášķ ƒöŕ ŕûñš ŵîţĥ ñö öţĥéŕ ǫûéšţîöñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not production. A deploy you ask for runs with no other question.‬`;
+    }
+    return `Not production. A deploy you ask for runs with no other question.`;
+  }
+  function deployOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقرتك تسمح بهذا النشر مرة واحدة. أي إصدار أو خادم أو مفتاح مضيف أو أمر آخر يسأل مجددًا.`;
+      case "cs":
+        return `Vaše kliknutí povoluje toto nasazení jednou. Jiná verze, server, klíč hostitele nebo příkaz se zeptá znovu.`;
+      case "de":
+        return `Dein Klick erlaubt dieses Deployment genau einmal. Bei anderer Version, anderem Server, Hostschlüssel oder Befehl wird erneut gefragt.`;
+      case "es":
+        return `Tu clic permite este despliegue una sola vez. Otra versión, servidor, clave de host o comando vuelve a preguntar.`;
+      case "fr":
+        return `Votre clic autorise ce déploiement une seule fois. Une autre version, un autre serveur, une autre clé d’hôte ou une autre commande redemande.`;
+      case "ja":
+        return `このクリックで許可されるのは今回のデプロイ 1 回だけです。バージョン、サーバー、ホスト鍵、コマンドが変わると、もう一度確認します。`;
+      case "ko":
+        return `이 클릭은 이번 배포를 한 번만 허용해요. 버전, 서버, 호스트 키, 명령이 달라지면 다시 물어요.`;
+      case "pl":
+        return `Twoje kliknięcie pozwala na to wdrożenie jeden raz. Inna wersja, serwer, klucz hosta lub polecenie zapyta ponownie.`;
+      case "pt-BR":
+        return `Seu clique permite este deploy uma única vez. Outra versão, servidor, chave de host ou comando pergunta de novo.`;
+      case "ru":
+        return `Ваш клик разрешает это развёртывание один раз. Другая версия, сервер, ключ хоста или команда спросят снова.`;
+      case "vi":
+        return `Cú nhấp của bạn chỉ cho phép lần triển khai này một lần. Phiên bản, máy chủ, khóa máy chủ hoặc lệnh khác sẽ hỏi lại.`;
+      case "zh-Hans":
+        return `你的点击只允许这次部署一次。换了版本、服务器、主机密钥或命令都会重新询问。`;
+      case "zh-Hant":
+        return `你的點擊只允許這次部署一次。換了版本、伺服器、主機金鑰或指令都會重新詢問。`;
+      case "en-XA":
+        return `[Ýöûŕ çļîçķ áļļöŵš ţĥîš ðéþļöý öñçé. Åñöţĥéŕ ṽéŕšîöñ, šéŕṽéŕ, ĥöšţ ķéý öŕ çöɱɱáñð ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your click allows this deploy once. Another version, server, host key or command asks again.‬`;
+    }
+    return `Your click allows this deploy once. Another version, server, host key or command asks again.`;
+  }
+  function deployOutcomeCancelled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغي`;
+      case "cs":
+        return `Zrušeno`;
+      case "de":
+        return `Abgebrochen`;
+      case "es":
+        return `Cancelado`;
+      case "fr":
+        return `Annulé`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소됨`;
+      case "pl":
+        return `Anulowane`;
+      case "pt-BR":
+        return `Cancelado`;
+      case "ru":
+        return `Отменено`;
+      case "vi":
+        return `Đã hủy`;
+      case "zh-Hans":
+        return `已取消`;
+      case "zh-Hant":
+        return `已取消`;
+      case "en-XA":
+        return `[Çáñçéļļéð ~~~]`;
+      case "ar-XB":
+        return `‮Cancelled‬`;
+    }
+    return `Cancelled`;
+  }
+  function deployOutcomeFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل`;
+      case "cs":
+        return `Selhalo`;
+      case "de":
+        return `Fehlgeschlagen`;
+      case "es":
+        return `Falló`;
+      case "fr":
+        return `Échoué`;
+      case "ja":
+        return `失敗`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `Nieudane`;
+      case "pt-BR":
+        return `Falhou`;
+      case "ru":
+        return `Не удалось`;
+      case "vi":
+        return `Thất bại`;
+      case "zh-Hans":
+        return `失败`;
+      case "zh-Hant":
+        return `失敗`;
+      case "en-XA":
+        return `[Ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮Failed‬`;
+    }
+    return `Failed`;
+  }
+  function deployOutcomeInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقطع`;
+      case "cs":
+        return `Přerušeno`;
+      case "de":
+        return `Unterbrochen`;
+      case "es":
+        return `Interrumpido`;
+      case "fr":
+        return `Interrompu`;
+      case "ja":
+        return `中断`;
+      case "ko":
+        return `중단됨`;
+      case "pl":
+        return `Przerwane`;
+      case "pt-BR":
+        return `Interrompido`;
+      case "ru":
+        return `Прервано`;
+      case "vi":
+        return `Bị gián đoạn`;
+      case "zh-Hans":
+        return `已中断`;
+      case "zh-Hant":
+        return `已中斷`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Interrupted‬`;
+    }
+    return `Interrupted`;
+  }
+  function deployOutcomeLive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصبح عاملًا`;
+      case "cs":
+        return `Uvedeno do provozu`;
+      case "de":
+        return `Live gegangen`;
+      case "es":
+        return `Quedó activo`;
+      case "fr":
+        return `Mis en ligne`;
+      case "ja":
+        return `公開済み`;
+      case "ko":
+        return `운영 시작`;
+      case "pl":
+        return `Uruchomione`;
+      case "pt-BR":
+        return `Entrou no ar`;
+      case "ru":
+        return `Запущено`;
+      case "vi":
+        return `Đã lên sóng`;
+      case "zh-Hans":
+        return `已上线`;
+      case "zh-Hant":
+        return `已上線`;
+      case "en-XA":
+        return `[Ŵéñţ ļîṽé ~~~]`;
+      case "ar-XB":
+        return `‮Went live‬`;
+    }
+    return `Went live`;
+  }
+  function deployOutcomeRolledBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرى التراجع`;
+      case "cs":
+        return `Vráceno zpět`;
+      case "de":
+        return `Zurückgerollt`;
+      case "es":
+        return `Revertido`;
+      case "fr":
+        return `Retour en arrière effectué`;
+      case "ja":
+        return `ロールバック済み`;
+      case "ko":
+        return `롤백됨`;
+      case "pl":
+        return `Wycofane`;
+      case "pt-BR":
+        return `Revertido`;
+      case "ru":
+        return `Выполнен откат`;
+      case "vi":
+        return `Đã hoàn tác`;
+      case "zh-Hans":
+        return `已回滚`;
+      case "zh-Hant":
+        return `已復原`;
+      case "en-XA":
+        return `[Ŕöļļéð ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Rolled back‬`;
+    }
+    return `Rolled back`;
+  }
+  function deployPressHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يجيب عن هذا إلا نقرة في نافذة Infinitary على حاسوب نائب القبطان.`;
+      case "cs":
+        return `Odpoví jen kliknutí v okně Infinitary na počítači vašeho prvního důstojníka.`;
+      case "de":
+        return `Nur ein Klick in Infinitarys eigenem Fenster auf dem Computer deines ersten Offiziers beantwortet das.`;
+      case "es":
+        return `Solo se responde con un clic en la ventana de Infinitary en la computadora de tu primer oficial.`;
+      case "fr":
+        return `Seul un clic dans la fenêtre d’Infinitary sur l’ordinateur de votre second y répond.`;
+      case "ja":
+        return `一等航海士のコンピューターにある Infinitary のウィンドウでのクリックでだけ回答できます。`;
+      case "ko":
+        return `일등항해사의 컴퓨터에 있는 Infinitary 창에서 클릭해야만 답할 수 있어요.`;
+      case "pl":
+        return `Odpowiada tylko kliknięcie w oknie Infinitary na komputerze twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `Só um clique na janela do Infinitary no computador do seu imediato responde a isto.`;
+      case "ru":
+        return `Ответить можно только кликом в окне Infinitary на компьютере вашего старпома.`;
+      case "vi":
+        return `Chỉ cú nhấp trong cửa sổ Infinitary trên máy tính của thuyền phó mới trả lời được.`;
+      case "zh-Hans":
+        return `只有在大副的电脑上的 Infinitary 窗口中点击才能回答。`;
+      case "zh-Hant":
+        return `只有在大副的電腦上的 Infinitary 視窗中點擊才能回答。`;
+      case "en-XA":
+        return `[Öñļý á çļîçķ îñ Îñƒîñîţáŕý'š öŵñ ŵîñðöŵ öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ áñšŵéŕš ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only a click in Infinitary's own window on your first mate's computer answers this.‬`;
+    }
+    return `Only a click in Infinitary's own window on your first mate's computer answers this.`;
+  }
+  function deployProduction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بيئة إنتاج. كل نشر وكل تراجع ينتظر نقرتك.`;
+      case "cs":
+        return `Produkce. Každé nasazení i každé vrácení čeká na vaše kliknutí.`;
+      case "de":
+        return `Produktion. Jedes Deployment und jedes Zurückrollen wartet auf deinen Klick.`;
+      case "es":
+        return `Producción. Cada despliegue y cada reversión espera tu clic.`;
+      case "fr":
+        return `Production. Chaque déploiement et chaque retour en arrière attend votre clic.`;
+      case "ja":
+        return `本番。デプロイもロールバックも、毎回クリックを待ちます。`;
+      case "ko":
+        return `프로덕션. 배포와 롤백마다 클릭을 기다려요.`;
+      case "pl":
+        return `Produkcja. Każde wdrożenie i każde wycofanie czeka na twoje kliknięcie.`;
+      case "pt-BR":
+        return `Produção. Cada deploy e cada reversão espera seu clique.`;
+      case "ru":
+        return `Рабочая среда. Каждое развёртывание и каждый откат ждут вашего клика.`;
+      case "vi":
+        return `Môi trường thật. Mỗi lần triển khai và hoàn tác đều chờ bạn nhấp.`;
+      case "zh-Hans":
+        return `生产环境。每次部署和回滚都等待你点击。`;
+      case "zh-Hant":
+        return `正式環境。每次部署和復原都等待你點擊。`;
+      case "en-XA":
+        return `[Þŕöðûçţîöñ. Éáçĥ ðéþļöý áñð éáçĥ ŕöļļƀáçķ ŵáîţš ƒöŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Production. Each deploy and each rollback waits for your click.‬`;
+    }
+    return `Production. Each deploy and each rollback waits for your click.`;
+  }
+  function deployProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشروع`;
+      case "cs":
+        return `Projekt`;
+      case "de":
+        return `Projekt`;
+      case "es":
+        return `Proyecto`;
+      case "fr":
+        return `Projet`;
+      case "ja":
+        return `プロジェクト`;
+      case "ko":
+        return `프로젝트`;
+      case "pl":
+        return `Projekt`;
+      case "pt-BR":
+        return `Projeto`;
+      case "ru":
+        return `Проект`;
+      case "vi":
+        return `Dự án`;
+      case "zh-Hans":
+        return `项目`;
+      case "zh-Hant":
+        return `專案`;
+      case "en-XA":
+        return `[Þŕöĵéçţ ~~~]`;
+      case "ar-XB":
+        return `‮Project‬`;
+    }
+    return `Project`;
+  }
+  function deployRecipeIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كُتبت هذه الخطوات من ملفات المشروع. لا يعمل منها شيء حتى توافق عليها، وأي تغيير يسأل مجددًا.`;
+      case "cs":
+        return `Tyto kroky vznikly ze souborů projektu. Nic z nich neběží, dokud je neschválíte, a každá změna se zeptá znovu.`;
+      case "de":
+        return `Diese Schritte wurden aus den Dateien des Projekts geschrieben. Nichts davon läuft, bevor du sie genehmigst, und jede Änderung fragt erneut.`;
+      case "es":
+        return `Estos pasos se escribieron a partir de los archivos del proyecto. Nada se ejecuta hasta que los apruebes, y cualquier cambio vuelve a preguntar.`;
+      case "fr":
+        return `Ces étapes ont été écrites à partir des fichiers du projet. Rien ne s’exécute avant votre approbation, et tout changement redemande.`;
+      case "ja":
+        return `これらの手順はプロジェクトのファイルをもとに書かれました。承認するまで何も実行されず、変更があればもう一度確認します。`;
+      case "ko":
+        return `이 단계는 프로젝트의 파일을 바탕으로 작성됐어요. 승인하기 전에는 아무것도 실행되지 않고, 바뀌면 다시 물어요.`;
+      case "pl":
+        return `Te kroki napisano na podstawie plików projektu. Nic z nich nie działa, dopóki ich nie zatwierdzisz, a każda zmiana pyta ponownie.`;
+      case "pt-BR":
+        return `Estas etapas foram escritas a partir dos arquivos do projeto. Nada roda até você aprovar, e qualquer mudança pergunta de novo.`;
+      case "ru":
+        return `Эти шаги написаны по файлам проекта. Ничего не выполняется, пока вы их не одобрите, и любое изменение спросит снова.`;
+      case "vi":
+        return `Các bước này được viết từ tệp của dự án. Không có gì chạy cho đến khi bạn phê duyệt, và mọi thay đổi sẽ hỏi lại.`;
+      case "zh-Hans":
+        return `这些步骤根据项目自己的文件写成。在你批准之前不会运行，任何更改都会重新询问。`;
+      case "zh-Hant":
+        return `這些步驟根據專案自己的檔案寫成。在你核准之前不會執行，任何變更都會重新詢問。`;
+      case "en-XA":
+        return `[Ţĥéšé šţéþš ŵéŕé ŵŕîţţéñ ƒŕöɱ ţĥé þŕöĵéçţ'š öŵñ ƒîļéš. Ñöţĥîñĝ îñ ţĥéɱ ŕûñš ûñţîļ ýöû áþþŕöṽé ţĥéɱ, áñð áñý çĥáñĝé ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These steps were written from the project's own files. Nothing in them runs until you approve them, and any change asks again.‬`;
+    }
+    return `These steps were written from the project's own files. Nothing in them runs until you approve them, and any change asks again.`;
+  }
+  function deployRecipeTitle(input2) {
+    const project = input2.project;
+    const server = input2.server;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يُنشر ${project} إلى ${server}`;
+      case "cs":
+        return `Jak se ${project} nasazuje na server ${server}`;
+      case "de":
+        return `Wie ${project} auf ${server} deployt wird`;
+      case "es":
+        return `Cómo se despliega ${project} en ${server}`;
+      case "fr":
+        return `Comment ${project} se déploie sur ${server}`;
+      case "ja":
+        return `${project} を ${server} にデプロイする手順`;
+      case "ko":
+        return `${project}을(를) ${server}에 배포하는 방법`;
+      case "pl":
+        return `Jak ${project} wdraża się na serwer ${server}`;
+      case "pt-BR":
+        return `Como ${project} faz deploy em ${server}`;
+      case "ru":
+        return `Как ${project} развёртывается на сервере ${server}`;
+      case "vi":
+        return `Cách ${project} triển khai lên ${server}`;
+      case "zh-Hans":
+        return `${project} 如何部署到 ${server}`;
+      case "zh-Hant":
+        return `${project} 如何部署到 ${server}`;
+      case "en-XA":
+        return `[Ĥöŵ ${project} ðéþļöýš ţö ${server} ~~~~~~]`;
+      case "ar-XB":
+        return `‮How ‬${project}‮ deploys to ‬${server}`;
+    }
+    return `How ${project} deploys to ${server}`;
+  }
+  function deployRollbackAllowed(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إذا فشل هذا النشر، فنقرتك تسمح أيضًا بالرجوع إلى ${version2}.`;
+      case "cs":
+        return `Když toto nasazení selže, vaše kliknutí povoluje i návrat k verzi ${version2}.`;
+      case "de":
+        return `Wenn dieses Deployment fehlschlägt, erlaubt dein Klick auch das Zurückrollen auf ${version2}.`;
+      case "es":
+        return `Si este despliegue falla, tu clic también permite revertirlo a ${version2}.`;
+      case "fr":
+        return `Si ce déploiement échoue, votre clic autorise aussi le retour à ${version2}.`;
+      case "ja":
+        return `このデプロイが失敗した場合、このクリックで ${version2} へのロールバックも許可されます。`;
+      case "ko":
+        return `이 배포가 실패하면, 이 클릭이 ${version2}(으)로의 롤백도 허용해요.`;
+      case "pl":
+        return `Jeśli to wdrożenie się nie powiedzie, twoje kliknięcie pozwala też wrócić do wersji ${version2}.`;
+      case "pt-BR":
+        return `Se este deploy falhar, seu clique também permite revertê-lo para ${version2}.`;
+      case "ru":
+        return `Если это развёртывание не удастся, ваш клик разрешает и откат к версии ${version2}.`;
+      case "vi":
+        return `Nếu lần triển khai này thất bại, cú nhấp của bạn cũng cho phép hoàn tác về ${version2}.`;
+      case "zh-Hans":
+        return `如果这次部署失败，你的点击也允许回滚到 ${version2}。`;
+      case "zh-Hant":
+        return `如果這次部署失敗，你的點擊也允許復原到 ${version2}。`;
+      case "en-XA":
+        return `[Îƒ ţĥîš ðéþļöý ƒáîļš, ýöûŕ çļîçķ áļšö áļļöŵš îţš ŕöļļƀáçķ ţö ${version2}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮If this deploy fails, your click also allows its rollback to ‬${version2}‮.‬`;
+    }
+    return `If this deploy fails, your click also allows its rollback to ${version2}.`;
+  }
+  function deployRollbackAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إذا فشل هذا النشر، فالتراجع يسألك مجددًا.`;
+      case "cs":
+        return `Když toto nasazení selže, vrácení se vás zeptá znovu.`;
+      case "de":
+        return `Wenn dieses Deployment fehlschlägt, fragt das Zurückrollen dich erneut.`;
+      case "es":
+        return `Si este despliegue falla, revertirlo te lo pregunta de nuevo.`;
+      case "fr":
+        return `Si ce déploiement échoue, le retour en arrière vous redemande.`;
+      case "ja":
+        return `このデプロイが失敗した場合、ロールバックはもう一度確認します。`;
+      case "ko":
+        return `이 배포가 실패하면, 롤백은 다시 물어요.`;
+      case "pl":
+        return `Jeśli to wdrożenie się nie powiedzie, wycofanie zapyta cię ponownie.`;
+      case "pt-BR":
+        return `Se este deploy falhar, a reversão pergunta de novo.`;
+      case "ru":
+        return `Если это развёртывание не удастся, откат спросит вас снова.`;
+      case "vi":
+        return `Nếu lần triển khai này thất bại, việc hoàn tác sẽ hỏi lại bạn.`;
+      case "zh-Hans":
+        return `如果这次部署失败，回滚会再次询问你。`;
+      case "zh-Hant":
+        return `如果這次部署失敗，復原會再次詢問你。`;
+      case "en-XA":
+        return `[Îƒ ţĥîš ðéþļöý ƒáîļš, á ŕöļļƀáçķ ášķš ýöû áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮If this deploy fails, a rollback asks you again.‬`;
+    }
+    return `If this deploy fails, a rollback asks you again.`;
+  }
+  function deployRollbackButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التراجع في بيئة الإنتاج`;
+      case "cs":
+        return `Vrátit produkci zpět`;
+      case "de":
+        return `Produktion zurückrollen`;
+      case "es":
+        return `Revertir producción`;
+      case "fr":
+        return `Revenir en arrière en production`;
+      case "ja":
+        return `本番をロールバック`;
+      case "ko":
+        return `프로덕션 롤백`;
+      case "pl":
+        return `Wycofaj produkcję`;
+      case "pt-BR":
+        return `Reverter produção`;
+      case "ru":
+        return `Откатить рабочую среду`;
+      case "vi":
+        return `Hoàn tác môi trường thật`;
+      case "zh-Hans":
+        return `回滚生产环境`;
+      case "zh-Hant":
+        return `復原正式環境`;
+      case "en-XA":
+        return `[Ŕöļļ ƀáçķ þŕöðûçţîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Roll back production‬`;
+    }
+    return `Roll back production`;
+  }
+  function deployRollbackNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تراجع لهذا النشر.`;
+      case "cs":
+        return `Toto nasazení nemá vrácení zpět.`;
+      case "de":
+        return `Dieses Deployment lässt sich nicht zurückrollen.`;
+      case "es":
+        return `Este despliegue no se puede revertir.`;
+      case "fr":
+        return `Ce déploiement n’a pas de retour en arrière.`;
+      case "ja":
+        return `このデプロイにはロールバックがありません。`;
+      case "ko":
+        return `이 배포에는 롤백이 없어요.`;
+      case "pl":
+        return `To wdrożenie nie ma wycofania.`;
+      case "pt-BR":
+        return `Este deploy não tem reversão.`;
+      case "ru":
+        return `У этого развёртывания нет отката.`;
+      case "vi":
+        return `Lần triển khai này không thể hoàn tác.`;
+      case "zh-Hans":
+        return `这次部署无法回滚。`;
+      case "zh-Hant":
+        return `這次部署無法復原。`;
+      case "en-XA":
+        return `[Ţĥîš ðéþļöý ĥáš ñö ŕöļļƀáçķ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This deploy has no rollback.‬`;
+    }
+    return `This deploy has no rollback.`;
+  }
+  function deployRollbackTitle(input2) {
+    const project = input2.project;
+    const server = input2.server;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرجاع ${project} إلى ${version2} على ${server}؟`;
+      case "cs":
+        return `Vrátit ${project} na serveru ${server} k verzi ${version2}?`;
+      case "de":
+        return `${project} auf ${server} auf ${version2} zurückrollen?`;
+      case "es":
+        return `¿Revertir ${project} a ${version2} en ${server}?`;
+      case "fr":
+        return `Ramener ${project} à ${version2} sur ${server} ?`;
+      case "ja":
+        return `${server} の ${project} を ${version2} にロールバックしますか？`;
+      case "ko":
+        return `${server}의 ${project}을(를) ${version2}(으)로 롤백할까요?`;
+      case "pl":
+        return `Wycofać ${project} do wersji ${version2} na serwerze ${server}?`;
+      case "pt-BR":
+        return `Reverter ${project} para ${version2} em ${server}?`;
+      case "ru":
+        return `Откатить ${project} к версии ${version2} на сервере ${server}?`;
+      case "vi":
+        return `Hoàn tác ${project} về ${version2} trên ${server}?`;
+      case "zh-Hans":
+        return `将 ${server} 上的 ${project} 回滚到 ${version2}？`;
+      case "zh-Hant":
+        return `將 ${server} 上的 ${project} 復原到 ${version2}？`;
+      case "en-XA":
+        return `[Ŕöļļ ${project} ƀáçķ ţö ${version2} öñ ${server}? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Roll ‬${project}‮ back to ‬${version2}‮ on ‬${server}‮?‬`;
+    }
+    return `Roll ${project} back to ${version2} on ${server}?`;
+  }
+  function deploySecrets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسرار`;
+      case "cs":
+        return `Tajné údaje`;
+      case "de":
+        return `Geheimnisse`;
+      case "es":
+        return `Secretos`;
+      case "fr":
+        return `Secrets`;
+      case "ja":
+        return `シークレット`;
+      case "ko":
+        return `비밀 정보`;
+      case "pl":
+        return `Sekrety`;
+      case "pt-BR":
+        return `Segredos`;
+      case "ru":
+        return `Секреты`;
+      case "vi":
+        return `Bí mật`;
+      case "zh-Hans":
+        return `机密`;
+      case "zh-Hant":
+        return `機密`;
+      case "en-XA":
+        return `[Šéçŕéţš ~~~]`;
+      case "ar-XB":
+        return `‮Secrets‬`;
+    }
+    return `Secrets`;
+  }
+  function deployServer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخادم`;
+      case "cs":
+        return `Server`;
+      case "de":
+        return `Server`;
+      case "es":
+        return `Servidor`;
+      case "fr":
+        return `Serveur`;
+      case "ja":
+        return `サーバー`;
+      case "ko":
+        return `서버`;
+      case "pl":
+        return `Serwer`;
+      case "pt-BR":
+        return `Servidor`;
+      case "ru":
+        return `Сервер`;
+      case "vi":
+        return `Máy chủ`;
+      case "zh-Hans":
+        return `服务器`;
+      case "zh-Hant":
+        return `伺服器`;
+      case "en-XA":
+        return `[Šéŕṽéŕ ~~]`;
+      case "ar-XB":
+        return `‮Server‬`;
+    }
+    return `Server`;
+  }
+  function deploySharesProduction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير معلَّم كبيئة إنتاج، لكنه يشترك مع بيئة إنتاج في خادم أو سر. كل نشر ينتظر نقرتك.`;
+      case "cs":
+        return `Není označeno jako produkce, ale sdílí s ní server nebo tajný údaj. Každé nasazení čeká na vaše kliknutí.`;
+      case "de":
+        return `Nicht als Produktion markiert, teilt aber einen Server oder ein Geheimnis mit einer Produktion. Jedes Deployment wartet auf deinen Klick.`;
+      case "es":
+        return `No está marcado como producción, pero comparte un servidor o un secreto con uno que sí. Cada despliegue espera tu clic.`;
+      case "fr":
+        return `Pas marqué comme production, mais il partage un serveur ou un secret avec une production. Chaque déploiement attend votre clic.`;
+      case "ja":
+        return `本番の印はありませんが、本番とサーバーまたはシークレットを共有しています。デプロイは毎回クリックを待ちます。`;
+      case "ko":
+        return `프로덕션으로 표시되지 않았지만 프로덕션과 서버나 비밀 정보를 함께 써요. 배포마다 클릭을 기다려요.`;
+      case "pl":
+        return `Nieoznaczone jako produkcja, ale dzieli z nią serwer lub sekret. Każde wdrożenie czeka na twoje kliknięcie.`;
+      case "pt-BR":
+        return `Não está marcado como produção, mas compartilha um servidor ou um segredo com uma produção. Cada deploy espera seu clique.`;
+      case "ru":
+        return `Не отмечено как рабочая среда, но делит с ней сервер или секрет. Каждое развёртывание ждёт вашего клика.`;
+      case "vi":
+        return `Không được đánh dấu là môi trường thật, nhưng dùng chung máy chủ hoặc bí mật với môi trường thật. Mỗi lần triển khai đều chờ bạn nhấp.`;
+      case "zh-Hans":
+        return `未标记为生产环境，但与生产环境共用服务器或机密。每次部署都等待你点击。`;
+      case "zh-Hant":
+        return `未標記為正式環境，但與正式環境共用伺服器或機密。每次部署都等待你點擊。`;
+      case "en-XA":
+        return `[Ñöţ ɱáŕķéð áš þŕöðûçţîöñ, ƀûţ îţ šĥáŕéš á šéŕṽéŕ öŕ á šéçŕéţ ŵîţĥ öñé ţĥáţ îš. Éáçĥ ðéþļöý ŵáîţš ƒöŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not marked as production, but it shares a server or a secret with one that is. Each deploy waits for your click.‬`;
+    }
+    return `Not marked as production, but it shares a server or a secret with one that is. Each deploy waits for your click.`;
+  }
+  function deployStepBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البناء`;
+      case "cs":
+        return `Sestavení`;
+      case "de":
+        return `Bauen`;
+      case "es":
+        return `Compilar`;
+      case "fr":
+        return `Construire`;
+      case "ja":
+        return `ビルド`;
+      case "ko":
+        return `빌드`;
+      case "pl":
+        return `Budowanie`;
+      case "pt-BR":
+        return `Compilar`;
+      case "ru":
+        return `Сборка`;
+      case "vi":
+        return `Dựng`;
+      case "zh-Hans":
+        return `构建`;
+      case "zh-Hant":
+        return `建置`;
+      case "en-XA":
+        return `[Ɓûîļð ~~]`;
+      case "ar-XB":
+        return `‮Build‬`;
+    }
+    return `Build`;
+  }
+  function deployStepCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفحص`;
+      case "cs":
+        return `Kontrola`;
+      case "de":
+        return `Prüfen`;
+      case "es":
+        return `Comprobar`;
+      case "fr":
+        return `Contrôler`;
+      case "ja":
+        return `チェック`;
+      case "ko":
+        return `점검`;
+      case "pl":
+        return `Kontrola`;
+      case "pt-BR":
+        return `Conferir`;
+      case "ru":
+        return `Проверка`;
+      case "vi":
+        return `Kiểm tra`;
+      case "zh-Hans":
+        return `检查`;
+      case "zh-Hant":
+        return `檢查`;
+      case "en-XA":
+        return `[Çĥéçķ ~~]`;
+      case "ar-XB":
+        return `‮Check‬`;
+    }
+    return `Check`;
+  }
+  function deployStepDeploy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النشر`;
+      case "cs":
+        return `Nasazení`;
+      case "de":
+        return `Deployen`;
+      case "es":
+        return `Desplegar`;
+      case "fr":
+        return `Déployer`;
+      case "ja":
+        return `デプロイ`;
+      case "ko":
+        return `배포`;
+      case "pl":
+        return `Wdrożenie`;
+      case "pt-BR":
+        return `Fazer deploy`;
+      case "ru":
+        return `Развёртывание`;
+      case "vi":
+        return `Triển khai`;
+      case "zh-Hans":
+        return `部署`;
+      case "zh-Hant":
+        return `部署`;
+      case "en-XA":
+        return `[Ðéþļöý ~~]`;
+      case "ar-XB":
+        return `‮Deploy‬`;
+    }
+    return `Deploy`;
+  }
+  function deployStepRollback() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التراجع`;
+      case "cs":
+        return `Vrácení zpět`;
+      case "de":
+        return `Zurückrollen`;
+      case "es":
+        return `Revertir`;
+      case "fr":
+        return `Revenir en arrière`;
+      case "ja":
+        return `ロールバック`;
+      case "ko":
+        return `롤백`;
+      case "pl":
+        return `Wycofanie`;
+      case "pt-BR":
+        return `Reverter`;
+      case "ru":
+        return `Откат`;
+      case "vi":
+        return `Hoàn tác`;
+      case "zh-Hans":
+        return `回滚`;
+      case "zh-Hant":
+        return `復原`;
+      case "en-XA":
+        return `[Ŕöļļ ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Roll back‬`;
+    }
+    return `Roll back`;
+  }
+  function deployStepVerify() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحقق`;
+      case "cs":
+        return `Ověření`;
+      case "de":
+        return `Verifizieren`;
+      case "es":
+        return `Verificar`;
+      case "fr":
+        return `Vérifier`;
+      case "ja":
+        return `検証`;
+      case "ko":
+        return `검증`;
+      case "pl":
+        return `Weryfikacja`;
+      case "pt-BR":
+        return `Verificar`;
+      case "ru":
+        return `Подтверждение`;
+      case "vi":
+        return `Xác minh`;
+      case "zh-Hans":
+        return `验证`;
+      case "zh-Hant":
+        return `驗證`;
+      case "en-XA":
+        return `[Ṽéŕîƒý ~~]`;
+      case "ar-XB":
+        return `‮Verify‬`;
+    }
+    return `Verify`;
+  }
+  function deployStepWatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراقبة`;
+      case "cs":
+        return `Sledování`;
+      case "de":
+        return `Beobachten`;
+      case "es":
+        return `Observar`;
+      case "fr":
+        return `Observer`;
+      case "ja":
+        return `監視`;
+      case "ko":
+        return `관찰`;
+      case "pl":
+        return `Obserwacja`;
+      case "pt-BR":
+        return `Observar`;
+      case "ru":
+        return `Наблюдение`;
+      case "vi":
+        return `Theo dõi`;
+      case "zh-Hans":
+        return `观察`;
+      case "zh-Hant":
+        return `觀察`;
+      case "en-XA":
+        return `[Ŵáţçĥ ~~]`;
+      case "ar-XB":
+        return `‮Watch‬`;
+    }
+    return `Watch`;
+  }
+  function deployStopsBeingProduction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه الوصفة تذكر بيئة الإنتاج. بعد موافقتك، يعمل النشر إلى هذا الخادم دون نقرتك.`;
+      case "cs":
+        return `Tento postup už není označen jako produkce. Po schválení poběží nasazení na tento server bez vašeho kliknutí.`;
+      case "de":
+        return `Dieses Rezept gilt nicht mehr als Produktion. Sobald du es genehmigst, laufen Deployments auf diesen Server ohne deinen Klick.`;
+      case "es":
+        return `Esta receta ya no dice producción. Cuando la apruebes, los despliegues en este servidor se ejecutarán sin tu clic.`;
+      case "fr":
+        return `Cette recette n’indique plus la production. Une fois approuvée, les déploiements sur ce serveur s’exécuteront sans votre clic.`;
+      case "ja":
+        return `この手順は本番ではなくなります。承認すると、このサーバーへのデプロイはクリックなしで実行されます。`;
+      case "ko":
+        return `이 절차는 더 이상 프로덕션으로 표시되지 않아요. 승인하면 이 서버로의 배포가 클릭 없이 실행돼요.`;
+      case "pl":
+        return `Ten przepis nie jest już oznaczony jako produkcja. Po zatwierdzeniu wdrożenia na ten serwer będą działać bez twojego kliknięcia.`;
+      case "pt-BR":
+        return `Esta receita não diz mais produção. Depois que você aprovar, os deploys neste servidor rodam sem seu clique.`;
+      case "ru":
+        return `Эта схема больше не отмечена как рабочая среда. После одобрения развёртывания на этот сервер пойдут без вашего клика.`;
+      case "vi":
+        return `Công thức này không còn ghi là môi trường thật. Khi bạn phê duyệt, việc triển khai lên máy chủ này sẽ chạy mà không cần bạn nhấp.`;
+      case "zh-Hans":
+        return `这份方案不再标为生产环境。你批准后，部署到这台服务器将不再需要你点击。`;
+      case "zh-Hant":
+        return `這份方案不再標為正式環境。你核准後，部署到這台伺服器將不再需要你點擊。`;
+      case "en-XA":
+        return `[Ţĥîš ŕéçîþé ñö ļöñĝéŕ šáýš þŕöðûçţîöñ. Öñçé ýöû áþþŕöṽé îţ, ðéþļöýš ţö ţĥîš šéŕṽéŕ ŕûñ ŵîţĥöûţ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This recipe no longer says production. Once you approve it, deploys to this server run without your click.‬`;
+    }
+    return `This recipe no longer says production. Once you approve it, deploys to this server run without your click.`;
+  }
+  function deployThere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على الخادم`;
+      case "cs":
+        return `Na serveru`;
+      case "de":
+        return `Auf dem Server`;
+      case "es":
+        return `En el servidor`;
+      case "fr":
+        return `Sur le serveur`;
+      case "ja":
+        return `サーバーで`;
+      case "ko":
+        return `서버에서`;
+      case "pl":
+        return `Na serwerze`;
+      case "pt-BR":
+        return `No servidor`;
+      case "ru":
+        return `На сервере`;
+      case "vi":
+        return `Trên máy chủ`;
+      case "zh-Hans":
+        return `在服务器上`;
+      case "zh-Hant":
+        return `在伺服器上`;
+      case "en-XA":
+        return `[Öñ ţĥé šéŕṽéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮On the server‬`;
+    }
+    return `On the server`;
+  }
+  function deployTimeLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أطول وقت لأمر واحد`;
+      case "cs":
+        return `Nejdelší doba jednoho příkazu`;
+      case "de":
+        return `Längste Zeit für einen Befehl`;
+      case "es":
+        return `Tiempo máximo de un comando`;
+      case "fr":
+        return `Durée maximale d’une commande`;
+      case "ja":
+        return `1 コマンドの最長時間`;
+      case "ko":
+        return `명령 하나의 최대 시간`;
+      case "pl":
+        return `Najdłuższy czas jednego polecenia`;
+      case "pt-BR":
+        return `Tempo máximo de um comando`;
+      case "ru":
+        return `Предельное время одной команды`;
+      case "vi":
+        return `Thời gian tối đa cho một lệnh`;
+      case "zh-Hans":
+        return `单个命令的最长时间`;
+      case "zh-Hant":
+        return `單一指令的最長時間`;
+      case "en-XA":
+        return `[Ļöñĝéšţ ţîɱé ƒöŕ öñé çöɱɱáñð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Longest time for one command‬`;
+    }
+    return `Longest time for one command`;
+  }
+  function deployTrust() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوثوق بهذا الخادم`;
+      case "cs":
+        return `Důvěřovat tomuto serveru`;
+      case "de":
+        return `Diesem Server vertrauen`;
+      case "es":
+        return `Confiar en este servidor`;
+      case "fr":
+        return `Faire confiance à ce serveur`;
+      case "ja":
+        return `このサーバーを信頼`;
+      case "ko":
+        return `이 서버 신뢰`;
+      case "pl":
+        return `Zaufaj temu serwerowi`;
+      case "pt-BR":
+        return `Confiar neste servidor`;
+      case "ru":
+        return `Доверять этому серверу`;
+      case "vi":
+        return `Tin cậy máy chủ này`;
+      case "zh-Hans":
+        return `信任这台服务器`;
+      case "zh-Hant":
+        return `信任這台伺服器`;
+      case "en-XA":
+        return `[Ţŕûšţ ţĥîš šéŕṽéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Trust this server‬`;
+    }
+    return `Trust this server`;
+  }
+  function deployUseLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نشر`;
+      case "cs":
+        return `Nasazení`;
+      case "de":
+        return `Deployment`;
+      case "es":
+        return `Despliegue`;
+      case "fr":
+        return `Déploiement`;
+      case "ja":
+        return `デプロイ`;
+      case "ko":
+        return `배포`;
+      case "pl":
+        return `Wdrożenie`;
+      case "pt-BR":
+        return `Deploy`;
+      case "ru":
+        return `Развёртывание`;
+      case "vi":
+        return `Triển khai`;
+      case "zh-Hans":
+        return `部署`;
+      case "zh-Hant":
+        return `部署`;
+      case "en-XA":
+        return `[Ðéþļöý ~~]`;
+      case "ar-XB":
+        return `‮Deploy‬`;
+    }
+    return `Deploy`;
+  }
+  function deployUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مخرجات الأوامر مع إخفاء القيم السرية المعروفة`;
+      case "cs":
+        return `Výstup příkazů se skrytými známými tajnými hodnotami`;
+      case "de":
+        return `Die Ausgabe der Befehle, bekannte geheime Werte ausgeblendet`;
+      case "es":
+        return `La salida de los comandos, con los valores secretos conocidos ocultos`;
+      case "fr":
+        return `La sortie des commandes, avec les valeurs secrètes connues masquées`;
+      case "ja":
+        return `コマンドの出力（既知のシークレットの値は隠します）`;
+      case "ko":
+        return `명령의 출력. 알려진 비밀 값은 가려요`;
+      case "pl":
+        return `Wynik poleceń, z ukrytymi znanymi wartościami sekretów`;
+      case "pt-BR":
+        return `A saída dos comandos, com os valores secretos conhecidos ocultos`;
+      case "ru":
+        return `Вывод команд, известные значения секретов скрыты`;
+      case "vi":
+        return `Đầu ra của các lệnh, đã ẩn các giá trị bí mật đã biết`;
+      case "zh-Hans":
+        return `命令的输出，其中已知的机密值会被隐藏`;
+      case "zh-Hant":
+        return `指令的輸出，其中已知的機密值會被隱藏`;
+      case "en-XA":
+        return `[Ţĥé çöɱɱáñðš' öûţþûţ, ŵîţĥ ķñöŵñ šéçŕéţ ṽáļûéš ĥîððéñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The commands' output, with known secret values hidden‬`;
+    }
+    return `The commands' output, with known secret values hidden`;
+  }
+  function deployVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار`;
+      case "cs":
+        return `Verze`;
+      case "de":
+        return `Version`;
+      case "es":
+        return `Versión`;
+      case "fr":
+        return `Version`;
+      case "ja":
+        return `バージョン`;
+      case "ko":
+        return `버전`;
+      case "pl":
+        return `Wersja`;
+      case "pt-BR":
+        return `Versão`;
+      case "ru":
+        return `Версия`;
+      case "vi":
+        return `Phiên bản`;
+      case "zh-Hans":
+        return `版本`;
+      case "zh-Hant":
+        return `版本`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Version‬`;
+    }
+    return `Version`;
+  }
   function devicesAbilityCardControlOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -229000,6 +231220,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Delivery judgment`;
   }
+  function settingsRunbookDeploysDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينشر فرد من الطاقم المشروع على خادمك وفق الخطوات التي اعتمدتها، عملية نشر واحدة في كل مرة. وتنتظر بيئة الإنتاج دائمًا نقرتك.`;
+      case "cs":
+        return `Člen posádky nasadí projekt na váš server podle kroků, které jste schválili, vždy jen jedno nasazení najednou. Produkce vždy čeká na vaše kliknutí.`;
+      case "de":
+        return `Ein Crewmitglied deployt ein Projekt mit den von dir genehmigten Schritten auf deinen Server, immer nur ein Deployment auf einmal. Die Produktion wartet immer auf deinen Klick.`;
+      case "es":
+        return `Un tripulante despliega un proyecto en tu servidor con los pasos que aprobaste, un despliegue a la vez. Producción siempre espera tu clic.`;
+      case "fr":
+        return `Un équipier déploie un projet sur votre serveur selon les étapes que vous avez approuvées, un déploiement à la fois. La production attend toujours votre clic.`;
+      case "ja":
+        return `乗組員が、あなたの承認した手順でプロジェクトをサーバーにデプロイします。デプロイは一度に一つです。本番環境は必ずあなたのクリックを待ちます。`;
+      case "ko":
+        return `선원이 승인하신 절차대로 프로젝트를 서버에 배포해요. 배포는 한 번에 하나씩이에요. 프로덕션은 항상 클릭을 기다려요.`;
+      case "pl":
+        return `Członek załogi wdraża projekt na twój serwer według zatwierdzonych przez ciebie kroków, po jednym wdrożeniu naraz. Produkcja zawsze czeka na twoje kliknięcie.`;
+      case "pt-BR":
+        return `Um tripulante faz o deploy de um projeto no seu servidor pelas etapas que você aprovou, um deploy por vez. A produção sempre espera o seu clique.`;
+      case "ru":
+        return `Член экипажа развёртывает проект на вашем сервере по одобренным вами шагам, по одному развёртыванию за раз. Продакшен всегда ждёт вашего клика.`;
+      case "vi":
+        return `Một thủy thủ triển khai dự án lên máy chủ của bạn theo các bước bạn đã phê duyệt, mỗi lần một lượt triển khai. Môi trường production luôn chờ cú nhấp của bạn.`;
+      case "zh-Hans":
+        return `船员按你批准的步骤把项目部署到你的服务器，一次只进行一个部署。生产环境始终等待你的点击。`;
+      case "zh-Hant":
+        return `船員依你核准的步驟把專案部署到你的伺服器，一次只進行一個部署。正式環境一律等待你的點擊。`;
+      case "en-XA":
+        return `[Å çŕéŵɱáţé ðéþļöýš á þŕöĵéçţ ţö ýöûŕ šéŕṽéŕ ƀý šţéþš ýöû áþþŕöṽéð, öñé ðéþļöý áţ á ţîɱé. Þŕöðûçţîöñ áļŵáýš ŵáîţš ƒöŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.‬`;
+    }
+    return `A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.`;
+  }
+  function settingsRunbookDeploysName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمليات النشر`;
+      case "cs":
+        return `Nasazení`;
+      case "de":
+        return `Deployments`;
+      case "es":
+        return `Despliegues`;
+      case "fr":
+        return `Déploiements`;
+      case "ja":
+        return `デプロイ`;
+      case "ko":
+        return `배포`;
+      case "pl":
+        return `Wdrożenia`;
+      case "pt-BR":
+        return `Deploys`;
+      case "ru":
+        return `Развёртывания`;
+      case "vi":
+        return `Triển khai`;
+      case "zh-Hans":
+        return `部署`;
+      case "zh-Hant":
+        return `部署`;
+      case "en-XA":
+        return `[Ðéþļöýš ~~~]`;
+      case "ar-XB":
+        return `‮Deploys‬`;
+    }
+    return `Deploys`;
+  }
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -295925,6 +298215,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateWaitsForModel,
     crewmateWaitsForUpdate,
     crewmateWorking,
+    deployApprove,
+    deployApprovedNow,
+    deployAutomaticRollback,
+    deployCardChanged,
+    deployChanges,
+    deployChangesMore,
+    deployChangesNone,
+    deployChangesRemoved,
+    deployChangesUnknown,
+    deployConfirmButton,
+    deployConfirmTitle,
+    deployConnection,
+    deployDoNotApprove,
+    deployDoNotDeploy,
+    deployDoNotTrust,
+    deployEarlier,
+    deployHere,
+    deployHostKeyChanged,
+    deployHostKeyChangedTitle,
+    deployHostKeyNew,
+    deployHostKeyNewTitle,
+    deployHostKeyNow,
+    deployHostKeyTrusted,
+    deployKind,
+    deployLiveNow,
+    deployLiveUnknown,
+    deployLiveUnproven,
+    deployMinutes,
+    deployNoConnection,
+    deployNoSecrets,
+    deployNotProduction,
+    deployOnce,
+    deployOutcomeCancelled,
+    deployOutcomeFailed,
+    deployOutcomeInterrupted,
+    deployOutcomeLive,
+    deployOutcomeRolledBack,
+    deployPressHere,
+    deployProduction,
+    deployProject,
+    deployRecipeIntro,
+    deployRecipeTitle,
+    deployRollbackAllowed,
+    deployRollbackAsks,
+    deployRollbackButton,
+    deployRollbackNone,
+    deployRollbackTitle,
+    deploySecrets,
+    deployServer,
+    deploySharesProduction,
+    deployStepBuild,
+    deployStepCheck,
+    deployStepDeploy,
+    deployStepRollback,
+    deployStepVerify,
+    deployStepWatch,
+    deployStopsBeingProduction,
+    deployThere,
+    deployTimeLimit,
+    deployTrust,
+    deployUseLabel,
+    deployUseResult,
+    deployVersion,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
     devicesAbilityCardControlOn,
@@ -300135,6 +302488,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookComputerCleanupName,
     settingsRunbookDeliveryDescription,
     settingsRunbookDeliveryName,
+    settingsRunbookDeploysDescription,
+    settingsRunbookDeploysName,
     settingsRunbookFeedbackDescription,
     settingsRunbookFeedbackName,
     settingsRunbookFormalVerificationDescription,
@@ -303414,6 +305769,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateWaitsForModel": ["left"],
     "crewmateWaitsForUpdate": ["computer", "left"],
     "crewmateWorking": [],
+    "deployApprove": [],
+    "deployApprovedNow": [],
+    "deployAutomaticRollback": [],
+    "deployCardChanged": [],
+    "deployChanges": [],
+    "deployChangesMore": ["count"],
+    "deployChangesNone": [],
+    "deployChangesRemoved": ["count"],
+    "deployChangesUnknown": [],
+    "deployConfirmButton": [],
+    "deployConfirmTitle": ["project", "server", "version"],
+    "deployConnection": [],
+    "deployDoNotApprove": [],
+    "deployDoNotDeploy": [],
+    "deployDoNotTrust": [],
+    "deployEarlier": [],
+    "deployHere": [],
+    "deployHostKeyChanged": [],
+    "deployHostKeyChangedTitle": ["server"],
+    "deployHostKeyNew": [],
+    "deployHostKeyNewTitle": ["server"],
+    "deployHostKeyNow": [],
+    "deployHostKeyTrusted": [],
+    "deployKind": [],
+    "deployLiveNow": [],
+    "deployLiveUnknown": [],
+    "deployLiveUnproven": ["version"],
+    "deployMinutes": ["minutes"],
+    "deployNoConnection": [],
+    "deployNoSecrets": [],
+    "deployNotProduction": [],
+    "deployOnce": [],
+    "deployOutcomeCancelled": [],
+    "deployOutcomeFailed": [],
+    "deployOutcomeInterrupted": [],
+    "deployOutcomeLive": [],
+    "deployOutcomeRolledBack": [],
+    "deployPressHere": [],
+    "deployProduction": [],
+    "deployProject": [],
+    "deployRecipeIntro": [],
+    "deployRecipeTitle": ["project", "server"],
+    "deployRollbackAllowed": ["version"],
+    "deployRollbackAsks": [],
+    "deployRollbackButton": [],
+    "deployRollbackNone": [],
+    "deployRollbackTitle": ["project", "server", "version"],
+    "deploySecrets": [],
+    "deployServer": [],
+    "deploySharesProduction": [],
+    "deployStepBuild": [],
+    "deployStepCheck": [],
+    "deployStepDeploy": [],
+    "deployStepRollback": [],
+    "deployStepVerify": [],
+    "deployStepWatch": [],
+    "deployStopsBeingProduction": [],
+    "deployThere": [],
+    "deployTimeLimit": [],
+    "deployTrust": [],
+    "deployUseLabel": [],
+    "deployUseResult": [],
+    "deployVersion": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],
     "devicesAbilityCardControlOn": [],
@@ -307624,6 +310042,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookComputerCleanupName": [],
     "settingsRunbookDeliveryDescription": [],
     "settingsRunbookDeliveryName": [],
+    "settingsRunbookDeploysDescription": [],
+    "settingsRunbookDeploysName": [],
     "settingsRunbookFeedbackDescription": [],
     "settingsRunbookFeedbackName": [],
     "settingsRunbookFormalVerificationDescription": [],
@@ -331307,6 +333727,15 @@ ${startersHtml()}`;
       restsOn: "consent",
       name: "the review-only merge hold",
       way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
+    },
+    // i18n-exempt: the deploy refusal is served to agents in English
+    "production-deploy": {
+      appliesWhen: ["run"],
+      endedBy: ["captain"],
+      level: "soft",
+      restsOn: "consent",
+      name: "the production lock",
+      way: "the captain clicks the deploy's own card in the window on the first mate's computer; no words, override, Allow or setting passes it"
     },
     "host-rules": {
       appliesWhen: ["merge"],

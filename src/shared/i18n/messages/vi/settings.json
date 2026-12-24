@@ -2199,6 +2199,8 @@
   "settingsRunbookComputerCleanupName": "Dọn dẹp máy tính",
   "settingsRunbookDeliveryDescription": "Cách thủy thủ đoàn đánh giá các kiểm tra, việc sửa chữa và mức độ sẵn sàng để gộp.",
   "settingsRunbookDeliveryName": "Đánh giá bàn giao",
+  "settingsRunbookDeploysDescription": "Một thủy thủ triển khai dự án lên máy chủ của bạn theo các bước bạn đã phê duyệt, mỗi lần một lượt triển khai. Môi trường production luôn chờ cú nhấp của bạn.",
+  "settingsRunbookDeploysName": "Triển khai",
   "settingsRunbookFeedbackDescription": "Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.",
   "settingsRunbookFeedbackName": "Phản hồi",
   "settingsRunbookFormalVerificationDescription": "Kiểm tra tự động bằng máy, qua nhiều trường hợp, từng quy tắc mà một thay đổi đặt ra và phải đúng trong mọi tình huống. Thử nghiệm.",

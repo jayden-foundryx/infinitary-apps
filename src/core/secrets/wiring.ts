@@ -49,6 +49,12 @@ export function placedCopyOf(
   return { root: folder, project: task.repoId };
 }
 
+export type SecretsDeploys = {
+  holds(refs: readonly string[]): boolean;
+  owns(offer: string): boolean;
+  decide(offer: string): Promise<void>;
+};
+
 type SecretsSupervisor = {
   cards: {
     get(id: string): Card | undefined;
@@ -124,6 +130,8 @@ export function startSecrets(options: {
    * Secrets are kept on the home, so its policy alone decides (docs/managed-policy.md).
    */
   alwaysOff?: () => boolean;
+  /** The production deploys' lock on their secrets, and their own cards (docs/deploys.md). */
+  deploys?: SecretsDeploys;
   supervisor: SecretsSupervisor;
   tasks: Pick<TaskService, "get" | "onChange" | "listedTasks">;
   emit: CoreEventSink;
@@ -166,6 +174,7 @@ export function startSecrets(options: {
                 : {}),
               initialize,
               standing: () => options.alwaysOff?.() !== true,
+              deployHolds: (refs) => options.deploys?.holds(refs) === true,
             }),
           ...(host.unlock ? { unlock: host.unlock } : {}),
           ...(host.keyringPassword ? { keyringPassword: host.keyringPassword } : {}),
@@ -213,9 +222,11 @@ export function startSecrets(options: {
   });
   tasks.listedTasks.setReader((card) => secrets.tasksOnCard(card));
   supervisor.hostOps.setSecretsDecision((offer, answers) =>
-    secretBrings.owns(offer)
-      ? secretBrings.decide(offer)
-      : secrets.decide(offer, "card", undefined, answers),
+    options.deploys?.owns(offer)
+      ? options.deploys.decide(offer)
+      : secretBrings.owns(offer)
+        ? secretBrings.decide(offer)
+        : secrets.decide(offer, "card", undefined, answers),
   );
   // A closed task's waiting asks and its allowances end (docs/secrets.md, "Allow for this task").
   const closed = new Set<string>();

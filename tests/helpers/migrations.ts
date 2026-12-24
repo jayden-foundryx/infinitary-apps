@@ -151,7 +151,11 @@ export const REVERSE_CARD_DRAFTS =
   REVERSE_ASK_THREAD_CARRIES +
   "DROP TRIGGER IF EXISTS card_drafts_resolved;\nDROP TRIGGER IF EXISTS card_drafts_removed;\nDROP TABLE IF EXISTS card_drafts;\n";
 
-/** Undoes the main sessions' migration, the newest here: its tables go, children first. */
+/** Undoes the migration that adds deploys (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"). */
+export const REVERSE_DEPLOYS =
+  "DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs;";
+
+/** Undoes the main sessions' migration, once the deploys' is undone: its tables go, children first. */
 export const REVERSE_MAIN_SESSIONS = `
   DROP TABLE main_session_handover_tasks;
   DROP TABLE main_session_handovers;

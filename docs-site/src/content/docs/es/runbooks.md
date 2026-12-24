@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "34bd4737bb0ed00b"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -81,6 +81,7 @@ Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **P
   Consulta [Proyectos](/es/projects/#how-changes-reach-your-project).
 - **Pull request comments**: un tripulante responde los comentarios de su solicitud de incorporación de cambios hasta que se fusiona.
   Hace por sí mismo las correcciones claras, y te trae las dudosas como una elección.
+- **Deploys**: un tripulante despliega un proyecto en tu servidor con los pasos que aprobaste, un despliegue a la vez. Producción siempre espera tu clic en la computadora del primer oficial.
 - **Outside work items**: cuando un trabajo responde a una incidencia, un ticket o una solicitud guardada fuera de Infinitary, una tarea propia responde a ese elemento y lo cierra cuando el trabajo se publica.
   Cada respuesta o cierre espera tu clic, salvo que lo hayas permitido.
   También define qué puede proponer un tripulante que lee una incidencia y las opciones que te da su tarjeta, como **Dar la bienvenida a una solicitud de incorporación de cambios** en una idea: no se anota nada, y el tripulante pide responder, a la manera del proyecto, que una solicitud de incorporación de cambios es bienvenida.

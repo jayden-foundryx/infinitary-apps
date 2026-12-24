@@ -2358,6 +2358,8 @@
   "settingsRunbookComputerCleanupName": "Очистка компьютера",
   "settingsRunbookDeliveryDescription": "Как члены экипажа оценивают проверки, исправления и готовность к слиянию.",
   "settingsRunbookDeliveryName": "Оценка доставки",
+  "settingsRunbookDeploysDescription": "Член экипажа развёртывает проект на вашем сервере по одобренным вами шагам, по одному развёртыванию за раз. Продакшен всегда ждёт вашего клика.",
+  "settingsRunbookDeploysName": "Развёртывания",
   "settingsRunbookFeedbackDescription": "Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.",
   "settingsRunbookFeedbackName": "Отзывы",
   "settingsRunbookFormalVerificationDescription": "Машинно проверяйте на множестве случаев каждое правило изменения, которое должно выполняться всегда. Экспериментальное.",

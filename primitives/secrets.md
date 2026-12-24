@@ -53,6 +53,7 @@ Status never launches or repeats an operation.
 Cancellation withdraws unused authority and does not claim to stop an already-sent effect.
 Receipts distinguish waiting, executing, completed, denied, cancelled, expired, invalidated, unavailable and unknown, with actual exit status on completion.
 Backend errors and raw output never become receipt text.
+A deploy's output is the one exception that reaches an agent, with known values taken out (`docs/deploys.md`, "What the crewmate reads").
 The journal makes each use durable: after a restart a consumed use with no recorded end is unknown, a waiting one is invalidated, and the same intent answers its earlier receipt.
 
 ## Authority
