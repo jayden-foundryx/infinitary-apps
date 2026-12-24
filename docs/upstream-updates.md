@@ -69,9 +69,8 @@ Work done since that copy is not in it.
 `.github/workflows/upstream-update.yml` runs the script every Sunday at 18:43 UTC and on request.
 It opens a pull request only when the original has something new, it merges with no conflict, and no branch for that version is on the fork yet.
 A conflict ends the run red with the report in its summary.
-Nothing runs while Actions is off for the repository.
-
-Turning Actions on wakes every other workflow in this repository too, several of them on a schedule; disable the ones this fork does not use.
+It runs only while Actions is on for the repository, and then the original's other workflows run here too, several of them on a schedule; disable the ones this fork does not use.
+An update can bring a new workflow or change one, and it runs from the merge on: the report names each.
 
 ### The token
 
