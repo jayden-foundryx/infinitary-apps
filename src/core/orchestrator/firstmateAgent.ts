@@ -56,6 +56,7 @@ import {
 export type { FirstmateTurn } from "./firstmateTurn";
 
 import { unstepped } from "../freeze/passSteps";
+import type { HandoverFacts } from "./handoverNote";
 import { FIRSTMATE_FAILURE_CARD_ID, FIRSTMATE_SIGN_IN_CARD_ID } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
 import type { ProjectFilter } from "./projectFilter";
@@ -852,6 +853,42 @@ export class FirstmateAgent {
     if (!card) return undefined;
     if (card.taskId && tasks.get(card.taskId)) return card.taskId;
     return tasks.capture.openDecisionFor(card.id)?.id;
+  }
+
+  /**
+   * Work a main session hands over (docs/main-sessions.md, "Handing over"):
+   * `words` are the captain's own messages there, word for word, opened as a
+   * message of theirs, with the session's fields as the host's note beside
+   * them. It is only written here, so the caller can save it with its own
+   * record; `pokeInbox` delivers it. It never joins a running turn, whose
+   * sources its words would sit beside. Answers the message's id.
+   */
+  handOver(words: string, handover: HandoverFacts, attachments: AttachmentRef[] = []): string {
+    const ask = this.asks.open({
+      text: words,
+      captainText: words,
+      attachments,
+      images: attachments.map((picture) => ({ mimeType: picture.mimeType })),
+    });
+    // Opening made it current; a running turn's tools keep crediting what that turn read.
+    this.asks.select([...this.turn.read].at(-1));
+    this.options.inbox.enqueue(
+      FIRSTMATE_RECIPIENT,
+      captainTurn(
+        words,
+        false,
+        attachments,
+        ask.id,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        handover,
+      ),
+      captainTurnRef(),
+      "captain",
+    );
+    return ask.id;
   }
 
   /**

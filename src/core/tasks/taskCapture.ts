@@ -964,6 +964,22 @@ export class TaskCapture {
     run();
   }
 
+  /**
+   * The tasks the first mate's own actions made a message's work, in filing
+   * order: a tie, a refused change and the host's fallback are not its work.
+   */
+  workOfAsk(askId: string): string[] {
+    return this.writer.events.taskIdsWithRef("ask", askId).filter((taskId) => {
+      const data = this.writer.events.askEvent(taskId, askId)?.data;
+      return (
+        data?.tie !== true &&
+        data?.refused !== true &&
+        typeof data?.via === "string" &&
+        data.via.startsWith("tool:")
+      );
+    });
+  }
+
   /** The messages a response request on a task was asked for. */
   requestAsks(taskId: string, requestId: string): AskRecord[] {
     return this.writer.events

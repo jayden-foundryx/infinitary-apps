@@ -1,15 +1,20 @@
 import type { FmEvent } from "@shared/events";
 import { cutText } from "@shared/textCut";
+import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { type JobExit, jobExitWake } from "./jobs/jobManager";
+import { MAIN_SESSION_LANE, type MainSessions } from "./mainSession/mainSessions";
 import type { CostLimits } from "./orchestrator/costLimits";
 import type { CrewSteer } from "./orchestrator/crewSteer";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { CrewTurns } from "./orchestrator/crewTurns";
 import type { CrewWatch } from "./orchestrator/crewWatch";
+import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import type { TypedWake } from "./orchestrator/wakes";
 import { PANELS_SAFE_MODE_NOTE } from "./personal/panelLines";
 import type { JobEnds, Told } from "./session/conversationRules";
 import { FIRSTMATE_RECIPIENT, type InboxStore, SUPERVISION_RECIPIENT } from "./storage/inboxStore";
+import type { TaskService } from "./tasks/taskService";
+import type { WorkspaceService } from "./workspace/workspaceService";
 
 /**
  * Settles on a turn of its own once the timers due now have run, the freeze
@@ -42,6 +47,36 @@ export function tellFirstmateJobEnd(
     to.note(interruptedJobNote(end, to.taskTitle));
   else to.wake(jobExitWake(end, "firstmate"));
   return "kept";
+}
+
+/**
+ * Where a job's end goes by whose job it was (R2 wakes): the first mate
+ * through its inbox, a main session through its own lane, and a crewmate as
+ * its task's next turn.
+ */
+export function jobEndTeller(to: {
+  firstmate: Pick<FirstmateAgent, "notifyOp">;
+  mainSessions: Pick<MainSessions, "jobEnded">;
+  supervisor: CrewSupervisor;
+  tasks: Pick<TaskService, "get">;
+  broadcastEvent: (event: FmEvent) => void;
+}): (end: JobExit) => Told {
+  return (end) =>
+    end.ownerId === "firstmate"
+      ? tellFirstmateJobEnd(end, {
+          note: to.broadcastEvent,
+          wake: (wake) => to.firstmate.notifyOp(wake, "agent"),
+          taskTitle: (id) => to.tasks.get(id)?.title,
+        })
+      : (to.mainSessions.jobEnded(end) ?? to.supervisor.watch.deliverJobEnd(end));
+}
+
+/** The lanes no task owns, named before any boot sweep reads their rows as guidance for a task that is gone. */
+export function reserveServiceLanes(inbox: InboxStore): void {
+  inbox.reserveServiceRecipient(CORRECTION_QUESTIONS);
+  inbox.reserveServiceRecipient(CORRECTION_CASES);
+  for (const recipient of inbox.recipientsWithRows())
+    if (recipient.startsWith(MAIN_SESSION_LANE)) inbox.reserveServiceRecipient(recipient);
 }
 
 /**
@@ -141,4 +176,35 @@ export async function recoverAtBoot(options: {
   // from its saved clock and rung - once, never a storm, and its wakes
   // coalesce into one Firstmate turn.
   supervisor.watch.reconcileIdle(now());
+}
+
+/** What the last run left on the crew's clocks and disk, swept as this one starts. */
+export function sweepAtBoot({
+  supervisor,
+  workspace,
+  now,
+  version,
+}: {
+  supervisor: CrewSupervisor;
+  workspace: Pick<WorkspaceService, "sweepPool" | "sweepTrash">;
+  now: number;
+  version: string;
+}): void {
+  // The boot sweep (R1): overdue parked decisions return, and time gates
+  // that passed while the app was closed dispatch once, now.
+  void supervisor.watch.sweepGates(now);
+  // A hold that waited for this Mac's app update ends once it is installed (INF-5578).
+  supervisor.holdRules.appRan(null, version);
+  // Fleet hygiene (interaction P0, WI-7): closed rows still holding a
+  // worktree, and worktree directories no record explains, retire it with
+  // their unlanded work saved first; leftover task branches are reported
+  // as one feed line - never deleted.
+  void supervisor.watch.reconcileFleetHygiene().catch((caught) => {
+    console.warn("[fleet] reconciliation failed:", caught);
+  });
+  // Warm pool: returns a quit interrupted finish, and idle trees past the
+  // pool's budget or age are retired (into the trash swept next).
+  workspace.sweepPool();
+  // Retired worktrees a quit left half-deleted finish deleting, below the UI.
+  workspace.sweepTrash();
 }

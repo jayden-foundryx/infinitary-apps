@@ -3188,6 +3188,9 @@
     <string name="localYesUpdateThere">そのコンピュータの前にいる人がこの更新を許可するまで、そこの Infinitary はそのままです。</string>
     <string name="localYesWaitingOn">%1$s で許可待ち。</string>
     <string name="localYesWhy">組織の設定により、ほかのデバイスがこのコンピューターを操作する前に、このコンピューターでの許可が必要です。</string>
+    <string name="mainSessionEmpty">先にメッセージを書くか、何かを添付してください。</string>
+    <string name="mainSessionGone">このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。</string>
+    <string name="mainSessionNoModel">ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。</string>
     <string name="menuBrowserCopy">コピー</string>
     <string name="menuBrowserPaste">ペースト</string>
     <string name="menuBrowserSelectAll">すべてを選択</string>

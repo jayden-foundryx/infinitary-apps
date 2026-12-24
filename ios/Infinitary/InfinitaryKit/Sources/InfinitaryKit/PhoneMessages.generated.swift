@@ -2958,6 +2958,9 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
+    public static func `mainSessionGone`() -> String { PhoneWords.format("mainSessionGone", []) }
+    public static func `mainSessionNoModel`() -> String { PhoneWords.format("mainSessionNoModel", []) }
     public static func `menuBrowserCopy`() -> String { PhoneWords.format("menuBrowserCopy", []) }
     public static func `menuBrowserPaste`() -> String { PhoneWords.format("menuBrowserPaste", []) }
     public static func `menuBrowserSelectAll`() -> String { PhoneWords.format("menuBrowserSelectAll", []) }
@@ -11837,6 +11840,9 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionEmpty": [],
+        "mainSessionGone": [],
+        "mainSessionNoModel": [],
         "menuBrowserCopy": [],
         "menuBrowserPaste": [],
         "menuBrowserSelectAll": [],

@@ -1,0 +1,5 @@
+{
+  "mainSessionEmpty": "Écrivez d’abord un message ou joignez quelque chose.",
+  "mainSessionGone": "Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.",
+  "mainSessionNoModel": "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages."
+}

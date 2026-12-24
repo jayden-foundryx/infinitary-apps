@@ -3304,6 +3304,9 @@
     <string name="localYesUpdateThere">Infinitary bleibt dort, wie es ist, bis die Person an diesem Computer dieses Update zulässt.</string>
     <string name="localYesWaitingOn">Wartet auf Zustimmung an %1$s.</string>
     <string name="localYesWhy">Deine Organisation verlangt eine Zustimmung an diesem Computer, bevor ein anderes Gerät ihn steuert.</string>
+    <string name="mainSessionEmpty">Schreib zuerst eine Nachricht oder hänge etwas an.</string>
+    <string name="mainSessionGone">Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.</string>
+    <string name="mainSessionNoModel">Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.</string>
     <string name="menuBrowserCopy">Kopieren</string>
     <string name="menuBrowserPaste">Einsetzen</string>
     <string name="menuBrowserSelectAll">Alles auswählen</string>

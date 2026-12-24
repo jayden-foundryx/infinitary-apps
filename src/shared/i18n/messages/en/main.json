@@ -1,0 +1,5 @@
+{
+  "mainSessionEmpty": "Write a message or attach something first.",
+  "mainSessionGone": "This project was removed, so its conversation takes no more messages.",
+  "mainSessionNoModel": "No signed-in model can answer here yet. Sign in to a provider in Settings."
+}
