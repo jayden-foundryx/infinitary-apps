@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { SecretUseFailure } from "@shared/secretUseFailure";
+import type { DeployCommands } from "../axi/deployCommands";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
 import {
@@ -69,7 +70,8 @@ export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
  * named as the program, its interpreter or a file argument (`task-command`),
  * protection that cannot answer now, or a run that would need the captain's
  * card on a computer where no allow can be carried out (`confirmation`,
- * docs/secrets.md, "On a computer that cannot confirm you").
+ * docs/secrets.md, "On a computer that cannot confirm you"), or a secret an
+ * approved production deploy recipe names (`deploy`, "Deploy connections").
  */
 export type UseCheckProblem =
   | "secret"
@@ -79,7 +81,8 @@ export type UseCheckProblem =
   | "interpreter"
   | "task-command"
   | "unavailable"
-  | "confirmation";
+  | "confirmation"
+  | "deploy";
 /**
  * The pre-check's answer: the failed check, or the checked run - the program
  * and interpreter by real path, the file arguments bound by content, the
@@ -861,7 +864,8 @@ export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" 
   cancelAsk?: (id: string) => boolean | Promise<boolean>;
   /** This task's ask by its id: waiting, or how it ended; none for an id it never asked with. */
   askStatus?: (id: string) => SecretAskStatus | undefined | Promise<SecretAskStatus | undefined>;
-} & Partial<SecretBringCommand>;
+} & Partial<SecretBringCommand> &
+  Partial<DeployCommands>;
 /**
  * Discovery alone, for a task on another computer (docs/secrets.md, "Current
  * command seam"): the same metadata a local task lists, asked of the home.

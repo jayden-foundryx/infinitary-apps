@@ -26,6 +26,7 @@ Protect custody and the authority-producing state, not just an encrypted file.
 The approved recipient receives a value and is trusted with it; this is not arbitrary-program containment or protection against every same-user malicious program, a compromised OS or an administrator.
 Direct and encoded output must not flow to the requesting agent merely because a masking pass found no familiar string.
 The default result is state, exit status and a reason from a closed list ("Why a run failed"), the one reviewed projection of output; any other typed projection or artifact needs its own reviewed rule.
+A deploy's commands are the one other reviewed path: their output reaches the deploy's own crewmate with known values taken out, which is incomplete protection ("Deploy connections").
 Secret permission remains separate from consent for an external action; one Allow on a crew program's card gives both, each recorded apart ("One yes for a check and its key").
 
 `ProtectedSecrets` refuses whenever custody, protected rules, the recipient's checked inputs or the durable journal is unavailable; there is no plaintext, environment or unprotected fallback.
@@ -57,6 +58,7 @@ A multi-word `--reason` that lost its quotes, in Git Bash or through Windows Pow
 Help and version use the ordinary runtime; unknown flags and unsupported commands refuse.
 `ask` asks the captain to keep a secret by name, place and reason ("Asking to keep a secret").
 There is no `get`, `approve`, raw-output mode or session-wide environment export.
+Its `deploy-*` commands run an approved deploy recipe's steps and read their output ("Deploy connections"; `deploys.md`).
 The command has no brokered-operation, private-file or private-input-stream delivery yet.
 No command may turn a reference into an agent-readable value.
 
@@ -715,6 +717,24 @@ No card or record tells the person so at each start: adding the program with its
 An interpreter its `#!` line names in a form the recipient refuses (more than one argument, or a name the search path does not resolve) is not bound, and the program still starts.
 The MCP transport may start the program a second time while connecting, to learn which protocol it speaks; both starts belong to the one use.
 
+### Deploy connections
+
+A deploy (`deploys.md`) uses secrets through the `deploy` broker, which opens them for the deploy the app is preparing at that moment and for nothing else.
+The app signs in over SSH itself with the key it opened, so the key reaches no agent, no environment and no file.
+A recipe's other named secrets go into the environment of its approved commands that run here, as `inject` gives them to a program, and never into the crewmate's.
+A recipe is a crewmate's draft, so the broker refuses a reference the crew cannot list: a hidden app sign-in never reaches a deploy.
+Saved decisions, Never above all, and the approval card apply to the use as to any other, on top of the production lock.
+
+While an approved production recipe names a secret, `inject`, a bring's `uses` and a use on a computer that runs work refuse it, whatever a saved decision, a task's allowance or Always allowed says (`deployHolds`, `protected.ts`).
+The owner checks it before a card and again synchronously right before the start, and the pre-check names it as `deploy`.
+Approving a recipe that no longer names the secret, or no longer says production, lifts it.
+Another host consumer's own broker is not held: it spends its secret only on the operation its code names.
+
+A deploy's output is the only output of a use of a secret that reaches an agent, and only the crewmate whose deploy it is.
+The rule everywhere else is unchanged: a state, an exit status and a closed reason.
+The path is narrow in four ways: only the approved recipe's commands print into it, the values that deploy opened are taken out in the forms `deploys.md` lists ("What the crewmate reads"), it is bounded in size and kept in memory only, and each read is marked untrusted.
+Taking out known values is not containment: a program that holds a value can print it in a form no list covers, so the approval of the recipe and of the version, not the filter, is what protects it.
+
 ## The recipient
 
 [`../src/core/secrets/recipient.ts`](../src/core/secrets/recipient.ts) binds the program, its interpreter and every argument naming a regular file by digest.
@@ -1101,6 +1121,7 @@ Public certificates, host pins, fingerprints, token counts and non-secret metada
 | Claude | `src/core/claude/{claudeAuth,claudeQuota,claudeStoreLease,session}.ts`; `src/main/host/{darwinKeychain,claudeKeychainTool}.ts` | Delegated vendor custody through one access adapter; installed client and renewal remain vendor-owned, with no copied permanent token store. |
 | Forge and Git (migrated) | `src/core/forge/{signIns,signInStore,signInValues}.ts`; `providers/`; `src/core/workspace/forgeAuth.ts`; `src/core/forge/gitEndpoint/` | One per-host credential route for APIs, attachments and Git: git reaches a host only through the app's git endpoint, which adds the sign-in in the app's process, and a child holds only its own key (`docs/forge.md`, "Crew git through the app"). Each sign-in's lasting value - its refresh token, or its token where nothing renews it - is one hidden entry per sign-in, not per host, which the sign-in's file names by reference beside the sign-in's own id, used through the `forge-sign-in` broker ("App sign-ins"); the access token stays in memory, one renewer per host replaces the entry in place, sign-out forgets it, and an earlier version's file moves once at launch and loses its token fields (`docs/forge.md`, "Where a sign-in is kept"). A computer that runs work seals its own under a key in its native store's `forge-sign-ins` slot; a computer without a native store keeps the token in its file as before. GitHub CLI's way keeps no token. |
 | Remembered websites | `src/core/browser/{webSignIns,taskBrowsers,savedSignInGrants}.ts`; `src/core/placed/placedBrowsers.ts`; `src/main/host/taskBrowser.ts` | Each computer's kept browser profile, its explicit grants and per-site rules, with no sign-in copied to a file or between computers. |
+| Deploys | `src/core/deploys/{deploys,ssh,localCommand}.ts` | The SSH key and named secrets are the captain's own entries, named by reference in an approved recipe and opened through the `deploy` broker ("Deploy connections"); the opened copies live in memory until the deploy ends. |
 | Desktop identity | `src/core/devices/{identity,ownKey,joinedHome,dial,ssh}.ts` | System-only keys/signing/connection adapters, preserving bootstrap and pairing; no agent discovery. |
 | Phone card pushes | `src/core/devices/pairing.ts` (`devices/pushes.json`, `devices/push-fcm.json`); `src/core/phonePush.ts`; `src/core/homeMove/record.ts` | Each paired phone's sealing key and relay grant, kept in plain text in the record beside its device entry, so a home move and standby copies carry it as they carry the record (`docs/phone-push.md`); a migration keeps `DevicePairing` as the one writer, forgets the entry with its device and on the relay's refusal, never writes over an unreadable file, and keeps both values off logs and the relay's view of the card. |
 | iPhone/iPad identity | `PhoneIdentity.swift`; `JoinLink.swift`; `PinnedTransport.swift` | Device-only native custody; separate fresh-authenticated exact-approval capability, not ordinary paired-view authority. |

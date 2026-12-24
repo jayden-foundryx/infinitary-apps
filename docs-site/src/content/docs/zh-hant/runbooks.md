@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "34bd4737bb0ed00b"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -81,6 +81,7 @@ Infinitary 內建一些作業手冊，你也可以製作或加入更多。
   請看 [專案](/zh-hant/projects/#how-changes-reach-your-project)。
 - **pull request 留言**：船員會回答它的 pull request 上的留言，直到合併為止。
   明確的修正它會自己做，不明確的則會當成選擇交給你。
+- **部署**：船員依你核准的步驟把專案部署到你的伺服器，一次只進行一個部署。正式環境一律等待你在大副的電腦上點擊。
 - **外部工作項目**：當工作回應保存在 Infinitary 之外的議題、工單或請求時，會有一個專門的任務在工作發布後回覆該項目並將它關閉。
   除非你已允許，每次回覆或關閉都會等你點擊。
   它也規定讀取議題的船員可以提議什麼，以及它的卡片給你哪些選擇，例如想法上的 **歡迎 pull request**：不排入任何東西，船員會請求按專案自己的方式回覆說歡迎 pull request。

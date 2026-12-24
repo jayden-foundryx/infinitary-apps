@@ -64,6 +64,7 @@ import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
 import { type AppToolWordsMode, appToolWordsChosen, withAppToolWords } from "./appToolWords";
 import { answerTaskAxiCommand } from "./cli";
+import { DEPLOYS_NOT_HERE, type DeployRequest } from "./deployCommands";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
 import { type LoadConnection, loadAxi } from "./loadCommands";
@@ -1312,6 +1313,10 @@ export class AxiChannel {
                 : answer,
             help: answer.state === "unavailable" ? answer.help : SECRET_BRING_WORDS.waiting,
           };
+        }
+        case "secrets.deploy": {
+          if (!secrets.deploy) return { unavailable: true, help: DEPLOYS_NOT_HERE };
+          return { deploy: await secrets.deploy(message.input as DeployRequest) };
         }
         case "secrets.status": {
           const id = (message.input as { request: string }).request;

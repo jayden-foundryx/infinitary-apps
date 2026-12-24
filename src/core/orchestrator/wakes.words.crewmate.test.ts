@@ -211,6 +211,13 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         "[fm-op] Your bring of secrets from another tool vault: the captain chose not to bring them, and nothing was kept. Do not ask again unless the captain says to.",
     },
   ],
+  "deploy-changed": [
+    {
+      name: "a deploy's own words",
+      wake: { facts: { kind: "deploy-changed", words: "[fm-op] Your deploy is ready." } },
+      words: "[fm-op] Your deploy is ready.",
+    },
+  ],
   "responses-cancelled": [
     {
       name: "over prose guidance",

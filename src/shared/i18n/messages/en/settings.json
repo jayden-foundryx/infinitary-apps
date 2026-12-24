@@ -2252,6 +2252,8 @@
   "settingsRunbookComputerCleanupName": "Computer cleanup",
   "settingsRunbookDeliveryDescription": "How crewmates judge checks, repairs and readiness to merge.",
   "settingsRunbookDeliveryName": "Delivery judgment",
+  "settingsRunbookDeploysDescription": "A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.",
+  "settingsRunbookDeploysName": "Deploys",
   "settingsRunbookFeedbackDescription": "Turns /feedback into an issue for Infinitary's maker that you review before it is published.",
   "settingsRunbookFeedbackName": "Feedback",
   "settingsRunbookFormalVerificationDescription": "Check by machine, across many cases, each rule a change makes that must hold in every case. Experimental.",

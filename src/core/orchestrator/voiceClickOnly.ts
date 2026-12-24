@@ -1,4 +1,5 @@
 import type { CardAction, CardActionSource } from "@shared/cards";
+import { DEPLOY_PASS } from "@shared/deploys";
 import { secretUseAnswerOf } from "@shared/secrets";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE } from "@shared/writeAsk";
@@ -28,6 +29,8 @@ export type ChoiceSource = CardActionSource | "voice";
  *   that skip them).
  * - Run in Terminal, a step the captain runs in their own terminal.
  * - Keep and Bring into Secrets, whose values only the window's fields send.
+ * - Every button of a deploy's card, which only the captain's own click in
+ *   the first mate's computer's window answers (docs/deploys.md).
  * - Every open effect but a browser hand-off's: Settings and the rest open in
  *   the window that pressed, and a voice's press has no window to open them
  *   in, an act only on the first mate's own computer (`fromHome`) included.
@@ -58,7 +61,9 @@ export function clickOnlyForVoice(
       effect.op === TERMINAL_STEP_OP ||
       effect.op === "secrets-keep" ||
       effect.op === "secrets-bring" ||
-      (effect.op === "secrets-decision" && secretUseAnswerOf(effect.arg ?? "") === "allow-always")
+      (effect.op === "secrets-decision" &&
+        (effect.arg?.startsWith(DEPLOY_PASS) ||
+          secretUseAnswerOf(effect.arg ?? "") === "allow-always"))
     );
   if (effect.kind === "open") return effect.target !== "browser";
   return false;

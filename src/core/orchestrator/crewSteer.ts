@@ -288,6 +288,19 @@ export class CrewSteer {
     });
   }
 
+  /** What happened to a task's deploy (docs/deploys.md): its crewmate hears once, through its lane. */
+  deployChanged(taskId: string, once: string, words: string): void {
+    if (this.core.options.inbox.woken(taskId, once)) return;
+    this.core.options.tasks.turns.endIdle(taskId);
+    void this.steerInternal(
+      taskId,
+      { facts: { kind: "deploy-changed", words }, once },
+      { actor: "supervisor", via: "supervision", decision: null, cardId: null },
+    ).catch(() => {
+      console.warn("[crew] A deploy's steer not delivered.");
+    });
+  }
+
   /**
    * Something sent reached a crewmate (INF-759): words entered its turn,
    * its turn was stopped, its task closed under it or was edited. One push

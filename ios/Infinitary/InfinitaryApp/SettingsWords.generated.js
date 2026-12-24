@@ -16960,6 +16960,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Delivery judgment`;
   }
+  function settingsRunbookDeploysDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينشر فرد من الطاقم المشروع على خادمك وفق الخطوات التي اعتمدتها، عملية نشر واحدة في كل مرة. وتنتظر بيئة الإنتاج دائمًا نقرتك.`;
+      case "cs":
+        return `Člen posádky nasadí projekt na váš server podle kroků, které jste schválili, vždy jen jedno nasazení najednou. Produkce vždy čeká na vaše kliknutí.`;
+      case "de":
+        return `Ein Crewmitglied deployt ein Projekt mit den von dir genehmigten Schritten auf deinen Server, immer nur ein Deployment auf einmal. Die Produktion wartet immer auf deinen Klick.`;
+      case "es":
+        return `Un tripulante despliega un proyecto en tu servidor con los pasos que aprobaste, un despliegue a la vez. Producción siempre espera tu clic.`;
+      case "fr":
+        return `Un équipier déploie un projet sur votre serveur selon les étapes que vous avez approuvées, un déploiement à la fois. La production attend toujours votre clic.`;
+      case "ja":
+        return `乗組員が、あなたの承認した手順でプロジェクトをサーバーにデプロイします。デプロイは一度に一つです。本番環境は必ずあなたのクリックを待ちます。`;
+      case "ko":
+        return `선원이 승인하신 절차대로 프로젝트를 서버에 배포해요. 배포는 한 번에 하나씩이에요. 프로덕션은 항상 클릭을 기다려요.`;
+      case "pl":
+        return `Członek załogi wdraża projekt na twój serwer według zatwierdzonych przez ciebie kroków, po jednym wdrożeniu naraz. Produkcja zawsze czeka na twoje kliknięcie.`;
+      case "pt-BR":
+        return `Um tripulante faz o deploy de um projeto no seu servidor pelas etapas que você aprovou, um deploy por vez. A produção sempre espera o seu clique.`;
+      case "ru":
+        return `Член экипажа развёртывает проект на вашем сервере по одобренным вами шагам, по одному развёртыванию за раз. Продакшен всегда ждёт вашего клика.`;
+      case "vi":
+        return `Một thủy thủ triển khai dự án lên máy chủ của bạn theo các bước bạn đã phê duyệt, mỗi lần một lượt triển khai. Môi trường production luôn chờ cú nhấp của bạn.`;
+      case "zh-Hans":
+        return `船员按你批准的步骤把项目部署到你的服务器，一次只进行一个部署。生产环境始终等待你的点击。`;
+      case "zh-Hant":
+        return `船員依你核准的步驟把專案部署到你的伺服器，一次只進行一個部署。正式環境一律等待你的點擊。`;
+      case "en-XA":
+        return `[Å çŕéŵɱáţé ðéþļöýš á þŕöĵéçţ ţö ýöûŕ šéŕṽéŕ ƀý šţéþš ýöû áþþŕöṽéð, öñé ðéþļöý áţ á ţîɱé. Þŕöðûçţîöñ áļŵáýš ŵáîţš ƒöŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.‬`;
+    }
+    return `A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.`;
+  }
+  function settingsRunbookDeploysName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمليات النشر`;
+      case "cs":
+        return `Nasazení`;
+      case "de":
+        return `Deployments`;
+      case "es":
+        return `Despliegues`;
+      case "fr":
+        return `Déploiements`;
+      case "ja":
+        return `デプロイ`;
+      case "ko":
+        return `배포`;
+      case "pl":
+        return `Wdrożenia`;
+      case "pt-BR":
+        return `Deploys`;
+      case "ru":
+        return `Развёртывания`;
+      case "vi":
+        return `Triển khai`;
+      case "zh-Hans":
+        return `部署`;
+      case "zh-Hant":
+        return `部署`;
+      case "en-XA":
+        return `[Ðéþļöýš ~~~]`;
+      case "ar-XB":
+        return `‮Deploys‬`;
+    }
+    return `Deploys`;
+  }
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -29728,6 +29798,10 @@ ${events}` : prompt;
     delivery: {
       name: settingsRunbookDeliveryName,
       description: settingsRunbookDeliveryDescription
+    },
+    deploys: {
+      name: settingsRunbookDeploysName,
+      description: settingsRunbookDeploysDescription
     },
     feedback: {
       name: settingsRunbookFeedbackName,

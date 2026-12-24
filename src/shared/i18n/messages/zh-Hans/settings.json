@@ -2199,6 +2199,8 @@
   "settingsRunbookComputerCleanupName": "电脑清理",
   "settingsRunbookDeliveryDescription": "船员如何判断检查、修复以及是否可以合并。",
   "settingsRunbookDeliveryName": "交付判断",
+  "settingsRunbookDeploysDescription": "船员按你批准的步骤把项目部署到你的服务器，一次只进行一个部署。生产环境始终等待你的点击。",
+  "settingsRunbookDeploysName": "部署",
   "settingsRunbookFeedbackDescription": "把 /feedback 变成发给 Infinitary 制作者的议题，发布前由你审阅。",
   "settingsRunbookFeedbackName": "反馈",
   "settingsRunbookFormalVerificationDescription": "用机器在大量情形中检查一次改动定下的、必须在每种情形下都成立的每条规则。实验性。",
