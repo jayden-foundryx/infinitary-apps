@@ -10,9 +10,14 @@ It turns what they ask once into work that is made with care, shown with its evi
 The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.
 It owns exactly one thing: what the captain sees, decides and keeps between their words and the crew's work.
 
-### One first mate, and the machinery stays hidden
+### One main session per project, and the machinery stays hidden
 
-The captain talks to one first mate, by typing or by speaking; a crewmate asks for them only through a card.
+The captain talks to a project's main session, by typing or by speaking: they think out loud, try ideas and shape work there before any of it becomes a task.
+A project is a product, not a repository, so one main session knows every repository its project holds; work that belongs to no project yet has a general one.
+The main session hands work to the first mate, and brings each result back in the context of the conversation it came from.
+One first mate works behind every main session: it turns what they hand over into tasks, orders them, assigns the crew and tracks them, and the captain rarely needs to speak to it.
+A reported bug is validated by the crew, without changing the project, and its cause confirmed by the captain before a fix starts.
+A crewmate asks for the captain only through a card, which reaches them from the task itself, never as a main session's retelling.
 One first mate serves one captain, also when that captain works within a team: what the team shares reaches each person through their own first mate.
 Crewmates are never a focal point: how they work is one click deeper, never in the way.
 Harnesses, transports, routing and sessions are machinery; the app speaks of providers, accounts and allowances and nothing below them.
@@ -24,14 +29,15 @@ The app does not teach itself with a tour: each feature is discoverable at the r
 The main window is mostly empty when nothing needs the captain, with no cheering, no token counts, no cost figures and no finish estimates: more on the surface is information overload, and overload ends the calm.
 The first mate and crew are drawn as figures whose light and motion report real state - hot while a turn runs, cool when idle, frozen when out of reach - and never guessed activity.
 
-### Cards are the default
+### Conversation to think, cards to decide
 
-Work comes back as cards: a decision to make, or a result to see.
+The main session's conversation is the home screen, with the board of every project's tasks beside it.
+Work comes back as cards inside that conversation: a decision to make, or a result to see.
 A card exists only when work cannot move without the captain's decision, or the captain cannot move without a fact; progress, retries and waits belong to Activity, never to a card.
 A card leads with its answer and draws what it can; long text folds behind it.
 A new card never takes the place of the one being read, and no card goes unseen.
 Every card is a thread with its author: the captain replies in place, and a reply decides nothing by itself.
-A conversation view may exist for looking back, but it is never the default way to work: a stream does not scale when much work is happening, and the card stack is designed for exactly that.
+A stream alone does not scale when much work is happening, so progress stays on the board, by fixed status, and never becomes a message.
 
 ### The captain decides, the fleet does the work
 
@@ -45,6 +51,7 @@ A grant names the action it allows: nothing grants a project or a crew trust in 
 The first mate starts no work the captain did not ask for unless they turned that on: unasked work spends their allowance, and that trade is theirs alone.
 A yes is kept and served to the same work, so the captain is asked once.
 Evidence is not consent: passing checks, a review or a recommendation authorize nothing.
+A deploy to production always waits for the captain's own confirm of that version, server and recipe, and the app, not an instruction, holds that lock.
 
 ### Made with care, shown and recorded
 
@@ -84,9 +91,9 @@ Work beyond code - a question answered, a web page driven while the captain watc
 
 ### Scope
 
-Infinitary is not a chat app, not a code editor, not a terminal or session manager, not a dashboard for watching agents, and not a model provider.
+Infinitary is not a general chat app, not a code editor, not a terminal or session manager, not a dashboard for watching agents work, and not a model provider: its conversation exists to shape and follow work, and its board shows where work stands.
 This vision covers what the apps do for the person using them, on the desktop and on mobile devices; pricing and the company are not decided here.
 The project holds itself to its own standard: a change to it arrives with its evidence and merges on the captain's yes or a grant they made.
 
 A change aligns when it gives the captain more finished, proven work for the same attention; lets them move faster; removes a concept, a click or a word they must handle; makes a decision clearer or a result more visible; keeps their words and work theirs to copy, move and delete; or reaches every surface at once.
-A change should be resisted when it adds a concept or a mode the captain must learn, puts on the surface what they need not act on or deliberately keeps from them what they may need, asks them to arrange work by hand, makes a stream the default way to work, reports progress as news, decides, starts or spends for the captain without a grant, grants trust in general instead of a named action, shows a result without evidence or closes work without a record, sends the captain's words anywhere they did not choose, gives one surface a feature the others lack, or builds a second way to do what a primitive already does.
+A change should be resisted when it adds a concept or a mode the captain must learn, puts on the surface what they need not act on or deliberately keeps from them what they may need, asks them to arrange work by hand, buries a decision in a stream, reports progress as news, decides, starts or spends for the captain without a grant, grants trust in general instead of a named action, shows a result without evidence or closes work without a record, sends the captain's words anywhere they did not choose, gives one surface a feature the others lack, or builds a second way to do what a primitive already does.
