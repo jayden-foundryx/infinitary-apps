@@ -3251,6 +3251,9 @@
     <string name="localYesUpdateThere">在那台電腦前的人允許這次更新之前，那裡的 Infinitary 保持不變。</string>
     <string name="localYesWaitingOn">正在等待 %1$s 上的許可。</string>
     <string name="localYesWhy">你的組織要求其他裝置操作這台電腦之前，先在這台電腦上取得許可。</string>
+    <string name="mainSessionEmpty">請先寫一則訊息或加入附件。</string>
+    <string name="mainSessionGone">這個專案已移除，因此它的對話不再接收訊息。</string>
+    <string name="mainSessionNoModel">目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。</string>
     <string name="menuBrowserCopy">拷貝</string>
     <string name="menuBrowserPaste">貼上</string>
     <string name="menuBrowserSelectAll">全選</string>

@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "Aplikace Infinitary tam zůstane beze změny, dokud tuto aktualizaci nepovolí osoba u toho počítače.";
 "localYesWaitingOn" = "Čeká se na souhlas na počítači %1$@.";
 "localYesWhy" = "Vaše organizace vyžaduje na tomto počítači souhlas, než ho začne ovládat jiné zařízení.";
+"mainSessionEmpty" = "Nejdřív napište zprávu nebo něco přiložte.";
+"mainSessionGone" = "Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.";
+"mainSessionNoModel" = "Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení.";
 "menuBrowserCopy" = "Kopírovat";
 "menuBrowserPaste" = "Vložit";
 "menuBrowserSelectAll" = "Vybrat vše";

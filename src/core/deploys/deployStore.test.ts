@@ -2,7 +2,9 @@ import { deployRecipeSchema } from "@shared/deploys";
 import { beforeEach, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openDatabase } from "../storage/db";
+import { MIGRATIONS } from "../storage/migrations";
 import { type DeployRun, DeployStore, recipeDigest } from "./deployStore";
+import { DEPLOY_TABLES } from "./deployTables";
 
 // Intent: which version is live on each server, from what a verify proved
 // (docs/deploys.md, "History").
@@ -89,4 +91,25 @@ it("gives the same digest whatever order a recipe's fields came in, and another 
   expect(recipeDigest({ steps, ...rest } as typeof recipe)).toBe(recipeDigest(recipe));
   expect(recipeDigest({ ...recipe, production: false })).not.toBe(recipeDigest(recipe));
   expect(recipeDigest({ ...recipe, automaticRollback: true })).not.toBe(recipeDigest(recipe));
+});
+
+it("adds its tables to a record that stops at the main sessions, and a fresh record gets both", () => {
+  const mine = MIGRATIONS.indexOf(DEPLOY_TABLES) + 1;
+  const tables = (db: ReturnType<typeof openDatabase>) =>
+    db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+      .all()
+      .map((row) => (row as { name: string }).name);
+  const added = ["deploy_recipes", "deploy_host_keys", "deploy_runs"];
+  const dir = scratchDir("deploy-upgrade-");
+  const before = openDatabase(dir, mine - 1);
+  expect(tables(before)).toContain("main_sessions");
+  for (const name of added) expect(tables(before)).not.toContain(name);
+  before.close();
+  for (const at of [dir, scratchDir("deploy-fresh-")]) {
+    const db = openDatabase(at);
+    expect(tables(db)).toEqual(expect.arrayContaining(["main_sessions", ...added]));
+    expect(new DeployStore(db).openRuns()).toEqual([]);
+    db.close();
+  }
 });

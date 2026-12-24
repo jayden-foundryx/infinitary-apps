@@ -3483,6 +3483,9 @@
     <string name="localYesUpdateThere">Infinitary sigue igual allí hasta que la persona en esa computadora permita esta actualización.</string>
     <string name="localYesWaitingOn">Esperando permiso en %1$s.</string>
     <string name="localYesWhy">Tu organización pide un permiso en esta computadora antes de que otro dispositivo la controle.</string>
+    <string name="mainSessionEmpty">Primero escribe un mensaje o adjunta algo.</string>
+    <string name="mainSessionGone">Este proyecto se quitó, así que su conversación ya no recibe mensajes.</string>
+    <string name="mainSessionNoModel">Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración.</string>
     <string name="menuBrowserCopy">Copiar</string>
     <string name="menuBrowserPaste">Pegar</string>
     <string name="menuBrowserSelectAll">Seleccionar todo</string>

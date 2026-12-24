@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "Infinitary there stays as it is until the person at that computer allows this update.";
 "localYesWaitingOn" = "Waiting for a yes on %1$@.";
 "localYesWhy" = "Your organization asks for a yes on this computer before another device drives it.";
+"mainSessionEmpty" = "Write a message or attach something first.";
+"mainSessionGone" = "This project was removed, so its conversation takes no more messages.";
+"mainSessionNoModel" = "No signed-in model can answer here yet. Sign in to a provider in Settings.";
 "menuBrowserCopy" = "Copy";
 "menuBrowserPaste" = "Paste";
 "menuBrowserSelectAll" = "Select All";

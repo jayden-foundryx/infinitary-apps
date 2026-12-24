@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "Infinitary sigue igual allí hasta que la persona en esa computadora permita esta actualización.";
 "localYesWaitingOn" = "Esperando permiso en %1$@.";
 "localYesWhy" = "Tu organización pide un permiso en esta computadora antes de que otro dispositivo la controle.";
+"mainSessionEmpty" = "Primero escribe un mensaje o adjunta algo.";
+"mainSessionGone" = "Este proyecto se quitó, así que su conversación ya no recibe mensajes.";
+"mainSessionNoModel" = "Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración.";
 "menuBrowserCopy" = "Copiar";
 "menuBrowserPaste" = "Pegar";
 "menuBrowserSelectAll" = "Seleccionar todo";

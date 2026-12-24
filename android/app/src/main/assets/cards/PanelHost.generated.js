@@ -107277,6 +107277,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization asks for a yes on this computer before another device drives it.`;
   }
+  function mainSessionEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب رسالة أو أرفق شيئًا أولًا.`;
+      case "cs":
+        return `Nejdřív napište zprávu nebo něco přiložte.`;
+      case "de":
+        return `Schreib zuerst eine Nachricht oder hänge etwas an.`;
+      case "es":
+        return `Primero escribe un mensaje o adjunta algo.`;
+      case "fr":
+        return `Écrivez d’abord un message ou joignez quelque chose.`;
+      case "ja":
+        return `先にメッセージを書くか、何かを添付してください。`;
+      case "ko":
+        return `먼저 메시지를 쓰거나 무언가를 첨부하세요.`;
+      case "pl":
+        return `Najpierw napisz wiadomość lub coś załącz.`;
+      case "pt-BR":
+        return `Escreva uma mensagem ou anexe algo primeiro.`;
+      case "ru":
+        return `Сначала напишите сообщение или прикрепите что-нибудь.`;
+      case "vi":
+        return `Hãy viết tin nhắn hoặc đính kèm nội dung trước.`;
+      case "zh-Hans":
+        return `请先写一条消息或添加附件。`;
+      case "zh-Hant":
+        return `請先寫一則訊息或加入附件。`;
+      case "en-XA":
+        return `[Ŵŕîţé á ɱéššáĝé öŕ áţţáçĥ šöɱéţĥîñĝ ƒîŕšţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write a message or attach something first.‬`;
+    }
+    return `Write a message or attach something first.`;
+  }
+  function mainSessionGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.`;
+      case "cs":
+        return `Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.`;
+      case "de":
+        return `Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.`;
+      case "es":
+        return `Este proyecto se quitó, así que su conversación ya no recibe mensajes.`;
+      case "fr":
+        return `Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.`;
+      case "ja":
+        return `このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。`;
+      case "ko":
+        return `이 프로젝트는 제거되어 이 대화는 더 이상 메시지를 받지 않습니다.`;
+      case "pl":
+        return `Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.`;
+      case "pt-BR":
+        return `Este projeto foi removido, então a conversa dele não recebe mais mensagens.`;
+      case "ru":
+        return `Этот проект убран, поэтому его разговор больше не принимает сообщения.`;
+      case "vi":
+        return `Dự án này đã bị gỡ, nên cuộc trò chuyện của nó không nhận thêm tin nhắn.`;
+      case "zh-Hans":
+        return `该项目已移除，因此它的对话不再接收消息。`;
+      case "zh-Hant":
+        return `這個專案已移除，因此它的對話不再接收訊息。`;
+      case "en-XA":
+        return `[Ţĥîš þŕöĵéçţ ŵáš ŕéɱöṽéð, šö îţš çöñṽéŕšáţîöñ ţáķéš ñö ɱöŕé ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This project was removed, so its conversation takes no more messages.‬`;
+    }
+    return `This project was removed, so its conversation takes no more messages.`;
+  }
+  function mainSessionNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد بعد نموذج مسجّل الدخول يمكنه الرد هنا. سجّل الدخول إلى مزوّد في الإعدادات.`;
+      case "cs":
+        return `Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení.`;
+      case "de":
+        return `Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.`;
+      case "es":
+        return `Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración.`;
+      case "fr":
+        return `Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.`;
+      case "ja":
+        return `ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。`;
+      case "ko":
+        return `여기서 답할 수 있는 로그인된 모델이 아직 없습니다. 설정에서 제공자에 로그인하세요.`;
+      case "pl":
+        return `Żaden zalogowany model nie może tu jeszcze odpowiedzieć. Zaloguj się do dostawcy w Ustawieniach.`;
+      case "pt-BR":
+        return `Ainda não há um modelo conectado que possa responder aqui. Entre em um provedor em Ajustes.`;
+      case "ru":
+        return `Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках.`;
+      case "vi":
+        return `Chưa có mô hình nào đã đăng nhập có thể trả lời ở đây. Hãy đăng nhập một nhà cung cấp trong Cài đặt.`;
+      case "zh-Hans":
+        return `目前没有已登录的模型可以在此回答。请在设置中登录一个服务商。`;
+      case "zh-Hant":
+        return `目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。`;
+      case "en-XA":
+        return `[Ñö šîĝñéð-îñ ɱöðéļ çáñ áñšŵéŕ ĥéŕé ýéţ. Šîĝñ îñ ţö á þŕöṽîðéŕ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No signed-in model can answer here yet. Sign in to a provider in Settings.‬`;
+    }
+    return `No signed-in model can answer here yet. Sign in to a provider in Settings.`;
+  }
   function menuBrowserCopy() {
     switch (currentLanguage()) {
       case "ar":
@@ -299422,6 +299527,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     localYesUpdateThere,
     localYesWaitingOn,
     localYesWhy,
+    mainSessionEmpty,
+    mainSessionGone,
+    mainSessionNoModel,
     menuBrowserCopy,
     menuBrowserPaste,
     menuBrowserSelectAll,
@@ -306973,6 +307081,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "localYesUpdateThere": [],
     "localYesWaitingOn": ["computer"],
     "localYesWhy": [],
+    "mainSessionEmpty": [],
+    "mainSessionGone": [],
+    "mainSessionNoModel": [],
     "menuBrowserCopy": [],
     "menuBrowserPaste": [],
     "menuBrowserSelectAll": [],

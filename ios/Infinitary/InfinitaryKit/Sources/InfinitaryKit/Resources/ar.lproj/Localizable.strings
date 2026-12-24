@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "يبقى Infinitary هناك كما هو حتى يسمح الشخص عند ذلك الكمبيوتر بهذا التحديث.";
 "localYesWaitingOn" = "بانتظار موافقة على %1$@.";
 "localYesWhy" = "تطلب مؤسستك موافقة على هذا الحاسوب قبل أن يتحكم فيه جهاز آخر.";
+"mainSessionEmpty" = "اكتب رسالة أو أرفق شيئًا أولًا.";
+"mainSessionGone" = "أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.";
+"mainSessionNoModel" = "لا يوجد بعد نموذج مسجّل الدخول يمكنه الرد هنا. سجّل الدخول إلى مزوّد في الإعدادات.";
 "menuBrowserCopy" = "نسخ";
 "menuBrowserPaste" = "لصق";
 "menuBrowserSelectAll" = "تحديد الكل";

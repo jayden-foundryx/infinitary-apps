@@ -3367,6 +3367,9 @@
     <string name="localYesUpdateThere">Infinitary there stays as it is until the person at that computer allows this update.</string>
     <string name="localYesWaitingOn">Waiting for a yes on %1$s.</string>
     <string name="localYesWhy">Your organization asks for a yes on this computer before another device drives it.</string>
+    <string name="mainSessionEmpty">Write a message or attach something first.</string>
+    <string name="mainSessionGone">This project was removed, so its conversation takes no more messages.</string>
+    <string name="mainSessionNoModel">No signed-in model can answer here yet. Sign in to a provider in Settings.</string>
     <string name="menuBrowserCopy">Copy</string>
     <string name="menuBrowserPaste">Paste</string>
     <string name="menuBrowserSelectAll">Select All</string>

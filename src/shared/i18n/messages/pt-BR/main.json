@@ -1,0 +1,5 @@
+{
+  "mainSessionEmpty": "Escreva uma mensagem ou anexe algo primeiro.",
+  "mainSessionGone": "Este projeto foi removido, então a conversa dele não recebe mais mensagens.",
+  "mainSessionNoModel": "Ainda não há um modelo conectado que possa responder aqui. Entre em um provedor em Ajustes."
+}

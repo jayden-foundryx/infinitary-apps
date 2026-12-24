@@ -10,6 +10,7 @@ import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
 import { deviceChannels } from "./channels/devices";
 import { knowledgeChannels } from "./channels/knowledge";
+import { mainSessionChannels } from "./channels/mainSessions";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
 import { panelChannels } from "./channels/panels";
@@ -49,6 +50,7 @@ import {
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
 import { callLiveSchema } from "./liveVoice";
+import { mainSessionChangeSchema } from "./mainSession";
 import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
@@ -138,6 +140,7 @@ const healthcheckChannels = {
 // Name the groups in the public type so declaration emit need not flatten every schema.
 type InvokeContract = typeof healthcheckChannels &
   typeof talkChannels &
+  typeof mainSessionChannels &
   typeof deviceChannels &
   typeof cardChannels &
   typeof signInChannels &
@@ -157,6 +160,7 @@ type InvokeContract = typeof healthcheckChannels &
 export const invokeContract: InvokeContract = {
   ...healthcheckChannels,
   ...talkChannels,
+  ...mainSessionChannels,
   ...deviceChannels,
   ...cardChannels,
   ...signInChannels,
@@ -375,6 +379,9 @@ export const pushContract = {
   // changed since the last push, applied by the client, resynced from
   // inf:tasks:board on a gap.
   "inf:tasks:delta": { payload: taskBoardDeltaSchema, surface: "core" },
+  // One main session's summary with the entries that came or changed, by id
+  // (docs/main-sessions.md); a reply being written is pushed as it grows.
+  "inf:main-sessions": { payload: mainSessionChangeSchema, surface: "core" },
   // Personal extensions: the whole snapshot on any change (a file saved, a
   // presence key written, a task on an extension starting or ending), and
   // one notice per store write so a panel re-reads only its own keys.

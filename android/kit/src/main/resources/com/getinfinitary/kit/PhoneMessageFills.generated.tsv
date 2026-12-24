@@ -3015,6 +3015,9 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionEmpty		
+mainSessionGone		
+mainSessionNoModel		
 menuBrowserCopy		
 menuBrowserPaste		
 menuBrowserSelectAll		

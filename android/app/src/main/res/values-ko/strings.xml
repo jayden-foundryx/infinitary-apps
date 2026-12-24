@@ -3251,6 +3251,9 @@
     <string name="localYesUpdateThere">그 컴퓨터 앞의 사람이 이 업데이트를 허용할 때까지 그곳의 Infinitary는 그대로입니다.</string>
     <string name="localYesWaitingOn">%1$s에서 허용 대기 중.</string>
     <string name="localYesWhy">조직에서 다른 기기가 이 컴퓨터를 조작하기 전에 이 컴퓨터에서 허용을 받도록 하고 있어요.</string>
+    <string name="mainSessionEmpty">먼저 메시지를 쓰거나 무언가를 첨부하세요.</string>
+    <string name="mainSessionGone">이 프로젝트는 제거되어 이 대화는 더 이상 메시지를 받지 않습니다.</string>
+    <string name="mainSessionNoModel">여기서 답할 수 있는 로그인된 모델이 아직 없습니다. 설정에서 제공자에 로그인하세요.</string>
     <string name="menuBrowserCopy">복사하기</string>
     <string name="menuBrowserPaste">붙여넣기</string>
     <string name="menuBrowserSelectAll">전체 선택</string>

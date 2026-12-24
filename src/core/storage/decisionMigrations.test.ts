@@ -5,6 +5,7 @@ import {
   columnNames,
   REVERSE_CLOSE_CONTROL_RESTORE,
   REVERSE_DEPLOYS,
+  REVERSE_MAIN_SESSIONS,
   REVERSE_MIGRATION_50,
   REVERSE_MIGRATION_57,
   REVERSE_MIGRATION_59,
@@ -273,6 +274,7 @@ describe("migration 50 (one decision ledger, the primitives review P6)", () => {
     dropViews(upgraded);
     upgraded.exec(
       REVERSE_DEPLOYS +
+        REVERSE_MAIN_SESSIONS +
         REVERSE_SCHEDULE_NOTES +
         REVERSE_CLOSE_CONTROL_RESTORE +
         REVERSE_RUNNING_WORK +

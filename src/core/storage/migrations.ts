@@ -28,6 +28,7 @@ import {
   migrateInboxOrigin,
 } from "./inboxMigrations";
 import { addJobEnds, addJobStoppedByQuit } from "./jobEndsMigration";
+import { addMainSessions } from "./mainSessionMigration";
 import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
 import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
@@ -1787,6 +1788,8 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
   // own comment says what and how to undo it.
   addTaskStays,
+  // The captain's main sessions; its own comment says what and how to undo it.
+  addMainSessions,
   // Deploy recipes, trusted host keys and deploys; its own comment says what and how to undo it.
   DEPLOY_TABLES,
 ];

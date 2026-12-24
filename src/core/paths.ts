@@ -183,6 +183,10 @@ export type AppPaths = {
    * key, and the program's own copy of the conversation.
    */
   firstmateAntigravityDir: string;
+  /** Each main session's own transcripts, by backend, in a folder for each. */
+  mainSessionsDir: string;
+  /** Each main session's scratch copies and temporary files, which stay on this computer. */
+  mainSessionScratchDir: string;
   /** The supervision session's neutral cwd (design B) - never a project. */
   supervisionHomeDir: string;
   supervisionSessionsDir: string;
@@ -241,6 +245,8 @@ export function appPathsFor(userData: string): AppPaths {
     firstmateSessionsDir: join(userData, "firstmate", "sessions"),
     firstmateClaudeDir: join(userData, "firstmate", "claude"),
     firstmateAntigravityDir: join(userData, "firstmate", "antigravity"),
+    mainSessionsDir: join(userData, "main-sessions"),
+    mainSessionScratchDir: join(userData, "main-session-scratch"),
     supervisionHomeDir: join(userData, "supervision", "home"),
     supervisionSessionsDir: join(userData, "supervision", "sessions"),
     overflowDir: join(userData, "overflow"),

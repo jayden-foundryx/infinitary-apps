@@ -131,6 +131,14 @@ import type { CallLive, CallMoved, CallStarted, LiveVoiceSet, LiveVoiceView } fr
 import type { SchedulerAnswer } from "./loadScheduler";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
+import type {
+  MainSessionChange,
+  MainSessionPage,
+  MainSessionReadRequest,
+  MainSessionSend,
+  MainSessionSendResult,
+  MainSessionSummary,
+} from "./mainSession";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
@@ -378,6 +386,19 @@ export type FirstmateApi = {
     takeBack: (askId: string) => Promise<TakeBackResult>;
     /** One picture the captain sent, by a view shape's `sent` owner and its number from 1. */
     sentPicture: (owner: SentPictureOwner, number: number) => Promise<SentPictureRead>;
+  };
+  /** The captain's conversations, one per project and a general one (docs/main-sessions.md). */
+  mainSessions: {
+    /** The general one first, then one for each project. */
+    list: () => Promise<MainSessionSummary[]>;
+    /** One page, oldest first: the newest entries, or those just before `before`. */
+    read: (request: MainSessionReadRequest) => Promise<MainSessionPage>;
+    send: (message: MainSessionSend) => Promise<MainSessionSendResult>;
+    markRead: (id: string) => Promise<{ ok: true }>;
+    /** Cuts the reply being written; work already handed over goes on. */
+    stop: (id: string) => Promise<{ ok: true }>;
+    /** One session's summary with the entries to add, or to replace by id. */
+    onChange: (listener: (change: MainSessionChange) => void) => () => void;
   };
   task: {
     abort: (taskId: string) => Promise<{ ok: true }>;

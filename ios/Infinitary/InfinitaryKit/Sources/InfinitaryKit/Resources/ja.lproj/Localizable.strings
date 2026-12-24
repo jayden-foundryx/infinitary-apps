@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "そのコンピュータの前にいる人がこの更新を許可するまで、そこの Infinitary はそのままです。";
 "localYesWaitingOn" = "%1$@ で許可待ち。";
 "localYesWhy" = "組織の設定により、ほかのデバイスがこのコンピューターを操作する前に、このコンピューターでの許可が必要です。";
+"mainSessionEmpty" = "先にメッセージを書くか、何かを添付してください。";
+"mainSessionGone" = "このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。";
+"mainSessionNoModel" = "ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。";
 "menuBrowserCopy" = "コピー";
 "menuBrowserPaste" = "ペースト";
 "menuBrowserSelectAll" = "すべてを選択";

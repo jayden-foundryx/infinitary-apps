@@ -57,6 +57,7 @@ export const RECORD_ROOTS = [
   "fleet/personal",
   "panel-files",
   "firstmate",
+  "main-sessions",
   "supervision",
   "overflow",
   "attachments",

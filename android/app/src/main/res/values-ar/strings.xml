@@ -3831,6 +3831,9 @@
     <string name="localYesUpdateThere">يبقى Infinitary هناك كما هو حتى يسمح الشخص عند ذلك الكمبيوتر بهذا التحديث.</string>
     <string name="localYesWaitingOn">بانتظار موافقة على %1$s.</string>
     <string name="localYesWhy">تطلب مؤسستك موافقة على هذا الحاسوب قبل أن يتحكم فيه جهاز آخر.</string>
+    <string name="mainSessionEmpty">اكتب رسالة أو أرفق شيئًا أولًا.</string>
+    <string name="mainSessionGone">أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.</string>
+    <string name="mainSessionNoModel">لا يوجد بعد نموذج مسجّل الدخول يمكنه الرد هنا. سجّل الدخول إلى مزوّد في الإعدادات.</string>
     <string name="menuBrowserCopy">نسخ</string>
     <string name="menuBrowserPaste">لصق</string>
     <string name="menuBrowserSelectAll">تحديد الكل</string>

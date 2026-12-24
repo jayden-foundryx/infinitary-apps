@@ -3483,6 +3483,9 @@
     <string name="localYesUpdateThere">Infinitary reste tel quel là-bas jusqu’à ce que la personne devant cet ordinateur autorise cette mise à jour.</string>
     <string name="localYesWaitingOn">En attente d’un accord sur %1$s.</string>
     <string name="localYesWhy">Votre organisation demande un accord sur cet ordinateur avant qu’un autre appareil le pilote.</string>
+    <string name="mainSessionEmpty">Écrivez d’abord un message ou joignez quelque chose.</string>
+    <string name="mainSessionGone">Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.</string>
+    <string name="mainSessionNoModel">Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.</string>
     <string name="menuBrowserCopy">Copier</string>
     <string name="menuBrowserPaste">Coller</string>
     <string name="menuBrowserSelectAll">Tout sélectionner</string>
