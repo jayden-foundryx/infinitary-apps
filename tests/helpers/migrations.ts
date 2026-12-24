@@ -151,6 +151,18 @@ export const REVERSE_CARD_DRAFTS =
   REVERSE_ASK_THREAD_CARRIES +
   "DROP TRIGGER IF EXISTS card_drafts_resolved;\nDROP TRIGGER IF EXISTS card_drafts_removed;\nDROP TABLE IF EXISTS card_drafts;\n";
 
+/** Undoes the migration that adds deploys (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"). */
+export const REVERSE_DEPLOYS =
+  "DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs;";
+
+/** Undoes the main sessions' migration, once the deploys' is undone: its tables go, children first. */
+export const REVERSE_MAIN_SESSIONS = `
+  DROP TABLE main_session_handover_tasks;
+  DROP TABLE main_session_handovers;
+  DROP TABLE main_session_entries;
+  DROP TABLE main_sessions;
+`;
+
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
 /** INF-3108's record of the close controls it gave back, undone: its one table. */
 export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_control_restore;\n";

@@ -8,6 +8,7 @@ The whose-turn rule that decides whether a report wakes anyone is `docs/report-s
 The composition root declares a non-task consumer with `InboxStore.reserveServiceRecipient` before task recovery runs.
 `CrewWatch` never delivers or deletes a declared service lane as orphan task guidance, including when a caller sweeps one lane directly.
 The correction question and pending-case lanes declare their owners before boot recovery; their own consumer alone handles acknowledgement and withdrawal.
+Each main session's lane, `main-session-<id>`, is declared the same way (`docs/main-sessions.md`).
 The first-mate and retired supervision lanes retain their existing ownership.
 
 ## Observing accepted rows

@@ -1,0 +1,5 @@
+{
+  "mainSessionEmpty": "Najpierw napisz wiadomość lub coś załącz.",
+  "mainSessionGone": "Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.",
+  "mainSessionNoModel": "Żaden zalogowany model nie może tu jeszcze odpowiedzieć. Zaloguj się do dostawcy w Ustawieniach."
+}

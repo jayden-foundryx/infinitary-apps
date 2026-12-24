@@ -70,6 +70,7 @@ import {
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
+import { sendToMainSession } from "./mainSession/message";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -391,6 +392,18 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:conversation:thread": (request) => services.tasks.capture.conversation(request),
     "inf:pictures:sent": (owner, number) => services.tasks.capture.sentPicture(owner, number),
     "inf:conversation:state": () => ({ busy: services.firstmate.isBusy() }),
+    "inf:main-sessions:list": () => services.mainSessions.list(),
+    "inf:main-sessions:read": (request) => services.mainSessions.read(request),
+    "inf:main-sessions:send": (message) =>
+      sendToMainSession(services.mainSessions, message, services.captainPlaces.sourceComputer()),
+    "inf:main-sessions:mark-read": ({ id }) => {
+      services.mainSessions.markRead(id);
+      return { ok: true as const };
+    },
+    "inf:main-sessions:stop": async ({ id }) => {
+      await services.mainSessions.stop(id);
+      return { ok: true as const };
+    },
     "inf:task:abort": async (taskId) => {
       await services.supervisor.sessions.abort(taskId);
       return { ok: true as const };
@@ -1004,8 +1017,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:purge": async () => {
       // D-13 + Q4: the purge clears every task, the Firstmate agent's rolling
       // session (its Pi files, its Claude copies and sidecars, and a retired
-      // supervision transcripts dir if one remains), the persisted activity
-      // feed, and the personal extensions' store and compiled cache alike
+      // supervision transcripts dir if one remains), the main
+      // sessions, the persisted activity feed, and the personal extensions' store and compiled cache alike
       // (the workspace's files stay, like a repo's). Where knowledge is on
       // it clears that collection too, after every crewmate that could write
       // to it has stopped; a stable build has none and leaves its folder
@@ -1016,6 +1029,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const { purged: purgedTasks, refusal } = await services.supervisor.purgeAllTasks();
       services.corrections?.cases.purge();
       await services.firstmate.reset();
+      await services.mainSessions.purge();
       services.activity.clear();
       services.knowledge?.purge();
       await services.personal.purge();

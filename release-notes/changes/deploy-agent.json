@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "deploy-agent",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "A crewmate can deploy your project, and production waits for your click",
+      "body": "Ask for a deploy and a crewmate writes how your project reaches a server: over SSH, through CI or with your own scripts. You approve that once, and every change to it. Infinitary signs in with a key from Secrets that no agent sees, runs one deploy at a time per server and keeps the history. Each production deploy stops at a card with the exact version, commands, changes and rollback, and only your own click in the first mate's computer's window lets it go.",
+      "noPicture": "The change adds approval cards in the card style that is already there, and no new view.",
+      "docsSite": ["runbooks"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

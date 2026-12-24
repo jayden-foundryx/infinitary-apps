@@ -156,6 +156,26 @@ export class HostOps {
   private secretsDecision:
     | ((offer: string, answers?: readonly CardAnswer[]) => Promise<void>)
     | undefined;
+  private deployPress:
+    | ((card: { id: string; author: string }, chosen: CardAction, source: ChoiceSource) => void)
+    | undefined;
+
+  setDeployPress(check: NonNullable<HostOps["deployPress"]>): void {
+    this.deployPress = check;
+  }
+
+  /**
+   * A press on a deploy's card (docs/deploys.md, "The production lock") is
+   * checked before the card closes, and only one that passes can spend its pass.
+   */
+  checkDeployPress(
+    card: { id: string; author: string },
+    chosen: CardAction,
+    source: ChoiceSource,
+  ): void {
+    this.deployPress?.(card, chosen, source);
+  }
+
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
 

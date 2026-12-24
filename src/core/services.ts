@@ -9,7 +9,13 @@ import type { ComputerSignIns } from "@shared/signIns";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
-import { afterDueTimers, recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
+import {
+  afterDueTimers,
+  jobEndTeller,
+  recoverAtBoot,
+  reserveServiceLanes,
+  sweepAtBoot,
+} from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
@@ -21,10 +27,10 @@ import { lateSavedResetCalls, type SavedResets } from "./codex/savedResets";
 import type { Computer, SignInsNow } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import type { CoreServices } from "./coreServices";
-import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
+import { startHomeDeploys } from "./deploys/homeDeploys";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
@@ -53,6 +59,7 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
+import { startMainSessions } from "./mainSession/homeMainSessions";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
@@ -376,9 +383,7 @@ export async function createServices(
     now: ticker.now,
     ...(standIns.inboxGraceMs !== undefined ? { graceMs: standIns.inboxGraceMs } : {}),
   });
-  // Declare non-task owners before any boot sweep can interpret their rows as orphan task guidance.
-  inbox.reserveServiceRecipient(CORRECTION_QUESTIONS);
-  inbox.reserveServiceRecipient(CORRECTION_CASES);
+  reserveServiceLanes(inbox);
   // A lane whose turn was running when this app last stopped without its
   // quit counts that end, and two in a row hold it (docs/inbox.md, "A turn
   // the app stops under twice").
@@ -1037,6 +1042,7 @@ export async function createServices(
       projectContributions: () => projectContributions,
       secrets: () => secrets,
       secretBrings: () => secretBrings,
+      deploys: () => deploys,
       fileRules: (repoId) => automationScheduler?.fileRules(repoId) ?? [],
       projectRunbooks,
       projectPanels,
@@ -1059,6 +1065,15 @@ export async function createServices(
   };
   closingResolutionOf = (taskId) => supervisor.cards.newestResolutionForTask(taskId);
   taskFacts.cardStack = supervisor;
+  const deploys = startHomeDeploys({
+    db,
+    paths,
+    tasks,
+    repos,
+    devices,
+    supervisor,
+    secrets: () => secrets,
+  });
   const { secrets, secretBrings } = startHomeSecrets({
     host,
     paths,
@@ -1073,8 +1088,11 @@ export async function createServices(
     devices,
     broadcastEvent,
     alwaysOff: () => policy.current().effective.disableSecretsWithoutAsking === true,
+    deploys,
   });
   integrationSecrets = secrets;
+  secrets.registerBroker(deploys.broker);
+  deploys.resume();
   for (const broker of integrationBrokers.splice(0)) secrets.registerBroker(broker);
   // A Google sign-in an earlier version kept in its own file, the keys an
   // earlier version kept on an MCP server's line, and a decision model's key
@@ -1192,23 +1210,7 @@ export async function createServices(
     awake,
   });
   awakeComputers = computers;
-  // The boot sweep (R1): overdue parked decisions return, and time gates
-  // that passed while the app was closed dispatch once, now.
-  void supervisor.watch.sweepGates(ticker.now());
-  // A hold that waited for this Mac's app update ends once it is installed (INF-5578).
-  supervisor.holdRules.appRan(null, host.app.version);
-  // Fleet hygiene (interaction P0, WI-7): closed rows still holding a
-  // worktree, and worktree directories no record explains, retire it with
-  // their unlanded work saved first; leftover task branches are reported
-  // as one feed line - never deleted.
-  void supervisor.watch.reconcileFleetHygiene().catch((caught) => {
-    console.warn("[fleet] reconciliation failed:", caught);
-  });
-  // Warm pool: returns a quit interrupted finish, and idle trees past the
-  // pool's budget or age are retired (into the trash swept next).
-  workspace.sweepPool();
-  // Retired worktrees a quit left half-deleted finish deleting, below the UI.
-  workspace.sweepTrash();
+  sweepAtBoot({ supervisor, workspace, now: ticker.now(), version: host.app.version });
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(devices, homeName, {
     paths,
@@ -1345,6 +1347,25 @@ export async function createServices(
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
+  const mainSessions = startMainSessions({
+    db,
+    paths,
+    inbox,
+    tasks,
+    repos,
+    settings,
+    flagship,
+    firstmate,
+    localSeat: () => localOrchestrator.seat(),
+    routing: homeRouting,
+    homeQuota,
+    sessionFactories,
+    approval: crewApproval,
+    cards: cardStore,
+    recordUsage,
+    ticker,
+    emit,
+  });
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
     build: host.app,
@@ -1467,15 +1488,7 @@ export async function createServices(
     saidPolicies,
   });
   if (!options.paused) ticker.start();
-  // R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn.
-  tellJobEnd = (end) =>
-    end.ownerId === "firstmate"
-      ? tellFirstmateJobEnd(end, {
-          note: broadcastEvent,
-          wake: (wake) => firstmate.notifyOp(wake, "agent"),
-          taskTitle: (id) => tasks.get(id)?.title,
-        })
-      : supervisor.watch.deliverJobEnd(end);
+  tellJobEnd = jobEndTeller({ firstmate, mainSessions, supervisor, tasks, broadcastEvent });
   // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
   // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the first mate.
   const recovered = options.paused
@@ -1529,6 +1542,7 @@ export async function createServices(
   workComputers = () => deviceSignIns.deviceIds().map((deviceId) => computerPort.at(deviceId));
   imageSignIns = (machineId) => computerPort.atMachine(machineId).signIns.now();
   firstmate.startDeliveryAtBoot();
+  if (!options.paused) mainSessions.start();
   const credits = startHomeCredits({
     homeQuota,
     vault,
@@ -1579,6 +1593,7 @@ export async function createServices(
     firstLaunch.cardsChanged();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
+    mainSessions.moved();
   };
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
@@ -1782,6 +1797,7 @@ export async function createServices(
     }),
     cardLinks,
     cardLinkInput,
+    mainSessions,
     activity,
     knowledge,
     updateChecker,

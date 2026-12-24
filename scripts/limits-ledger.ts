@@ -721,6 +721,24 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FIRSTMATE_MAX_MODEL_TURNS: physical("the turn ends saying it stopped after 40 model requests"),
     CLASSIFIER_MAX_OUTPUT_TOKENS: physical("a cut-short answer is still read for its option word"),
   },
+  "src/core/mainSession/mainSessions.ts": {
+    REPORT_MAX: physical(
+      "a result's turn carries the report's first 12,000 characters; the main session reads the whole report with handed_over",
+    ),
+    RECAP_ENTRY_MAX: physical(
+      "a model that does not hold the conversation is told each recent entry up to 1,500 characters; the record keeps every word, and the captain can say it again",
+    ),
+  },
+  "src/core/mainSession/preset.ts": {
+    MAIN_SESSION_MAX_MODEL_TURNS: physical(
+      "the turn ends saying it stopped after 200 model requests; the captain writes again to go on",
+    ),
+  },
+  "src/shared/mainSession.ts": {
+    MAIN_SESSION_PAGE_MAX: physical(
+      "a page holds at most that many entries and says more remain; the view reads on with before",
+    ),
+  },
   // INF-6664's approved plan set 12 rows; the captain's review choice puts rows marked new first, then oldest first.
   "src/core/orchestrator/standingWork.ts": {
     STANDING_ROW_CAP: {

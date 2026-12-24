@@ -194,9 +194,8 @@ function timesSent(channel: string, args: readonly unknown[]): boolean {
 
 /**
  * The pushes a view shows, with what its Settings follow: a sign-in's steps,
- * the sign-ins where projects live, integrations, Diagnostics, and the
- * computers and phones with their sign-ins (`DEVICES_FROM_A_VIEW`). The
- * rest are the other Mac's own: its look, voice and panels.
+ * the sign-ins where projects live, integrations, Diagnostics, and the computers and
+ * phones with their sign-ins (`DEVICES_FROM_A_VIEW`). The rest are the other Mac's own.
  */
 export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:event",
@@ -206,6 +205,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:models:changed",
   "inf:tasks",
   "inf:tasks:delta",
+  "inf:main-sessions",
   "inf:auth:prompt",
   "inf:auth:notice",
   "inf:forges",

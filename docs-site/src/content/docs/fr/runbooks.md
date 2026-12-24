@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "34bd4737bb0ed00b"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -81,6 +81,7 @@ Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de t
   Voir [Projets](/fr/projects/#how-changes-reach-your-project).
 - **Commentaires de demande de tirage** : un équipier répond aux commentaires sur sa demande de tirage jusqu’à sa fusion.
   Il fait seul les corrections claires, et vous soumet les moins claires sous forme de choix.
+- **Déploiements** : un équipier déploie un projet sur votre serveur selon les étapes que vous avez approuvées, un déploiement à la fois. La production attend toujours votre clic sur l’ordinateur du second.
 - **Éléments de travail externes** : quand un travail répond à un ticket, une issue ou une demande gardée hors d’Infinitary, une tâche dédiée répond à cet élément et le ferme une fois le travail livré.
   Chaque réponse ou fermeture attend votre clic, sauf si vous l’avez autorisée.
   Elle fixe aussi ce qu’un équipier qui lit un ticket peut proposer et les choix que vous donne sa carte, comme **Accueillir une demande de tirage** sur une idée : rien n’est classé, et l’équipier demande à répondre, à la manière du projet, qu’une demande de tirage est la bienvenue.

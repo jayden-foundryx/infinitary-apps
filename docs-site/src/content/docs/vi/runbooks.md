@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "34bd4737bb0ed00b"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -81,6 +81,7 @@ Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật 
   Xem [Dự án](/vi/projects/#how-changes-reach-your-project).
 - **Bình luận pull request**: một thủy thủ trả lời các bình luận trên pull request của nó cho đến khi pull request được gộp.
   Nó tự sửa những điểm rõ ràng, và đưa những điểm chưa rõ đến bạn dưới dạng một lựa chọn.
+- **Triển khai**: một thủy thủ triển khai dự án lên máy chủ của bạn theo các bước bạn đã phê duyệt, mỗi lần một lượt triển khai. Môi trường production luôn chờ cú nhấp của bạn trên máy tính của thuyền phó.
 - **Mục công việc bên ngoài**: khi công việc trả lời một vấn đề (issue), phiếu hoặc yêu cầu được lưu bên ngoài Infinitary, một tác vụ riêng sẽ trả lời mục đó và đóng nó lại khi công việc đã được phát hành.
   Mỗi lần trả lời hoặc đóng đều chờ bạn nhấn, trừ khi bạn đã cho phép.
   Nó cũng quy định những gì một thủy thủ đang đọc một vấn đề có thể đề xuất và các lựa chọn mà thẻ của nó đưa ra cho bạn, chẳng hạn **Hoan nghênh pull request** cho một ý tưởng: không có gì được đưa vào kho chờ, và thủy thủ xin phép trả lời rằng một pull request sẽ được hoan nghênh, theo cách riêng của dự án.

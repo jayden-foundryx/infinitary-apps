@@ -131,6 +131,7 @@ const MAP_PART_FILE = "skills/advanced-architecture/parts/map.html";
 export const BUILTIN_RUNBOOK_ORDER = [
   "sequences",
   "delivery",
+  "deploys",
   "testing",
   "care",
   "naming",

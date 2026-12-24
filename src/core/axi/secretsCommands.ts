@@ -17,6 +17,7 @@ import {
   validInjection,
 } from "../secrets/requests";
 import type { AxiCommand, TaskAxiCli } from "./cli";
+import { deployCommands } from "./deployCommands";
 import type { ChannelReply } from "./protocol";
 
 export type SecretsOp =
@@ -27,7 +28,8 @@ export type SecretsOp =
   | "secrets.status"
   | "secrets.cancel"
   | "secrets.ask"
-  | "secrets.bring";
+  | "secrets.bring"
+  | "secrets.deploy";
 export type SecretsAnswer = {
   secrets?: SecretReference[];
   secret?: SecretReference;
@@ -42,6 +44,8 @@ export type SecretsAnswer = {
     | { ask: string; state: "unavailable" | "withdrawn" };
   /** A bring from another tool: waiting, unavailable (its help beside it), or how it ended, by name, reference and outcome. */
   bring?: SecretBringStatus | { bring: string; state: "unavailable" | "withdrawn" };
+  /** What a deploy command answered, in the deploy service's own words and facts (docs/deploys.md). */
+  deploy?: Record<string, unknown>;
   unavailable?: true;
   /** The id a status read found no use, ask or bring by; its help says so. */
   unknown?: string;
@@ -242,6 +246,14 @@ for (const name of ["status", "cancel"] as const) {
   };
 }
 
+Object.assign(
+  COMMANDS,
+  deployCommands<SecretsConnection>(
+    (connection, command, input) => call(connection, command, "secrets.deploy", input),
+    invalid,
+  ),
+);
+
 export function secretsAxi(
   version: string,
   connect: () => Promise<SecretsConnection>,
@@ -251,7 +263,7 @@ export function secretsAxi(
     version,
     connect,
     description:
-      "Request approved program operations using secret references, ask the captain to keep a secret, or bring secrets from another tool. Task names are context, not secret authority. No value-returning command.",
+      "Request approved program operations using secret references, ask the captain to keep a secret, bring secrets from another tool, or deploy by a recipe the captain approved. Task names are context, not secret authority. No value-returning command.",
     commands: COMMANDS,
     // i18n-exempt: served to the crew in English
     bare: "the secrets the captain added, as the list command does",

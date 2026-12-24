@@ -1730,6 +1730,69 @@ crewmateWaiting
 crewmateWaitsForModel	left	
 crewmateWaitsForUpdate	computer,left	
 crewmateWorking		
+deployApprove		
+deployApprovedNow		
+deployAutomaticRollback		
+deployCardChanged		
+deployChanges		
+deployChangesMore	count	
+deployChangesNone		
+deployChangesRemoved	count	
+deployChangesUnknown		
+deployConfirmButton		
+deployConfirmTitle	project,server,version	
+deployConnection		
+deployDoNotApprove		
+deployDoNotDeploy		
+deployDoNotTrust		
+deployEarlier		
+deployHere		
+deployHostKeyChanged		
+deployHostKeyChangedTitle	server	
+deployHostKeyNew		
+deployHostKeyNewTitle	server	
+deployHostKeyNow		
+deployHostKeyTrusted		
+deployKind		
+deployLiveNow		
+deployLiveUnknown		
+deployLiveUnproven	version	
+deployMinutes	minutes	
+deployNoConnection		
+deployNoSecrets		
+deployNotProduction		
+deployOnce		
+deployOutcomeCancelled		
+deployOutcomeFailed		
+deployOutcomeInterrupted		
+deployOutcomeLive		
+deployOutcomeRolledBack		
+deployPressHere		
+deployProduction		
+deployProject		
+deployRecipeIntro		
+deployRecipeTitle	project,server	
+deployRollbackAllowed	version	
+deployRollbackAsks		
+deployRollbackButton		
+deployRollbackNone		
+deployRollbackTitle	project,server,version	
+deploySecrets		
+deployServer		
+deploySharesProduction		
+deployStepBuild		
+deployStepCheck		
+deployStepDeploy		
+deployStepRollback		
+deployStepVerify		
+deployStepWatch		
+deployStopsBeingProduction		
+deployThere		
+deployTimeLimit		
+deployTrust		
+deployUseLabel		
+deployUseResult		
+deployVersion		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -2952,6 +3015,9 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionEmpty		
+mainSessionGone		
+mainSessionNoModel		
 menuBrowserCopy		
 menuBrowserPaste		
 menuBrowserSelectAll		
@@ -7161,6 +7227,8 @@ settingsRunbookComputerCleanupDescription
 settingsRunbookComputerCleanupName		
 settingsRunbookDeliveryDescription		
 settingsRunbookDeliveryName		
+settingsRunbookDeploysDescription		
+settingsRunbookDeploysName		
 settingsRunbookFeedbackDescription		
 settingsRunbookFeedbackName		
 settingsRunbookFormalVerificationDescription		

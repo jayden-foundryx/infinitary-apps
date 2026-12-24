@@ -115,6 +115,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onDictation(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
+  "inf:main-sessions": (_channel, listener) => window.infinitary.mainSessions.onChange(listener),
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
   // Counts of votes and notes from cards' links: no read names it; the card corner subscribes directly.
   "inf:card-link-input": (_channel, listener) => window.infinitary.cardLinks.onInput(listener),

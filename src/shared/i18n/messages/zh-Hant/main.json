@@ -1,0 +1,5 @@
+{
+  "mainSessionEmpty": "請先寫一則訊息或加入附件。",
+  "mainSessionGone": "這個專案已移除，因此它的對話不再接收訊息。",
+  "mainSessionNoModel": "目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。"
+}

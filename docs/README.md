@@ -25,6 +25,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 ## The first mate, the crew and their guidance
 
 - `orchestrator-contract.md`: the first mate's served prompt and tools, contract revisions and what served text may name.
+- `main-sessions.md`: the captain's conversation about each project, handing its work to the first mate and what comes back.
 - `firstmate-runaway-hardening.md`: the first mate flagship model and the guards on its turns.
 - `task-capture.md`: every captain ask lands in a task, and answer delivery.
 - `report-sort.md`: the whose-turn rule, sorting a crewmate's report from typed state and the idle ladder.
@@ -46,6 +47,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `project-files.md`: Automation rules a repository declares in its own `.infinitary` folder, read from its default branch and run only as text the captain approved.
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
+- `deploys.md`: deploy recipes, the app's SSH connection, the production lock and deploy history.
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.

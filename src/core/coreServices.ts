@@ -59,6 +59,7 @@ import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
+import type { MainSessions } from "./mainSession/mainSessions";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
@@ -204,6 +205,8 @@ export type CoreServices = {
   /** The task protocol's reads and emitter (P3): board, detail, projects, feed. */
   taskProtocol: TaskProtocol;
   firstmate: FirstmateAgent;
+  /** The captain's conversations, one per project and a general one (docs/main-sessions.md). */
+  mainSessions: MainSessions;
   /** The first launch: the gate on the stage and the once-only welcome (docs/first-launch.md). */
   firstRun: FirstRunService;
   /** The dev-only local seat (roadmap 1.7): boot, Settings reads and writes; refused packaged. */

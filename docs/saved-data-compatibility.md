@@ -1444,3 +1444,21 @@ The home's place in a computer's events keeps its stay in a `stay` file in the t
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
 Dropping both columns reverses the migration.
+
+## Main sessions
+
+`main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
+Only `MainSessionStore` writes them, and no published view reads them.
+A profile from before starts with none: a session's row appears when the captain first writes to it.
+An older build ignores the tables and keeps them, and its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
+Dropping the four tables reverses the migration.
+
+## Deploy recipes, host keys and deploys
+
+`deploy_recipes`, `deploy_host_keys` and `deploy_runs` hold what `docs/deploys.md` describes, and start empty.
+`DeployStore` is their only writer, and no published view reads them.
+They hold references to secrets and never a value, and no deploy's output.
+A production confirm is not among them: it lives in memory, so opening the record on another version or computer allows no deploy.
+A start ends every deploy still open as interrupted.
+A recipe a later version cannot read counts as not approved.
+The migration history guard refuses a build that predates the tables; dropping the three tables reverses the migration.

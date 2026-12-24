@@ -61,6 +61,8 @@ export type DeliveryFacts =
   | { kind: "secrets-ask-ended"; ended: SecretAskEnded }
   /** A bring from another tool ended (docs/secrets.md, "Bringing secrets from another tool"): names, references and outcomes, never a value. */
   | { kind: "secrets-bring-ended"; ended: SecretBringEnded }
+  /** What happened to a task's deploy (docs/deploys.md, "What the crewmate hears"), in the deploy service's words. */
+  | { kind: "deploy-changed"; words: string }
   | {
       /** A settle the captain chose on a card, run by the host, and its outcome. */
       kind: "settled";
@@ -1460,6 +1462,7 @@ export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
     `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.receipt.request}: ${facts.receipt.state}.${facts.restarted ? ` ${SECRETS_USE_RESTARTED}` : ""}${facts.receipt.exitCode === undefined ? "" : ` The recipient exited with status ${facts.receipt.exitCode}.`}${failureNotice(facts.receipt)}${facts.receipt.filesRemoved ? ` ${SECRETS_FILES_WORDS.removed(facts.receipt.filesRemoved)}` : ""} This is a receipt, not permission for another use or an external action.${facts.receipt.state === "unknown" ? " Do not repeat this request; reconcile what happened before depending on it." : ""}`,
   "secrets-ask-ended": (facts) => secretsAskEndedWords(facts.ended),
   "secrets-bring-ended": (facts) => secretsBringEndedWords(facts.ended),
+  "deploy-changed": (facts) => facts.words,
   // i18n-exempt: the settlement wake served to the first mate
   settled: (facts) =>
     `[fm-op] ${facts.issuer ? `${mergeApprover(facts.issuer)} chose` : "the host processed"} ${facts.chose} for task ${facts.task.id} "${facts.task.title}"; the host settled it and the outcome was: ${facts.outcome}${facts.unseen ? ` ${UNSEEN_STOP_WORDS}` : ""}${facts.afterMerge?.length || facts.firstmateSteps?.length || facts.raisedActions?.length ? ` ${afterMergeWords(facts.afterMerge ?? [], facts.firstmateSteps, facts.raisedActions)}` : ""}${facts.unfiledSteps?.length ? ` ${unfiledStepsWords(facts.unfiledSteps)}` : ""}${facts.refusal ? `\n\`\`\`json\n${JSON.stringify(facts.refusal, null, 2)}\n\`\`\`` : ""}`,
