@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import {
-  SAVED_DATA_HISTORY_MESSAGE,
   SAVED_DATA_REFUSAL_MESSAGE,
   SAVED_DATA_REFUSAL_TITLE,
 } from "../../src/core/storage/savedDataCompatibility";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { bootSavedHistoryUnknown } from "../../src/shared/i18n/messages.generated";
 import { recordNewerMigration } from "../helpers/database";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -48,7 +48,7 @@ for (const reason of ["database", "database-history", "persisted-format"] as con
         launched.page.getByRole("heading", { name: SAVED_DATA_REFUSAL_TITLE }),
       ).toBeVisible();
       await expect(launched.page.getByRole("main")).toContainText(
-        reason === "database-history" ? SAVED_DATA_HISTORY_MESSAGE : SAVED_DATA_REFUSAL_MESSAGE,
+        reason === "database-history" ? bootSavedHistoryUnknown() : SAVED_DATA_REFUSAL_MESSAGE,
       );
       expect(await launched.page.evaluate(() => typeof window.infinitary)).toBe("undefined");
       await launched.page.screenshot({

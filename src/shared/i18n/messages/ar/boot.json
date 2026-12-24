@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "شغّل هذا مرة أخرى لإيقافه.",
   "bootOffStopRefusedLinux": "لم يعد Infinitary يبدأ عند تشغيل الكمبيوتر باسم {user}، لكن systemd لم يوقف التشغيل الجاري الآن: {reason}",
-  "bootOffStopRefusedMac": "لم يوقف launchd تشغيل Infinitary، لذا ما زال يبدأ عند تشغيل الكمبيوتر باسم {user}: {reason}"
+  "bootOffStopRefusedMac": "لم يوقف launchd تشغيل Infinitary، لذا ما زال يبدأ عند تشغيل الكمبيوتر باسم {user}: {reason}",
+  "bootSavedHistoryUnknown": "قائمة التغييرات التي أُجريت على عملك المحفوظ لا تطابق أي إصدار من Infinitary يعرفه هذا الإصدار، لذلك لم يُفتح. افتحه بالإصدار الذي استخدمه آخر مرة، أو أعد نسخة سابقة منه. لم يتغير عملك المحفوظ."
 }

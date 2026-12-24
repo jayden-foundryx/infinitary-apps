@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { bootSavedHistoryUnknown } from "@shared/i18n/messages.generated";
 
 /** Advance this boundary before any incompatible non-database format is written. */
 export const PERSISTED_FORMAT_REVISION = 1;
@@ -7,18 +8,13 @@ export const SAVED_DATA_REFUSAL_TITLE = "This version cannot open your saved wor
 export const SAVED_DATA_REFUSAL_MESSAGE =
   "Your saved work was opened by a newer version of Infinitary. Keep or reinstall a compatible alpha version, or wait for a compatible stable version. Your saved work has not been changed.";
 
-/**
- * For a record whose two migration histories contradict each other, or that
- * no build this one knows left (forkLedger.ts): a newer version is not what
- * is wrong, so installing one is not the way out.
- */
-export const SAVED_DATA_HISTORY_MESSAGE =
-  "The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed.";
-
 export class UnsupportedSavedDataError extends Error {
   readonly code = "unsupported-saved-data";
   constructor(readonly reason: "database" | "database-history" | "persisted-format") {
-    super(reason === "database-history" ? SAVED_DATA_HISTORY_MESSAGE : SAVED_DATA_REFUSAL_MESSAGE);
+    // Two migration histories that contradict each other, or that no build this
+    // one knows left (forkLedger.ts), are not a newer version's doing, so
+    // installing one is not the way out.
+    super(reason === "database-history" ? bootSavedHistoryUnknown() : SAVED_DATA_REFUSAL_MESSAGE);
     this.name = "UnsupportedSavedDataError";
   }
 }

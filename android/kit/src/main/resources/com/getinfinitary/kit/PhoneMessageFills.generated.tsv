@@ -640,6 +640,7 @@ bedrockUnreachable	host
 bootOffRunAgain		
 bootOffStopRefusedLinux	reason,user	
 bootOffStopRefusedMac	reason,user	
+bootSavedHistoryUnknown		
 cardAccountSwitchActiveMake	to	
 cardAccountSwitchActiveResumeRoom	to	
 cardAccountSwitchActiveRoom	to	

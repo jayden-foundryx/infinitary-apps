@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Vuelve a ejecutar esto para detenerla.",
   "bootOffStopRefusedLinux": "Infinitary ya no se inicia al arrancar como {user}, pero systemd no detuvo la ejecución en curso: {reason}",
-  "bootOffStopRefusedMac": "launchd no detuvo la ejecución de Infinitary, así que sigue iniciándose al arrancar como {user}: {reason}"
+  "bootOffStopRefusedMac": "launchd no detuvo la ejecución de Infinitary, así que sigue iniciándose al arrancar como {user}: {reason}",
+  "bootSavedHistoryUnknown": "La lista de cambios hechos en tu trabajo guardado no coincide con ninguna versión de Infinitary que esta conozca, así que no se ha abierto. Ábrelo con la versión que lo usó por última vez o vuelve a poner una copia anterior. Tu trabajo guardado no ha cambiado."
 }

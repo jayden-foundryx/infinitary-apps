@@ -1,5 +1,6 @@
 import { copyFileSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { bootSavedHistoryUnknown } from "@shared/i18n/messages.generated";
 import Database from "better-sqlite3";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ALL_VERSIONS, appliedVersions, REVERSE_DEPLOYS } from "../../../tests/helpers/migrations";
@@ -18,7 +19,7 @@ import { FORK_MARK, NUMBERED_FORK_BASE } from "./forkLedger";
 import { FORK_MIGRATIONS, type ForkMigration } from "./forkMigrations";
 import { addMainSessions } from "./mainSessionMigration";
 import { MIGRATIONS } from "./migrations";
-import { SAVED_DATA_HISTORY_MESSAGE, SAVED_DATA_REFUSAL_MESSAGE } from "./savedDataCompatibility";
+import { SAVED_DATA_REFUSAL_MESSAGE } from "./savedDataCompatibility";
 import { formatChangeDue, keepRecordBeforeSourceRun, SOURCE_RUN_COPY_DIR } from "./sourceRunCopy";
 
 // Intent: the fork's own migrations never take a number of the original
@@ -306,7 +307,7 @@ describe("what is refused before a write", () => {
     const dir = scratchDir("infinitary-fork-mismatch-");
     openDatabase(dir).close();
     edit(dir, sql);
-    expectRefused(dir, SAVED_DATA_HISTORY_MESSAGE);
+    expectRefused(dir, bootSavedHistoryUnknown());
     // Nothing will migrate it, so it never replaces the last good copy.
     expect(formatChangeDue(dir)).toBe(false);
   });
@@ -379,7 +380,7 @@ describe("a development record that ran the fork's migrations under numbers", ()
     for (const [entries, sql] of wrong) {
       const dir = numberedRecord(entries);
       if (sql) edit(dir, sql);
-      expectRefused(dir, SAVED_DATA_HISTORY_MESSAGE);
+      expectRefused(dir, bootSavedHistoryUnknown());
     }
   });
 

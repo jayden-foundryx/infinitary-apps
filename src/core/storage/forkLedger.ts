@@ -90,11 +90,13 @@ function numberedForkMigrations(
  * anything is written. The caller has checked that `schema_migrations` is there.
  */
 export function readSavedHistory(db: AppDatabase, known: number): SavedHistory {
-  const all = (
-    db.prepare("SELECT version FROM schema_migrations ORDER BY version").all() as {
-      version: number;
-    }[]
-  ).map((row) => row.version);
+  const all =
+    // i18n-exempt: SQL, never shown
+    (
+      db.prepare("SELECT version FROM schema_migrations ORDER BY version").all() as {
+        version: number;
+      }[]
+    ).map((row) => row.version);
   const marked = all.includes(FORK_MARK);
   const versions = all.filter((version) => version !== FORK_MARK);
   const missing = (upTo: number) => {
@@ -149,16 +151,19 @@ export function readSavedHistory(db: AppDatabase, known: number): SavedHistory {
 
 function recordFork(db: AppDatabase, name: string, afterVersion: number): void {
   db.exec(
+    // i18n-exempt: SQL, never shown
     `CREATE TABLE IF NOT EXISTS fork_migrations (
       position INTEGER PRIMARY KEY,
       name TEXT NOT NULL UNIQUE,
       after_version INTEGER NOT NULL
     )`,
   );
+  // i18n-exempt: SQL, never shown
   db.prepare("INSERT INTO fork_migrations (name, after_version) VALUES (?, ?)").run(
     name,
     afterVersion,
   );
+  // i18n-exempt: SQL, never shown
   db.prepare("INSERT OR IGNORE INTO schema_migrations (version) VALUES (?)").run(FORK_MARK);
 }
 
@@ -169,6 +174,7 @@ function recordFork(db: AppDatabase, name: string, afterVersion: number): void {
 export function carryNumberedForkMigrations(db: AppDatabase, numbered: readonly string[]): void {
   if (numbered.length === 0) return;
   db.transaction(() => {
+    // i18n-exempt: SQL, never shown
     db.prepare("DELETE FROM schema_migrations WHERE version > ?").run(NUMBERED_FORK_BASE);
     for (const name of numbered) recordFork(db, name, NUMBERED_FORK_BASE);
   })();
@@ -182,7 +188,8 @@ export function runForkMigrations(db: AppDatabase, afterVersion: number): void {
     .get();
   const done = new Set(
     hasRecord
-      ? (db.prepare("SELECT name FROM fork_migrations").all() as { name: string }[]).map(
+      ? // i18n-exempt: SQL, never shown
+        (db.prepare("SELECT name FROM fork_migrations").all() as { name: string }[]).map(
           (row) => row.name,
         )
       : [],
