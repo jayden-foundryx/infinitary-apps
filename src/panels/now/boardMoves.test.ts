@@ -5,15 +5,17 @@ import { describe, expect, it } from "vitest";
 import {
   type BoardMenuEntry,
   type BoardMoveContext,
-  type BoardTarget,
+  boardDropOf,
   boardMenuOf,
   boardMovable,
   boardMoveOf,
   dropAskOf,
   moveContextOf,
+  type RecordTarget,
+  recordLaneOf,
   STARTED_BACKLOG_TEXT,
 } from "./boardMoves";
-import { type BoardLane, boardLaneOf } from "./boardTiles";
+import { type BoardLane, boardColumnOf, boardLaneOf, type RecordLane } from "./boardTiles";
 
 /**
  * What the task board does with a tile dropped on a lane, and what its ⋯
@@ -60,8 +62,8 @@ function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
 
 const NO_CARD: BoardMoveContext = { completionCardId: null };
 // Each row is read no earlier than its last write.
-const lane = (row: PanelTaskRow) => boardLaneOf(row, row.updatedAt) as BoardLane;
-const move = (row: PanelTaskRow, target: BoardTarget, context = NO_CARD) =>
+const lane = (row: PanelTaskRow) => boardLaneOf(row, row.updatedAt) as RecordLane;
+const move = (row: PanelTaskRow, target: RecordTarget, context = NO_CARD) =>
   boardMoveOf(row, lane(row), target, context);
 
 const backlog = task();
@@ -339,5 +341,98 @@ describe("a tile's ⋯ menu", () => {
       label: "Unpin",
       detail: "Lists it under its state in Tasks again · at once",
     });
+  });
+});
+
+/**
+ * The owner's five fixed columns over the record's own moves: what a drop on
+ * each does, and that none can make a task look idle or working when it is not.
+ */
+describe("a drop on the board's five columns", () => {
+  const column = (row: PanelTaskRow) => boardColumnOf(row, row.updatedAt) as BoardLane;
+  const drop = (
+    row: PanelTaskRow,
+    target: Parameters<typeof boardDropOf>[2],
+    context: BoardMoveContext = NO_CARD,
+  ) => boardDropOf(row, column(row), target, context);
+  const resting = task({ ...working, activity: "idle" });
+  const unstartedWaiting = task({ waitingCardId: "card-2" });
+
+  it("never puts a task in Idle, saying what does", () => {
+    for (const row of [backlog, queued, blocked, held]) {
+      expect(drop(row, "idle")).toEqual({
+        kind: "refused",
+        text: "Work goes to Idle by itself when it waits or stops. Nothing is put there by hand.",
+      });
+    }
+    expect(drop(working, "idle")).toEqual({
+      kind: "refused",
+      text: "Work goes to Idle by itself when it waits or stops. To stop it, move it to Backlog.",
+    });
+    for (const row of [done, dropped]) expect(drop(row, "idle").kind).toBe("refused");
+    for (const row of [resting, interrupted, waiting, unstartedWaiting]) {
+      expect(column(row)).toBe("idle");
+      expect(drop(row, "idle").kind).toBe("none");
+    }
+  });
+
+  it("takes an Idle task to Working only as its record's Continue", () => {
+    expect(drop(interrupted, "working")).toEqual({
+      kind: "now",
+      op: "continue-task",
+      text: "Picks the work up where it stopped",
+      done: "FI3-12's crewmate was told to carry on.",
+    });
+    expect(drop(resting, "working")).toEqual({
+      kind: "refused",
+      text: "It goes back to Working by itself when its crewmate carries on.",
+    });
+    // A turn held after the app stopped under it twice offers no Continue.
+    const heldTurn = {
+      ...interrupted,
+      moves: {
+        ...(interrupted.moves as NonNullable<PanelTaskRow["moves"]>),
+        "continue-task": { ok: false as const, text: "held" },
+      },
+    };
+    expect(drop(heldTurn, "working").kind).toBe("refused");
+  });
+
+  it("leaves what waits on the captain to its card, from Idle as from its own list", () => {
+    for (const target of ["backlog", "queued", "working"] as const) {
+      const refusal = {
+        kind: "refused",
+        text: "Answer its card first. Moving it cannot dismiss that decision.",
+      };
+      expect(drop(waiting, target)).toEqual(refusal);
+      expect(drop(unstartedWaiting, target)).toEqual(refusal);
+      expect(boardDropOf(waiting, "waiting", target, NO_CARD)).toEqual(refusal);
+    }
+    expect(drop(waiting, "landed", { completionCardId: "card-1" })).toMatchObject({
+      kind: "card",
+      cardId: "card-1",
+    });
+  });
+
+  it("sends an Idle task to Backlog, and keeps the record's own moves elsewhere", () => {
+    expect(drop(resting, "backlog")).toMatchObject({ kind: "now", op: "unqueue-task" });
+    expect(drop(interrupted, "backlog")).toMatchObject({ kind: "now", op: "unqueue-task" });
+    expect(drop(resting, "queued").kind).toBe("refused");
+    expect(drop(resting, "drop")).toMatchObject({ kind: "ask", op: "stop-task" });
+    expect(drop(backlog, "working")).toMatchObject({ kind: "ask", op: "start-task" });
+    expect(drop(backlog, "queued")).toMatchObject({ kind: "ask", op: "queue-task" });
+    expect(drop(blocked, "queued")).toMatchObject({
+      kind: "now",
+      done: "FI3-12 moved to Queue next. It starts on its own once FI3-3 is done.",
+    });
+    expect(drop(held, "queued")).toMatchObject({
+      done: "FI3-12 moved to Queue next. It starts on its own once its hold ends.",
+    });
+  });
+
+  it("reads an Idle tile's menu by the record's own lane", () => {
+    expect(recordLaneOf(interrupted, "idle")).toBe("working");
+    expect(recordLaneOf(waiting, "idle")).toBe("waiting");
+    expect(recordLaneOf(backlog, "backlog")).toBe("backlog");
   });
 });

@@ -1,0 +1,4 @@
+{
+  "sourceRunReleaseText": "从源代码启动的 Infinitary 会打开 {own}。你在 {release} 中的工作仍在原处，没有任何更改。要从源代码打开这些工作，请先退出这台电脑上所有的 Infinitary，然后设置 {setting} 并从源代码启动。",
+  "sourceRunReleaseTitle": "你的工作仍在已安装应用的文件夹中"
+}

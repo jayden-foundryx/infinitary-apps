@@ -78,10 +78,12 @@ To read a task's status and its reason in words, rest the pointer on its row, or
 ## The task board
 
 For a fuller view, press **Open task board** in the Tasks header.
-The board shows Waiting on you at the top, then three columns: Backlog, Queued and Working.
+The board shows five columns, always in this order: Backlog, Queue next, Idle, Working and Done.
+Idle holds started work that is not moving, with the reason on each tile, and every task waiting on you, first and marked.
+Beside something else, where the board is narrow, the columns stand one above the other.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="The task board: a row of the project's tags, one task waiting on you at the top, then the Backlog, Queued and Working columns." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="The task board: a row of the project's tags, one task waiting on you at the top, then the Backlog, Queued and Working columns." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="The task board: a row of project buttons and five columns, Backlog, Queue next, Idle, Working and Done, with the tasks waiting on you first in Idle." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="The task board: a row of project buttons and five columns, Backlog, Queue next, Idle, Working and Done, with the tasks waiting on you first in Idle." width="876" height="493" />
 
 Its views also list the whole backlog, Done · 7d, and work dropped this week.
 Type a key or title in **Find a task** to narrow every lane, including older done work.
@@ -89,13 +91,14 @@ When your project has tags, the board shows a row of them, and pressing one narr
 
 To move a task, drag its tile to another column, or use its ⋯ menu:
 
-- To **Queued**, it starts by itself when it can.
+- To **Queue next**, it starts by itself when it can.
 - To **Working**, it starts now.
 - Back to **Backlog**, it waits for your word again.
   A task that already started keeps its work.
 - To the **Drop task** tray, it is dropped.
 
 A move that would start work or drop it asks once first.
+**Idle** and **Done** take no tile: a task gets there by itself, and the board says so.
 The board never merges anything: a merge happens only on the task's merge card.
 
 A crewmate can stop its own task when the project's instructions, a check or your words say to pause before its review goes on.

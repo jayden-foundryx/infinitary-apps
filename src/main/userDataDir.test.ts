@@ -27,13 +27,47 @@ const devBundlePackageJson = () =>
   JSON.stringify({ name: "infinitary", version: "0.1.1", infinitaryBuildFlavor: "dev" });
 
 describe("chooseUserDataDir", () => {
-  // The captain's ask on INF-5635's plan: pnpm dev opens the person's own saved data.
-  it("opens the person's own folder, the release's, on an unpackaged run", () => {
+  // A newer source can migrate the record past what the installed app opens.
+  it("opens the development folder on an unpackaged run, never the release's", () => {
     expect(chooseUserDataDir(input())).toEqual({
+      kind: "flavor",
+      flavor: "dev",
+      dir: `${appData}/infinitary-dev`,
+    });
+  });
+
+  it("opens the release's folder from source only when asked with INFINITARY_RELEASE_DATA=1", () => {
+    expect(chooseUserDataDir(input({ env: { INFINITARY_RELEASE_DATA: "1" } }))).toEqual({
       kind: "flavor",
       flavor: "release",
       dir: `${appData}/infinitary`,
     });
+    for (const value of ["", "0", "yes"])
+      expect(chooseUserDataDir(input({ env: { INFINITARY_RELEASE_DATA: value } }))).toMatchObject({
+        flavor: "dev",
+      });
+  });
+
+  it("keeps an isolated or switched folder whatever the ask for the release's data", () => {
+    const env = { INFINITARY_RELEASE_DATA: "1" };
+    expect(
+      chooseUserDataDir(input({ env: { ...env, INFINITARY_USER_DATA_DIR: "/tmp/e2e" } })),
+    ).toEqual({ kind: "isolated", dir: "/tmp/e2e" });
+    expect(chooseUserDataDir(input({ env, hasUserDataDirSwitch: true }))).toEqual({
+      kind: "switch",
+    });
+  });
+
+  it("never lets the ask move a packaged development build onto the release's folder", () => {
+    expect(
+      chooseUserDataDir(
+        input({
+          packaged: true,
+          env: { INFINITARY_RELEASE_DATA: "1" },
+          readAppPackageJson: devBundlePackageJson,
+        }),
+      ),
+    ).toMatchObject({ flavor: "dev" });
   });
 
   it("opens the dev folder in the local dev bundle", () => {
@@ -105,8 +139,8 @@ describe("chooseUserDataDir", () => {
     const spelling = folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "fm" } });
     expect(chooseUserDataDir(input({ spelling }))).toEqual({
       kind: "flavor",
-      flavor: "release",
-      dir: `${appData}/firstmate-3000`,
+      flavor: "dev",
+      dir: `${appData}/firstmate-3000-dev`,
     });
   });
 
@@ -126,33 +160,33 @@ describe("runFlavor", () => {
   };
 
   // The work folder and the background's label follow the same flavor as the
-  // window's folder, so pnpm dev's work is the installed app's, and a test's
-  // isolated run never takes the installed app's background label.
-  it("gives a run from source the release's folders unless something isolates it", () => {
-    expect(runFlavor({ packaged: false, readAppPackageJson: unreadable, isolated: false })).toBe(
-      "release",
-    );
-    expect(runFlavor({ packaged: false, readAppPackageJson: unreadable, isolated: true })).toBe(
-      "dev",
-    );
+  // window's folder, so a run from source takes the installed app's only when
+  // asked, and a test's isolated run never does.
+  it("gives a run from source the release's names only when asked and nothing isolates it", () => {
+    const source = { packaged: false, readAppPackageJson: unreadable };
+    const asked = { INFINITARY_RELEASE_DATA: "1" };
+    expect(runFlavor({ ...source, env: {}, isolated: false })).toBe("dev");
+    expect(runFlavor({ ...source, env: {}, isolated: true })).toBe("dev");
+    expect(runFlavor({ ...source, env: asked, isolated: false })).toBe("release");
+    expect(runFlavor({ ...source, env: asked, isolated: true })).toBe("dev");
   });
 
   it("keeps a packaged build's own flavor, isolated or not", () => {
     for (const isolated of [false, true]) {
       expect(
-        runFlavor({ packaged: true, readAppPackageJson: devBundlePackageJson, isolated }),
+        runFlavor({ packaged: true, env: {}, readAppPackageJson: devBundlePackageJson, isolated }),
       ).toBe("dev");
-      expect(runFlavor({ packaged: true, readAppPackageJson: releasePackageJson, isolated })).toBe(
-        "release",
-      );
+      expect(
+        runFlavor({ packaged: true, env: {}, readAppPackageJson: releasePackageJson, isolated }),
+      ).toBe("release");
     }
   });
 });
 
 // The review of piece 1 (F3): every name a run derives from its flavor - its
 // run label, its standby lock, the folder it looks for on another computer -
-// reads one isolation rule, so pnpm dev on the person's data never names the
-// development folders while a test's isolated run never names the installed app's.
+// reads one isolation rule, so a run asked for the installed app's data names
+// its folders throughout while a test's isolated run never does.
 describe("sourceRunIsolated", () => {
   it("reads a plain pnpm dev as not isolated", () => {
     expect(sourceRunIsolated({ env: {}, hasUserDataDirSwitch: false })).toBe(false);

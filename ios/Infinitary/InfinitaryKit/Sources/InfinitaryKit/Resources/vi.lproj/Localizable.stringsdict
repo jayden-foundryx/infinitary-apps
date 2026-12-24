@@ -1697,20 +1697,6 @@
       <string>Đã xong %1$@ trên %2$ld phần</string>
     </dict>
   </dict>
-  <key>nowPanelBoardShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Hiện tất cả %1$ld</string>
-    </dict>
-  </dict>
   <key>nowPanelRowFailedCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

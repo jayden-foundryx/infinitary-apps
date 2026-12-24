@@ -3560,6 +3560,7 @@
     <string name="nowPanelBoardEmptyBacklog">Nichts im Backlog</string>
     <string name="nowPanelBoardEmptyDropped">Diese Woche nichts aufgegeben</string>
     <string name="nowPanelBoardEmptyEarlier">Keine früheren Aufgaben passen</string>
+    <string name="nowPanelBoardEmptyIdle">Nichts im Leerlauf</string>
     <string name="nowPanelBoardEmptyLanded">Diese Woche nichts fertig</string>
     <string name="nowPanelBoardEmptyQueued">Nichts eingereiht</string>
     <string name="nowPanelBoardEmptyWaiting">Nichts wartet auf dich</string>
@@ -3599,7 +3600,10 @@
     <string name="nowPanelBoardMoveClosed">Abgeschlossene Arbeit bleibt, wo sie ist. Öffne stattdessen ihr Protokoll.</string>
     <string name="nowPanelBoardMoveHeld">Sie wird zurückgehalten, daher kann Ziehen sie nicht starten. „Starten“ in ihrem Protokoll kann es.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Für sie liegt keine Karte zum Zusammenführen bereit, daher kann sie hier nichts abschließen.</string>
+    <string name="nowPanelBoardMoveNotIdle">Arbeit kommt von selbst nach „Im Leerlauf“, wenn sie wartet oder anhält. Um sie anzuhalten, verschiebe sie ins Backlog.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Arbeit kommt von selbst nach „Im Leerlauf“, wenn sie wartet oder anhält. Von Hand kommt nichts dorthin.</string>
     <string name="nowPanelBoardMoveNotWaiting">Nur eine anstehende Entscheidung bringt eine Aufgabe nach „Wartet auf dich“.</string>
+    <string name="nowPanelBoardMoveNotWorking">Sie kommt von selbst zurück nach „In Arbeit“, sobald ihr Crewmitglied weitermacht.</string>
     <string name="nowPanelBoardMoveParentStart">Ihre Teile sind schon geplant. Starte einen Teil, nicht den Container.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Ihre Teile sind die Arbeit. Verschieb einen Teil, nicht den Container.</string>
     <string name="nowPanelBoardMoveParentToQueue">Ihre Teile sind die Arbeit. Reih einen Teil ein, nicht den Container.</string>
@@ -3610,6 +3614,8 @@
     <string name="nowPanelBoardMoveStarting">Sie startet gerade.</string>
     <string name="nowPanelBoardMoveToBacklog">Sie wartet jetzt auf dein Wort. Was sie blockiert oder zurückhält, bleibt bestehen.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Sie wartet auf dich. Öffne ihr Protokoll; Verschieben kann dieses Warten nicht beantworten.</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s nach „Als Nächstes“ verschoben. Sie startet von selbst, sobald %2$s fertig ist.</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s nach „Als Nächstes“ verschoben. Sie startet von selbst, sobald sie nicht mehr zurückgehalten wird.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s nach „Eingereiht“ verschoben. Sie startet von selbst, sobald %2$s fertig ist.</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s nach „Eingereiht“ verschoben. Sie startet von selbst, sobald sie nicht mehr zurückgehalten wird.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s ins Backlog verschoben. Ihre Arbeit bleibt erhalten; „Starten“ setzt sie fort.</string>
@@ -3632,10 +3638,6 @@
     <string name="nowPanelBoardQueueLabel">Einreihen</string>
     <string name="nowPanelBoardRange">%1$s–%2$s von %3$s</string>
     <string name="nowPanelBoardReadOnly">Nur lesen</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">%1$s anzeigen</item>
-        <item quantity="other">Alle %1$s anzeigen</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Starten</string>
     <string name="nowPanelBoardStartNowLabel">Jetzt starten</string>
     <string name="nowPanelBoardStartedBacklogText">Ihr Durchgang endet, ihre Arbeit bleibt. Sie wartet auf dein „Starten“.</string>
@@ -3652,7 +3654,6 @@
     <string name="nowPanelBoardViewLanded">Fertig · 7 T.</string>
     <string name="nowPanelBoardViews">Ansichten des Aufgabenboards</string>
     <string name="nowPanelBoardWaitRecorded">Warten erfasst %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karten, die auf dich warten</string>
     <string name="nowPanelCloseSearch">Suche schließen</string>
     <string name="nowPanelFilterLabel">Aufgaben filtern</string>
     <string name="nowPanelFilterPlaceholder">Schlüssel oder Titel</string>
@@ -9209,6 +9210,8 @@
     <string name="shellVoiceNotNow">Nicht jetzt</string>
     <string name="shellVoiceOpenSettings">Systemeinstellungen öffnen</string>
     <string name="shellVoiceOpenWindowsSettings">Windows-Einstellungen öffnen</string>
+    <string name="sourceRunReleaseText">Aus dem Quellcode gestartet öffnet Infinitary %1$s. Deine Arbeit in %2$s ist noch da, und nichts darin wurde geändert. Um sie aus dem Quellcode zu öffnen, beende Infinitary überall auf diesem Computer und starte es dann aus dem Quellcode mit gesetztem %3$s.</string>
+    <string name="sourceRunReleaseTitle">Deine Arbeit ist noch im Ordner der installierten App</string>
     <string name="starAskButton">Auf GitHub mit einem Stern markieren</string>
     <string name="starAskLabel">Open Source</string>
     <string name="starAskWords">Infinitary ist Open Source. Wenn du es nützlich findest, hilft ein Stern auf GitHub mehr Menschen, es zu entdecken.</string>
@@ -9218,6 +9221,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet: %1$s. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.</string>
     <string name="taskBacklogStartedOnWords">Dein erster Offizier hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$s“. Ihr Crewmitglied macht im selben Gespräch weiter.</string>
     <string name="taskBacklogStartedOnWordsHeld">Dein erster Offizier hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$s“. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.</string>
+    <string name="taskBoardIdle">im Leerlauf</string>
+    <string name="taskBoardLanded">erledigt</string>
+    <string name="taskBoardNotStarted">Noch nicht begonnen</string>
+    <string name="taskBoardPutAside">Eine Karte, die du beiseitegelegt hast</string>
+    <string name="taskBoardQueued">als Nächstes</string>
     <string name="taskBrowserDriverCaptain">du hast die Steuerung</string>
     <string name="taskBrowserDriverCrewmate">das Crewmitglied steuert</string>
     <string name="taskBrowserDriverNobody">niemand steuert</string>

@@ -30,6 +30,7 @@ import {
   focusedTileKey,
   laneKeys,
   pressInBoard,
+  waitingKeys,
 } from "./taskBoard";
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -45,6 +46,9 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * a confirmation cancels it. Every write is read back from the task's own
  * record, where it lands as the captain's, from the task card.
  */
+
+/** Where started work is: Working while its crewmate moves, Idle once its turn ended. */
+const STARTED_LANE = /^(working|idle)$/;
 
 const COMPLETION_CARD = "card-moves-merge";
 
@@ -195,7 +199,8 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       .toBe(14);
     await pressWindowKey(app, "b", ["meta"]);
     await expect(boardEntry(page)).toBeVisible();
-    await expect.poll(() => laneKeys(page, "waiting")).toEqual(["FM3K-1"]);
+    await expect.poll(() => laneKeys(page, "idle")).toEqual(["FM3K-1", "FM3K-8"]);
+    expect(await waitingKeys(page)).toEqual(["FM3K-1"]);
     await test.step("the prepared card is told where focus is before the board's first key", async () => {
       // INF-1125: the waiting card is prepared in a new process behind the
       // board. Born after the board took focus, its page would hand focus to
@@ -228,7 +233,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await backlogMenu("FM3K-2", "queue");
       const confirm = boardConfirm(page, "FM3K-2");
       await expect(confirm.card).toHaveAttribute("data-board-confirm", "queue-task");
-      // The list draws no Queued column: it asks on the row, its status unchanged, Cancel focused.
+      // The list draws no Queue next column: it asks on the row, its status unchanged, Cancel focused.
       await expect(boardTile(page, "FM3K-2")).toHaveAttribute("data-board-lane", "backlog");
       await expect.poll(() => boardFocusOn(page, confirm.cancel)).toBe(true);
       expect((await detail(page, "queue-me")).startPolicy).toBe("on-request");
@@ -291,6 +296,9 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await refuses("FM3K-14", "waiter", "working");
       await refuses("FM3K-8", "started", "queued");
       await refuses("FM3K-1", "ready", "working");
+      // Idle and Working never fake a state: neither takes a tile that is not already so.
+      await refuses("FM3K-5", "held", "idle");
+      await refuses("FM3K-8", "started", "working");
       for (const key of ["FM3K-4", "FM3K-6"]) {
         await backlogMenu(key, "start");
         await expect(boardMenu(page, key).entry("start")).toHaveAttribute("aria-disabled", "true");
@@ -332,7 +340,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       expect((await detail(page, "started")).status).toBe("active");
       await expect.poll(() => laneKeys(page, "backlog")).not.toContain("FM3K-8");
       await toBoard();
-      await expect(boardTile(page, "FM3K-8")).toHaveAttribute("data-board-lane", "working");
+      await expect(boardTile(page, "FM3K-8")).toHaveAttribute("data-board-lane", STARTED_LANE);
     });
 
     await test.step("Start now from a Backlog row's menu runs the record's Start after asking once", async () => {
@@ -345,7 +353,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
         .poll(async () => (await detail(page, "start-drag")).status, { timeout: 30_000 })
         .toBe("active");
       await toBoard();
-      await expect(boardTile(page, "FM3K-9")).toHaveAttribute("data-board-lane", "working");
+      await expect(boardTile(page, "FM3K-9")).toHaveAttribute("data-board-lane", STARTED_LANE);
 
       await pressInBoard(boardViewTab(page, "backlog"));
       await pressKey(boardTile(page, "FM3K-10"), "Space");

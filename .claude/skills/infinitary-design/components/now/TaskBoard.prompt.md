@@ -1,8 +1,8 @@
 # Task board
 
-The task board shows every task the Tasks panel reads as a focused board: Waiting on you above the work not yet done in three columns, Backlog, Queued and Working, and the whole backlog, this week's done work, dropped work and older finds as short paged lists.
+The task board shows every task the Tasks panel reads as a focused board of five fixed statuses, always in this order: Backlog, Queue next, Idle, Working and Done; and what waits on you, the whole backlog, this week's done work, dropped work and older finds as short paged lists.
 It never draws more than a page of a lane, so hundreds of tasks never make one long scroll, and every count is the whole lane's.
-It is the Tasks panel opened wide, not a second place to work: the same tasks, the same five names, the same marks, words and reasons (`NowPanel.prompt.md`, "Shared task status"), a click that does what a row's click does, and moves that do what a record's buttons do.
+It is the Tasks panel opened wide, not a second place to work: the same tasks, the same marks, words and reasons (`NowPanel.prompt.md`, "Shared task status"), set out by status rather than by the panel's groups, a click that does what a row's click does, and moves that do what a record's buttons do.
 In the app it is the Tasks panel's card (`PanelCard.prompt.md`), `src/panels/now/cards/board.tsx`; the behavior is `docs/task-board.md`.
 
 ## Where it opens
@@ -14,41 +14,39 @@ The board is a panel's card on the stack: it pages with the cards, it is never a
 While it is open it keeps Find, its tag, view, each lane's page, selected tile and scroll across paging; after Hide the next board starts fresh on the Board view.
 Its project chip is the window's project focus (`components/core/ProjectFocus`), so it opens on the focused project and Hide keeps it.
 It is a wide card of `fill` height: up to 800px, giving way to the docks like any wide card, the docks folding only when the stage is under 560px, and as tall as a card may be.
-Under about 700px the columns scroll sideways with the body; text never shrinks.
+While its body is under 720px the five lanes stack one above the other in the same order, three tiles a page, so nothing scrolls sideways; text never shrinks.
 The first mate's input stays under it.
 
 ## Anatomy
 
 The surface is the card stack's own, as tall as a card may be, under the panel card's one row of chrome, Tasks and Hide (`PanelCard.prompt.md`); the board's own rows stay while its body scrolls inside.
 
-- **Its row**, over a `--line-1` hairline: the count of every task in Waiting on you and the four lanes of work in mono `--text-xs` `--fg-3`, the project chips, and Find at the right.
+- **Its row**, over a `--line-1` hairline: the count of every task in the five columns in mono `--text-xs` `--fg-3`, the project chips, and Find at the right.
   Chips are pills in mono `--text-xs`: All projects, then each project's key, shown only when two or more projects have tiles; the pressed one is `--accent-dim` with an `--accent` border.
   Find is a small input ("Find a task") that narrows this board alone by key or title, never the panel; the chip and Find narrow every lane before it is paged.
   While Find on task board has a key, the key sits at the empty field's far end in mono `--text-sm` `--fg-3`, as the placeholder's partner, and goes once the field has focus or words.
 - **Its tags**, under the project chips and Find, inside the same hairline, only while one project's tags apply (the pressed project, or the only project with tags): All tags, each tag alphabetically with its count, then No tag, in the project chips' look; every tag shows, even at 0.
-  A count is how many tiles of Waiting on you and the four lanes pressing it would show, after the project chip and Find.
+  A count is how many tiles of the five columns pressing it would show, after the project chip and Find.
   The pressed tag narrows every view, as the chip and Find do; it is the board's own, separate from the Tasks panel's, and stays until let go (All tags, or a project that lacks it).
   The row is one Tab stop named "Tags": ← and → move along it, and Enter or Space presses.
-- **The views**, over a `--line-1` hairline: Board, Backlog, Done · 7d, By tag while one project's tags apply, and Earlier matches only while Find has words - text buttons in `--text-sm` `--fg-2`, each list's whole count after it in mono `--text-xs` `--fg-3` (Backlog also `· N new` for crew filings not yet opened and `· N could not start` for tasks whose start failed, Earlier matches a `+` when the search may have been cut); the pressed one is `--accent-dim` with an `--accent` border, `--fg-1`.
+- **The views**, over a `--line-1` hairline: Board, Waiting on you, Backlog, Done · 7d, By tag while one project's tags apply, and Earlier matches only while Find has words - text buttons in `--text-sm` `--fg-2`, each list's whole count after it in mono `--text-xs` `--fg-3` (Backlog also `· N new` for crew filings not yet opened and `· N could not start` for tasks whose start failed, Earlier matches a `+` when the search may have been cut); the pressed one is `--accent-dim` with an `--accent` border, `--fg-1`.
   Board opens first.
+  Waiting on you is always there, so a wait shows from any list; its count is `--accent` while it is above zero.
   Backlog and Done · 7d show the key of Show the backlog and Show done tasks after their count while it has one, as a text button's key is drawn (`Button.prompt.md`): quiet mono `--text-sm` at six tenths of the button's color; Board has no command, so no key.
-- **Waiting on you**, above every view: its micro label and count, "Cards waiting for you" in `--text-sm` `--fg-3` at the right, and Show all N while more than three wait; then at most three one-line rows (as a list's rows), or "Nothing waits on you".
-  Show all N opens its own list, where these rows are not drawn again.
-- A `--line-1` hairline.
-- **Board**: three columns, Backlog, Queued and Working, Backlog led by the tasks that could not start, `--space-3` apart, each after the first with a `--line-1` rule on its left: a micro label and mono count, then a page of five tiles `--space-2` apart, or one quiet line: "Nothing in the backlog", "Nothing queued", "Nothing working".
+- **Board**: five equal columns, Backlog, Queue next, Idle, Working and Done, Backlog led by the tasks that could not start, `--space-3` apart, each after the first with a `--line-1` rule on its left: a micro label and mono count, then a page of five tiles `--space-2` apart, or one quiet line: "Nothing in the backlog", "Nothing queued", "Nothing idle", "Nothing working", "Nothing done this week".
   Over a hairline at a column's foot, once it has a second page: its range ("6–10 of 12") in mono `--text-xs` `--fg-3` and Previous and Next.
   Five is a page, never a limit on running work.
-  Columns sort by priority then oldest first; Working then lists last the tiles that rest, waiting on others before put off by you, with no sub-line of its own.
-  Done · 7d is not a column; its view button opens it as a list, newest first.
+  Columns sort by priority then oldest first, and Done newest first; Idle leads with what waits on you and lists last the tiles that rest, waiting on others before put off by you.
+  Stacked, each lane is a full-width block over a `--line-1` hairline: its label and count, then up to three tiles as rows with no card, the title beside the status where there is room and each wrapping once, or its quiet line.
   A child sits under its parent, indented `--space-3` per level, only when both are in the same lane.
-- **By tag**: a table of each tag of the project, then No tag, against Waiting on you, Backlog, Queued, Working and Done · 7d, named "Tasks by tag".
+- **By tag**: a table of each tag of the project, then No tag, against Backlog, Queue next, Idle, Working and Done, named "Tasks by tag".
   Its head row is the five micro labels, right-aligned over their numbers; each row starts with the tag in mono `--text-xs` `--fg-2`, then its counts in `--text-base` tabular figures, a 0 in `--fg-3`.
   Its counts are whole, never paged: a task with two tags counts in both rows, and the project chip and Find narrow it.
   Its rows are one list: ↑ and ↓ move, Home and End go to its ends, and Enter or a click opens the Board view with that tag pressed; a row is `--bg-3` on hover and draws the focus ring inset.
   Opening By tag lets go of the board's tag, and the tag row steps aside while the table shows.
-- **A list** - Backlog, Done · 7d, Waiting on you, Dropped · 7d (with "Read-only"), Earlier matches: its micro label and count with Previous and Next at the right, a page of twenty one-line rows, then over a hairline its range ("21–40 of 300") and Previous and Next again; the rows scroll between head and foot while the list has the room.
+- **A list** - Waiting on you, Backlog, Done · 7d, Dropped · 7d (with "Read-only"), Earlier matches: its micro label and count with Previous and Next at the right, a page of twenty one-line rows, then over a hairline its range ("21–40 of 300") and Previous and Next again; the rows scroll between head and foot while the list has the room.
   Earlier matches may carry one `--text-sm` `--fg-3` line under its head: looking for earlier tasks, that the search stops at its newest matches and narrower words help, or that earlier results are unavailable right now.
-- Previous, Next and Show all are small quiet buttons, `--text-sm` `--fg-2` with a `--line-1` border and `--radius-m`, `--bg-3` on hover; at a lane's end Previous or Next stays, at half opacity, so focus stays on it.
+- Previous and Next are small quiet buttons, `--text-sm` `--fg-2` with a `--line-1` border and `--radius-m`, `--bg-3` on hover; at a lane's end Previous or Next stays, at half opacity, so focus stays on it.
 - **Foot**, over a hairline: Dropped · N at the left (a quiet text button, `--fg-1` while its list is shown, Show dropped tasks' key after it while it has one), the Drop task tray beside it only while a tile is in the air, and the key hint at the right, "Arrows move · `Enter` opens · `Space` menu", in `--text-sm` `--fg-3`.
 - **Live line**, under the foot: what the last move did or why it was refused, `--text-sm` `--fg-2`, `--warn` for a refusal (`role="status"`, read once); no height while empty.
 
@@ -58,19 +56,22 @@ A tile is `--bg-1` with a `--line-1` border, `--radius-m`, `--space-2` by `--spa
 
 1. The shared status mark, the priority mark on urgent, high or low open and active work (`TaskPriorityMark`, its own place, so a dim word never hides it), and the key in mono `--fg-2`, then one dim word after a `·`: blocked, held, first mate, found on KEY, or part of KEY (a child standing alone in another column than its parent); and, while All projects shows and the tile is at least 200px wide, the project's name in mono `--fg-3` at the right edge.
 2. The title in `--text-base` `--fg-1`, two lines at most.
-3. The status word in `--fg-2` and its reason in `--fg-3`, `--text-sm`, two lines at most and whole on hover or focus when no structured wait replaces it.
-   On kanban tiles only, structured waits stay in that two-line area without growing on hover or focus, and replace the generic reason with grouped names and the earliest recorded event, preserving the event before shortening names.
+3. The status word in `--fg-2` and its reason in `--fg-3`, `--text-sm`, two lines at most and whole on hover or focus when no structured wait replaces it; in Idle it is always whole.
+   On kanban tiles only, structured waits replace the generic reason with grouped names and the earliest recorded event, wrapping in the column so both read whole, the same at rest, on hover and on focus.
    When the one wait is a task whose line goes further or ends in a hold, the second line names where it stops instead of the event, and wraps rather than widening the column.
    The task card keeps every cause and its own time where one is recorded, and recorded-since dates; tiles add no separate recorded-since row.
-   Kanban columns retain their existing minimum, expanding to the event’s intrinsic width before using the board’s horizontal scroll.
+   The event wraps in its column rather than clipping its time or widening the column.
+   An Idle tile always says why: "Waiting on you" with its reason ("Not started yet" on unstarted work), "Interrupted", or "Idle" with what it waits for.
    List rows keep their existing wording, layout and dated lines.
+
+A tile that waits on you has a 2px `--accent` left edge and its status word in `--accent`; no other tile has an edge.
 
 A tile that can move carries the ⋯ menu (RowMenu's 24px kebab, `--bg-3` behind it) at its top-right corner, shown on hover or focus over the head's right end, and the `grab` cursor; Done and Dropped tiles have neither.
 
 No model, age or picture, and priority only as the priority mark beside the key: the crew summary opens on a rest, the record on a click.
 The selected tile is `--accent-dim` with a `--line-2` border, as an open Tasks row is tinted; focus is the `--focus-ring` drawn over it, never the tint.
 
-A **row** of a list or of Waiting on you is the same face on one line with no card around it: the head (mark, key, word, project) in a 12rem column, the title on one line, then the status word and reason on one line in a column of up to 14rem, `--space-1` by `--space-3` of padding, transparent until hover (`--bg-3`) or selection.
+A **row** of a list is the same face on one line with no card around it: the head (mark, key, word, project) in a 12rem column, the title on one line, then the status word and reason on one line in a column of up to 14rem, `--space-1` by `--space-3` of padding, transparent until hover (`--bg-3`) or selection.
 Its ⋯ menu sits at its right end, centred; under 560px the rows stack the head, title and status.
 A child whose parent is on another page stands alone there with "part of KEY".
 
@@ -81,7 +82,8 @@ Resting on a tile, with the pointer or the keyboard's focus, opens the crew summ
 A rest on the same task elsewhere lights its tile at once with the tile's hover surface only (`--bg-3`): no summary, and the status reason keeps its two lines, so nothing moves (`NowPanel.prompt.md`, "The lit row").
 The tile focus is on is the selected one, and while the board is shown it points the first mate's input turn at its task, as a shown record does.
 
-The tiles and rows are one Tab stop after the board's own row and views: ↑ ↓ within a lane and onto its other pages, Home and End to the lane's real ends, turning its page and bringing the tile into view, ← → to the nearest drawn tile in the next column that has one, ↓ from Waiting on you's last row into the first column and ↑ from a lane's top back to it.
+The tiles and rows are one Tab stop after the board's own row and views: ↑ ↓ within a lane and onto its other pages, Home and End to the lane's real ends, turning its page and bringing the tile into view, ← → to the nearest drawn tile in the next column that has one; stacked, ↓ and ↑ also cross from lane to lane, and ← → go to the first tile of the lane above or below.
+Their first stop is the first tile that waits on you, else the first tile.
 Space opens the tile's ⋯ menu.
 Esc closes the menu or the summary, then lets go of a move that asks, then clears Find, then hides the board.
 Find on task board, Show the backlog, Show done tasks, Show dropped tasks, Show tasks by tag and Move the selected task are found by name in command search.
@@ -93,7 +95,8 @@ When a live change takes the focused tile away, focus goes to the task where the
 
 A tile on the Board moves by dragging it onto a column or the Drop task tray, and any tile or row from its ⋯ menu; a list's rows are never dragged, so a row of the Backlog list moves by its menu, and nothing is dragged between views.
 Every move is a record's own button (Start, Drop task) or the board's queue and unqueue, and none changes priority, order, project, parent or dependencies.
-Backlog (or Back to backlog) takes never-started work at once; Queued (or Queue it) takes it at once while a blocker or hold stands, and asks once when it could start at once; Working (or Start now) is the record's Start and asks once; the tray is the record's Drop task and asks once in its words; Waiting on you never takes a drop.
+Backlog (or Back to backlog) takes never-started work at once; Queue next (or Queue it) takes it at once while a blocker or hold stands, and asks once when it could start at once; Working (or Start now) is the record's Start and asks once; the tray is the record's Drop task and asks once in its words.
+Idle and Done never take a drop, and Working takes only work Start or Continue can move: a column is a reading of the record, so a drop never fakes one, and each refusal says what would.
 Show the card, on a waiting tile's menu, brings its card forward, a merge card included, and only the card's own button merges.
 
 - **Dragging**: a press becomes a drag after 5px; a ghost of the tile (`--bg-2`, an `--accent` border, `--shadow-2`) follows the pointer and the tile itself stays at 40%.

@@ -3085,6 +3085,7 @@
 "nowPanelBoardEmptyBacklog" = "Nothing in the backlog";
 "nowPanelBoardEmptyDropped" = "Nothing dropped this week";
 "nowPanelBoardEmptyEarlier" = "No earlier tasks match";
+"nowPanelBoardEmptyIdle" = "Nothing idle";
 "nowPanelBoardEmptyLanded" = "Nothing done this week";
 "nowPanelBoardEmptyQueued" = "Nothing queued";
 "nowPanelBoardEmptyWaiting" = "Nothing waits on you";
@@ -3120,7 +3121,10 @@
 "nowPanelBoardMoveClosed" = "Closed work stays where it is. Open its record instead.";
 "nowPanelBoardMoveHeld" = "It is held, so a drag cannot start it. Its record's Start can.";
 "nowPanelBoardMoveNoMergeCard" = "No merge card is up for it, so nothing can finish it from here.";
+"nowPanelBoardMoveNotIdle" = "Work goes to Idle by itself when it waits or stops. To stop it, move it to Backlog.";
+"nowPanelBoardMoveNotIdleByHand" = "Work goes to Idle by itself when it waits or stops. Nothing is put there by hand.";
 "nowPanelBoardMoveNotWaiting" = "Only a ready decision puts a task in Waiting on you.";
+"nowPanelBoardMoveNotWorking" = "It goes back to Working by itself when its crewmate carries on.";
 "nowPanelBoardMoveParentStart" = "Its parts are already planned. Start a part, not the container.";
 "nowPanelBoardMoveParentToBacklog" = "Its parts are the work. Move a part, not the container.";
 "nowPanelBoardMoveParentToQueue" = "Its parts are the work. Queue a part, not the container.";
@@ -3131,6 +3135,8 @@
 "nowPanelBoardMoveStarting" = "It is starting.";
 "nowPanelBoardMoveToBacklog" = "It now waits for your word. Its blockers and holds stay.";
 "nowPanelBoardMoveWaitsForYou" = "It waits for you. Open its record; moving it cannot answer that wait.";
+"nowPanelBoardMovedNextBlocked" = "%1$@ moved to Queue next. It starts on its own once %2$@ is done.";
+"nowPanelBoardMovedNextHeld" = "%1$@ moved to Queue next. It starts on its own once its hold ends.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ moved to Queued. It starts on its own once %2$@ is done.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ moved to Queued. It starts on its own once its hold ends.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ moved to Backlog. Its work is kept; Start picks it up.";
@@ -3161,7 +3167,6 @@
 "nowPanelBoardViewLanded" = "Done · 7d";
 "nowPanelBoardViews" = "Task board views";
 "nowPanelBoardWaitRecorded" = "Wait recorded %1$@";
-"nowPanelBoardWaitingNote" = "Cards waiting for you";
 "nowPanelCloseSearch" = "Close search";
 "nowPanelFilterLabel" = "Filter tasks";
 "nowPanelFilterPlaceholder" = "key or title";
@@ -8082,6 +8087,8 @@
 "shellVoiceNotNow" = "Not now";
 "shellVoiceOpenSettings" = "Open System Settings";
 "shellVoiceOpenWindowsSettings" = "Open Windows Settings";
+"sourceRunReleaseText" = "Infinitary started from source opens %1$@. Your work in %2$@ is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with %3$@ set.";
+"sourceRunReleaseTitle" = "Your work is still in the installed app's folder";
 "starAskButton" = "Star on GitHub";
 "starAskLabel" = "Open source";
 "starAskWords" = "Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.";
@@ -8091,6 +8098,11 @@
 "taskBacklogStartedOnReasonHeld" = "Your first mate started this task again from the backlog: %1$@. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.";
 "taskBacklogStartedOnWords" = "Your first mate started this task again from the backlog on your words: “%1$@”. Its crewmate carries on in the same conversation.";
 "taskBacklogStartedOnWordsHeld" = "Your first mate started this task again from the backlog on your words: “%1$@”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.";
+"taskBoardIdle" = "idle";
+"taskBoardLanded" = "done";
+"taskBoardNotStarted" = "Not started yet";
+"taskBoardPutAside" = "A card you put aside";
+"taskBoardQueued" = "queue next";
 "taskBrowserDriverCaptain" = "you have control";
 "taskBrowserDriverCrewmate" = "the crewmate is driving";
 "taskBrowserDriverNobody" = "nobody is driving";

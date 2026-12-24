@@ -3085,6 +3085,7 @@
 "nowPanelBoardEmptyBacklog" = "待办列表为空";
 "nowPanelBoardEmptyDropped" = "本周没有放弃的任务";
 "nowPanelBoardEmptyEarlier" = "没有匹配的更早任务";
+"nowPanelBoardEmptyIdle" = "没有空闲的任务";
 "nowPanelBoardEmptyLanded" = "本周没有完成的任务";
 "nowPanelBoardEmptyQueued" = "没有排队的任务";
 "nowPanelBoardEmptyWaiting" = "没有等你处理的事";
@@ -3120,7 +3121,10 @@
 "nowPanelBoardMoveClosed" = "已关闭的工作会留在原处。请改为打开它的记录。";
 "nowPanelBoardMoveHeld" = "它处于暂缓状态，所以拖动无法开始它。它记录中的“开始”可以。";
 "nowPanelBoardMoveNoMergeCard" = "它没有显示合并卡片，所以无法从这里完成它。";
+"nowPanelBoardMoveNotIdle" = "工作在等待或停下时会自动进入“空闲”。要让它停下，请移到待办列表。";
+"nowPanelBoardMoveNotIdleByHand" = "工作在等待或停下时会自动进入“空闲”，不能手动放入。";
 "nowPanelBoardMoveNotWaiting" = "只有准备好的决定才会让任务进入“等你处理”。";
+"nowPanelBoardMoveNotWorking" = "它的船员继续工作时，它会自动回到“处理中”。";
 "nowPanelBoardMoveParentStart" = "它的各个部分已经计划好了。请开始某个部分，而不是上层任务。";
 "nowPanelBoardMoveParentToBacklog" = "真正的工作在各个部分里。请移动某个部分，而不是上层任务。";
 "nowPanelBoardMoveParentToQueue" = "真正的工作在各个部分里。请把某个部分加入排队，而不是上层任务。";
@@ -3131,6 +3135,8 @@
 "nowPanelBoardMoveStarting" = "它正在开始。";
 "nowPanelBoardMoveToBacklog" = "现在它会等你的指示。它的前置任务和暂缓保持不变。";
 "nowPanelBoardMoveWaitsForYou" = "它在等你。请打开它的记录；移动它无法回应这个等待。";
+"nowPanelBoardMovedNextBlocked" = "%1$@ 已移到“接下来”。%2$@ 完成后它会自动开始。";
+"nowPanelBoardMovedNextHeld" = "%1$@ 已移到“接下来”。暂缓结束后它会自动开始。";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ 已移到“排队中”。%2$@ 完成后它会自动开始。";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ 已移到“排队中”。暂缓结束后它会自动开始。";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ 已移到待办列表。它的工作已保留；“开始”会接着做。";
@@ -3161,7 +3167,6 @@
 "nowPanelBoardViewLanded" = "已完成 · 7 天";
 "nowPanelBoardViews" = "任务看板视图";
 "nowPanelBoardWaitRecorded" = "等待记录于 %1$@";
-"nowPanelBoardWaitingNote" = "等你处理的卡片";
 "nowPanelCloseSearch" = "关闭搜索";
 "nowPanelFilterLabel" = "筛选任务";
 "nowPanelFilterPlaceholder" = "编号或标题";
@@ -8082,6 +8087,8 @@
 "shellVoiceNotNow" = "暂不";
 "shellVoiceOpenSettings" = "打开系统设置";
 "shellVoiceOpenWindowsSettings" = "打开 Windows 设置";
+"sourceRunReleaseText" = "从源代码启动的 Infinitary 会打开 %1$@。你在 %2$@ 中的工作仍在原处，没有任何更改。要从源代码打开这些工作，请先退出这台电脑上所有的 Infinitary，然后设置 %3$@ 并从源代码启动。";
+"sourceRunReleaseTitle" = "你的工作仍在已安装应用的文件夹中";
 "starAskButton" = "在 GitHub 上点星";
 "starAskLabel" = "开源";
 "starAskWords" = "Infinitary 是开源的。如果你觉得它有用，在 GitHub 上点一颗星能帮助更多人发现它。";
@@ -8091,6 +8098,11 @@
 "taskBacklogStartedOnReasonHeld" = "你的大副从待办列表重新开始了这个任务：%1$@。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的大副给它指引、重新开始它或移走它。";
 "taskBacklogStartedOnWords" = "你的大副根据你的话从待办列表重新开始了这个任务：“%1$@”。它的船员在同一对话中继续。";
 "taskBacklogStartedOnWordsHeld" = "你的大副根据你的话从待办列表重新开始了这个任务：“%1$@”。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的大副给它指引、重新开始它或移走它。";
+"taskBoardIdle" = "空闲";
+"taskBoardLanded" = "完成";
+"taskBoardNotStarted" = "尚未开始";
+"taskBoardPutAside" = "你放到一边的卡片";
+"taskBoardQueued" = "接下来";
 "taskBrowserDriverCaptain" = "由你操作";
 "taskBrowserDriverCrewmate" = "船员正在操作";
 "taskBrowserDriverNobody" = "没有人在操作";
