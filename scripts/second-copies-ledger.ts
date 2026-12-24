@@ -440,7 +440,6 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/settleCardFacts.ts": "`elsewhere` is the name of another project's repository, not a computer",
     "src/core/tasks/taskDeliveries.ts": "`elsewhere` lists delivery fields kept in another record, not another computer",
     "src/panels/now/rows.ts": "`placed` is the set of rows already drawn",
-    "src/renderer/src/character/crew/CrewOrbit.tsx": "`data-placed` marks a drawn layer",
     "src/renderer/src/settings/DeviceTopology.tsx": "`placed` is where a tile is drawn on the topology canvas",
     "src/shared/dependencyVisual.ts": "`placed` is the set of tasks already laid out",
   },

@@ -4,8 +4,9 @@ The home character seats every live work crew roster (working **or** idle) on th
 One orbit widens as crew arrive; once its seats are full, a second orbit opens inside it, on another tilt and spinning the other way.
 No third orbit ever opens.
 There is no permanent orbit guide.
-Crew labels are described below; their visibility does not change the formation or motion.
-The pointer does: near it the whole stage slows, and on a crewmate it pauses and that crewmate's summary opens ("Slowing near the pointer and the crewmate summary" below).
+The desktop's home does not draw this scene: its home is a main session's conversation with the board beside it (`docs/renderer.md`, "The home screen"; `docs/principles.md`, "The center crew animation stays the same across platforms").
+The model described here stays in `src/renderer/src/character/crew/` because the iPhone, iPad and Android scenes are generated from it (`scripts/generate-phone-scene.ts`), and the design skill's pages and the welcome card's small stage draw with the same painters (`src/renderer/src/character/stage/cardStage.ts`).
+The summary a task opens under the pointer, from a Tasks row, a board tile, an Activity line or a task key, is the desktop's own and is described below ("The crewmate summary").
 
 ## Approved configuration
 
@@ -34,7 +35,7 @@ The unequal speeds are stylized choreography, not circular orbits under one shar
 
 ## Lifecycle
 
-`crewSignal.ts` constructs the one shared `CrewOrbit` in `adaptive` mode, and the existing home view paints it.
+`CrewOrbit` (`orbit.ts`) in `adaptive` mode is the model, and `crewSignal.ts` feeds it the board and the pushes.
 `orbitalPlanes.ts` is the single home of the approved constants, the growth rule and the projection.
 The explicit `ring` mode remains available for the historical comparison and regression tests; `DEFAULT_ORBIT` is unchanged.
 
@@ -43,7 +44,7 @@ Geometry, radius and angular slots follow the existing springs, so an orbit that
 A settled boot roster is placed on its planes immediately, without re-emitting already active crewmates.
 Waits and tasks with parts come from the board the Tasks panel reads (`tasks.board` through the read executor), so the folded deltas move them as a whole board does, and a gap reads the board again.
 At start the window seats that roster from the first of those boards, so the start asks the first mate for the board once, whichever reader subscribes first (`followStageBoard`, `src/renderer/src/app/stageBoard.ts`).
-It reads the roster again on each catch-up and each time its link to the first mate comes back, so a window whose first read was refused while the link was down seats the whole crew once the link returns (`readBoard`, `src/renderer/src/app/store.ts`; `tests/browser/crew-link-back.test.tsx`).
+It reads the roster again on each catch-up and each time its link to the first mate comes back, so a window whose first read was refused while the link was down has the whole crew once the link returns (`readBoard`, `src/renderer/src/app/store.ts`).
 The same board is the roster's last word: a crewmate it no longer lists as active work drifts away, once the board's `seq` has reached the `task_changed` that sent it out (`reconcileCrew`), so a task a failed start erased, which closes with no event of its own, leaves the ring as it leaves the phone's.
 Reduced motion snaps the formation and lifecycle clips to their settled state.
 
@@ -61,8 +62,6 @@ Crowded glyphs use the approved roughly 25-pixel base; idle crew retain the slow
 The far/near canvases also draw members in depth order within each layer.
 At the minimum window height the crowded formation scales uniformly to fit above the activity line and input, preserving the angles and relative radii; explicit historical ring mode stays at its original scale.
 The fit remains responsive with reduced motion enabled.
-A move to a display of another density changes only the pixel ratio, so under reduced motion the ring paints its last settled frame again from its own inputs at the new sharpness, and the crew stay where they stood (`onPixelRatioChange` in `src/renderer/src/character/pixelRatio.ts`, shared with the first mate).
-The size control's zoom also changes the window's height in CSS pixels, which restarts the loop and paints the still afresh.
 
 ## The large fleet
 
@@ -90,7 +89,6 @@ The scene's reach grows to the galaxy's rim, so the window fit and the clusters'
 Hover targets follow the drawn size, and the crew label rule is unchanged, since labels never show past twelve crew.
 Reduced motion paints one settled frame: the galaxy whole from 49 to 96, the orbits at 48 or fewer, with no glide, shimmer or twinkle; past 96 it paints the crew web's settled frame ("The massive fleet" below).
 An unreachable computer's cluster freezes its glide and dust along with its crew, dimmed until it returns.
-The near crew canvas publishes settled galaxies in `data-large-fleet` and formations between looks in `data-gliding-fleets`, both as sorted, space-separated computer ids (`home` for the home stage), compare-before-write.
 The large-fleet journey reads both so a half-finished glide cannot pass as a return to the original orbits.
 
 On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`): `scripts/generate-phone-scene.ts` carries `LARGE_FLEET` to the phone, and `PhoneLargeFleetTests` and `PhoneOrbitSeatsTests` read back the desktop's arm, dust, glyph sizes, switch and seats past 48, and that a waiter's circle shrinks with its arm's glyphs.
@@ -99,7 +97,7 @@ On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`): `s
 
 Past 96 crew a formation takes the crew web in place of the galaxy, the captain's picks on INF-16390's plan: the halo web, with each crewmate a point of light.
 A fixed star keeps its solid and glint at its sky place past 96, as in the galaxy.
-The captain's staged `massive_fleet` settings and answers are preserved in `tests/fixtures/crew-orbits/massive-fleet-settings.json`; `MASSIVE_FLEET` in `orbitalPlanes.ts` owns the numbers, `crewWeb.ts` (`CrewWeb`) the places, links and switch, and `crewWebPaint.ts` the look.
+The captain's staged `massive_fleet` settings and answers are preserved in `tests/fixtures/crew-orbits/massive-fleet-settings.json`; `MASSIVE_FLEET` in `orbitalPlanes.ts` owns the numbers, and `crewWeb.ts` (`CrewWeb`) the places, links and switch.
 The home stage and each other computer's or project's cluster switch on their own count, as for the galaxy; orbits up to 48 and the galaxy from 49 to 96 are unchanged.
 
 | Setting | Value |
@@ -116,7 +114,7 @@ The home stage and each other computer's or project's cluster switch on their ow
 | Glide back | 0.6 s at 96 or fewer, with no light |
 
 Each crewmate's place is seeded by its task id, so the web changes only as crew join, leave or change project, and a new place eases in over 0.45 s.
-A crewmate's project is the board's (`setProjectOf`, fed from `HomeMate.tsx`), a task's own change naming it first in a cluster; a crewmate whose project the board does not name sits with the unnamed project.
+A crewmate's project is the board's (`setProjectOf`), a task's own change naming it first in a cluster; a crewmate whose project the board does not name sits with the unnamed project.
 The web moves only where each seat is drawn, over the galaxy: sparks, departures, reports, the warps (which open the halo toward face-on) and the black hole's rush ride along.
 A crewmate circling another, a program's part and a fixed star take no links of their own; waiting and reviewing crewmates circle at 11 px, and a program's parts ride a 16 px ring round its mark with spokes to it.
 Links take both ends' colours, and each fades as the drift stretches it past its reach.
@@ -125,7 +123,6 @@ Under the pointer a light's model solid opens at the orbits' 25 px glyph with it
 The stage slows near the web and pauses on a crewmate as it does on the orbits.
 Reduced motion paints one settled frame: the web whole past 96, the galaxy at 96 or fewer, with no turn, drift, pulses or breathing.
 An unreachable computer's cluster keeps its web dimmed and sends no pulses until it returns.
-The near crew canvas publishes settled webs in `data-crew-web` and formations between looks in `data-gliding-webs`, both as sorted, space-separated computer ids, compare-before-write; the large-fleet journey reads them beside the galaxy's.
 
 On iPhone, iPad and Android the scene draws the same web (`PhoneCrewWeb`): `scripts/generate-phone-scene.ts` carries `MASSIVE_FLEET` to the phones, and `PhoneCrewWebTests` (iOS) and `PhoneCrewWebTest` (Android) read back the desktop's seeds, places, links, projection, switch and the home stage at 96 and 97.
 
@@ -159,39 +156,6 @@ A computer with no crew keeps no seat, so the others close up; its first crewmat
 A seat glides on a spring when the formations around it grow or shrink (each of home's first 24 crew moves both wings about 4.6 px out), a new seat appears in place, and reduced motion settles seats at once.
 The machine name sits 20 px under the cluster's edge and follows its seat.
 
-**The crew layer is the window.**
-With one computer or several, the two crew canvases grow to the window's width and to its height less the room the activity line and the input keep (`sceneBox` in `CrewOrbit.tsx`), centered on the first mate and never smaller than the home formation's 560 px square or than the scene reaches; they already lie under the rails, their panels, the cards and the message box, and nothing in the app moves or resizes for them.
-At rest the scene keeps clear of each rail that reserves room from it (below); a crewmate under a panel or a card takes no pointer and no hover, since the pointer counts only on the stage itself.
-A rail's empty space is stage: only its panels, the create-your-own-panel slot and More take the pointer (`design/styles.css`), so a crewmate under the space above collapsed headers at a rail's foot opens its summary and its task as anywhere else (`tests/browser/crew-under-rail.test.tsx`).
-No box holds a crewmate in (captain, INF-5726: "why can't we just let the crewmates render anywhere without being bounded? two computers' animations can totally overlap"): a companion's circle and a task's moons keep their formation-scaled radii wherever they ride, so they may pass beyond the window's edge, under the top bar or the input, or over another computer's cluster or the first mate, and no cluster's seat moves apart for them.
-The whole scene, the first mate included, shrinks only when the window is shorter than the home formation (the existing fit) or shorter than the wings (`sceneHeightFit`; the model publishes how far the scene reaches up and down as `OrbitFrame.scene`), or when it is wider than the room the side panels leave (below), never below 30 percent from that width.
-At 1280 by 800 with no panel expanded, two computers of eight shrink nothing; five computers of twenty-four each fit at about 60 percent.
-
-**The room the panels leave.**
-The room is the window less what each rail reserves (`--crew-stage-rail-left` and `--crew-stage-rail-right`).
-A rail with an expanded or held panel, or the create-your-own-panel slot, reserves its width; a held panel is one folded only to clear the input (`docs/renderer.md`, "The header-only fallback").
-A card can fold a rail out of sight to borrow its space without changing the crew room (INF-8767's approved plan, the captain's "Fit to the open panels" and "Slide the scene into the room").
-A rail whose collapsed headers hold no held panel reserves nothing without that slot, and neither rail does while both fold to give the message box its width.
-The scene's reach is kept per side from the first mate's center, read from its orbits rather than its circling crew so it holds still while they circle, an idle crewmate's share further out, each fixed star where it stands, half the largest glyph and 24 px of clear air (`sceneReach` in `sceneFrame.ts`).
-The scale is the smaller of the height fit and the room's width over the scene's, never under the floor from the width; then the first mate moves from the window's center the least distance that keeps the whole scene inside the room, and the scene centers in the room when even the floor cannot fit it (`frameScene`).
-While neither rail reserves room, the rails inset nothing: the room is the whole window.
-At 960 by 640, 12 crew here and 8 on a second computer, both panels expanded, the scene fits at about 50 percent with the first mate about 60 px left of the window's center; with only Tasks expanded it keeps the height fit and the first mate moves about 175 px left.
-Panels, cards and the message box never move for it; only the scene does.
-The stylesheet holds the same rule (`frameSceneScaleCss`, `FRAME_SCENE_OFFSET_CSS`) over registered lengths for the room and the reach (`scene.css`), so opening or folding a panel, or a crewmate going out or coming home, glides the fit and the slide over the rails' motion token, reduced motion lands them at once, and a still frame keeps fitting; a warp draws the orbits in for a few seconds and the reach keeps its last value meanwhile, so the scene does not zoom with it.
-The loop writes the reach and reads the room and the reach as the glide has them, re-measures the scene on every pointer move while it glides, and paints a fresh still frame under reduced motion when a panel opens or folds, so hover, summaries, names, sparks and paging follow the moved scene.
-One computer follows the same rule.
-
-On the bare desktop stage, scroll or drag to pan, pinch or hold Command while scrolling to zoom at the pointer, and double-click to return to fit.
-On Windows and Linux, hold Ctrl to zoom with the wheel; hold Shift to pan sideways with a vertical wheel.
-The camera stays between fit and full size and stops panning at the room edges, without scroll bars.
-A still press opens the crewmate under it; a drag does not open one.
-The pointer stays the arrow at rest, since the bare stage is every empty spot of the window; only while a press drags the scene does the whole window show the closed hand, which goes on release, when the pointer leaves the window or when the window loses focus (INF-10031, the captain's "arrow at rest, hand only while dragging").
-`tests/e2e/crew-camera-cursor.spec.ts` reads the cursor at rest, during a drag, after release and after the pointer leaves mid-drag.
-The panels, cards, message box and top bar keep their own input.
-The untouched view follows the room; after an input, resizing or changing panels preserves the chosen point at the room's middle where the bounds allow.
-Once moved, the camera no longer follows the message box's vertical lift, so opening or closing a card does not move it.
-The view is not saved across restarts.
-
 **One path for a remote clip.**
 A remote spark flies one curved screen-space path from the first mate's core to its slot (`arcBetween` in `orbitPaths.ts`), re-aimed at the live slot each frame, eased out once and unfolding over its last two thirds like a home spawn; a finished remote crewmate falls home along the same kind of path, accelerating, and its packets ride the live line as at home.
 Each takes longer the farther it flies (`REMOTE_TRIP`, `remoteTripMs`): the home clip's time over the distance a home spark covers, 147 px, and 280 ms more at 320 px, so a spark takes about a second across the stage; the fall home and a packet add the same extra over their own base.
@@ -220,20 +184,16 @@ Names and the project's current Runs on never determine identity.
 A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; clustering begins once the home supplies those facts.
 An unreachable peer remains configured, so it never collapses a multi-computer scene into the single-computer path.
 Its last painted crew positions and spin freeze, with cool dim solids and a line under its name; current activity, packets and animated review cues are not guessed.
-That line says why it is away with the word Devices uses (`awayWord`, `docs/devices.md` "Updating"): Updating while its update is followed, Connecting while its connection is being made, both in the name's quiet color, and Out of reach in the warning color otherwise (`tests/browser/crew-remote-away.test.tsx`).
+That line says why it is away with the word Devices uses (`awayWord`, `docs/devices.md` "Updating"): Updating while its update is followed, Connecting while its connection is being made, both in the name's quiet color, and Out of reach in the warning color otherwise.
 A removed computer that still owns active work keeps an unavailable cluster until those tasks leave.
 
 Each page shows home and at most five other computers, without limiting tasks or computers.
-Previous computers and Next computers are Tab-reachable controls; Previous work computers and Next work computers are commands in command search, with no default shortcut.
-Every crew glyph on the page remains keyboard-inspectable even when model names are hidden or unassigned.
-Such a glyph's keyboard target is at least 24 px, which can cover a neighbour drawn closer than that, as a crowded galaxy draws them, so the pointer over one reads, focuses and opens the nearest painted crewmate (`crewHit`), which is the target's own unless a neighbour's target covers it (`tests/browser/crew-galaxy-hover.test.tsx`).
-Enter opens its existing task record; Esc releases the summary.
-All clusters and their controls hide with the character frame under cards.
 `computers.test.ts` holds single-computer frame equivalence, local capacities, identity, same-Mac grouping, frozen uncertainty, paging, reviews, directed lifecycle effects, and the stage's rules: the wings' seats and the scene's reach, a seat's glide, the rush boundary, the remote spark's path and trip, the fall home's and a packet's trip, the unit cue, and a late placement.
-`tests/e2e/computer-clusters.spec.ts` drives actual saved placement through boot, keyboard inspection and record opening, minimum-width fitting and overflow paging, with every remote crewmate clear of the home crew and, at the minimum width, inside the window.
 `src/renderer/src/character/crew/computers.test.ts` holds the single-computer boundary: one computer draws the stage it drew before, with no names or paging.
 
 ## Grouping the crew
+
+The desktop draws no crew animation, so its choice changes nothing there; it stays saved, and a phone keeps its own.
 
 Settings → Appearance's **Group crew animation** (the captain's INF-6955 and INF-14053 plans) seats the crew By computer (the default), By project, whichever computer runs each crewmate, or with No grouping, every crewmate on the first mate's ring.
 Each device keeps its own choice, so different devices draw different groupings: the computer where the first mate lives keeps its choice in its own settings row (`crew-grouping`, kept only while it is other than By computer) for its windows; a computer that controls the first mate from elsewhere keeps its own in its look (`docs/view.md`); each phone keeps its own beside its Theme and never sends it (`docs/ios.md`, `docs/android.md`, "Grouping the crew").
@@ -254,7 +214,7 @@ The rule is `groupPlanOf` and `groupOf` in `character/crew/crewGroups.ts`, pure 
 - The first mate's ring, which now holds crew from every computer, is named for the middle project while that project's crew sit there, and has no name otherwise (the captain's choice; `ComputerOrbits.computers`, `labeled`).
 
 A group is a cluster as above: the same wings, seats, half-size formation, paging, names, sparks and falls home, and a program whose parts run on two computers draws once in its project's group.
-A spark still flies from the first mate; the page controls and their commands in command search read Previous projects and Next projects.
+A spark still flies from the first mate; the phones' page controls read Previous projects and Next projects.
 A project group whose last crewmate is leaving stays on the stage until its fall home lands, so its cue reaches the first mate (`ComputerOrbits.computers`).
 With one group of the person's own, or No grouping, and nothing away, everyone sits on the first mate's ring and the stage is the single-computer one.
 Until the board names any project, as before the first board or with an older home, By project stays grouped by computer.
@@ -334,12 +294,11 @@ The parent's own report, when it has no crewmate here, is a packet from the mark
 When the parent closes done its rings fold into the mark over the fall home's time, the gem whole, and the mark then falls into the first mate as the one result home; a dropped parent fades where it stands.
 A program first draws once one of its parts is underway, and keeps the planes while its next parts are filed.
 Reduced motion paints one settled frame, the rings at their start and the gem still, and the pointer's slowdown and pause apply as to every crewmate.
-Every mark names its task (`marks.ts`, INF-999): the mark is pointed at, summarised and opened as a crewmate is, and has a button of its own (`data-crew-mark`) the keyboard reaches, so nothing painted is a mark without a name.
+Every mark names its task (`marks.ts`, INF-999): nothing painted is a mark without a name.
 A part's summary carries a Part of row naming its program's key, which opens the program's record.
 The mark's summary carries the program's parts (INF-1037, the captain: "Add a row such as '20 finished, 5 running, 0 waiting' when pointing at the ring" and "make the hover preview for a ring a bit richer than just the counts"): a Parts row with the count of each state (`programProgress`, `partsCountWords`), one bar with each state's share, and a Running row naming each running part by its key, which opens its record, with the computer it runs on as its Tasks row says it.
 A dropped part counts in none.
-The near crew canvas publishes each program's ring count and gem share as `data-constellation` and the parts circling it as `data-constellation-crew`, compare-before-write.
-`constellation.test.ts` checks the program read from a board, the rings and their room between crewmates, the seats, the packets, the gem, the fold home, the settled frame and the summary's counts; `computers.test.ts` checks a mark on each of two computers with only its own crewmates and the whole program's gem, a mark kept between stages, and pointing at either copy; `tests/e2e/program-constellation.spec.ts` seeds a review program beside an umbrella task that draws none, reads its ring and gem off the painted stage, and reads a part's Part of row and the mark's own summary with its counts and running keys, and `tests/e2e/crew-board-delta.spec.ts` links two running parts through board deltas and reads the arrow between them.
+`constellation.test.ts` checks the program read from a board, the rings and their room between crewmates, the seats, the packets, the gem, the fold home, the settled frame and the summary's counts; `computers.test.ts` checks a mark on each of two computers with only its own crewmates and the whole program's gem, a mark kept between stages, and pointing at either copy.
 The phone's `PhoneSceneRosterTests` compares each running part's place on the ring to the desktop's `layoutProgram`.
 
 ## Tier solids
@@ -382,8 +341,7 @@ Clearing the wait removes the cue and inserts a visible seat in the widest gap o
 Reduced motion paints one settled frame.
 Inspecting a Tasks row does not pause the stage.
 `dependencyVisual.ts` is the one projection both surfaces read.
-The near crew canvas publishes each arrow it draws as `data-crew-arrows`, `wait:<waiter>><blocker>` or `review:<reviewer>><builder>`, compare-before-write.
-`crewmate.test.ts` checks each kind's color at rest and lit; `tests/e2e/computer-clusters.spec.ts` reads a wait's gray and a review's ember off the painted stage between two computers, and `tests/e2e/crew-board-delta.spec.ts` reads a wait's arrow appear and clear through board deltas.
+`crewmate.test.ts` checks each kind's color at rest and lit.
 `satellites.ts` owns the circle.
 The Tasks gutter is specified in the design skill's NowPanel.
 
@@ -404,15 +362,7 @@ The light is the last thing the orbit's frame passes through before it is painte
 - `orbitalPlanes.test.ts`: the staged two orbits' geometry and signed rates from the captain's settings, measured travel of rendered frames, the first orbit's growth a notch per arrival, its widening on the springs, depth/radius/bounds, the second orbit's opening at 25 and packing through 96, outward refills, the inner orbit's shrinking and closing, churn, stable survivors, packets/cues and reduced motion.
 - `largeFleet.test.ts`: the switch at 48 and 49, crew evenly along one spiral with the arms half a turn apart, the turn, the glyph sizes at home and in a cluster, every crewmate of a 96-crew galaxy within reach of the pointer, the glide waiting for the 49th to land and playing again on the next crossing, the way back with no light, a crewmate moving orbit inside the galaxy gliding at an even pace, reduced motion, each formation switching on its own count, the arrows, circles and program rings staying round their crew, and the circles and rings shrinking with the arm's glyphs.
 - `crewWeb.test.ts`: the link rule as a fixed-seed property test over generated rosters (up to 4 same-project links within 46 px each, and bridges only between neighbouring projects), every member placed on the halo, the switch at 96 and 97, each formation switching on its own count, places by project, the wire-up from the newcomer once the 97th lands and again on the next crossing, the way back with no light, the settled frame under reduced motion, a finished request's pulses along a working crewmate's links, waiters and reviewers at 11 px and program parts on a 16 px ring, the pointer finding each light within its reach, and a fixed star keeping its glint in the web.
-- `tests/e2e/large-fleet.spec.ts`: in the hermetic app, each formation takes the galaxy on its own count as home crosses 48 to 49 and back, and the crew web as home crosses 96 to 97 and back, beside two other computers' clusters, read off `data-large-fleet` and `data-gliding-fleets`, and `data-crew-web` and `data-gliding-webs`.
-- `tests/browser/crew-planes.test.tsx`: 48 idle crew seeded through the core's own task store, booted by a real core, at the smallest window: all on the stage, the crowded orbit inside the window and clear of the prompt as the crew are placed and once the planes have opened out, and a crewmate's summary still opens whole in the window.
-  It reads the board the window's first read brings, with no push after it, so it fails if that read is dropped (INF-2526).
-- The `orbit`, `crewSignal`, painter/cue and crew ring browser tests exercise the unchanged lifecycle, commissioning, solids, posture and review cues.
-  Each crew ring case in the browser layer (`tests/browser/crew-orbit-*.test.ts`, helpers in `tests/browser/crewOrbit.ts`) opens its own window on a fresh home with no crew, then replays the pushes the core sent as one idle crewmate went out and, for cancellation, as it was dropped (`crewStory`, `docs/testing.md` "The browser layer").
-  Under reduced motion the arriving crewmate holds one still frame across 30 drawing frames.
-  The display case stays a journey, `tests/e2e/crew-orbit.spec.ts`, since Chromium tells only a top-level page that the display density changed: it moves a reduced-motion ring to a display of twice the density and back with a device-metrics override, each layer keeps one backing pixel per device pixel, and the second visit shows the very picture of the first.
-  Run it alone with `pnpm exec playwright test tests/e2e/crew-orbit.spec.ts --project=renderer --no-deps`.
-  The journey attaches fresh board/count/pixel state and lifecycle pictures; sample captures are local evidence and are not committed.
+- The `orbit` and `crewSignal` tests exercise the unchanged lifecycle, commissioning, solids, posture and review cues.
 
 No playground controls or generated card bundle are imported into production.
 
@@ -438,7 +388,7 @@ Its wires say where the wait is: ember for local work, because the crew is still
 It eases in and out on the working blend's own ease, the wires easing between the two colors while the ring stays, and heats back to full ember the moment a turn runs; reduced motion draws the dashed ring whole and still.
 `WAIT_LIGHT` in `crewmate.ts` and `WAIT_ARC_RATE` in `orbit.ts` own the numbers, and `scripts/generate-phone-scene.ts` carries them to the phone's painter as `wait`.
 The shared mark draws it as a dot inside a dashed accent ring, the accent for checks and ember for local work, still reading `Working · Waiting for checks` or `Working · Background work continues`, and a checks row adds the dim word `checks`.
-`crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the checks ring off the painted stage and the mark off the row and the record, `tests/e2e/work-posture.spec.ts` reads the background command's ember ring, and `PhoneSceneRosterTests` checks the phone's two waits.
+`crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the mark off the row and the record, and `PhoneSceneRosterTests` checks the phone's two waits.
 Interrupted turns retain the danger dot unless continuing work is known.
 
 Waiting on the captain has a look of its own too, the beacon (captain's INF-1543 direction A, with the settings chosen in its preview).
@@ -446,7 +396,7 @@ The one fact is the Tasks panel's: a crewmate whose task sits under Waiting on y
 The stage keeps it working or idle as its posture says and adds the row's ring: a thin accent circle at 0.9 of the glyph, 1.2 px, under a soft accent halo at 0.12 reaching 1.3 times the glyph, breathing once every 3.2 seconds between 0.25 and 0.85 of the accent with a 6% swell, its wires held at idle strength (0.55).
 The breath starts at its faintest when the wait begins, so nothing flashes on; the blend eases in and out on the working blend's ease, and reduced motion draws the ring whole and still at mid light.
 `CAPTAIN_LIGHT` in `crewmate.ts` and `CAPTAIN_BREATH_MS` in `orbit.ts` own the numbers, and `scripts/generate-phone-scene.ts` carries them to the phone's painter (`PhoneCrewPainter.swift`) as `captain`.
-`crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the ring's spread off the painted stage, and `PhoneSceneRosterTests` checks the phone's waiting crewmate and photographs its beacon in both themes.
+`crewSignal.test.ts` and `crewmate.test.ts` check the look, and `PhoneSceneRosterTests` checks the phone's waiting crewmate and photographs its beacon in both themes.
 
 The host refreshes sequenced presentation changes after job membership, inbox, card/thread, account cut-off and task events, with reconciliation on the existing ticker.
 Only active work has a live posture, so its facts are gathered for active rows alone, and the refresh walks only live rows: a closed row's posture changes only with the write that closed it (`deriveWorkPosture`, `TaskProtocol.refreshPresentation`).
@@ -466,101 +416,19 @@ This does not change recovery or assume every installed client supports that sig
 
 ## Crew labels
 
-Each crewmate's label shows one thing, the captain's choice in Settings → Appearance → Crew labels (INF-13224's plan, the captain's words: "a choice between a few options: model name, task key, or a short max-3-word desc of the task"):
-
-| Choice | The label |
-| --- | --- |
-| Short title, the default | the task's short title as its author wrote it, else its title's first three words with an ellipsis (`taskShortTitle`, `docs/task-record.md`, "A task's short title"), from the crewmate's arrival; a reviewer's reads `Review: ` before its builder's short title while the builder is on the task board, else its own |
-| Model | the current model's display name; empty before a model is assigned |
-| Task key | the task's key, such as `INF-12`, in the code font, from the crewmate's arrival |
-| Off | no label |
-
-Captain-approved after the playable prototype: the label follows each crewmate’s painted frame, 4 px above its glyph sphere, in secondary 11 px text with a 128 px maximum width.
-It follows the sequenced task board (including reroutes, title changes and a builder's new short title on its reviewer's label) and, for Model, the available catalog, including by-name offerings (`crewLabelNames`, `crew/useCrewBoard.ts`).
-An unknown model falls back to its ID; before assignment a model label stays empty (captain: “when it's not assigned yet, just leave it empty”).
-Known OpenRouter maker prefixes are removed for display by the namespace-keyed exact map in `src/shared/modelDisplayName.ts`.
-Unknown/custom labels remain unchanged; catalog labels, provider/model identity and routing are untouched.
-
-Labels show only while exactly one orbit is active and it holds twelve crew or fewer, since the growing ring seats up to 24 on one orbit; the captain raised the count from eight (INF-1179) when labels became a choice: "actually let's increase the threshold to 12".
-A thirteenth crewmate or a second occupied orbit hides all labels, whichever choice is picked; returning to twelve on one orbit restores them unless the choice is Off.
-This reads the painted frames' occupied planes and the crew on them (`CREW_NAMES_UP_TO`), and excludes departing crew.
-Empty rosters show no names.
-
-A label fades in by opacity alone over `--dur-med` with `--ease-out` each time it shows: a model assigned while its crewmate orbits, a reroute's new name, the return from two orbits to one, a choice other than Off picked, and every time the stage is drawn again (at launch and back from Settings).
-Under reduced motion it keeps an even `--dur-fade`, like the state word; hiding is immediate (captain, FI3-843: "a quick fade in - consistent with our other transitions").
-Labels narrow at the canvas edge and ellipsize, never shrink the type.
-The formation’s fit is countered for the text so it remains 11 px even at the minimum window height.
-A label is part of its crewmate: pointing at it, or focusing it from the keyboard, opens that crewmate's summary - which carries the complete model name and title - and pauses the stage like pointing at the crewmate itself; a click or Enter opens its task record, and Esc lets it go.
-The separate full-name plate under the formation is gone (captain, FI3-398: "fold it in").
-The formation and choreography do not change for the labels.
-Labels hide with the character’s mounted, inert frame behind cards and do not take focus there.
-The last turn above the input is separate (`docs/composer.md` "The last turn").
-
-Settings → Appearance → Crew labels is four pills, Model, Task key, Short title and Off, and writes the core-owned appearance record through ShellPreferencesService (`crewLabels`).
-It reads Short title on a fresh install, and Off where the older Crew model names switch was turned off: the look keeps that switch (`showCrewModelNames`) false for Off and true for every other choice, so an older build still shows or hides model names as the choice says (`crewLabelsOf`, `docs/saved-data-compatibility.md`).
-Short title is the default, at the captain's ask "including swapping users who have been on the current default to the new default": a look on Model, chosen or never chosen, moves to Short title once, Task key and Off stay, and a Model picked afterwards stays (`DEFAULT_CREW_LABELS`).
-Automatic orbit visibility never changes that stored choice.
-The choice takes effect at once and survives a restart with a fresh window profile; theme and wash writes preserve it.
+Settings → Appearance → Crew labels chose what a crewmate's label in the desktop's own crew animation showed: its task's short title (the default), its model, its task key, or nothing.
+The desktop draws no crew animation, so the choice changes nothing there; it stays saved, and the first mate and panels still read and change it.
+The choice is the core-owned appearance record's `crewLabels`, written through ShellPreferencesService.
+It reads Short title on a fresh install, and Off where the older Crew model names switch was turned off: the look keeps that switch (`showCrewModelNames`) false for Off and true for every other choice (`crewLabelsOf`, `docs/saved-data-compatibility.md`).
+A look on Model, chosen or never chosen, moves to Short title once, Task key and Off stay, and a Model picked afterwards stays (`DEFAULT_CREW_LABELS`).
 A computer that shows another's first mate keeps its own choice, as it keeps the rest of its look (`docs/view.md`).
-The first mate changes it through the `crew-labels` line when asked; a panel reads and changes `crew-labels`, and still reads and changes the older `crew-model-names`, whose visible means anything but Off and whose turning on shows Short title after Off and keeps any other choice (`docs/ui-plugins.md`).
+A panel reads and changes `crew-labels`, and still reads and changes the older `crew-model-names`, whose visible means anything but Off and whose turning on shows Short title after Off and keeps any other choice (`docs/ui-plugins.md`).
 The phone apps draw no crew labels and have no such row.
 
-A crewmate's state word ("Working" while ember, "Idle" once cyan) is a second line on the same anchors, 4 px under the solid, drawn for someone new until each word has been seen in full (docs/first-launch.md "The crewmate's state words").
-It reads these frames - only phase `orbiting` with the working blend settled - and follows every orbit, whether or not model names show.
-It hides with the character's frame behind cards, hides while its crewmate's summary is open, and never changes a color, a motion or a summary.
-
-`tests/e2e/crew-model-labels.spec.ts` verifies real catalog names, complete-name access through the summary (pointer and keyboard), task keys in the code font, short titles written and cut, default/off/restart behavior, unscaled text and bounds in both themes and narrow/roomy windows.
-It also exercises live 12 → 13 → 12 transitions on the one orbit, removes hidden labels from accessibility and inspection, and preserves Off through both transitions.
-The existing crew journey specs retain the motion, formation, lifecycle and tier checks.
-Product captures are written by `crew-model-labels.spec.ts` into the run's own results folder.
-No private prototype code is imported.
-
-## Slowing near the pointer and the crewmate summary
-
-Captain's ask (FI3-398, plan accepted 2026-10-01): "when user mouse move close to the main view's character + crew animations, the whole animation should slow down drastically, and allow user to mouse hover on each crewmate to see a small HUD-style summary for what the task is and what it's doing"; then "when mouse actually hover on a crewmate, let's pause the animation completely. also, avoid text wrapping in the small popover if possible. we can ellipsis".
-It replaces the earlier rule that inspecting never pauses or changes the animation.
-
-**One stage clock.**
-`character/stageClock.ts` is the one time source for the character and the crew: stage time advances by real time times an eased rate, both animation loops read it (asking twice for one frame answers the same), and every stamp the stage animates is taken from it (`stageNow()`: the boot roster, crew events, the orbit's creation, the character's sim and a tap).
-So the character's turning, crew travel and spin, spawns, departures, packets, nudges, flickers and emotes slow and stop together.
-At rate 1 stage time is real time minus a constant
-- bit-identical to the raw frame time until something first slows it - and at rate 0 it does not move.
-  Theme re-reads and the pointer's rest stay on real time.
-
-| Where the pointer is | Rate |
-| --- | ---: |
-| Away from the formation, absent, or nobody out | 1 |
-| Inside the zone: over an occupied orbit, or within 28 px of its painted ellipse or of a crewmate | 0.1 |
-| On a crewmate, or its name has the keyboard | 0 |
-
-The zone follows the orbits the crew travel, not a circle around the stage (captain's ask INF-56, 2026-10-15: "right now it seems my mouse is nowhere near the animation but it would already trigger the slow motion").
-Each frame the orbit model hands over its occupied orbits (`OrbitFrame.orbits`): one ellipse for each plane a crewmate that is not leaving is on or headed for, traced through the same ring-to-planes blend and projection as the crew, so another computer's cluster has its own orbits at its seat.
-The zone is each of those ellipses with both semi-axes widened by 28 px, and 28 px round every crewmate there to point at, such as a reviewer circling off its orbit, in screen pixels after the formation's fit (`inCrewZone`, `crew/hover.ts`).
-28 px is past the reach of the largest glyph, so the stage slows just before the pointer lands on a crewmate; the air above and below a flattened orbit, beyond the outermost one, and above and below another computer's cluster runs at full speed.
-Every drop eases with a 0.11 s time constant (settled in about a third of a second) and every rise with 0.23 s (about 0.7 s), integrated exactly so the result does not depend on frame timing.
-A pointer that rests inside the zone for 3 s, on no crewmate, lets the stage go; its next move slows it again.
-A pointer resting on a crewmate holds the pause indefinitely.
-The rate is 1 whenever the pointer leaves the window, the window loses focus or is hidden, the character's frame is hidden under a card or record, the view is not home, or the pointer is over something that is not the stage (a rail, the input, the top bar).
-Reduced motion has no rate: its one settled frame is already still.
-During a pause every structure stops, crew and character alike, but the first mate's eyes keep blinking and following the pointer on real time (captain: "the eyes still blink and follow").
-The painted scene is stale by design while paused: a crewmate that arrives, reports or leaves meanwhile plays when the stage resumes.
-While slowed, clips stretch (a spawn spark takes about 7 s at a tenth), and the order of events is preserved because they are stamped in stage time.
-Typing or talking does not by itself cancel the slowdown or the pause.
-
-**Pointing.**
-The crew canvases ignore the pointer, so pointing is a hit test (`crew/hover.ts`, pure) against the frames the orbit already returns, run on pointer movement only: a crewmate drifting under a still pointer triggers neither the pause nor the summary.
-The pointer is on a crewmate within half its glyph plus 8 px of its painted centre (never less than 18 px); the nearest wins, the one nearer the camera when equally near; it stays on that crewmate out to 1.6 times that radius, and a neighbour takes over only once the pointer has left the held one's own radius.
-A departing crewmate, or a spark not yet unfolded, is not a target.
-The near crew canvas publishes the crewmates that have arrived and orbit each plane, by task id, as `data-plane-crew`, and how far the planes have opened out as `data-plane-blend`, which reads `1` once they have settled in (both compare-before-write).
-A part of a task with parts takes its seat at its node only once the planes have settled, and is listed on its plane until then.
-So a journey's `pointAtCrewmate` waits for settled planes and the crewmate it wants, then points at a seated part's name or sweeps the orbit for any other crewmate.
-The pause begins the moment a crewmate is acquired.
-It ends when the pointer leaves it, on Esc (which keeps it closed until the pointer has left that crewmate), under a card, or when the crewmate itself is gone.
-It works at every crew size and on both orbits, independent of the model-name switch; the sweep follows each orbit at the radius its crew give it (`planeRadius`).
-A click on the crewmate being read calls the shell's `openRecord(taskId)` - the record its Tasks row opens - and is not a tap on the character behind it.
+## The crewmate summary
 
 **The summary.**
-One DOM panel (`crew/CrewSummary.tsx`, `crew/summary.css`), 130 ms after the pointer lands, in the captain's instrument look: corner brackets round the crewmate, a hairline to the panel, squarer corners, and an uppercase micro label in a side column beside each line (the captain's pick from the FI3-427 mocks, 2026-10-01).
+One DOM panel (`crew/CrewSummary.tsx`, `crew/summary.css`), 130 ms after the pointer or the keyboard comes to rest on a task, in the captain's instrument look: a hairline to the panel, squarer corners, and an uppercase micro label in a side column beside each line (the captain's pick from the FI3-427 mocks, 2026-10-01).
 The model, the task's Difficulty badge, then its pull request with its checks as one state and its time, sit in one row under a hairline, each value under its own label (INF-2528, the captain's direction B: "the preview should remain concise and only the most critical information. more details should be shown in the task card"); the reasoning, its footnote, the check counts and every wait's times are the record's alone.
 Its lines are the shared task facts (FI3-565 piece 2, the design skill's NowPanel "Shared task facts"): one projection, `taskFactsOf` (`src/shared/taskFacts.ts`), drawn by one component (`design/core/TaskFacts.tsx`), which the task record shows too, so one task reads the same values on both; the record adds the details the summary leaves out.
 The record places the fact strip just above its action bar, after its rows.
@@ -588,17 +456,14 @@ The other facts stay one line, the panel is as wide as its longest line up to 36
 The strip's row never wraps: a value the record cannot say leaves no gap, and a long model name gives way first, down to its label's width, then a long branch name, each ending in an ellipsis inside its cell.
 The status may wrap, to two lines at most, as may the task title and the project.
 A cut-short line is not expanded in place; the record has the full text.
-The panel sits beside the crewmate on the side away from the character, level with it; where that has no room, under or over it; and only then on the character's side.
-It keeps inside the window between the top bar and the input, never under a rail's panel, and clear of the crewmate's own name.
-If none of its preferred positions fits, it searches the remaining space along the panels' edges, keeping the same size and a hairline back to the crewmate.
-When rail content leaves no clear place, the same summary, brackets and hairline use the window-wide layer above the rails, so sidebar rows never obscure the summary.
+It keeps inside the window between the top bar and the input, never under a rail's panel.
+If none of its preferred positions fits, it searches the remaining space along the panels' edges, keeping the same size and its hairline.
+When rail content leaves no clear place, the same summary and hairline use the window-wide layer above the rails, so sidebar rows never obscure the summary.
 Only that no-room case may cover sidebar content; as soon as a clear place exists it returns to the ordinary layer.
 Placement measures visible panels, the create-panel slot and the More row, and its coordinates stay physical in either text direction.
-While a summary is open, its room source observes rail, control, top-bar and prompt geometry, including panel moves and newly mounted controls, independently of the animation clock.
+While a summary is open, its room source observes rail, control, top-bar and prompt geometry, including panel moves and newly mounted controls.
 Late panel resizing or folding repositions the same mounted summary under reduced motion without another pointer move.
-It lives outside the fitted formation, so its type is never scaled, and it follows the painted crewmate with compare-before-write, so a paused stage with unchanged room touches no DOM.
 It is read-only - no buttons - and never takes the pointer.
-Under reduced motion the summary works against the still frame.
 
 **From a Tasks row** (FI3-565 piece 3, the design skill's NowPanel "Row hover").
 Resting on any Tasks row opens the same `CrewSummary` for that row's task, after the same beat (`CREW_HOVER.dwellMs`); a row the board no longer lists (the filter's `earlier` group) takes its first facts from the record's read instead.
@@ -607,13 +472,12 @@ The keyboard's rest goes with its row instead: a focused row that moves reports 
 Leaving any other row lets nothing go: focus leaving the row a click opened keeps the summary of the row the pointer rests on, so an Esc in the window then closes that summary and not the record the click opened.
 The host adds the frame's offset and keeps the row in a small view-state store (`plugins/point/taskPeek.ts`); `plugins/point/PeekSummary.tsx` draws the summary in a window-wide layer above the rails and the cards.
 A task board tile rests the same way from the board's card, and its summary sits beside the tile itself.
-`placeRowSummary` (`crew/hover.ts`) puts it outside the Tasks panel on the stage's side, centred on the row, inside the window under the top bar and clear of the input and the other rail's panels (rising above what is in the way, then the other side), with the hairline from the panel's edge at the row's middle; there are no brackets.
+`placeRowSummary` (`crew/hover.ts`) puts it outside the Tasks panel on the stage's side, centred on the row, inside the window under the top bar and clear of the input and the other rail's panels (rising above what is in the way, then the other side), with the hairline from the panel's edge at the row's middle.
 The host also lets it go when the pointer moves anywhere outside the frame, on Esc (which then goes no further, so a record open under the summary stays), a scroll that carries the frame, a resize or the window losing focus.
 A scroll carries the frame only if what scrolled stands scrolled elsewhere than when the host measured the box: the window hears a scroll at its next frame, so a row or key the keyboard brought into view can report itself, already in its new place, before the scroll that brought it there (INF-1154).
 Nor does a scroll carry the frame unless the frame moved with it: the stage easing into place moves the frame with nothing scrolled, and a scroll heard late would read that move as its own; and a scroller that grows upward while scrolled to its end, such as the Tasks panel's body when a panel above it shrinks, has its scroll pulled back by as much, so the frame and the row stay under the pointer.
 A move the window receives aimed at the frame element itself is not outside it: Chromium sends one as the pointer crosses into the frame, often just after the frame has reported the row, and the frame never reports that row again.
 The pointer leaving the window lets it go too, heard as the window document's `pointerleave`: macOS hands Chromium's exit to the window's own page alone, so a frame under the pointer never hears it and never reports `null`.
-It never inspects a crewmate and never slows the stage; the lit task below puts brackets on that task's crewmate, and nothing else.
 
 **From a feed line** (INF-1761, approved INF-1759 direction A).
 
@@ -621,7 +485,7 @@ Every Activity line opens a read-only line summary on rest, including the newest
 The panel sends `point.peekLine` with its recorded `feed.recent` line and box; the host checks the line against the feed it presented and places it through the same `taskPeek` store and `PeekSummary` layer as a Tasks row.
 `LineSummary` reads the recorded words in full, the kind dot and exact local time, then the task's title and project where the board or a task search knows it.
 A task-less line has no task fact rows, and an unknown task keeps its recorded key alone.
-The summary reuses the task summary's panel, beat, hairline, placement, width and motion; it lights its task but never pauses the stage.
+The summary reuses the task summary's panel, beat, hairline, placement, width and motion, and it lights its task.
 Leaving, Esc, a press, scrolling, resizing or losing window focus closes it; after Esc or a press the same line stays quiet until the pointer leaves it.
 Keys keep their own task summaries and clicks, and the list keeps its existing keyboard model: focus wraps every line and the arrows scroll it.
 The collapsed header shows the line summary on keyboard focus too.
@@ -630,12 +494,9 @@ The collapsed header shows the line summary on keyboard focus too.
 **The lit task** (INF-237, "hover a task anywhere, highlight it everywhere").
 A rest on a task on any surface lights it on every surface that shows it.
 `plugins/point/litTask.ts` is a second small window-view store beside `taskPeek`: `{ taskId, by }` or none, one at a time, the last rest winning, and a source lets go only of what it lit.
-`taskPeek.set` and `taskPeek.release` feed it, so every Tasks row, board tile, panel key, card-frame key and window key publishes with no change of its own; `CrewOrbit` feeds it the crewmate it inspects (a pointer rest or a focused name, `by: "stage"`) and lets go when it stops inspecting.
+`taskPeek.set` and `taskPeek.release` feed it, so every Tasks row, board tile, panel key, card-frame key and window key publishes with no change of its own.
 It is lit the instant a rest begins and cleared the instant it ends, with no beat; the summary keeps its own 130 ms.
-The stage follows it with the corner brackets alone: for a lit crewmate that is not the one it inspects, `CrewOrbit` draws the `.fm-crew-target` brackets round the painted crewmate (`placeLit`, per frame with compare-before-write, and once under reduced motion) and sets `data-crew-lit` on the formation.
-There is no summary, no hairline, no pause and no slowing: `data-stage-rate` and the stage clock are untouched, as the 2026-10-01 ruling says a row's rest never moves the stage.
-A lit task that is no crewmate here, or whose crewmate is leaving, draws nothing.
-Its other followers are the Tasks row (`data-now-lit`), the board tile (`data-board-lit`), a panel's keys (`PanelView.litTaskId`), a card body's or record's keys (`data-inf-lit`, `docs/ui-plugins.md` "Pointing and the view") and the keys the window draws (`data-task-lit`).
+Its followers are the Tasks row (`data-now-lit`), the board tile (`data-board-lit`), a panel's keys (`PanelView.litTaskId`), a card body's or record's keys (`data-inf-lit`, `docs/ui-plugins.md` "Pointing and the view") and the keys the window draws (`data-task-lit`).
 Nothing is scrolled or paged into view: a lit row lights where it is.
 It is window view state: nothing is saved and nothing crosses IPC.
 
@@ -646,12 +507,12 @@ A key in a panel - Activity, Knowledge - points as a Tasks row does (`point.peek
 The same window rules let it go, and also any other key press in the window, the card's frame leaving the window, the frame taking a new document, and a window key leaving the window.
 `tests/e2e/card-task-keys.spec.ts` drives it: the key's summary reads the same facts as its Tasks row's, clear of the key and input in roomy and narrow windows, a slide into the key from either side of the card with the synthetic mouse opens it, and a key in a record, a thread line, Activity and Settings › Usage rests and opens the same way.
 
-`stageClock.test.ts` covers the clock (bit-identical at rest, one answer per frame, the two easing constants, an exactly still stage at rate 0, the exact integral, stamps between frames, the rate rules); `crew/hover.test.ts` the zone on the orbit model's own frames (each orbit's shape, every crewmate's reach at every crew size, a reviewer off its orbit, the fit, the glide into the planes, other computers' clusters), the hit test's acquire/stick/release radii and preferences, and the summary's placement beside a crewmate and beside a Tasks row; `crew/useCrewBoard.test.ts` the summary's facts, `src/shared/taskFacts.test.ts` the shared projection and `design/core/TaskFacts.test.tsx` that the summary and the record show the same values, with the record's model readout after its rows.
-`tests/e2e/crew-hover.spec.ts` drives the real home view: pointing opens the summary, Esc closes it, a click opens the record, nothing opens under a card, and the summary and record show the same task facts.
-Stage-clock rates and easing belong to `stageClock.test.ts`; summary placement journeys use `expectClearOf` from `tests/e2e/layout.ts` rather than asserting a side, gap or hairline alignment.
-Its second journey rests on a backlog, an idle and a done Tasks row: each opens its summary clear of the row and input inside the window, the idle row's matches the summary its crewmate opens on the stage, leaving, Esc and a press close it, the press still opens the record, and a row's summary reads over an open record.
-Its third journey slides into a Tasks row from the stage on its left and from the panel's edge on its right with Chromium's own synthetic mouse (`launchApp({ gpuBenchmarking: true })`), because Playwright's mouse never sends the window that crossing move; each slide opens the row's summary.
-The slow rate itself is `stageClock.test.ts`'s, and the summary's look is judged by eye.
+`crew/hover.test.ts` covers the summary's placement beside a Tasks row and a key, `src/shared/taskFacts.test.ts` the shared projection, and `design/core/TaskFacts.test.tsx` that the summary and the record show the same values, with the record's model readout after its rows.
+`tests/browser/crew-summary-tags.test.tsx` draws the summary itself, and `tests/e2e/crew-hover.spec.ts` drives it from the Tasks panel.
+Its placement journeys use `expectClearOf` from `tests/e2e/layout.ts` rather than asserting a side, gap or hairline alignment.
+One journey rests on a backlog, an idle and a done Tasks row: each opens its summary clear of the row and input inside the window, leaving, Esc and a press close it, the press still opens the record, and a row's summary reads over an open record.
+Another slides into a Tasks row from the window on its left and from the panel's edge on its right with Chromium's own synthetic mouse (`launchApp({ gpuBenchmarking: true })`), because Playwright's mouse never sends the window that crossing move; each slide opens the row's summary.
+The summary's look is judged by eye.
 
 ## The black hole's rush
 
@@ -681,7 +542,6 @@ So are the other computers' clusters: their orbits receive a rush level of zero,
 
 The rush runs on stage time, so the pointer's slowdown and pause apply to it like everything else.
 Reduced motion plays no black hole and no rush: the settled frame ignores the level.
-The near crew canvas publishes the travel speed as `data-crew-travel` (1 except during a rush), compare-before-write.
 
 `rush.test.ts` covers the schedule (ramp, hold, settle, a cut, a pinned clock, a new black hole mid-settle) and the streak's arc; `orbitalPlanes.test.ts` covers racing travel per orbit at ×36 on evenly spaced slots, the return to the normal pace, the spin share with an arrival unfolding on its usual schedule, streaks only while racing and behind the crewmate, and reduced motion; `crewmate.test.ts` the streak's paint under an unchanged solid; `computers.test.ts` the remote clusters' unchanged pace and absent streaks at the top of the rush.
 
@@ -697,7 +557,6 @@ Each of those moves is scaled by the warp's envelope and applied in screen space
 A rider is an orbiting crewmate not circling a program; spawns, departures and other computers' clusters keep their own motion.
 A warp cut short by attention lets the crew go home over 0.6 s (`WARP_RELEASE_MS`).
 Reduced motion plays no warp.
-The near crew canvas publishes the warp it draws as `data-crew-warp`, compare-before-write, and its travel speed as `data-crew-travel`.
 
 `crew/warp.test.ts` covers each warp's ride: the home crew move, the riders end on their own seats, a remote cluster keeps its pace, and a cut warp lets go; on the phone, `PhoneWarpTests` holds the same promises for its scene.
 
@@ -709,7 +568,6 @@ The flash lights every rider at once, and the blast's front kicks each one strai
 The riders are the warps' riders: orbiting crewmates not circling a program, never a fixed star or another computer's cluster.
 A supernova cut short by attention lets the crew go home over a warp's release, 0.6 s.
 Reduced motion plays no supernova.
-The near crew canvas publishes the supernova it draws as `data-crew-supernova`.
 
 `crew/supernova.test.ts` covers the kick: no crewmate moves before the front reaches it or after its swing settles, the front reaches every orbit, and a cut supernova lets go; on the phone, `PhoneSupernovaTests` replays the desktop's own readings and holds the same promises for its scene.
 
@@ -721,7 +579,6 @@ A meteor passing a rider lights it by the captain's crew light, 0.6; nothing mov
 The storm's points falling home light the riders they pass too, from where the first mate last drew them.
 A meteor fidget cut short by attention holds its sky where it stopped and fades it over a warp's release, 0.6 s.
 Reduced motion plays no meteor fidget.
-The near crew canvas publishes the meteor fidget it draws as `data-crew-meteors`.
 
 `crew/meteors.test.ts` covers the light: each fidget lights some riders and not others, moves none, leaves each as it was, lets go when cut short and never reaches a remote cluster; `meteors.test.ts` covers the first mate's part; on the phone, `PhoneMeteorsTests` replays the desktop's own readings and holds the same promises for its scene.
 
@@ -745,9 +602,8 @@ It neither circles nor is circled: a wait or review satellite of a star is drawn
 A remote computer's cluster hangs its own stars inside its projection.
 The summary of a pinned task wears the filled pin beside its key, named Pinned.
 Reduced motion draws one settled frame: every star at its place, the glint steady.
-The near crew canvas publishes the settled stars as `data-crew-stars`, and `data-plane-crew` leaves them out.
 
-`fixedStars.test.ts` covers the staged settings and their later revision, the places at every crew size, the room between neighbours, the joins, the seat re-spacing, the easing, the rush and the unpin, and who is listed; `tests/e2e/crew-fixed-stars.spec.ts` pins a task by keys and reads its star off the stage; the phone reads the same places and look from the generated scene data.
+`fixedStars.test.ts` covers the staged settings and their later revision, the places at every crew size, the room between neighbours, the joins, the seat re-spacing, the easing, the rush and the unpin, and who is listed; the phone reads the same places and look from the generated scene data.
 
 ## Batch gate
 

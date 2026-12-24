@@ -1902,7 +1902,8 @@ The fallback table beside the existing selector unions these files into its resu
 
 | Changed path | Additional files under `tests/e2e/` |
 | --- | --- |
-| `src/renderer/src/cards/`, `src/renderer/src/app/HomeScreen.tsx`, `HomeMate.tsx`, `HomePrompt.tsx` or `src/renderer/src/app/stage/` | `keyboard-routing.spec.ts`, `stage-reveals.spec.ts` |
+| `src/renderer/src/cards/`, `src/renderer/src/app/HomeScreen.tsx`, `HomePrompt.tsx` or `src/renderer/src/app/stage/` | `keyboard-routing.spec.ts`, `stage-reveals.spec.ts` |
+| `src/renderer/src/home/` or `src/core/mainSession/` | `main-session-home.spec.ts` |
 | `src/renderer/src/app/focusRecovery.ts` or `src/renderer/src/plugins/frames/frameFocus.ts` | `frame-focus.spec.ts`, `focus-recovery.spec.ts`, `card-task-keys.spec.ts` |
 | `src/core/devices/` | `devices.spec.ts`, `devices-links.spec.ts`, `devices-command.spec.ts`, `devices-address.spec.ts`, `devices-ssh.spec.ts` |
 | `src/core/routing/placementEngine.ts`, `src/main/host/resourceMemory.ts`, or `automaticPlacement.ts`, `placementFacts.ts`, `resourceSampler.ts`, `computerResources.ts` or `computerResourceFeed.ts` in `src/core/placed/` | `automatic-placement.spec.ts` |
@@ -2563,7 +2564,7 @@ It reads five things:
   Once with the window shown and in front, once in front with a card up over the first mate and the crew (`behindCard`), and once with another program's window covering it, or minimized when the cover leaves the page visible (`how` says which); `pageHidden` says whether the page read itself as hidden then.
   `INFINITARY_BOARD_COVER=minimize` minimizes the window instead of covering it, for a minimized reading on a Mac whose cover hides the page.
   A Mac whose screen is locked or asleep reports no window as hidden, even a minimized one, so its covered reading is the window at rest unhidden: compare covered readings only where `pageHidden` is true.
-  An isolated launch reads no presence, so the figures draw there even on a locked screen; with `INFINITARY_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When the figures can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
+  An isolated launch reads no presence, so the figures draw there even on a locked screen; with `INFINITARY_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When a drawing can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
   An isolated launch draws its window opaque, so the translucent material a person's window has is not in the reading.
 - **First word.**
   Five short questions typed into the message box (`scripts/board/firstWord.ts`), each answered by the stand-in in one request whose first words it sends at once and whose rest it holds back for a second and a half: the time from Enter to that request reaching the stand-in, from the request to the first words drawn on the reply line, and from Enter to those words, all on the wall clock.

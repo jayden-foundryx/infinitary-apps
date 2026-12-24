@@ -220,6 +220,7 @@ Agents do not file, start or reopen this work until the captain asks for accessi
 ## The center crew animation stays the same across platforms (captain)
 
 Any change to the center crew animation updates the desktop app, the iOS app and the Android app the same way, in the same change.
+The desktop's home is the one deliberate exception, on the owner's ask: it shows the project's main session conversation instead of the animation (`docs/renderer.md`, "The home screen"), while the iPhone, iPad and Android apps keep theirs.
 
 ## The two phone apps stay equal (captain, 2026-12-07)
 

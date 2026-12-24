@@ -26918,6 +26918,7 @@ ${events}` : prompt;
        * that carries the field (`choice-attachments`), the Crewmate tab's
        * files (`crewmate-tab-files`), the exact update seen
        * (`card-current-update-seen`) and shared card drafts (`card-drafts`).
+       * With them, whether it has main sessions (`main-sessions`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
@@ -26925,6 +26926,7 @@ ${events}` : prompt;
       crewmateFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
+      mainSessions: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**

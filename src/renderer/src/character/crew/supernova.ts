@@ -6,7 +6,7 @@
 // warps (./warp.ts).
 //
 // The character publishes when its supernova began and when it stopped;
-// the orbit (./orbit.ts) and the crew canvases (./CrewOrbit.tsx) read the
+// the orbit (./orbit.ts) and the crew canvases (the phones' painters) read the
 // frame each frame. Both run on stage time (../stageClock.ts). DOM-free and
 // time-injected; the shared instance is a module ref like the warp's.
 

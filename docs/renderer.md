@@ -1,7 +1,7 @@
 # The renderer: hot paths and the character
 
 Renderer-side rules that keep the character and the card stack cheap and correct.
-The crew orbit is `docs/crew-orbits.md`.
+The crew orbit the phones draw is `docs/crew-orbits.md`.
 
 ## Card body sizing
 
@@ -44,6 +44,38 @@ Fill panel documents keep their own scroll policy.
 The real-UI probe checks document/drawing width, fractional content fit, stable geometry, growth, outer scrolling to the endpoint, shrinkage and both themes; a separate fill-panel control proves genuine document overflow still scrolls to its endpoint.
 The original before/after measurements and pictures were local evidence and are not committed.
 
+## The home screen
+
+The home is the shown main session's conversation (`docs/main-sessions.md`), with the task board beside it and the message box under it.
+`src/renderer/src/home/` owns it: `MainHome.tsx` the screen and its switcher, `Talk.tsx` the conversation, `entries.tsx` what each entry draws, `HomeBoard.tsx` the board's region, `homeColumns.ts` where the two columns stand, and `mainSessions.ts` the window's one reading of the sessions.
+
+**The switcher** holds General and then each project's conversation, as tabs.
+A tab says what is new in it and whether its session is working.
+The shown one is the one chosen, else the project the window is focused on, else General; focusing another project shows its conversation.
+The choice lasts as long as the window.
+
+**The conversation** draws replies as prose (`Prose.tsx`: paragraphs, lists, headings, code, bold, links and task keys, never markup), grows one in place while it is written, and offers Stop while its session works.
+A handover shows what was handed over with its tasks, and a result its task and how it ended; each opens its task's record over the home.
+A card stands in the flow with its own buttons, which press the card itself (`actOnCard`), as they do on the stage; once closed it is one line.
+It follows the newest entry while the reader is at the foot, through a resize too, keeps their place once they scroll up, and reads older entries as they reach the top.
+What is read to the foot in a window someone is at counts as read.
+
+**The board** is the Tasks panel's own board in its frame, never a second drawing of it.
+A room narrower than `BOARD_LEAST_ROOM` between the docked panels gives the board up and centers the conversation; Open the board then opens it over the home.
+
+**What stands over it.**
+The store's `homeStage` says what is in front: `home`, `entry` for one thing opened over it, or `stack` for the deck paged through.
+An arriving card never takes the front; the home counts the cards that wait and are not in the shown conversation, and opens them.
+Escape, Hide or answering the last one gives the conversation back.
+
+**Its states** are a line in the conversation's place while it is read, when it is empty, when it could not be read, with Try again, and while the first mate's computer is out of reach; a paused session says why under its conversation.
+
+A first mate from before main sessions refuses the list (`src/shared/contract-changes/main-sessions.md`).
+`homeStage` is then null, and the window keeps the first mate's own conversation above the message box and the card stack on the stage, with nothing drawn behind them.
+
+`tests/browser/main-home.test.tsx` covers the screen on scripted answers, and `tests/e2e/main-session-home.spec.ts` the whole round on the real core.
+Journeys and browser tests about anything else run on a first mate from before main sessions (`tests/e2e/earlierHome.ts`, `docs/e2e-contracts.md`).
+
 ## What the first frame loads
 
 The window's first script holds what the home view draws, and the rest loads the first time it is opened, through a dynamic import the build splits into a chunk of its own.
@@ -58,10 +90,9 @@ A module a surface on the home view imports statically stays in the first script
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Live mic RMS is a module ref (`src/renderer/src/voice/liveVoiceLevel.ts`), not Zustand.
-  Streaming card bodies are subscribed only by `CardLayer` in `src/renderer/src/app/stage/CardLayer.tsx`, so they do not re-render `Firstmate` or `VoiceInput`.
+  Streaming card bodies are subscribed only by `CardLayer` in `src/renderer/src/app/stage/CardLayer.tsx`, so they do not re-render `VoiceInput`.
   The composer's growth reaches the stage as the CSS variable `--prompt-rise`, never through the store, and the stage subscribes only to whether there is a draft, so typing never re-renders it (`docs/composer.md`).
-  Each key's count is read from the store by the character's own drawing frame (`Firstmate`'s `kick` as a reader), not passed down as a prop (INF-1073); the listening rings stand still, so it draws nothing today.
-  `tests/browser/typing-stage.test.tsx` holds this by count, never by time: the browser's call counters say how often `HomeMate` and `Firstmate` ran while a sentence was typed, so a busy machine cannot fail it.
+  `tests/browser/typing-stage.test.tsx` holds this by count, never by time: the browser's call counters say how often `HomeScreen` ran while a sentence was typed, so a busy machine cannot fail it.
   Stack visibility is `reconcileStack` in `src/renderer/src/app/stack.ts`: arrivals keep local selection, project focus holds other projects back, and every snapshot applies the card owner's exact released-update seen marks, with this window's own reported sightings drawn over them as read until the owner's mark comes back (the intent table's `seen`, `src/shared/intents.ts`).
   Reading, elapsed time and paging never hide notes; only ordinary lifecycle actions remove them.
   The card layer (`CardLayer`) reports a sighting after its shown document draws in a foreground window, and reconnect waits for fresh state before reporting again.
@@ -71,7 +102,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The pager's new count includes the shown update until this window reports it drawn; arrow dots still locate only unread updates before and after it.
   "N new" (`newCardIndex`) shows each new entry besides the shown one once, in the pager's order, and goes away once it has shown them all, whether or not their seen marks reached the owner, rather than going round again; before it goes, it comes back once to each entry it passed before that entry's body drew while shown (the same drawn reading the sighting waits for); a newer update of a card is new to it again (`newKey`), as on the phone (`docs/ios.md`).
   An older home without `card-current-update-seen` keeps the legacy offer request and local unread fallback; `tests/e2e/stack-visibility.spec.ts` and `card-current-seen.spec.ts` cover retention, news and multiple views.
-- The character (captain-approved spec, `firstmate/data/fm3000-character-animation-prototypes-s1/report.md`): `src/renderer/src/character/machine.ts` is an explicit input-reconciled state machine - base states idle|listening|working, one-shot emotes (greet/celebrate/ponder/confused/fidget pool: roll, yawn, orbit, the five sky fidgets, the three 6s warps, the 6s supernova, the three meteor fidgets and a 5.6s pretend black hole), and a `busy` parameter that carries the ember INDEPENDENTLY of state (heat is deliberately not in the state targets - listening mid-turn runs hot and cools in place).
+- The character, which the phones draw and the desktop's cards draw small, not its home (captain-approved spec, `firstmate/data/fm3000-character-animation-prototypes-s1/report.md`): `src/renderer/src/character/machine.ts` is an explicit input-reconciled state machine - base states idle|listening|working, one-shot emotes (greet/celebrate/ponder/confused/fidget pool: roll, yawn, orbit, the five sky fidgets, the three 6s warps, the 6s supernova, the three meteor fidgets and a 5.6s pretend black hole), and a `busy` parameter that carries the ember INDEPENDENTLY of state (heat is deliberately not in the state targets - listening mid-turn runs hot and cools in place).
   Attention (voice or text presence) always wins and cuts emotes short; emotes fire only from idle/working and return home through busy.
   A turn starting, or the captain sending a message, never cuts an emote: it plays to its end as the ember eases in, then returns to working, and the sky fidgets' traced figures take the wires' ember too.
   The listening shapeshift keeps two hexagons - the old inner square's vertices sink away by captain's call, so the flat form no longer matches the app icon's three rings.
@@ -104,25 +135,15 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `METEORS` holds the captain's settings (6.5 s, 6.5 s and 7 s; a full trail; 90 stars; a 0.6 crew light) and `METEOR_SCHEDULE` its fractions; they sit in `FIDGET_DURATION_MS` just before the black hole.
   The first mate's part (the hush, a passing meteor's light on its wires, the storm's points, the eyes and the wish) is drawn in `firstmatePainter.ts`; the sky is painted on the crew's far canvas, with the storm's nearest streaks on the near canvas, and the light on the crew is `crew/meteors.ts` (`docs/crew-orbits.md` "The meteors").
   The phone draws the same fidgets from the generated settings, schedule and tables (`CharacterMeteors.swift`).
-  `FirstmateMachine.requestEmote(name, now, variant)` with a named variant and `pinEmote` exist for tests and review pages only - the product never forces a fidget's pick; the character's reduced-motion promise is held by `tests/e2e/last-turn.spec.ts` (a whole turn with no state change), while how each fidget draws is judged by eye.
-  A theme switch (the `theme` prop) re-reads the colors on the next frame; the reduced-motion still, which has no next frame, is drawn again from its last frame's own inputs, so the same picture returns in the new theme's colors and the machine never steps - a switch the first mate makes mid-turn cannot leave the still showing work that has ended (`tests/e2e/still-character.spec.ts`).
-  A new pixel ratio - the size control's zoom, or another display - leaves the size prop alone, so the moving loop refits the canvas on its next frame, and the still is drawn again the same way at the new sharpness instead of stretched (`onPixelRatioChange` in `src/renderer/src/character/pixelRatio.ts`, a `resolution` media query re-armed at each change, which the crew ring shares, `docs/crew-orbits.md`).
+  `FirstmateMachine.requestEmote(name, now, variant)` with a named variant and `pinEmote` exist for tests and review pages only - the product never forces a fidget's pick; how each fidget draws is judged by eye.
   The crystal is the SECOND parameter (captain's Crystal pick, `fm-homes/mini-default/data/fm3000-consult-anim-proto-s1/report.md`, 2026-09-14): `MachineInputs.crystalActive` rides beside `busy`, the machine never transitions on it, and the first mate's painter (`firstmatePainter.ts`) eases it in only while working to fold the tesseract into the hexagonal bipyramid of `src/renderer/src/character/crystal.ts` - cool-white light, ember banked at half in the eyes and cores, `CR` is the captain's tuning.
   Its one driver, the first mate session's open `consult` calls, went with the consult feature in `15a1ac9` (2026-09-15), so nothing raises it today; the geometry is kept for the next parameter that earns it.
-  Folding is the THIRD parameter (captain's Cinch pick, INF-3011): `firstmate_state` carries an optional `folding` while the first mate shortens its conversation, the store keeps it beside `firstmateBusy` with a count of the shortenings begun (`firstmateFoldStarts`), and `Firstmate.tsx` takes both as props, gated by the working state like the crystal, so the machine carries `folding` and never transitions on it.
+  Folding is the THIRD parameter (captain's Cinch pick, INF-3011): `firstmate_state` carries an optional `folding` while the first mate shortens its conversation, the store keeps it beside `firstmateBusy` with a count of the shortenings begun (`firstmateFoldStarts`); the machine carries `folding` and never transitions on it.
   Pi relays the shortening as its `compact_context` progress (`piEvents.ts`); Claude's client says it in `system/status` messages (`compacting`, then a status with a `compact_result`), which `claudeRollingSession.ts` turns into the same progress, and a `compact_boundary` with neither becomes a start and an end at once; the first mate agent broadcasts each edge as a `firstmate_state`.
   `src/renderer/src/character/cinch.ts` owns the look - the envelope (`cinchFrame`: throw and draw tight over `inMs`, a pump on `rhythmS` while it holds, a spring back past its size over `outMs`), the motes, the ring and `CINCH`, the captain's settings - and its `CinchClock` begins a cinch on each new start, so one heard only ending plays the start and the end back to back.
-  The phone draws the same look from the same numbers (`CharacterCinch.swift`, `cinch` in the generated scene data, its frames checked against the desktop's own readings in `PhoneCinchTraces.generated.json`); `tests/e2e/character-cinch.spec.ts` watches the character draw in during a held shortening on the Claude seat.
-- The last-card fidget (the captain's ask, INF-6157's plan): when the captain's own press in this window takes the last card off the stage, the first mate plays one fidget drawn from the pool as it fades back in.
-  This window's presses on cards - a choice, Done or Got it, Put aside by click or key, and Put every card aside - are noted in `src/renderer/src/app/stageCleared.ts` (`noteCardPress`, from `cardActions.ts` and `stackActions.ts`), and `HomeMate.tsx` watches the store's stack: `clearedByPress` says whether every card that left a now-empty stage was pressed here within 15 s, so Keep on a secret card, which the app withdraws once kept, still counts.
-  A card its author or the app withdraws, one closed on another computer, a project focus switch and a view hidden last (a task's record, a past card, a panel's card) leave the stage still.
-  The request reaches the character through `requestStageClearedFidget` (`emoteSignal.ts`) and `FirstmateMachine.stageCleared`: it plays at once from idle or working, waits for another emote to end rather than cut it, and is dropped by attention or a card coming up first; nothing plays while listening or under reduced motion.
-  Behind cards (`MachineInputs.hidden`, from `HomeMate.tsx`'s cards-up reading) idle fidgets wait, and the next one counts 9-16 s from when the cards leave, so an unseen idle fidget never takes the place of this one.
-  The phone does the same (`docs/ios.md`, beside `PhoneCharacter`).
-- The stage clock (`src/renderer/src/character/stageClock.ts`, FI3-398) is the one time source for the home character and its crew: both animation loops call `stageClock.advance(frameTime)` and paint from the stage time it returns, and anything the stage will animate is stamped with `stageNow()` - never `performance.now()` or the raw frame time, or it would run ahead of a slowed stage.
-  `CrewOrbit.tsx` is the one writer of `stageClock.target` (1, a tenth inside the formation's zone, 0 on a crewmate; `docs/crew-orbits.md` "Slowing near the pointer and the crewmate summary").
-  Two things stay on real time on purpose: the theme re-read timers, and the first mate's eyes (`drawFrame`'s `eyeDt` drives the blink, the gaze spring and the pointer's pull), which keep blinking and following the pointer through a complete pause.
-  At rate 1 stage time equals the frame time bit for bit, so a stage nobody has slowed paints exactly as before.
+  The phone draws the same look from the same numbers (`CharacterCinch.swift`, `cinch` in the generated scene data, its frames checked against the desktop's own readings in `PhoneCinchTraces.generated.json`).
+- The last-card fidget (the captain's ask, INF-6157's plan) is the phones' (`docs/ios.md`, beside `PhoneCharacter`): when a press there takes the last card off, the first mate plays one fidget from the pool (`FirstmateMachine.stageCleared`).
+- The painters take stage time from `src/renderer/src/character/stageClock.ts` (`stageNow()`), never `performance.now()`, so one clock can slow or stop a whole scene.
 - The first mate's working-state glow deliberately diverges from the design skill's `components/mate/Firstmate.jsx` mock (which also predates the eyes and emotes - the app is the character's reference implementation now): the mock sets `ctx.shadowBlur` per primitive, the app composites one blurred mask per character (`src/renderer/src/character/glow.ts`).
   Same picture, 4-13x cheaper, plus a dpr fix - Canvas2D measures `shadowBlur` in device pixels and ignores the CTM, so glow width must carry an explicit `* dpr`.
   Do not "re-port the mock verbatim" over it.
@@ -320,35 +341,21 @@ Coming back, it shows the rounds read and the reading place of its visit (`conve
 Both effect-token homes paint `--bg-2`, no blur, `--line-1` and the previous shadow; peeks also drop their old element opacity, which would otherwise make even opaque paint translucent.
 The record reports its initialized draw to the shared presentation shell and lets its frame take the full intrinsic height, leaving ResponseCard as the only scroller.
 Frames and the picture viewer are unchanged.
-`HomeMate` fades the whole mounted character frame (orbit and labels included) to opacity zero and delayed visibility hidden over `--dur-slow`, and back without a visibility delay; reduced motion snaps.
 Stack presence is independent of recording phase.
-State machines and agents continue underneath; the pager is the notice while hidden.
-After the fade the figures' animation loops stop until the character is shown again ("When the figures can be seen", below).
 
-## When the figures can be seen
+## When a drawing can be seen
 
-The first mate and the crew draw 60 frames a second while they can be seen, and run no frames while they cannot (the captain's answer on INF-10069's plan: "keep 60fps but when window is not visible then we should pause the work").
-Both loops run through `useAnimationLoop` (`character/motion.ts`), which stops a loop while any of three facts holds:
+The listening wave and the call's meters run 60 frames a second while they can be seen, and no frames while they cannot (the captain's answer on INF-10069's plan: "keep 60fps but when window is not visible then we should pause the work").
+Their loop runs through `useAnimationLoop` (`character/motion.ts`), which stops while either of two facts holds:
 
 - **The page is hidden.**
   Chromium marks it so while the window is minimized, hidden, fully covered by another window or on another Space.
 - **Nobody is present.**
   On a locked screen, a sleeping display or a screen saver Chromium marks no window hidden, so the loops follow the main process's presence reading (`src/main/presence.ts`, `ambient/presence.ts`), which reads a lock already in place when the app starts and ends a sleeping display or screen saver at the first touch or unlock even when its own end never arrives (`docs/ambient-music.md`, "When nobody is at the computer").
   An isolated run reads no presence unless `INFINITARY_PRESENCE=system` is set, so a journey's loops never stop for this.
-- **The character is behind the card stack.**
-  `HomeMate` sets it once the fade over `--dur-slow` has ended (`character/behindCards.ts`); only the home character's loops follow it.
 
-A stopped loop draws nothing; while the page is hidden or the figures are behind the stack, each figure also gives back its canvas's pixels (`figuresGiveBack` and `releaseCanvas`, `character/motion.ts`): the crew's near and far layers and the first mate's canvas keep their CSS size but hold a 0 x 0 backing, since the crew's two layers are each about the size of the window and the first mate's is 300 x 300, with four times as many pixels on a Retina screen, all held in the page and the GPU process while nobody sees them.
-The first frame seen sizes each canvas again and draws it whole; it is an animation frame, which runs before the page paints, and `HomeMate` clears the behind-the-stack fact in a layout effect, before the frame the fade back in starts on, so a figure is never blank when shown.
-While nobody is present alone the page is still drawn on screen, and the presence reading can reach it up to 2 s after someone is back (`src/main/presenceWatch.ts`), so the pictures stay; a canvas that holds none then, one that mounted, was resized or was given back meanwhile, draws once, so it is never blank when shown.
-A journey's first mate idle wait (`waitForFirstmateIdle`, `tests/e2e/crew.ts`) reads a 0-wide canvas as one that has stepped, so it still reads the label behind a card.
-The state name on the first mate's canvas and the crew's working and idle count stay current, because they are the signal, not the paint.
-Each changes only on an event, so the loop's `step` runs one frame that draws nothing when one comes: a prop of the first mate, a request on its channel (`character/emoteSignal.ts`, `character/flicker.ts`), or a change to the crew model.
-A state that ends on its own time, an emote or a submit's grace, steps again when it ends (`FirstmateMachine.nextChangeAt`).
-Shown again, a loop draws at once; the stage clock has run on meanwhile, and on that first frame the crew model first runs the last 2.5 s it missed in 50 ms steps (`crew/catchUp.ts`), so its springs stand where a loop that never stopped would have them and the first frame shown does not jump.
-A reduced-motion still draws once more when shown, so it shows the state reached meanwhile.
-`figuresSeen` and `onFiguresSeenChange` read and follow the same three facts for anything else that runs only while the crew can be seen: the crew's state-word clock (`docs/first-launch.md`, "The crewmate's state words") stops with the loop, after one read that cuts a word being shown.
-`tests/browser/figures-pause.test.tsx` holds the three facts, the label behind the stack and the given-back pixels drawn again in the first frame seen, and `tests/browser/crew-state-word-unseen.test.ts` the state-word clock.
+A stopped loop draws nothing, and draws at once when shown again.
+The figures a card draws stop while their mark is out of view (`src/renderer/src/character/stage/cardStage.ts`).
 
 ## The text cursor
 

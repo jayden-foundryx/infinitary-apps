@@ -199,11 +199,14 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     paths: [
       "src/renderer/src/cards/",
       "src/renderer/src/app/HomeScreen.tsx",
-      "src/renderer/src/app/HomeMate.tsx",
       "src/renderer/src/app/HomePrompt.tsx",
       "src/renderer/src/app/stage/",
     ],
     specs: ["keyboard-routing.spec.ts", "stage-reveals.spec.ts", "card-leave.spec.ts"],
+  },
+  {
+    paths: ["src/renderer/src/home/", "src/core/mainSession/"],
+    specs: ["main-session-home.spec.ts"],
   },
   {
     paths: ["src/renderer/src/app/focusRecovery.ts", "src/renderer/src/plugins/frames/frameFocus.ts"],

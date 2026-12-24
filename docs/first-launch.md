@@ -187,32 +187,6 @@ A new user who asks something for the first time sees the character spin and run
 So the first turn shows what every turn shows: the captain's message above the input, and under it the first mate's line with its spinning ember mark and "Working…" until its reply takes their place (`docs/composer.md` "The last turn").
 Nothing is written above the character.
 
-## The crewmate's state words
-
-The captain's call of 2026-10-01 (task FI3-436, on a reviewed plan): ember and cyan mean working and idle, but nothing said so until a person pointed at a crewmate.
-So for someone new, the first crewmate on the home stage carries its state in a word directly under it - "Working" while it is ember, "Idle" once it is cyan - and each word is taught once per profile.
-No tour, legend, setting or dismiss control; colors, motion, the hover summary, the Tasks dots and the welcome note do not change.
-
-`src/renderer/src/character/crew/stateWords.ts` is the pure, time-injected rule (like the character machine); `CrewOrbit` reads the painted frames on a 200 ms clock of its own (so it works while reduced motion holds one still frame, and its seconds are real seconds whatever the stage rate) and draws the one word on the anchors the model names use, 4 px under the solid: `--text-xs`, `--fg-2`, never the state's color.
-The clock runs only while the crew can be seen (`figuresSeen` in `character/motion.ts`, `docs/renderer.md` "When the figures can be seen"); a stretch unseen longer than 1.5 s is a stalled clock, so each crewmate holds its state for 1 s again once shown.
-
-- **When a word appears.**
-  Only on a crewmate settled on its orbit (frame phase `orbiting`, never spawning or leaving) whose working blend has settled, after it has held that state for 1 s.
-  The earliest crewmate in the state carries it.
-  It hides while that crewmate's summary is open.
-- **When it counts.**
-  Only when shown in full: 6 s at full strength (fade in `--dur-med`, out `--dur-slow`) with the stage visible - the home view, no card over it, the window not hidden, someone at the computer.
-  Any interruption (the crewmate closes or leaves, its color changes, a card opens, the summary opens on it, the window is hidden, nobody is at the computer or the clock stalls) cancels the showing, writes nothing, and the word is offered again on the next crewmate that qualifies.
-  A crewmate idle for an instant before it is closed shows nothing and teaches nothing.
-  The two words are independent.
-- **Record.**
-  `workingWordAt` and `idleWordAt` join `firstTurnAt` in the first-run record (`src/shared/firstRun.ts`), written through the core (`inf:app:first-run:crew-word`, `FirstRunService.noteCrewWord`) only when a showing completes, never overwritten.
-  The first read of the record marks both as taught when the profile already has crew history (a `work` task on the board), so the decision is made at boot, before a new profile's first crewmate exists; an absent value reads as taught on the stage.
-- **Reduced motion.**
-  The fade is opacity alone over `--dur-fade`; with no blend to wait for, state alone settles a crewmate.
-
-`stateWords.test.ts` pins the rule on a fake clock (an idle of a few frames before leaving, showings cut short by a card, a color change, a departure, the summary and a stalled clock, and one full showing); `firstRun.test.ts` the record.
-
 ## The first crewmate's note
 
 The captain's call of 2026-11-20 (task INF-5532, on a reviewed plan): the moment the first mate hands an ask to a crewmate is where the app differs most from a chat, and nothing said what was happening.

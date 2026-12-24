@@ -132,7 +132,20 @@
   overflow-y: auto;
   /* home/Talk.tsx keeps the reader's place itself. */
   overflow-anchor: none;
-  scrollbar-width: thin;
+}
+/* The thin thumb every feed scrolls by (the design skill's styles.css). */
+.home-talk::-webkit-scrollbar {
+  width: 3px;
+}
+.home-talk::-webkit-scrollbar-track {
+  background: transparent;
+}
+.home-talk::-webkit-scrollbar-thumb {
+  background: var(--fg-3);
+}
+.home-talk::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
 }
 .home-talk:focus-visible {
   outline-offset: -2px;
@@ -270,6 +283,13 @@
 }
 .home-handover-goal {
   color: var(--fg-2);
+}
+/* A card here is one more thing said, so it wears a plain frame in the flow. */
+.home-card {
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
 }
 .home-tasks {
   display: flex;

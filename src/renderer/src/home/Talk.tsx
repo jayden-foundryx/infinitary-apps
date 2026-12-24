@@ -75,9 +75,10 @@ export function Talk({
   const list = useRef<HTMLDivElement>(null);
   const atFoot = useRef(true);
   const [below, setBelow] = useState(false);
-  const measured = useRef<{ first: string | undefined; height: number }>({
+  const measured = useRef<{ first: string | undefined; height: number; room: number }>({
     first: undefined,
     height: 0,
+    room: 0,
   });
   const [present, setPresent] = useState(windowPresent);
   const stopKeys = useCommandKeys("main-sessions.stop");
@@ -118,7 +119,7 @@ export function Talk({
     if (atFoot.current) element.scrollTop = element.scrollHeight;
     else if (before.first !== undefined && before.first !== first)
       element.scrollTop += element.scrollHeight - before.height;
-    measured.current = { first, height: element.scrollHeight };
+    measured.current = { first, height: element.scrollHeight, room: element.clientHeight };
     if (talk?.hasMore && element.scrollHeight <= element.clientHeight) void readOlder(session.id);
   }, [entries, first, submitted]);
 
@@ -129,7 +130,11 @@ export function Talk({
     if (!element || !inner) return;
     const sizes = new ResizeObserver(() => {
       if (atFoot.current) element.scrollTop = element.scrollHeight;
-      measured.current = { ...measured.current, height: element.scrollHeight };
+      measured.current = {
+        ...measured.current,
+        height: element.scrollHeight,
+        room: element.clientHeight,
+      };
     });
     sizes.observe(inner);
     sizes.observe(element);
@@ -180,6 +185,10 @@ export function Talk({
         aria-busy={session.state === "working"}
         onScroll={(event) => {
           const element = event.currentTarget;
+          // A resize scrolls too, before the observer above puts the foot back.
+          const { height, room } = measured.current;
+          const resizing = height !== element.scrollHeight || room !== element.clientHeight;
+          if (atFoot.current && resizing) return;
           atFoot.current =
             element.scrollHeight - element.scrollTop - element.clientHeight < FOOT_SLACK_PX;
           setBelow(!atFoot.current);

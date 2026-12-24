@@ -33,8 +33,8 @@ function onFiguresSeenChange(listener: () => void): () => void {
  * one `frame(now, false, false)` soon, only while the loop is stopped
  * because nothing can be seen: such a frame keeps something other than the
  * picture current, such as a label. The loop steps once whenever it finds
- * itself unseen. The preference is read through ./reducedMotion so a review page can simulate
- * it.
+ * itself unseen. The preference is read through ./reducedMotion so a review
+ * page can simulate it.
  */
 export function useAnimationLoop(
   frame: (now: number, paint: boolean, resumed: boolean) => void,

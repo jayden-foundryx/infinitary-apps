@@ -1,7 +1,7 @@
 import type { HandoverKind } from "@shared/mainSession";
 import { handoverKindSchema } from "@shared/mainSession";
 import { Type } from "typebox";
-import { type BoundTool, boundTool, stringEnum } from "../session/tools";
+import { boundTool, stringEnum } from "../session/tools";
 
 /** What the model names in a handover; the host fills in the captain's words from the messages. */
 export type HandOverInput = {
@@ -26,7 +26,7 @@ export type MainSessionToolHost = {
  * a refusal is thrown in words that say what passes.
  */
 // i18n-exempt: tool words served only to the main session's model
-export function mainSessionTools(host: MainSessionToolHost): BoundTool[] {
+export function mainSessionTools(host: MainSessionToolHost) {
   return [
     boundTool({
       name: "hand_over",

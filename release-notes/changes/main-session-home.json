@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "main-session-home",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "The home is now a conversation for each project, beside the board",
+      "body": "The middle of the window is now a chat with the project you are on: talk an idea through, and what you agree on goes to the crew as tasks. Each project has its own conversation, plus a general one, and tabs show which have something new or are working. The board of every task stands beside it, results and cards come back into the conversation, and a card's buttons work right there. The crew animation is gone from the desktop; your phone keeps it.",
+      "picture": {
+        "dark": "main-session-home-dark.webp",
+        "light": "main-session-home-light.webp",
+        "alt": "A project's conversation with a question, an answer, work handed to the crew and a decision card with its buttons, beside the board of every task"
+      },
+      "noDocsSite": "The pages on the first mate, cards and first launch still describe the earlier home; they and their pictures are rewritten in every language once the board and deploy parts of the new home are in.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
