@@ -105,6 +105,7 @@ A push into a folder on the computer meets the sandbox.
 - **On Linux** a socket another program keeps in the home folder outside the listed places, or under a name with no file, can be reached, and no port is closed.
   On macOS the ports of SSH and git's own protocol are closed.
 - **Files in the home folder outside the listed places** can be read.
+- **A proxy's address passes as it is**, a sign-in for that proxy written in it too, since without it no program reaches the network.
 - **The backend's reads are checked by path**, not by the sandbox, so a program that swaps a link in the moment between the check and the read could have the session read a closed file.
   It could not change one.
 

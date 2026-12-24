@@ -78,6 +78,7 @@ export function claudeConfinedHook(
       input.tool_input,
     ).catch(
       // The client runs a call whose hook failed, so a check that could not be made refuses.
+      // i18n-exempt: served to the session's model
       (caught: unknown) => `Refused: the path could not be checked (${String(caught)}).`,
     );
     return refused

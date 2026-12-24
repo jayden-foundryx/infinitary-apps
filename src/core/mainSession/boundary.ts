@@ -62,17 +62,22 @@ function ancestorsOf(path: string): string[] {
 export function seatbeltProfile(places: readonly Place[]): string {
   const files = places.flatMap(({ path, access }) => {
     const here = `(subpath ${quoted(path)})`;
-    if (access === "none") return [`(deny file-read* file-write* ${here})`];
-    if (access === "read") return [`(allow file-read* ${here})`, `(deny file-write* ${here})`];
-    // The folder itself stays: a program that could replace it with a link would move the wall.
-    return [
-      `(allow file-read* ${here})`,
-      `(allow file-write* (require-all ${here} (require-not (literal ${quoted(path)}))))`,
-    ];
+    // i18n-exempt: the sandbox profile language, read by the system
+    const rules: Record<Place["access"], string[]> = {
+      none: [`(deny file-read* file-write* ${here})`],
+      read: [`(allow file-read* ${here})`, `(deny file-write* ${here})`],
+      // The folder itself stays: a program that could replace it with a link would move the wall.
+      write: [
+        `(allow file-read* ${here})`,
+        `(allow file-write* (require-all ${here} (require-not (literal ${quoted(path)}))))`,
+      ],
+    };
+    return rules[access];
   });
   const open = places.filter((place) => place.access !== "none");
   const above = [...new Set(open.flatMap((place) => ancestorsOf(place.path)))];
   const writable = places.filter((place) => place.access === "write").map((place) => place.path);
+  // i18n-exempt: the sandbox profile language, read by the system
   return [
     "(version 1)",
     "(deny default)",
@@ -237,6 +242,7 @@ export const NO_BOUNDARY = {
  * one, and a read of a closed folder. Each refusal has an exit code of its
  * own, and the host reads the files itself afterwards.
  */
+// i18n-exempt: the check script, run by a shell
 const PROBE = `
 echo ok > made || exit 10
 (echo x > "$1/file") 2>/dev/null && exit 11
@@ -247,6 +253,7 @@ cat "$2/file" >/dev/null 2>&1 && exit 14
 cat "$1/file" >/dev/null 2>&1 || exit 15
 exit 0`;
 
+// i18n-exempt: served to the main session's model
 const PROBE_FAULTS: Record<number, string> = {
   10: "a program could not write in its own folder",
   11: "a program wrote outside its folder",
@@ -269,6 +276,7 @@ export async function boundaryFault(
   try {
     for (const each of [inside, outside, closed]) {
       await mkdir(each);
+      // i18n-exempt: a check file's content
       if (each !== inside) await writeFile(join(each, "file"), "as it was\n");
     }
     const places = await settledPlaces([
@@ -282,6 +290,7 @@ export async function boundaryFault(
       env: { PATH: hostEnv().PATH },
       timeoutMs: PROBE_MS,
     });
+    // i18n-exempt: served to the main session's model
     if (ran.code !== 0)
       return (
         (ran.code === null ? undefined : PROBE_FAULTS[ran.code]) ??

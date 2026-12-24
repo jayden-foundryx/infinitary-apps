@@ -89,6 +89,7 @@ const PRIVATE_IN_HOME = [
   ".zshenv",
   ".zshrc",
   "AppData",
+  // i18n-exempt: a folder's name on macOS
   "Library",
   "_netrc",
 ] as const;

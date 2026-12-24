@@ -76,6 +76,7 @@ const PUSH_ADDRESSES = [
 export const NO_CODE_HOST =
   "Refused: a main session does not push, merge, open or change pull requests, start checks or deploy, and none of its programs is signed in anywhere. Hand the work to the first mate with hand_over.";
 
+// i18n-exempt: a script the main session's model runs
 const SHIM = `#!/bin/sh
 echo '${NO_CODE_HOST}' >&2
 exit 1
@@ -94,6 +95,7 @@ export async function writeShims(dir: string): Promise<void> {
 
 /** Git settings as its environment carries them, over any file's. */
 function gitSettings(shims: string): NodeJS.ProcessEnv {
+  // i18n-exempt: git settings, the committer of a scratch copy
   const settings: [string, string][] = [
     // An empty helper clears every one named before it, a repository's own too.
     ["credential.helper", ""],
