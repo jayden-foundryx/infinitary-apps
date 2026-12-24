@@ -144,6 +144,15 @@ async function world(options: { boundary?: Boundary; approval?: CrewApproval } =
   };
 }
 
+// The Linux check installs bubblewrap and promises it (.github/actions/linux-test-tools), and
+// every Mac has Seatbelt, so a wall missing there is a failure, never a quiet skip.
+it.runIf(process.platform === "darwin" || process.env.INFINITARY_TEST_WALL_PROMISED === "1")(
+  "has a wall that holds on a computer that promises one",
+  () => {
+    expect(wall.holds ? "holds" : wall.why).toBe("holds");
+  },
+);
+
 describe.runIf(wall.holds)("a command under Full access", () => {
   let one: Awaited<ReturnType<typeof world>>;
   beforeAll(async () => {
