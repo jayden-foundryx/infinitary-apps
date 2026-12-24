@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { readDatabaseSnapshot, savedHistory } from "./db";
+import { type AppDatabase, readDatabaseSnapshot, savedHistory } from "./db";
 import { KNOWLEDGE_DB_FILE, KNOWLEDGE_SCHEMA_VERSION } from "./knowledgeStore";
 import { privateCopy } from "./privateCopy";
 
@@ -41,45 +41,40 @@ export const SOURCE_RUN_COPY_FILES = [
  */
 export function formatChangeDue(dataDir: string): boolean {
   if (!existsSync(join(dataDir, "saved-data-format.json"))) return true;
-  const missing = (path: string, known: number) => {
+  const due = (path: string, asks: (db: AppDatabase) => boolean) => {
     if (!existsSync(path)) return false;
     try {
-      const applied = readDatabaseSnapshot(path, (db) => {
-        const hasHistory = db
-          .prepare(
-            // i18n-exempt: SQL, never shown to a person
-            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'",
-          )
-          .get();
-        if (!hasHistory) return new Set<number>();
-        return new Set(
-          // i18n-exempt: SQL, never shown to a person
-          (db.prepare("SELECT version FROM schema_migrations").all() as { version: number }[]).map(
-            (row) => row.version,
-          ),
-        );
-      });
-      for (let version = 1; version <= known; version += 1) if (!applied.has(version)) return true;
-      return false;
+      return readDatabaseSnapshot(path, asks);
     } catch {
       return false;
     }
   };
   return (
-    recordChangeDue(join(dataDir, "firstmate.db")) ||
-    missing(join(dataDir, "knowledge", KNOWLEDGE_DB_FILE), KNOWLEDGE_SCHEMA_VERSION)
+    // `savedHistory` answers the guard too, so the two never disagree on what is due.
+    due(join(dataDir, "firstmate.db"), (db) => {
+      const history = savedHistory(db);
+      return history === null || (history.kind === "known" && history.pending);
+    }) || due(join(dataDir, "knowledge", KNOWLEDGE_DB_FILE), knowledgeChangeDue)
   );
 }
 
-/** `savedHistory` decides, as it does for the guard, so the two never disagree on what is due. */
-function recordChangeDue(path: string): boolean {
-  if (!existsSync(path)) return false;
-  try {
-    const history = readDatabaseSnapshot(path, savedHistory);
-    return history === null || (history.kind === "known" && history.pending);
-  } catch {
-    return false;
-  }
+function knowledgeChangeDue(db: AppDatabase): boolean {
+  const hasHistory = db
+    .prepare(
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'",
+    )
+    .get();
+  if (!hasHistory) return true;
+  const applied = new Set(
+    // i18n-exempt: SQL, never shown to a person
+    (db.prepare("SELECT version FROM schema_migrations").all() as { version: number }[]).map(
+      (row) => row.version,
+    ),
+  );
+  for (let version = 1; version <= KNOWLEDGE_SCHEMA_VERSION; version += 1)
+    if (!applied.has(version)) return true;
+  return false;
 }
 
 /**

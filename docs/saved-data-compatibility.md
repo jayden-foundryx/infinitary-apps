@@ -49,7 +49,8 @@ A database of the original's opens in this fork, which adds its own tables.
 A new fork migration:
 
 - goes at the end of `FORK_MIGRATIONS` with a name never used before, and is then never renamed, moved, changed or removed;
-- makes and changes only the fork's own tables and their indexes, and declares no foreign key, trigger or view over a table of the original's, which a later update may rebuild. A column that names a task or a project holds its id alone;
+- makes and changes only the fork's own tables and their indexes, and declares no foreign key, trigger or view over a table of the original's, which a later update may rebuild.
+  A column that names a task or a project holds its id alone;
 - picks a table name the original is unlikely to take.
 
 The guard refuses, before any write:
