@@ -3,6 +3,8 @@ import { THREAD_STAGE_MARGIN } from "../../cards/threadGeometry";
 import {
   type CenterView,
   conversationShown,
+  hasHome,
+  homeShown,
   LIST_LEAST,
   type StackState,
   sideBySide,
@@ -174,8 +176,11 @@ export function keepsConversation(band: ColumnBand, last: CenterView | null): bo
  * (docs/composer.md, "The conversation"), since it holds the same rounds whole.
  */
 export function conversationOnScreen(
-  s: Parameters<typeof stackOf>[0] & Partial<Pick<StackState, "conversation" | "viewBand">>,
+  s: Parameters<typeof stackOf>[0] &
+    Partial<Pick<StackState, "conversation" | "viewBand" | "homeStage">>,
 ): boolean {
+  // With main sessions served the home is the conversation, and no column holds it.
+  if (hasHome(s)) return homeShown(s);
   if (conversationShown(s)) return true;
   if (!sideBySide(s)) return false;
   const on = columnsOnScreen({

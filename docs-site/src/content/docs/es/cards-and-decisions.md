@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9d7e569be61670c2"
+    "cddfcf045174be26"
   "#the-stack":
     "82d05670c5b68780"
   "#which-project-a-card-is-about":
@@ -50,7 +50,7 @@ description: Cómo tu primer oficial y tu tripulación te traen respuestas y dec
 
 Una tarjeta es la forma en que tu primer oficial o un tripulante te trae algo.
 Lleva una respuesta, un hallazgo o una decisión, con las pruebas que la respaldan.
-Las tarjetas aparecen en el centro de la ventana, sobre tu primer oficial.
+Las tarjetas aparecen en el centro de la ventana, sobre tu conversación.
 
 ## La pila {#the-stack}
 

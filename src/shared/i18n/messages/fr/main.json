@@ -1,5 +1,32 @@
 {
+  "mainSessionCardUnread": "Une carte qui ne peut plus être lue",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} carte en attente",
+    "many": "{count} cartes en attente",
+    "other": "{count} cartes en attente"
+  },
   "mainSessionEmpty": "Écrivez d’abord un message ou joignez quelque chose.",
+  "mainSessionGeneral": "Général",
   "mainSessionGone": "Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.",
-  "mainSessionNoModel": "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages."
+  "mainSessionHandedOver": "Confié à l’équipage",
+  "mainSessionKindAnswer": "Répondre à une question",
+  "mainSessionKindChange": "Faire la modification",
+  "mainSessionKindDeploy": "Déployer",
+  "mainSessionKindValidate": "Trouver la cause",
+  "mainSessionMessage": "écrivez un message",
+  "mainSessionMessageAbout": "message au sujet de {name}",
+  "mainSessionNoModel": "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.",
+  "mainSessionNoTasksYet": "Votre second en fait des tâches.",
+  "mainSessionNothingYet": "Rien ici pour l’instant. Discutez d’une idée, et ce que vous décidez part à l’équipage sous forme de tâches.",
+  "mainSessionOutcomeDone": "Terminée",
+  "mainSessionOutcomeDropped": "Écartée",
+  "mainSessionOutcomeFailed": "Échouée",
+  "mainSessionPaused": "En pause",
+  "mainSessionReadFailed": "Cette conversation n’a pas pu être lue.",
+  "mainSessionReading": "Lecture de la conversation…",
+  "mainSessionStop": "Arrêter",
+  "mainSessionSwitcher": "Conversations",
+  "mainSessionToNewest": "Aller au plus récent",
+  "mainSessionWorking": "En cours"
 }

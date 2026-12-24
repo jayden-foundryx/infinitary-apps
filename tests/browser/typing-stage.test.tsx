@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { cdp, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
 import { messageBox } from "./prompt";
@@ -7,8 +7,7 @@ import { openWindow } from "./window";
 
 /**
  * INF-1073: the captain still saw keystrokes lag in the message box, and
- * the study found each key rendering the whole stage behind it - the
- * character, its crew and their orbit - once per key. The captain asked for
+ * the study found each key rendering the whole stage behind it once per key. The captain asked for
  * a guard "that doesn't create a flaky test that would fail on busy mac".
  *
  * So this test counts, and never times: the browser's own call counters
@@ -20,7 +19,7 @@ import { openWindow } from "./window";
  */
 
 /** The stage's components, by the names they render under. */
-const STAGE = ["HomeMate", "Firstmate"] as const;
+const STAGE = ["HomeScreen"] as const;
 type Runs = Record<(typeof STAGE)[number], number>;
 
 type Coverage = {
@@ -42,7 +41,7 @@ async function stageRuns(act: () => Promise<void>): Promise<Runs> {
   const runs = Object.fromEntries(STAGE.map((name) => [name, [] as number[]]));
   for (const script of result)
     for (const fn of script.functions) {
-      // The bundler numbers a name it had to rename (HomeMate2); any other match is a mix-up.
+      // The bundler numbers a name it had to rename (HomeScreen2); any other match is a mix-up.
       const name = fn.functionName.replace(/\$?\d+$/, "");
       runs[name]?.push(fn.ranges[0]?.count ?? 0);
     }
@@ -61,30 +60,26 @@ test("typing a sentence in the message box does not render the stage again for e
   // A home whose person connected a subscription: the message box is open.
   await openWindow(fakeBridge(subscribed(freshHome())));
   await expect.poll(() => messageBox()?.disabled).toBe(false);
-  // The stage HomeMate draws, with the character in it.
-  await expect.element(page.getByRole("img", { name: /^First mate - / })).toBeVisible();
   const session = cdp();
   await session.send("Profiler.enable");
   await session.send("Profiler.startPreciseCoverage", { callCount: true, detailed: false });
   messageBox()?.focus();
   await expect.poll(() => document.activeElement === messageBox()).toBe(true);
 
-  // The first key starts a draft: the character turns to listen, so the stage
-  // renders, which also proves the counters find each component by its name.
+  // The first key starts a draft: the stage turns to listening and renders, which also proves the counters find each component by its name.
   const draft = await stageRuns(async () => {
     await userEvent.keyboard("p");
     await expect.poll(() => messageBox()?.value).toBe("p");
   });
-  expect(draft.HomeMate).toBeGreaterThan(0);
-  expect(draft.Firstmate).toBeGreaterThan(0);
+  expect(draft.HomeScreen).toBeGreaterThan(0);
 
-  // The rest of the sentence only reaches the character's own frames, as each key's count.
+  // The rest of the sentence renders nothing on the stage.
   const rest = "lease inspect the current desktop while I type this sentence";
   const typed = await stageRuns(async () => {
     await userEvent.keyboard(rest);
     await expect.poll(() => messageBox()?.value).toBe(`p${rest}`);
   });
-  // Before INF-1073 each key rendered both, once per key. Something else on
+  // Before INF-1073 each key rendered it, once per key. Something else on
   // the stage may still move in the meantime, which is a handful of renders
   // at most; a quarter of the keys leaves room for that and none for a
   // render per key.

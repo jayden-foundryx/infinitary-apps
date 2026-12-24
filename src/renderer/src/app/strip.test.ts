@@ -1,7 +1,8 @@
 import type { ConversationRound } from "@shared/conversation";
 import type { LastTurn } from "@shared/lastTurn";
+import type { MainSessionEntry } from "@shared/mainSession";
 import { describe, expect, it } from "vitest";
-import { shownStrip } from "./strip";
+import { homeStrip, shownStrip } from "./strip";
 
 /**
  * Intent: INF-6337's plan, the captain's Approve and build: the strip keeps
@@ -47,5 +48,26 @@ describe("the strip above the message box", () => {
     expect(shownStrip(state, true)).toEqual([
       expect.objectContaining({ kind: "choice", key: gotIt.id, label: "Got it" }),
     ]);
+  });
+});
+
+describe("the strip over a main session's conversation", () => {
+  const entries: MainSessionEntry[] = [
+    { id: "1", at: 1, type: "captain", text: "Is it slow?" },
+    { id: "2", at: 2, type: "reply", text: "It is." },
+    { id: "3", at: 3, type: "captain", text: "", attached: ["shot.png"] },
+  ];
+
+  it("is empty while the conversation itself is on screen", () => {
+    expect(homeStrip(entries, false, null)).toEqual([]);
+    expect(homeStrip([], true, null)).toEqual([]);
+  });
+
+  it("holds the newest round alone while a card covers it, by its files when it has no words", () => {
+    expect(homeStrip(entries, true, null)).toEqual([
+      { key: "main:3", kind: "caption", you: "shot.png", mate: "" },
+    ]);
+    const answered: MainSessionEntry = { id: "4", at: 4, type: "reply", text: "I see it." };
+    expect(homeStrip([...entries, answered], true, null)[0]).toMatchObject({ mate: "I see it." });
   });
 });

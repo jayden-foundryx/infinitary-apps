@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: Wer dein erster Offizier ist, was er tut und was nicht, wie du mit 
 ---
 
 Dein erster Offizier ist der, mit dem du in Infinitary sprichst.
-Er ist in der Mitte des Fensters zu sehen und leitet deine Crew.
+Du sprichst in der Mitte des Fensters mit ihm, und er leitet deine Crew.
 
 ## Was dein erster Offizier tut {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ Alles, was die Dateien deines Projekts, einen Build oder einen Blick darauf brau
 Jedes Crewmitglied arbeitet in seiner eigenen Arbeitskopie deines Projekts, daher bleiben deine eigenen Dateien unverändert.
 Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/).
 
+## Eine Unterhaltung für jedes Projekt {#a-conversation-for-each-project}
+
+Im Fenster auf deinem Computer hat jedes deiner Projekte eine eigene Unterhaltung, und **Allgemein** ist für alles andere da.
+Besprich dort eine Idee, und worauf ihr euch einigt, geht als Aufgaben an die Crew.
+Die Tabs über der Unterhaltung zeigen, wo es etwas Neues gibt oder gerade gearbeitet wird.
+Das Board mit all deinen Aufgaben steht daneben, außer das Fenster ist zu schmal für beides.
+Ergebnisse kommen in die Unterhaltung zurück, und Karten auch, mit ihren Schaltflächen.
+
 ## Mit deinem ersten Offizier sprechen {#talking-to-your-first-mate}
 
 Tipp in das Nachrichtenfeld unten im Fenster und sende es ab.
-Deine letzten zwei Nachrichten und die kurzen Antworten deines ersten Offiziers bleiben direkt über dem Feld.
+Solange eine Karte offen ist, bleiben deine letzten zwei Nachrichten und die kurzen Antworten deines ersten Offiziers direkt über dem Feld.
 Auch eine Antwort, die du auf einer Karte gegeben hast, steht dort, neben einem kleinen Kartenzeichen und dem Titel der Karte.
 Die ältere der beiden verblasst nach ein paar Sekunden.
 Drück auf diese Zeilen, um [die ganze Unterhaltung](#the-whole-conversation) zu lesen.

@@ -8,15 +8,7 @@ import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard } from "@shared/tasks";
 import { create, type StoreApi } from "zustand";
-import {
-  applyCrewDependencies,
-  applyCrewEvent,
-  crewOrbit,
-  reconcileCrew,
-  seedCrew,
-} from "../character/crew/crewSignal";
 import { requestCharacterEmote } from "../character/emoteSignal";
-import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import {
   beginPointing,
@@ -400,15 +392,12 @@ windowReads.follow((round, reload) => {
 });
 
 function readBoard(round?: ReadRound): Promise<void> {
-  // The orbit has no use for closed rows: they never fly.
   return readBoardWithoutClosed(round)
     .then(seatCrew)
     .catch(() => {});
 }
 
 function seatCrew(board: TaskBoard): void {
-  seedCrew(crewOrbit(), board.tasks, stageNow());
-  reconcileCrew(crewOrbit(), board, stageNow());
   useShellStore.setState({
     crewActivity: Object.fromEntries(
       board.tasks
@@ -589,19 +578,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     }))
       .then((read) => (read ? openNotifiedCard(get) : undefined))
       .catch(() => {});
-    // The crew orbit's roster at boot (a side channel, never shell state) is
-    // the first board the stage holds. A new or cleared wait, and a task's
-    // parts and their links, arrive on the sequenced board, not on
-    // task_changed, and so does a record erased with no close of its own,
-    // such as a failed start's (INF-2371). The stage reads the board the
-    // Tasks panel reads, which folds the core's deltas and reads again on a
-    // gap, so every board change moves the stage too.
+    // Which crewmates work, at boot and with each board after: a record
+    // erased with no close of its own, such as a failed start's (INF-2371),
+    // reaches the sequenced board and never task_changed. This is the board
+    // the Tasks panel reads, so the window asks for it once.
     followStageBoard(appReadExecutor(), {
       seat: seatCrew,
-      move: (board) => {
-        applyCrewDependencies(crewOrbit(), board.tasks, stageNow());
-        reconcileCrew(crewOrbit(), board, stageNow());
-      },
+      move: seatCrew,
     });
     // The activity feed is not shell state: its rail panel reads it from
     // the core over the read catalog (feed.recent - docs/ui-plugins.md),
@@ -845,9 +828,6 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         };
       });
     }
-    // The crew orbit follows the same stream: spawns, activity, packets,
-    // closes (character/crew/crewSignal.ts) - a side channel like the emotes.
-    applyCrewEvent(crewOrbit(), event, stageNow());
     if (event.type === "task_changed" && event.kind === "work") {
       set((s) => ({
         crewActivity:

@@ -30,7 +30,7 @@ const DEPENDENCIES = [
  * clusterFixture. Taller summaries use ordinary dependency facts, not a
  * changed card size or an intercepted bridge response.
  * @journey-area src/renderer/src/character/crew/
- * @journey-area src/renderer/src/app/HomeMate.tsx
+ * @journey-area src/renderer/src/character/crew/CrewSummary.tsx
  */
 export function agentHoverFixture(
   title: string,

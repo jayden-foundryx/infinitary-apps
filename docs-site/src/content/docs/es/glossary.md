@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnost
 
 ### Primer oficial {#first-mate}
 
-Con quien hablas en Infinitary, dibujado en el centro de la ventana.
+Con quien hablas en Infinitary, en el centro de la ventana.
 Te responde, convierte el trabajo en tareas, inicia un tripulante en cada una y te trae tarjetas, y nunca edita tus archivos por su cuenta.
 Consulta [El primer oficial](/es/the-first-mate/).
 

@@ -19,7 +19,7 @@ import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@share
 import { useShellStore } from "../app/store";
 import { useCallStore } from "../call/callController";
 import { useCardSound } from "../cards/playingSound";
-import { workingCrew } from "../character/crew/crewSignal";
+import { crewStatusOf } from "../character/crew/crewSignal";
 import { onCharacterCue } from "../character/emoteSignal";
 import { balanceFor } from "./balance";
 import { crewLevel } from "./composer";
@@ -61,6 +61,13 @@ let pending: number | null = null;
 let starts = 0;
 
 /** The style the window plays now: its id, and the own style it names, if one. */
+/** How many crewmates are working now, on every computer: the music's crew level. */
+function workingCrew(): number {
+  const { crewActivity } = useShellStore.getState();
+  return Object.values(crewActivity).filter((activity) => crewStatusOf(activity) === "working")
+    .length;
+}
+
 function chosen(state = useShellStore.getState()): { id: string; own?: SavedOwnStyle } {
   const id = ambientStyleIn(state.ambientStyle, state.ambientOwnStyles);
   const own = state.ambientOwnStyles.find((style) => style.id === id);

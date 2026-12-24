@@ -351,19 +351,10 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCancelWords());
     },
   },
-  "crew.browse": {
+  // The main sessions' switcher (docs/renderer.md, "The home screen").
+  "main-sessions.previous": {
     get label() {
-      return m.commandCrewBrowse();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "navigate",
-    keys: [{ key: "c", meta: true, shift: true }],
-  },
-  "computers.previous": {
-    get label() {
-      return m.commandComputersPrevious();
+      return m.commandMainSessionPrevious();
     },
     scope: "window",
     runs: "shell",
@@ -371,14 +362,24 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  "computers.next": {
+  "main-sessions.next": {
     get label() {
-      return m.commandComputersNext();
+      return m.commandMainSessionNext();
     },
     scope: "window",
     runs: "shell",
     repeat: false,
     risk: "navigate",
+    keys: [],
+  },
+  "main-sessions.stop": {
+    get label() {
+      return m.commandMainSessionStop();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
     keys: [],
   },
   // The top bar's project pill (docs/project-focus.md): its row opens with

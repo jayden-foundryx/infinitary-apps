@@ -34,6 +34,7 @@ import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
 import {
   cardFindable,
+  homeShown,
   isHeldEntry,
   newCardIndex,
   type StackEntry,
@@ -84,6 +85,7 @@ export type RefusalState = Pick<
       | "cardAnswers"
       | "newPass"
       | "firstMates"
+      | "homeStage"
     >
   >;
 
@@ -135,8 +137,8 @@ export type WindowFacts = {
   linkInputReady?: boolean;
   /** The shown decision offers a way to say no (INF-3108). */
   declineReady?: boolean;
-  /** The crew's pages; byProject while the crew animation is grouped by project. */
-  computers?: { page: number; pages: number; byProject?: boolean };
+  /** The main sessions: how many there are, and whether the shown one is working. */
+  mainSessions?: { count: number; working: boolean };
   /** The top bar's project pill: whether it shows, and the focus that holds (docs/project-focus.md). */
   projectFocus?: { shown: boolean; focus: string | null };
   updateAvailable?: boolean;
@@ -217,8 +219,22 @@ function refusedUntilUpdate(s: RefusalState): string | null {
   return waitsForUpdate(s.thisMac) ? updateThereWords(s.thisMac) : null;
 }
 
+/** Another conversation to show: only where main sessions are served and there are two. */
+function sessionRefusal(s: RefusalState, facts: WindowFacts): string | null {
+  if (s.view !== "home") return m.refuseSettingsIsOpen();
+  return (facts.mainSessions?.count ?? 0) > 1 ? null : m.refuseThisIsTheOnlyConversation();
+}
+
+/** Over the main session's conversation the pager's keys show the stack, if anything is on it. */
+function homeStackRefusal(s: RefusalState): string | null | undefined {
+  if (s.view !== "home" || !homeShown(s)) return undefined;
+  return stackOf(s).length > 0 ? null : m.refuseNoCardIsShown();
+}
+
 /** The pager's arrows: two entries or more to page between. */
 function pageRefusal(s: RefusalState): string | null {
+  const home = homeStackRefusal(s);
+  if (home !== undefined) return home;
   const refused = cardRefusal(s);
   if (refused) return refused;
   // The arrows go round past either end (INF-4541): only a lone card stops them.
@@ -334,36 +350,14 @@ const REFUSALS: Readonly<
   "regions.down": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.up": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.right": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
-  "crew.browse": (s) =>
+  "main-sessions.previous": sessionRefusal,
+  "main-sessions.next": sessionRefusal,
+  "main-sessions.stop": (s, facts) =>
     s.view !== "home"
       ? m.refuseSettingsIsOpen()
-      : shownEntry(s)
-        ? m.refuseACardCoversTheComputers()
-        : null,
-  "computers.previous": (s, facts) =>
-    s.view !== "home"
-      ? m.refuseSettingsIsOpen()
-      : shownEntry(s)
-        ? facts.computers?.byProject
-          ? m.refuseACardCoversTheProjects()
-          : m.refuseACardCoversTheComputers()
-        : !facts.computers || facts.computers.page === 0
-          ? facts.computers?.byProject
-            ? m.refuseTheseAreTheFirstProjects()
-            : m.refuseTheseAreTheFirstComputers()
-          : null,
-  "computers.next": (s, facts) =>
-    s.view !== "home"
-      ? m.refuseSettingsIsOpen()
-      : shownEntry(s)
-        ? facts.computers?.byProject
-          ? m.refuseACardCoversTheProjects()
-          : m.refuseACardCoversTheComputers()
-        : !facts.computers || facts.computers.page + 1 >= facts.computers.pages
-          ? facts.computers?.byProject
-            ? m.refuseTheseAreTheLastProjects()
-            : m.refuseTheseAreTheLastComputers()
-          : null,
+      : facts.mainSessions?.working
+        ? null
+        : m.refuseNoReplyIsBeingWritten(),
   "first-mates.open": (s) =>
     s.view !== "home"
       ? m.refuseSettingsIsOpen()
@@ -383,6 +377,8 @@ const REFUSALS: Readonly<
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,
   "cards.next-new": (s) => {
+    const home = homeStackRefusal(s);
+    if (home !== undefined) return home;
     const refused = cardRefusal(s);
     if (refused) return refused;
     const shown = stackOf(s);
@@ -408,7 +404,9 @@ const REFUSALS: Readonly<
   "cards.minimize-all": (s) => {
     if (s.view !== "home") return m.refuseSettingsIsOpen();
     if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
-    return shownEntry(s) || cardsPutAside(s).length > 0 ? null : m.refuseNoCardIsShownOrPutAside();
+    return shownEntry(s) || stackOf(s).length > 0 || cardsPutAside(s).length > 0
+      ? null
+      : m.refuseNoCardIsShownOrPutAside();
   },
   "cards.done": (s, facts) =>
     cardRefusal(s) ?? (facts.answerDoneReady ? null : m.refuseThisCardHasNoDoneOrGot()),

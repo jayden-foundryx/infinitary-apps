@@ -952,8 +952,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/browser/card-overlay-arm.test.tsx",
       "tests/browser/card-overlay-shape.test.tsx",
       "tests/browser/card-press-input.test.tsx",
-      "tests/browser/crew-galaxy-hover.test.tsx",
-      "tests/browser/crew-remote-away.test.tsx",
       "tests/browser/devices-tab-add-pending.test.tsx",
       "tests/browser/devices-tab-add-windows.test.tsx",
       "tests/browser/devices-tab-add.test.tsx",

@@ -27,8 +27,7 @@ export const firstRunRecordSchema = z.object({
   firstTurnAt: z.number().nullable(),
   /**
    * When each crewmate state word ("Working", "Idle") was shown in full to a
-   * new person (docs/first-launch.md "The crewmate's state words"); null =
-   * not yet taught. Absent until the core first reads the record, which marks
+   * new person by an app whose home drew the crew; null = not yet taught. Absent until the core first reads the record, which marks
    * a profile that already has crew history as taught.
    */
   workingWordAt: z.number().nullable().optional(),

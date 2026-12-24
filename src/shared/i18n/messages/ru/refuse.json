@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "Не показана страница, на которую можно указать",
   "refuseNoPictureIsOpen": "Сначала откройте изображение или файл в карточке",
   "refuseNoReleaseNotesYet": "Примечаний к выпуску пока нет",
+  "refuseNoReplyIsBeingWritten": "Сейчас ответ не пишется",
   "refuseNoUpdateIsAvailable": "Обновлений нет",
   "refuseNoUpdateIsSavingWorkNow": "Сейчас никакое обновление не сохраняет работу",
   "refuseNothingIsBeingFound": "Поиск в этой карточке не идёт",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Эта карточка ещё выполняет действие",
   "refuseThisCardTakesNoReply": "Эта карточка не принимает ответов",
   "refuseThisCardWasNeverShared": "Этой карточкой никогда не делились по ссылке",
-  "refuseThisIsTheOnlyCard": "Это единственная карточка"
+  "refuseThisIsTheOnlyCard": "Это единственная карточка",
+  "refuseThisIsTheOnlyConversation": "Это единственный разговор"
 }

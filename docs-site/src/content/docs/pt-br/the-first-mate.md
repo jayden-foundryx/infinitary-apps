@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: Quem é o seu imediato, o que ele faz e o que não faz, como falar 
 ---
 
 Seu imediato é com quem você fala no Infinitary.
-Ele aparece no meio da janela e comanda a sua tripulação.
+Você fala com ele no meio da janela, e ele comanda a sua tripulação.
 
 ## O que o seu imediato faz {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ Tudo o que precisa dos arquivos do seu projeto, de um build ou de uma olhada no 
 Cada tripulante trabalha na própria cópia de trabalho do seu projeto, então seus arquivos ficam como estão.
 Veja [Tarefas e tripulantes](/pt-br/tasks-and-crewmates/).
 
+## Uma conversa para cada projeto {#a-conversation-for-each-project}
+
+Na janela do seu computador, cada um dos seus projetos tem a própria conversa, e **Geral** é para todo o resto.
+Converse ali sobre uma ideia, e o que vocês combinarem vai para a tripulação como tarefas.
+As abas acima da conversa mostram quais têm novidade ou estão trabalhando.
+O quadro com todas as suas tarefas fica ao lado, a menos que a janela seja estreita demais para os dois.
+Os resultados voltam para a conversa, e os cartões também, com seus botões.
+
 ## Falar com o seu imediato {#talking-to-your-first-mate}
 
 Digite na caixa de mensagem, na parte de baixo da janela, e envie.
-Suas duas últimas mensagens e as respostas curtas do seu imediato ficam logo acima da caixa.
+Enquanto um cartão está aberto, suas duas últimas mensagens e as respostas curtas do seu imediato ficam logo acima da caixa.
 Uma resposta que você deu em um cartão também aparece ali, ao lado de uma pequena marca de cartão e do título do cartão.
 A mais antiga das duas some depois de alguns segundos.
 Pressione essas linhas para ler [a conversa inteira](#the-whole-conversation).

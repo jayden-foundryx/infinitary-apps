@@ -1,6 +1,4 @@
-import type { PushPayload } from "@shared/ipc";
 import type { SecretsView } from "@shared/secrets";
-import type { TaskBoard } from "@shared/tasks";
 import type { WriteAsk } from "@shared/writeAsk";
 
 /** A Secrets use card's inputs, as the core's card builder takes them. */
@@ -39,27 +37,6 @@ export type FreshHomeAnswers = {
   asked: Record<string, Record<string, unknown>>;
 };
 
-/** One push main forwards to the window, as the core emitted it. */
-export type StoryPush =
-  | { channel: "inf:event"; payload: PushPayload<"inf:event"> }
-  | { channel: "inf:tasks"; payload: PushPayload<"inf:tasks"> }
-  | { channel: "inf:tasks:delta"; payload: PushPayload<"inf:tasks:delta"> };
-
-/**
- * A crewmate sent out and then cancelled, as the fresh home's core played it
- * (./browserFreshHome.ts): each board the window reads on the way, and the
- * pushes between them in the order the core sent them.
- */
-export type CrewStory = {
-  fresh: TaskBoard;
-  /** Sent as one crewmate goes out and goes idle. */
-  arrive: StoryPush[];
-  /** The board with that idle crewmate. */
-  crewed: TaskBoard;
-  cancel: StoryPush[];
-  dropped: TaskBoard;
-};
-
 export type ReducedMotion = "reduce" | "no-preference";
 
 /** Where one layout probe box stands, in CSS pixels, and whether its control is gone (`layoutReadings`). */
@@ -73,9 +50,6 @@ export type LayoutReading = { losses: string[]; accepted: boolean };
  * grades budgets, and the share of a processor its computer's load leaves.
  */
 export type LoadReading = { grades: boolean; share: number };
-
-/** One reading of the first mate idle wait: the label it read last, and whether it resolved. */
-export type IdleReading = { read: string | null; resolved: boolean };
 
 /**
  * One click on a site's copy button in `pageGuardCopies`: the command it
@@ -225,7 +199,6 @@ export type WordGesture =
 declare module "vitest" {
   interface ProvidedContext {
     freshHome: FreshHomeAnswers;
-    crewStory: CrewStory;
   }
 }
 
@@ -253,7 +226,6 @@ declare module "vitest/browser" {
     collectGarbage(): Promise<void>;
     seededHome(input?: unknown): Promise<FreshHomeAnswers>;
     layoutReadings(probes: LayoutProbe[]): Promise<LayoutReading[]>;
-    firstmateIdleReadings(released?: boolean): Promise<IdleReading[]>;
     pageGuardCopies(held: string, cases: GuardCopyCase[]): Promise<GuardCopyReading[]>;
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
     pageGuardReads(words: string, cases: GuardReadCase[]): Promise<GuardReadReading[]>;

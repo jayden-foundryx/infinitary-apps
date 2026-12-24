@@ -123,7 +123,7 @@ See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-
 
 ### First mate
 
-The one you talk to in Infinitary, drawn in the middle of the window.
+The one you talk to in Infinitary, in the middle of the window.
 It answers you, turns work into tasks, starts a crewmate on each and brings you cards, and it never edits your files itself.
 See [The first mate](/the-first-mate/).
 

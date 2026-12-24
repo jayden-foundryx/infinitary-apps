@@ -16,7 +16,7 @@ import { band, clamp01, easeInOut, noise1, pulse, TAU } from "./face";
 // falling home, the eyes, the remnant's light - is drawn by
 // firstmatePainter.ts from the helpers here. The blast itself (the flash,
 // the rays, the afterglow, the pulsar's beams, the shards and the sparks) is
-// painted on the crew's far canvas (./crew/CrewOrbit.tsx), so it reaches
+// painted on the crew's far canvas (the phones' painters), so it reaches
 // through the crew's orbits and passes behind every crewmate and the
 // character; the crew's kick is ./crew/supernova.ts.
 //

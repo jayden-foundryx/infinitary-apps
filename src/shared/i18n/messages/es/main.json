@@ -1,5 +1,32 @@
 {
+  "mainSessionCardUnread": "Una tarjeta que ya no se puede leer",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} tarjeta en espera",
+    "many": "{count} tarjetas en espera",
+    "other": "{count} tarjetas en espera"
+  },
   "mainSessionEmpty": "Primero escribe un mensaje o adjunta algo.",
+  "mainSessionGeneral": "General",
   "mainSessionGone": "Este proyecto se quitó, así que su conversación ya no recibe mensajes.",
-  "mainSessionNoModel": "Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración."
+  "mainSessionHandedOver": "Entregado a la tripulación",
+  "mainSessionKindAnswer": "Responder una pregunta",
+  "mainSessionKindChange": "Hacer el cambio",
+  "mainSessionKindDeploy": "Desplegar",
+  "mainSessionKindValidate": "Encontrar la causa",
+  "mainSessionMessage": "escribe un mensaje",
+  "mainSessionMessageAbout": "mensaje sobre {name}",
+  "mainSessionNoModel": "Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración.",
+  "mainSessionNoTasksYet": "Tu primer oficial lo está convirtiendo en tareas.",
+  "mainSessionNothingYet": "Aún no hay nada aquí. Conversa sobre una idea y lo que decidas pasa a la tripulación como tareas.",
+  "mainSessionOutcomeDone": "Hecha",
+  "mainSessionOutcomeDropped": "Abandonada",
+  "mainSessionOutcomeFailed": "Fallida",
+  "mainSessionPaused": "En pausa",
+  "mainSessionReadFailed": "No se pudo leer esta conversación.",
+  "mainSessionReading": "Leyendo la conversación…",
+  "mainSessionStop": "Detener",
+  "mainSessionSwitcher": "Conversaciones",
+  "mainSessionToNewest": "Ir a lo más reciente",
+  "mainSessionWorking": "Trabajando"
 }

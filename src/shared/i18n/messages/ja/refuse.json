@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "指し示せるページが表示されていません",
   "refuseNoPictureIsOpen": "まずカードの画像かファイルを開いてください",
   "refuseNoReleaseNotesYet": "リリースノートはまだありません",
+  "refuseNoReplyIsBeingWritten": "作成中の返信はありません",
   "refuseNoUpdateIsAvailable": "利用可能なアップデートはありません",
   "refuseNoUpdateIsSavingWorkNow": "作業を保存中のアップデートはありません",
   "refuseNothingIsBeingFound": "このカードでは何も検索していません",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "このカードは処理中です",
   "refuseThisCardTakesNoReply": "このカードは返信を受け付けません",
   "refuseThisCardWasNeverShared": "このカードはリンクで共有されたことがありません",
-  "refuseThisIsTheOnlyCard": "カードはこれだけです"
+  "refuseThisIsTheOnlyCard": "カードはこれだけです",
+  "refuseThisIsTheOnlyConversation": "会話はこれだけです"
 }

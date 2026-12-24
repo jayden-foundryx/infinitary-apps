@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "Aucune page n’est affichée à désigner",
   "refuseNoPictureIsOpen": "Ouvre d’abord une image ou un fichier d’une carte",
   "refuseNoReleaseNotesYet": "Pas encore de notes de version",
+  "refuseNoReplyIsBeingWritten": "Aucune réponse n’est en cours",
   "refuseNoUpdateIsAvailable": "Aucune mise à jour n’est disponible",
   "refuseNoUpdateIsSavingWorkNow": "Aucune mise à jour n’enregistre de travail en ce moment",
   "refuseNothingIsBeingFound": "Aucune recherche n’est en cours dans cette carte",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Cette carte est en cours de traitement",
   "refuseThisCardTakesNoReply": "Cette carte n’accepte pas de réponse",
   "refuseThisCardWasNeverShared": "Cette carte n’a jamais été partagée sous forme de lien",
-  "refuseThisIsTheOnlyCard": "C’est la seule carte"
+  "refuseThisIsTheOnlyCard": "C’est la seule carte",
+  "refuseThisIsTheOnlyConversation": "C’est la seule conversation"
 }

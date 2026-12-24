@@ -30,7 +30,7 @@ async function send(page: Page, text: string) {
   await input.press("Enter");
 }
 
-test("records page one per task beside the cards, and the character returns when the stack is empty", async () => {
+test("records page one per task beside the cards, and the bare stage returns when the stack is empty", async () => {
   const userDataDir = scratchDir("infinitary-record-stack-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
@@ -55,15 +55,11 @@ test("records page one per task beside the cards, and the character returns when
     await send(page, `${SPAWN_PROMPT_MARKER} Read the tide tables`);
     const crewKey = await taskKey(page, "Read the tide tables");
     await expect(reportLine(page, crewKey)).toBeVisible({ timeout: 30_000 });
-    const character = page.locator("[data-character-frame]");
-    await expect(character).toBeVisible();
     await expandDock(page, "now");
     await click(nowFrame(page).locator('[data-now-group-header="backlog"]'));
     await pressRow(page, chart.key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);
     await expect(recordCard(page).locator("[data-record-goal]")).toHaveText(CHART_GOAL);
-    await expect(character).toBeHidden();
-    await expect(character).toHaveAttribute("inert", "");
     await page.screenshot({ path: test.info().outputPath("dark-record.png") });
 
     await pressRow(page, crewKey);
@@ -82,7 +78,6 @@ test("records page one per task beside the cards, and the character returns when
     await expect(pagerAt(page, 1, 3)).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-unread-dot="after"]')).toBeVisible();
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);
-    await expect(character).toBeHidden();
     await page.screenshot({ path: test.info().outputPath("arrival-behind-record.png") });
     await showCard(page, MOCK_ANSWER_TITLE);
     await page.keyboard.press("Escape");
@@ -126,11 +121,10 @@ test("records page one per task beside the cards, and the character returns when
     await hideRecord(page).click();
     await expect(recordCard(page)).toHaveCount(0);
     await expect(nowFrame(page).locator("[data-now-selected]")).toHaveCount(0);
-    await expect(character).toBeHidden();
     await cardLeave(page, page.locator("[data-response-card]")).click();
-    await expect(character).toBeVisible();
+    await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await expect(promptInput(page)).toBeFocused();
-    await page.screenshot({ path: test.info().outputPath("character-restored.png") });
+    await page.screenshot({ path: test.info().outputPath("stage-restored.png") });
   } finally {
     await launched.close();
   }

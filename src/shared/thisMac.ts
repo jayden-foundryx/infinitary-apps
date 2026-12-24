@@ -223,6 +223,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * that carries the field (`choice-attachments`), the Crewmate tab's
      * files (`crewmate-tab-files`), the exact update seen
      * (`card-current-update-seen`) and shared card drafts (`card-drafts`).
+     * With them, whether it has main sessions (`main-sessions`).
      */
     cardAnnotations: z.literal(true).optional(),
     notePlaces: z.literal(true).optional(),
@@ -230,6 +231,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     crewmateFiles: z.literal(true).optional(),
     seenUpdates: z.literal(true).optional(),
     cardDrafts: z.literal(true).optional(),
+    mainSessions: z.literal(true).optional(),
     heardAt: z.number().int().nonnegative().nullable(),
     caughtUp: z.number().int().nonnegative(),
     /**

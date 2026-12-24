@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ description: Infinitary 賦予特定意思的詞語，每一個用一兩句話�
 
 ### 大副（First mate） {#first-mate}
 
-你在 Infinitary 裡說話的對象，畫在視窗中央。
+你在 Infinitary 的視窗中央說話的對象。
 它會回答你、把工作變成任務、為每項任務派一位船員開始，並帶卡片給你，而它自己絕不會編輯你的檔案。
 請看 [大副](/zh-hant/the-first-mate/)。
 

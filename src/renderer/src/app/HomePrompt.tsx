@@ -10,6 +10,9 @@ import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { useHomeColumns } from "../home/homeColumns";
+import { shownSession, useMainSessions } from "../home/mainSessions";
+import { scrollTalk } from "../home/Talk";
 import { CallNotice } from "./CallNotice";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -22,9 +25,9 @@ import { LastTurn, useCardUp } from "./LastTurn";
 import { usePromptFoot } from "./promptFoot";
 import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
-import { shownEntry } from "./stack";
+import { hasHome, homeShown, shownEntry } from "./stack";
 import { useShellStore } from "./store";
-import { shownStrip, stripRoundHeight } from "./strip";
+import { homeStrip, shownStrip, stripRoundHeight } from "./strip";
 import { useTypingMark } from "./typingMarkState";
 import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
@@ -66,6 +69,8 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
+  /** The main session the box writes to: its project's name, or null for the general one. */
+  mainSession?: { name: string | null } | undefined;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
@@ -73,7 +78,11 @@ export function inputPlaceholder(input: {
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
   if (input.onCall) return [m.shellPromptOnCall()];
-  const typeOnly = [m.shellPromptMessageFirstMate()];
+  const typeOnly = input.mainSession
+    ? input.mainSession.name === null
+      ? [m.mainSessionMessage()]
+      : [m.mainSessionMessageAbout({ name: input.mainSession.name }), m.mainSessionMessage()]
+    : [m.shellPromptMessageFirstMate()];
   if (input.returnToMessageKey) {
     const key = typedKeys(input.returnToMessageKey);
     return [
@@ -136,7 +145,8 @@ const PromptRoom = memo(function PromptRoom() {
 });
 
 /**
- * Prompt, window-centred (under the card's column side by side), painted
+ * Prompt, under the main session's conversation, else window-centred (under
+ * the card's column side by side), painted
  * above the stage so it stays clickable.
  */
 export const HomePrompt = memo(function HomePrompt() {
@@ -179,8 +189,20 @@ export const HomePrompt = memo(function HomePrompt() {
   const caption = useCallStore((s) => s.caption);
   const onCall = useCallStore(callOn);
   const call = useMessageBoxCall();
+  // Over a main session's home the box stands under the conversation, at its
+  // width, until something stands in front of it.
+  const front = useShellStore(homeShown);
+  const mainHome = useShellStore(hasHome);
+  const columns = useHomeColumns();
+  const session = useMainSessions(shownSession);
+  const mainEntries = useMainSessions((s) => s.talks[shownSession(s).id]?.entries);
+  const place = front
+    ? { left: `${columns.talk.left + columns.talk.width / 2}px`, width: `${columns.talk.width}px` }
+    : { left: `calc(50% + ${cardShift}px)`, width: PROMPT_WIDTH };
   const lastTurnHeights = useShellStore((s) =>
-    shownStrip(s, cardUp, caption).map(stripRoundHeight).join(","),
+    (mainHome ? homeStrip(mainEntries ?? [], cardUp, caption) : shownStrip(s, cardUp, caption))
+      .map(stripRoundHeight)
+      .join(","),
   );
   const heights = lastTurnHeights ? lastTurnHeights.split(",").map(Number) : [];
   const laneRise = lastTurnRise(heights);
@@ -312,14 +334,14 @@ export const HomePrompt = memo(function HomePrompt() {
         style={{
           position: "absolute",
           // Under the card's column side by side (docs/renderer.md, "Side-by-side views").
-          left: `calc(50% + ${cardShift}px)`,
+          left: place.left,
           // Pinned by its bottom: the input grows upward, and the notices
           // below hang in their own container, so neither moves its foot.
           // It is `--space-9` above the floor, less in a short window, and
           // clear of the collapsed panel headers under it.
           bottom: "var(--prompt-floor)",
           transform: "translateX(-50%)",
-          width: PROMPT_WIDTH,
+          width: place.width,
           pointerEvents: "auto",
         }}
       >
@@ -351,6 +373,7 @@ export const HomePrompt = memo(function HomePrompt() {
             transcribing,
             returnToMessageKey,
             onCall,
+            mainSession: mainHome ? { name: session.name ?? null } : undefined,
           })}
           call={call}
           attachments={attachments}
@@ -365,7 +388,7 @@ export const HomePrompt = memo(function HomePrompt() {
           onCaretChange={setInputCaret}
           files={fileIntake}
           onRecall={recallLastSent}
-          onScrollCard={scrollShownCard}
+          onScrollCard={front ? scrollTalk : scrollShownCard}
           replacing={replacing}
           onChange={(e) => setInputText(e.target.value)}
           onKeystroke={keystroke}
@@ -382,7 +405,7 @@ export const HomePrompt = memo(function HomePrompt() {
         data-prompt-notices=""
         style={{
           position: "absolute",
-          left: `calc(50% + ${cardShift}px)`,
+          left: place.left,
           top: "calc(100% - var(--prompt-floor))",
           paddingTop: 10,
           transform: "translateX(-50%)",
@@ -393,12 +416,12 @@ export const HomePrompt = memo(function HomePrompt() {
           pointerEvents: "auto",
         }}
       >
-        <ComposerNotice width={PROMPT_WIDTH} />
-        <CallNotice width={PROMPT_WIDTH} />
-        <VoiceNotice width={PROMPT_WIDTH} />
-        <DiagnosticsNotice width={PROMPT_WIDTH} />
-        <WorkSetupNotice width={PROMPT_WIDTH} />
-        <ControlOffNotice width={PROMPT_WIDTH} />
+        <ComposerNotice width={place.width} />
+        <CallNotice width={place.width} />
+        <VoiceNotice width={place.width} />
+        <DiagnosticsNotice width={place.width} />
+        <WorkSetupNotice width={place.width} />
+        <ControlOffNotice width={place.width} />
       </div>
     </div>
   );

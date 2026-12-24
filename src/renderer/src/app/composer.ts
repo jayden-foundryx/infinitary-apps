@@ -18,6 +18,7 @@ import {
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
 import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
+import { sendsTo } from "../home/mainSessions";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
@@ -33,6 +34,9 @@ import { markedTakenBack, revertible } from "./takeBack";
 export const TRANSCRIBE_FAILED = m.shellTranscribeFailed();
 
 /** The main message: what the captain is writing to the Firstmate, and its send (docs/composer.md). */
+/** Why the shown main session did not take a message, in the first mate's computer's own words. */
+export type SaidNotice = { said: string };
+
 export type ComposerSlice = {
   inputText: string;
   attachments: ImageAttachment[];
@@ -56,7 +60,7 @@ export type ComposerSlice = {
    * until closed or the next turn leaves. Nothing typed or pasted is ever
    * dropped without it.
    */
-  composerNotice: ComposerNotice | null;
+  composerNotice: ComposerNotice | SaidNotice | null;
   /**
    * The recall slot: the last turn sent, in memory only. A send that fails
    * while a newer draft is in the composer stays here rather than overwrite
@@ -473,7 +477,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           set({ inputText: draft, composerNotice: "words-only" });
           return undefined;
         }
-        if (changesOff(get().thisMac) && !(wordsOnly && text)) {
+        if (changesOff(get().thisMac) && (sendsTo() !== null || !(wordsOnly && text))) {
           // The Mac this one controls is out of reach: nothing leaves, nothing
           // is queued for later, and the words stay (docs/view.md).
           set({ inputText: draft, composerNotice: "away" });
@@ -483,6 +487,8 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const entry = shownEntry(get());
         const held = isHeldEntry(entry);
         const visibleCardId = held ? undefined : entry?.id;
+        // With main sessions served the message goes to the shown one.
+        const mainSession = sendsTo();
         // A task's browser view points the turn at its task, as its record
         // does, and a panel's card - the task board among them - at the task
         // its view aims at (docs/task-board.md, its selected tile).
@@ -496,7 +502,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         // The window's project filter (docs/project-focus.md, "The first mate").
         const filter = messageProjectFilter();
         // A plain-words send to a first mate two versions apart replaces nothing.
-        const replaces = wordsOnly ? undefined : (get().replacing ?? undefined);
+        const replaces = wordsOnly || mainSession ? undefined : (get().replacing ?? undefined);
         const sent = { text: draft, pastes, attachedFiles, attachments };
         const roundsBefore = get().lastTurnSeq;
         set((s) => ({
@@ -512,6 +518,52 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           focusRequest: s.focusRequest + 1,
         }));
         get().markFirstTurn();
+        // A turn the core never took. An empty composer gets it back; a
+        // newer draft is never overwritten, and the turn waits in the
+        // recall slot instead.
+        const giveBack = (composerNotice: ComposerNotice | SaidNotice) => {
+          const now = get();
+          if (
+            !now.inputText.trim() &&
+            now.attachments.length === 0 &&
+            now.pastes.length === 0 &&
+            now.attachedFiles.length === 0 &&
+            !recordingIntoMain(now)
+          ) {
+            set((s) => ({
+              inputText: draft,
+              pastes,
+              attachedFiles,
+              attachments,
+              inputCaret: draft.length,
+              composerNotice,
+              focusRequest: s.focusRequest + 1,
+              focusCaret: { request: s.focusRequest + 1, at: draft.length },
+            }));
+          } else {
+            set({ composerNotice });
+          }
+        };
+        const refusedWords = (caught: unknown): ComposerNotice =>
+          caught instanceof Error && caught.message.includes(FRAME_REFUSAL)
+            ? "too-large-for-home"
+            : "not-sent";
+        const files = {
+          ...(pastes.length
+            ? { files: pastes.map(({ text, name }) => ({ text, ...(name ? { name } : {}) })) }
+            : {}),
+          ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
+        };
+        if (mainSession)
+          return window.infinitary.mainSessions
+            .send({ id: mainSession, text, ...files, ...(imgs ? { images: imgs } : {}) })
+            .then(
+              // Its refusal says why in words of its own.
+              (result) => {
+                if (!result.ok) giveBack({ said: result.text });
+              },
+              (caught: unknown) => giveBack(refusedWords(caught)),
+            );
         // Keep send(text) for the empty-stack case; object form carries the
         // optional on-screen card id or task id (and any pasted images/files).
         const turn =
@@ -527,10 +579,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             replaces)
             ? {
                 text: text || undefined,
-                ...(pastes.length
-                  ? { files: pastes.map(({ text, name }) => ({ text, ...(name ? { name } : {}) })) }
-                  : {}),
-                ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
+                ...files,
                 images: imgs,
                 visibleCardId,
                 taskId,
@@ -549,36 +598,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             const askId = get().lastTurn?.askId;
             if (get().lastSent === sent && askId) set({ lastSent: { ...sent, askId } });
           },
-          (caught: unknown) => {
-            // A turn the core never took. An empty composer gets it back; a
-            // newer draft is never overwritten, and the turn waits in the
-            // recall slot instead.
-            const composerNotice =
-              caught instanceof Error && caught.message.includes(FRAME_REFUSAL)
-                ? "too-large-for-home"
-                : "not-sent";
-            const now = get();
-            if (
-              !now.inputText.trim() &&
-              now.attachments.length === 0 &&
-              now.pastes.length === 0 &&
-              now.attachedFiles.length === 0 &&
-              !recordingIntoMain(now)
-            ) {
-              set((s) => ({
-                inputText: draft,
-                pastes,
-                attachedFiles,
-                attachments,
-                inputCaret: draft.length,
-                composerNotice,
-                focusRequest: s.focusRequest + 1,
-                focusCaret: { request: s.focusRequest + 1, at: draft.length },
-              }));
-            } else {
-              set({ composerNotice });
-            }
-          },
+          (caught: unknown) => giveBack(refusedWords(caught)),
         );
       };
       if (recordingIntoMain(get())) {

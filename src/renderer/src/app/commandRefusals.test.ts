@@ -425,21 +425,29 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.next", lone, CLEAR)).toBe(m.refuseThisIsTheOnlyCard());
   });
 
-  // INF-6955's approved plan: the crew's page commands say projects while
-  // the crew animation is grouped by project.
-  it("names projects, not computers, in the crew page refusals while grouped by project", () => {
-    const bare = { ...HOME, cards: [] };
-    const one = { ...CLEAR, computers: { page: 0, pages: 1 } };
-    expect(commandRefusal("computers.previous", bare, one)).toBe(
-      m.refuseTheseAreTheFirstComputers(),
-    );
-    const grouped = { ...CLEAR, computers: { page: 0, pages: 1, byProject: true } };
-    expect(commandRefusal("computers.previous", bare, grouped)).toBe(
-      m.refuseTheseAreTheFirstProjects(),
-    );
-    expect(commandRefusal("computers.next", bare, grouped)).toBe(m.refuseTheseAreTheLastProjects());
-    expect(commandRefusal("computers.previous", HOME, one)).toBe(m.refuseACardCoversTheComputers());
-    expect(commandRefusal("computers.next", HOME, grouped)).toBe(m.refuseACardCoversTheProjects());
+  // The main sessions' home stands where the crew animation did.
+  it("shows another conversation only while there are two, and stops only a reply being written", () => {
+    const alone = { ...CLEAR, mainSessions: { count: 1, working: false } };
+    const two = { ...CLEAR, mainSessions: { count: 2, working: true } };
+    for (const id of ["main-sessions.previous", "main-sessions.next"] as const) {
+      expect(commandRefusal(id, HOME, CLEAR)).toBe(m.refuseThisIsTheOnlyConversation());
+      expect(commandRefusal(id, HOME, alone)).toBe(m.refuseThisIsTheOnlyConversation());
+      expect(commandRefusal(id, HOME, two)).toBeNull();
+      expect(commandRefusal(id, { ...HOME, view: "settings" }, two)).toBe(m.refuseSettingsIsOpen());
+    }
+    expect(commandRefusal("main-sessions.stop", HOME, alone)).toBe(m.refuseNoReplyIsBeingWritten());
+    expect(commandRefusal("main-sessions.stop", HOME, two)).toBeNull();
+  });
+
+  it("over the main session's conversation, shows the stack with one card and refuses with none", () => {
+    const front = { ...HOME, homeStage: "home" as const };
+    const lone = { ...front, cards: [card("a")] };
+    const bare = { ...front, cards: [] };
+    for (const id of ["cards.previous", "cards.next", "cards.next-new"] as const) {
+      expect(commandRefusal(id, lone, CLEAR)).toBeNull();
+      expect(commandRefusal(id, bare, CLEAR)).toBe(m.refuseNoCardIsShown());
+    }
+    expect(commandRefusal("cards.minimize-all", lone, CLEAR)).toBeNull();
   });
 
   it("shows the next new card only while one besides the shown card is new", () => {
