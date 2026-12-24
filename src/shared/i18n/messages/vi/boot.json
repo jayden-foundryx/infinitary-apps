@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Chạy lại lệnh này để dừng.",
   "bootOffStopRefusedLinux": "Infinitary không còn khởi động cùng hệ thống dưới tên người dùng {user}, nhưng systemd không dừng lần chạy hiện tại: {reason}",
-  "bootOffStopRefusedMac": "launchd không dừng lần chạy của Infinitary, nên ứng dụng vẫn khởi động cùng hệ thống dưới tên người dùng {user}: {reason}"
+  "bootOffStopRefusedMac": "launchd không dừng lần chạy của Infinitary, nên ứng dụng vẫn khởi động cùng hệ thống dưới tên người dùng {user}: {reason}",
+  "bootSavedHistoryUnknown": "Danh sách thay đổi đã thực hiện với công việc đã lưu của bạn không khớp với phiên bản Infinitary nào mà phiên bản này biết, nên công việc đó không được mở. Hãy mở bằng phiên bản đã dùng nó lần cuối, hoặc đưa một bản sao trước đó trở lại. Công việc đã lưu của bạn không bị thay đổi."
 }

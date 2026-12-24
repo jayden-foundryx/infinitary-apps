@@ -610,6 +610,7 @@
 "bootOffRunAgain" = "Chạy lại lệnh này để dừng.";
 "bootOffStopRefusedLinux" = "Infinitary không còn khởi động cùng hệ thống dưới tên người dùng %2$@, nhưng systemd không dừng lần chạy hiện tại: %1$@";
 "bootOffStopRefusedMac" = "launchd không dừng lần chạy của Infinitary, nên ứng dụng vẫn khởi động cùng hệ thống dưới tên người dùng %2$@: %1$@";
+"bootSavedHistoryUnknown" = "Danh sách thay đổi đã thực hiện với công việc đã lưu của bạn không khớp với phiên bản Infinitary nào mà phiên bản này biết, nên công việc đó không được mở. Hãy mở bằng phiên bản đã dùng nó lần cuối, hoặc đưa một bản sao trước đó trở lại. Công việc đã lưu của bạn không bị thay đổi.";
 "cardAccountSwitchActiveMake" = "Đặt %1$@ làm tài khoản đang dùng";
 "cardAccountSwitchActiveResumeRoom" = "%1$@ hiện còn hạn mức. Công việc đang chờ sẽ tiếp tục tại đó.";
 "cardAccountSwitchActiveRoom" = "%1$@ hiện còn hạn mức. Các tác vụ được chuyển sẽ bắt đầu một cuộc trò chuyện mới tại đó.";

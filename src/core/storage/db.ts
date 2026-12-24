@@ -182,6 +182,7 @@ export function schemaHistoryKnown(db: AppDatabase, known: number): boolean {
  */
 export function savedHistory(db: AppDatabase): SavedHistory | null {
   const hasHistory = db
+    // i18n-exempt: SQL, never shown
     .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'")
     .get();
   if (hasHistory) return readSavedHistory(db, DATABASE_VERSION);

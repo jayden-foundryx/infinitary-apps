@@ -646,6 +646,7 @@ object PhoneMessages {
     fun `bootOffRunAgain`(): String = PhoneWords.format("bootOffRunAgain", listOf())
     fun `bootOffStopRefusedLinux`(`reason`: String, `user`: String): String = PhoneWords.format("bootOffStopRefusedLinux", listOf(`reason`, `user`))
     fun `bootOffStopRefusedMac`(`reason`: String, `user`: String): String = PhoneWords.format("bootOffStopRefusedMac", listOf(`reason`, `user`))
+    fun `bootSavedHistoryUnknown`(): String = PhoneWords.format("bootSavedHistoryUnknown", listOf())
     fun `cardAccountSwitchActiveMake`(`to`: String): String = PhoneWords.format("cardAccountSwitchActiveMake", listOf(`to`))
     fun `cardAccountSwitchActiveResumeRoom`(`to`: String): String = PhoneWords.format("cardAccountSwitchActiveResumeRoom", listOf(`to`))
     fun `cardAccountSwitchActiveRoom`(`to`: String): String = PhoneWords.format("cardAccountSwitchActiveRoom", listOf(`to`))
