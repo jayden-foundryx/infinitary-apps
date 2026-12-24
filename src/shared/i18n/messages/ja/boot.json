@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "停止するには、もう一度実行してください。",
   "bootOffStopRefusedLinux": "Infinitary は {user} として起動時に開始しなくなりましたが、systemd は実行中の処理を停止しませんでした：{reason}",
-  "bootOffStopRefusedMac": "launchd が Infinitary の実行を停止しなかったため、引き続き {user} として起動時に開始します：{reason}"
+  "bootOffStopRefusedMac": "launchd が Infinitary の実行を停止しなかったため、引き続き {user} として起動時に開始します：{reason}",
+  "bootSavedHistoryUnknown": "保存した作業に加えられた変更の一覧が、このバージョンが知っているどの Infinitary のバージョンとも一致しないため、開きませんでした。最後に使ったバージョンで開くか、以前のコピーに戻してください。保存した作業は変更されていません。"
 }

@@ -706,6 +706,7 @@
     <string name="bootOffRunAgain">Chạy lại lệnh này để dừng.</string>
     <string name="bootOffStopRefusedLinux">Infinitary không còn khởi động cùng hệ thống dưới tên người dùng %2$s, nhưng systemd không dừng lần chạy hiện tại: %1$s</string>
     <string name="bootOffStopRefusedMac">launchd không dừng lần chạy của Infinitary, nên ứng dụng vẫn khởi động cùng hệ thống dưới tên người dùng %2$s: %1$s</string>
+    <string name="bootSavedHistoryUnknown">Danh sách thay đổi đã thực hiện với công việc đã lưu của bạn không khớp với phiên bản Infinitary nào mà phiên bản này biết, nên công việc đó không được mở. Hãy mở bằng phiên bản đã dùng nó lần cuối, hoặc đưa một bản sao trước đó trở lại. Công việc đã lưu của bạn không bị thay đổi.</string>
     <string name="cardAccountSwitchActiveMake">Đặt %1$s làm tài khoản đang dùng</string>
     <string name="cardAccountSwitchActiveResumeRoom">%1$s hiện còn hạn mức. Công việc đang chờ sẽ tiếp tục tại đó.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s hiện còn hạn mức. Các tác vụ được chuyển sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>

@@ -706,6 +706,7 @@
     <string name="bootOffRunAgain">停止するには、もう一度実行してください。</string>
     <string name="bootOffStopRefusedLinux">Infinitary は %2$s として起動時に開始しなくなりましたが、systemd は実行中の処理を停止しませんでした：%1$s</string>
     <string name="bootOffStopRefusedMac">launchd が Infinitary の実行を停止しなかったため、引き続き %2$s として起動時に開始します：%1$s</string>
+    <string name="bootSavedHistoryUnknown">保存した作業に加えられた変更の一覧が、このバージョンが知っているどの Infinitary のバージョンとも一致しないため、開きませんでした。最後に使ったバージョンで開くか、以前のコピーに戻してください。保存した作業は変更されていません。</string>
     <string name="cardAccountSwitchActiveMake">%1$s をアクティブにする</string>
     <string name="cardAccountSwitchActiveResumeRoom">%1$s に利用枠があります。待機中の作業はそこで続行します。</string>
     <string name="cardAccountSwitchActiveRoom">%1$s には利用枠があります。移動したタスクはそこで新しい会話を始めます。</string>

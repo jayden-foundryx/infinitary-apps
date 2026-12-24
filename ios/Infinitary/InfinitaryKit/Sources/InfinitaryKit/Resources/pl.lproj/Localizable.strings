@@ -610,6 +610,7 @@
 "bootOffRunAgain" = "Uruchom to ponownie, aby je zatrzymać.";
 "bootOffStopRefusedLinux" = "Infinitary nie uruchamia się już przy starcie systemu jako %2$@, ale systemd nie zatrzymał trwającego teraz uruchomienia: %1$@";
 "bootOffStopRefusedMac" = "launchd nie zatrzymał uruchomienia Infinitary, więc aplikacja nadal uruchamia się przy starcie systemu jako %2$@: %1$@";
+"bootSavedHistoryUnknown" = "Lista zmian wprowadzonych w twojej zapisanej pracy nie pasuje do żadnej wersji aplikacji Infinitary, którą ta wersja zna, więc praca nie została otwarta. Otwórz ją w wersji, która używała jej ostatnio, albo przywróć wcześniejszą kopię. Twoja zapisana praca nie została zmieniona.";
 "cardAccountSwitchActiveMake" = "Ustaw konto %1$@ jako aktywne";
 "cardAccountSwitchActiveResumeRoom" = "Konto %1$@ ma teraz wolny limit. Czekająca praca będzie tam kontynuowana.";
 "cardAccountSwitchActiveRoom" = "Konto %1$@ ma teraz wolny limit. Przeniesione zadania zaczynają tam nową rozmowę.";

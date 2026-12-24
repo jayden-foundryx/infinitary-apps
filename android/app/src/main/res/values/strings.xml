@@ -737,6 +737,7 @@
     <string name="bootOffRunAgain">Run this again to stop it.</string>
     <string name="bootOffStopRefusedLinux">Infinitary no longer starts at boot as %2$s, but systemd did not stop the run going now: %1$s</string>
     <string name="bootOffStopRefusedMac">launchd did not stop Infinitary\'s run, so it still starts at boot as %2$s: %1$s</string>
+    <string name="bootSavedHistoryUnknown">The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed.</string>
     <string name="cardAccountSwitchActiveMake">Make %1$s active</string>
     <string name="cardAccountSwitchActiveResumeRoom">%1$s has allowance now. Waiting work carries on there.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s has allowance now. Moved tasks start a new conversation there.</string>

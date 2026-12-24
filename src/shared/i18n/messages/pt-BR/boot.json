@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Execute isto de novo para pará-la.",
   "bootOffStopRefusedLinux": "O Infinitary não inicia mais ao ligar como {user}, mas o systemd não parou a execução em andamento: {reason}",
-  "bootOffStopRefusedMac": "O launchd não parou a execução do Infinitary, então ele ainda inicia ao ligar como {user}: {reason}"
+  "bootOffStopRefusedMac": "O launchd não parou a execução do Infinitary, então ele ainda inicia ao ligar como {user}: {reason}",
+  "bootSavedHistoryUnknown": "A lista de alterações feitas no seu trabalho salvo não corresponde a nenhuma versão do Infinitary que esta conheça, por isso ele não foi aberto. Abra-o com a versão que o usou por último ou coloque de volta uma cópia anterior. Seu trabalho salvo não foi alterado."
 }
