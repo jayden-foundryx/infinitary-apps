@@ -160,7 +160,7 @@ export function Talk({
         <Instead words={m.mainSessionReadFailed()} retry={() => void readTalk(session.id)} />
       );
     else if (talk?.state === "ready")
-      instead = greeting ?? <Instead words={m.mainSessionEmpty()} />;
+      instead = greeting ?? <Instead words={m.mainSessionNothingYet()} />;
     else instead = <Instead words={m.mainSessionReading()} />;
   }
 

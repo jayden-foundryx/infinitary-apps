@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Čeká se na souhlas na počítači %1$@.";
 "localYesWhy" = "Vaše organizace vyžaduje na tomto počítači souhlas, než ho začne ovládat jiné zařízení.";
 "mainSessionCardUnread" = "Karta, kterou už nelze načíst";
-"mainSessionEmpty" = "Zatím tu nic není. Proberte nápad a na čem se ustálíte, to dostane posádka jako úkoly.";
+"mainSessionEmpty" = "Nejdřív napište zprávu nebo něco přiložte.";
 "mainSessionGeneral" = "Obecné";
+"mainSessionGone" = "Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.";
 "mainSessionHandedOver" = "Předáno posádce";
 "mainSessionKindAnswer" = "Odpovědět na otázku";
 "mainSessionKindChange" = "Provést změnu";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Najít příčinu";
 "mainSessionMessage" = "napište zprávu";
 "mainSessionMessageAbout" = "zpráva k projektu %1$@";
+"mainSessionNoModel" = "Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení.";
 "mainSessionNoTasksYet" = "Váš první důstojník z toho dělá úkoly.";
+"mainSessionNothingYet" = "Zatím tu nic není. Proberte nápad a na čem se ustálíte, to dostane posádka jako úkoly.";
 "mainSessionOutcomeDone" = "Hotovo";
 "mainSessionOutcomeDropped" = "Vzdáno";
 "mainSessionOutcomeFailed" = "Selhalo";

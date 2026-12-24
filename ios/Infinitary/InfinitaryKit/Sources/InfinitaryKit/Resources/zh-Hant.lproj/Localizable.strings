@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "正在等待 %1$@ 上的許可。";
 "localYesWhy" = "你的組織要求其他裝置操作這台電腦之前，先在這台電腦上取得許可。";
 "mainSessionCardUnread" = "無法再讀取的卡片";
-"mainSessionEmpty" = "這裡還沒有內容。把想法聊清楚，你確定下來的內容會作為任務交給船員。";
+"mainSessionEmpty" = "請先寫一則訊息或加入附件。";
 "mainSessionGeneral" = "一般";
+"mainSessionGone" = "這個專案已移除，因此它的對話不再接收訊息。";
 "mainSessionHandedOver" = "已交給船員";
 "mainSessionKindAnswer" = "回答問題";
 "mainSessionKindChange" = "進行變更";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "找出原因";
 "mainSessionMessage" = "寫則訊息";
 "mainSessionMessageAbout" = "關於 %1$@ 的訊息";
+"mainSessionNoModel" = "目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。";
 "mainSessionNoTasksYet" = "你的大副正在將其拆成任務。";
+"mainSessionNothingYet" = "這裡還沒有內容。把想法聊清楚，你確定下來的內容會作為任務交給船員。";
 "mainSessionOutcomeDone" = "已完成";
 "mainSessionOutcomeDropped" = "已放棄";
 "mainSessionOutcomeFailed" = "已失敗";

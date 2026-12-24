@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Wartet auf Zustimmung an %1$@.";
 "localYesWhy" = "Deine Organisation verlangt eine Zustimmung an diesem Computer, bevor ein anderes Gerät ihn steuert.";
 "mainSessionCardUnread" = "Eine Karte, die nicht mehr gelesen werden kann";
-"mainSessionEmpty" = "Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.";
+"mainSessionEmpty" = "Schreib zuerst eine Nachricht oder hänge etwas an.";
 "mainSessionGeneral" = "Allgemein";
+"mainSessionGone" = "Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.";
 "mainSessionHandedOver" = "An die Crew übergeben";
 "mainSessionKindAnswer" = "Frage beantworten";
 "mainSessionKindChange" = "Änderung umsetzen";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Ursache finden";
 "mainSessionMessage" = "Nachricht schreiben";
 "mainSessionMessageAbout" = "Nachricht zu %1$@";
+"mainSessionNoModel" = "Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.";
 "mainSessionNoTasksYet" = "Dein erster Offizier macht Aufgaben daraus.";
+"mainSessionNothingYet" = "Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.";
 "mainSessionOutcomeDone" = "Fertig";
 "mainSessionOutcomeDropped" = "Aufgegeben";
 "mainSessionOutcomeFailed" = "Fehlgeschlagen";

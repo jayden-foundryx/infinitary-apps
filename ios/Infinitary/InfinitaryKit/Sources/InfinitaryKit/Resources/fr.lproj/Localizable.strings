@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "En attente d’un accord sur %1$@.";
 "localYesWhy" = "Votre organisation demande un accord sur cet ordinateur avant qu’un autre appareil le pilote.";
 "mainSessionCardUnread" = "Une carte qui ne peut plus être lue";
-"mainSessionEmpty" = "Rien ici pour l’instant. Discutez d’une idée, et ce que vous décidez part à l’équipage sous forme de tâches.";
+"mainSessionEmpty" = "Écrivez d’abord un message ou joignez quelque chose.";
 "mainSessionGeneral" = "Général";
+"mainSessionGone" = "Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.";
 "mainSessionHandedOver" = "Confié à l’équipage";
 "mainSessionKindAnswer" = "Répondre à une question";
 "mainSessionKindChange" = "Faire la modification";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Trouver la cause";
 "mainSessionMessage" = "écrivez un message";
 "mainSessionMessageAbout" = "message au sujet de %1$@";
+"mainSessionNoModel" = "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.";
 "mainSessionNoTasksYet" = "Votre second en fait des tâches.";
+"mainSessionNothingYet" = "Rien ici pour l’instant. Discutez d’une idée, et ce que vous décidez part à l’équipage sous forme de tâches.";
 "mainSessionOutcomeDone" = "Terminée";
 "mainSessionOutcomeDropped" = "Écartée";
 "mainSessionOutcomeFailed" = "Échouée";

@@ -3780,8 +3780,9 @@
         <item quantity="many">%1$s بطاقة في الانتظار</item>
         <item quantity="other">%1$s بطاقة في الانتظار</item>
     </plurals>
-    <string name="mainSessionEmpty">لا شيء هنا بعد. ناقش فكرة، وما تستقر عليه يذهب إلى الطاقم على شكل مهام.</string>
+    <string name="mainSessionEmpty">اكتب رسالة أو أرفق شيئًا أولًا.</string>
     <string name="mainSessionGeneral">عام</string>
+    <string name="mainSessionGone">أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.</string>
     <string name="mainSessionHandedOver">سُلّمت إلى الطاقم</string>
     <string name="mainSessionKindAnswer">الإجابة عن سؤال</string>
     <string name="mainSessionKindChange">إجراء التغيير</string>
@@ -3789,7 +3790,9 @@
     <string name="mainSessionKindValidate">البحث عن السبب</string>
     <string name="mainSessionMessage">اكتب رسالة</string>
     <string name="mainSessionMessageAbout">راسل بشأن %1$s</string>
+    <string name="mainSessionNoModel">لا يوجد بعد نموذج مسجّل الدخول يمكنه الرد هنا. سجّل الدخول إلى مزوّد في الإعدادات.</string>
     <string name="mainSessionNoTasksYet">يحوّلها نائب القبطان إلى مهام.</string>
+    <string name="mainSessionNothingYet">لا شيء هنا بعد. ناقش فكرة، وما تستقر عليه يذهب إلى الطاقم على شكل مهام.</string>
     <string name="mainSessionOutcomeDone">اكتملت</string>
     <string name="mainSessionOutcomeDropped">أُسقطت</string>
     <string name="mainSessionOutcomeFailed">فشلت</string>

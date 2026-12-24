@@ -44,6 +44,8 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
   "src/core/folderMove/taskFolders.ts repairMovedTaskFolders":
     "runs at an open only after a folder move, and rewrites nothing once the rows name the new folder",
   "src/core/tasks/taskArchive.ts TaskArchive.purge": "the D-13 purge deletes every task at once",
+  "src/core/mainSession/store.ts MainSessionStore.purge":
+    "the Settings purge deletes every main session's conversation at once",
   "src/core/homeMove/handOver.ts handOverWork":
     "runs once per move, when a first mate arrives over a computer's work service and takes its tasks over",
   "src/core/knowledge/directions.ts StandingDirections.carry":
@@ -347,5 +349,15 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       ],
       reason:
         "automatic tagging's next task (tagWork.ts): the scan reads only the partial index of the decision model's rows waiting to be asked again, which each answer empties, and the sorts order only the rows the two halves sought",
+    },
+  "SELECT id FROM main_sessions ORDER BY created_at": {
+    walks: ["SCAN main_sessions", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain has written to, and the general one",
+  },
+  "SELECT entry_json FROM main_session_entries WHERE type = 'reply' AND json_extract(entry_json, '$.streaming') = 1":
+    {
+      walks: ["SCAN main_session_entries USING INDEX main_session_entries_streaming"],
+      reason:
+        "reads only the partial index of replies still being written, at most one per session, once at start",
     },
 };

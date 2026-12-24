@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Oczekiwanie na zgodę na komputerze %1$@.";
 "localYesWhy" = "Twoja organizacja wymaga zgody na tym komputerze, zanim zacznie nim sterować inne urządzenie.";
 "mainSessionCardUnread" = "Karta, której nie można już odczytać";
-"mainSessionEmpty" = "Jeszcze nic tu nie ma. Omów pomysł, a to, co ustalisz, trafi do załogi jako zadania.";
+"mainSessionEmpty" = "Najpierw napisz wiadomość lub coś załącz.";
 "mainSessionGeneral" = "Ogólna";
+"mainSessionGone" = "Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.";
 "mainSessionHandedOver" = "Przekazano załodze";
 "mainSessionKindAnswer" = "Odpowiedź na pytanie";
 "mainSessionKindChange" = "Wprowadzenie zmiany";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Znalezienie przyczyny";
 "mainSessionMessage" = "napisz wiadomość";
 "mainSessionMessageAbout" = "wiadomość o %1$@";
+"mainSessionNoModel" = "Żaden zalogowany model nie może tu jeszcze odpowiedzieć. Zaloguj się do dostawcy w Ustawieniach.";
 "mainSessionNoTasksYet" = "Twój pierwszy oficer robi z tego zadania.";
+"mainSessionNothingYet" = "Jeszcze nic tu nie ma. Omów pomysł, a to, co ustalisz, trafi do załogi jako zadania.";
 "mainSessionOutcomeDone" = "Gotowe";
 "mainSessionOutcomeDropped" = "Porzucone";
 "mainSessionOutcomeFailed" = "Nieudane";

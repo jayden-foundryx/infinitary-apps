@@ -3312,8 +3312,9 @@
         <item quantity="one">%1$s Karte wartet</item>
         <item quantity="other">%1$s Karten warten</item>
     </plurals>
-    <string name="mainSessionEmpty">Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.</string>
+    <string name="mainSessionEmpty">Schreib zuerst eine Nachricht oder hänge etwas an.</string>
     <string name="mainSessionGeneral">Allgemein</string>
+    <string name="mainSessionGone">Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.</string>
     <string name="mainSessionHandedOver">An die Crew übergeben</string>
     <string name="mainSessionKindAnswer">Frage beantworten</string>
     <string name="mainSessionKindChange">Änderung umsetzen</string>
@@ -3321,7 +3322,9 @@
     <string name="mainSessionKindValidate">Ursache finden</string>
     <string name="mainSessionMessage">Nachricht schreiben</string>
     <string name="mainSessionMessageAbout">Nachricht zu %1$s</string>
+    <string name="mainSessionNoModel">Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.</string>
     <string name="mainSessionNoTasksYet">Dein erster Offizier macht Aufgaben daraus.</string>
+    <string name="mainSessionNothingYet">Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.</string>
     <string name="mainSessionOutcomeDone">Fertig</string>
     <string name="mainSessionOutcomeDropped">Aufgegeben</string>
     <string name="mainSessionOutcomeFailed">Fehlgeschlagen</string>

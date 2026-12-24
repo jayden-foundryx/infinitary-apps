@@ -2959,6 +2959,7 @@ mainSessionCardUnread
 mainSessionCardsWaiting	count	count
 mainSessionEmpty		
 mainSessionGeneral		
+mainSessionGone		
 mainSessionHandedOver		
 mainSessionKindAnswer		
 mainSessionKindChange		
@@ -2966,7 +2967,9 @@ mainSessionKindDeploy
 mainSessionKindValidate		
 mainSessionMessage		
 mainSessionMessageAbout	name	
+mainSessionNoModel		
 mainSessionNoTasksYet		
+mainSessionNothingYet		
 mainSessionOutcomeDone		
 mainSessionOutcomeDropped		
 mainSessionOutcomeFailed		

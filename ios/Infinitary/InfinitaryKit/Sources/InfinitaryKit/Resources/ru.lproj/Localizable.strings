@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Ждёт согласия на %1$@.";
 "localYesWhy" = "Ваша организация требует согласия на этом компьютере, прежде чем им будет управлять другое устройство.";
 "mainSessionCardUnread" = "Карточка, которую больше нельзя прочитать";
-"mainSessionEmpty" = "Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.";
+"mainSessionEmpty" = "Сначала напишите сообщение или прикрепите что-нибудь.";
 "mainSessionGeneral" = "Общий";
+"mainSessionGone" = "Этот проект убран, поэтому его разговор больше не принимает сообщения.";
 "mainSessionHandedOver" = "Передано экипажу";
 "mainSessionKindAnswer" = "Ответить на вопрос";
 "mainSessionKindChange" = "Внести изменение";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Найти причину";
 "mainSessionMessage" = "напишите сообщение";
 "mainSessionMessageAbout" = "сообщение о %1$@";
+"mainSessionNoModel" = "Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках.";
 "mainSessionNoTasksYet" = "Ваш старпом составляет из этого задачи.";
+"mainSessionNothingYet" = "Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.";
 "mainSessionOutcomeDone" = "Готово";
 "mainSessionOutcomeDropped" = "Снята";
 "mainSessionOutcomeFailed" = "Не удалась";

@@ -3195,8 +3195,9 @@
     <plurals name="mainSessionCardsWaiting">
         <item quantity="other">%1$s 枚のカードが待機中</item>
     </plurals>
-    <string name="mainSessionEmpty">まだ何もありません。アイデアを話し合い、決まったことはタスクとして乗組員に渡ります。</string>
+    <string name="mainSessionEmpty">先にメッセージを書くか、何かを添付してください。</string>
     <string name="mainSessionGeneral">全般</string>
+    <string name="mainSessionGone">このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。</string>
     <string name="mainSessionHandedOver">乗組員に引き渡し済み</string>
     <string name="mainSessionKindAnswer">質問への回答</string>
     <string name="mainSessionKindChange">変更の実施</string>
@@ -3204,7 +3205,9 @@
     <string name="mainSessionKindValidate">原因の特定</string>
     <string name="mainSessionMessage">メッセージを入力</string>
     <string name="mainSessionMessageAbout">%1$s についてのメッセージ</string>
+    <string name="mainSessionNoModel">ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。</string>
     <string name="mainSessionNoTasksYet">一等航海士がタスクにしています。</string>
+    <string name="mainSessionNothingYet">まだ何もありません。アイデアを話し合い、決まったことはタスクとして乗組員に渡ります。</string>
     <string name="mainSessionOutcomeDone">完了</string>
     <string name="mainSessionOutcomeDropped">取りやめ</string>
     <string name="mainSessionOutcomeFailed">失敗</string>

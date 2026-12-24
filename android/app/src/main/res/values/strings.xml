@@ -3312,8 +3312,9 @@
         <item quantity="one">%1$s card waiting</item>
         <item quantity="other">%1$s cards waiting</item>
     </plurals>
-    <string name="mainSessionEmpty">Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.</string>
+    <string name="mainSessionEmpty">Write a message or attach something first.</string>
     <string name="mainSessionGeneral">General</string>
+    <string name="mainSessionGone">This project was removed, so its conversation takes no more messages.</string>
     <string name="mainSessionHandedOver">Handed to the crew</string>
     <string name="mainSessionKindAnswer">Answer a question</string>
     <string name="mainSessionKindChange">Make the change</string>
@@ -3321,7 +3322,9 @@
     <string name="mainSessionKindValidate">Find the cause</string>
     <string name="mainSessionMessage">write a message</string>
     <string name="mainSessionMessageAbout">message about %1$s</string>
+    <string name="mainSessionNoModel">No signed-in model can answer here yet. Sign in to a provider in Settings.</string>
     <string name="mainSessionNoTasksYet">Your first mate is making tasks of it.</string>
+    <string name="mainSessionNothingYet">Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.</string>
     <string name="mainSessionOutcomeDone">Done</string>
     <string name="mainSessionOutcomeDropped">Dropped</string>
     <string name="mainSessionOutcomeFailed">Failed</string>

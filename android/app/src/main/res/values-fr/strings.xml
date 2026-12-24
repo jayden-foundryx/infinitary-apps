@@ -3429,8 +3429,9 @@
         <item quantity="many">%1$s cartes en attente</item>
         <item quantity="other">%1$s cartes en attente</item>
     </plurals>
-    <string name="mainSessionEmpty">Rien ici pour l’instant. Discutez d’une idée, et ce que vous décidez part à l’équipage sous forme de tâches.</string>
+    <string name="mainSessionEmpty">Écrivez d’abord un message ou joignez quelque chose.</string>
     <string name="mainSessionGeneral">Général</string>
+    <string name="mainSessionGone">Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.</string>
     <string name="mainSessionHandedOver">Confié à l’équipage</string>
     <string name="mainSessionKindAnswer">Répondre à une question</string>
     <string name="mainSessionKindChange">Faire la modification</string>
@@ -3438,7 +3439,9 @@
     <string name="mainSessionKindValidate">Trouver la cause</string>
     <string name="mainSessionMessage">écrivez un message</string>
     <string name="mainSessionMessageAbout">message au sujet de %1$s</string>
+    <string name="mainSessionNoModel">Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.</string>
     <string name="mainSessionNoTasksYet">Votre second en fait des tâches.</string>
+    <string name="mainSessionNothingYet">Rien ici pour l’instant. Discutez d’une idée, et ce que vous décidez part à l’équipage sous forme de tâches.</string>
     <string name="mainSessionOutcomeDone">Terminée</string>
     <string name="mainSessionOutcomeDropped">Écartée</string>
     <string name="mainSessionOutcomeFailed">Échouée</string>

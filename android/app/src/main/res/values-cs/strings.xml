@@ -3546,8 +3546,9 @@
         <item quantity="many">Čeká %1$s karty</item>
         <item quantity="other">Čeká %1$s karet</item>
     </plurals>
-    <string name="mainSessionEmpty">Zatím tu nic není. Proberte nápad a na čem se ustálíte, to dostane posádka jako úkoly.</string>
+    <string name="mainSessionEmpty">Nejdřív napište zprávu nebo něco přiložte.</string>
     <string name="mainSessionGeneral">Obecné</string>
+    <string name="mainSessionGone">Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.</string>
     <string name="mainSessionHandedOver">Předáno posádce</string>
     <string name="mainSessionKindAnswer">Odpovědět na otázku</string>
     <string name="mainSessionKindChange">Provést změnu</string>
@@ -3555,7 +3556,9 @@
     <string name="mainSessionKindValidate">Najít příčinu</string>
     <string name="mainSessionMessage">napište zprávu</string>
     <string name="mainSessionMessageAbout">zpráva k projektu %1$s</string>
+    <string name="mainSessionNoModel">Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení.</string>
     <string name="mainSessionNoTasksYet">Váš první důstojník z toho dělá úkoly.</string>
+    <string name="mainSessionNothingYet">Zatím tu nic není. Proberte nápad a na čem se ustálíte, to dostane posádka jako úkoly.</string>
     <string name="mainSessionOutcomeDone">Hotovo</string>
     <string name="mainSessionOutcomeDropped">Vzdáno</string>
     <string name="mainSessionOutcomeFailed">Selhalo</string>

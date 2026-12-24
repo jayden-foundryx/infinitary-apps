@@ -3195,8 +3195,9 @@
     <plurals name="mainSessionCardsWaiting">
         <item quantity="other">%1$s 張卡片等待處理</item>
     </plurals>
-    <string name="mainSessionEmpty">這裡還沒有內容。把想法聊清楚，你確定下來的內容會作為任務交給船員。</string>
+    <string name="mainSessionEmpty">請先寫一則訊息或加入附件。</string>
     <string name="mainSessionGeneral">一般</string>
+    <string name="mainSessionGone">這個專案已移除，因此它的對話不再接收訊息。</string>
     <string name="mainSessionHandedOver">已交給船員</string>
     <string name="mainSessionKindAnswer">回答問題</string>
     <string name="mainSessionKindChange">進行變更</string>
@@ -3204,7 +3205,9 @@
     <string name="mainSessionKindValidate">找出原因</string>
     <string name="mainSessionMessage">寫則訊息</string>
     <string name="mainSessionMessageAbout">關於 %1$s 的訊息</string>
+    <string name="mainSessionNoModel">目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。</string>
     <string name="mainSessionNoTasksYet">你的大副正在將其拆成任務。</string>
+    <string name="mainSessionNothingYet">這裡還沒有內容。把想法聊清楚，你確定下來的內容會作為任務交給船員。</string>
     <string name="mainSessionOutcomeDone">已完成</string>
     <string name="mainSessionOutcomeDropped">已放棄</string>
     <string name="mainSessionOutcomeFailed">已失敗</string>

@@ -2965,6 +2965,7 @@ public enum PhoneMessages {
     public static func `mainSessionCardsWaiting`(`count`: Int) -> String { PhoneWords.format("mainSessionCardsWaiting", [`count`]) }
     public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
     public static func `mainSessionGeneral`() -> String { PhoneWords.format("mainSessionGeneral", []) }
+    public static func `mainSessionGone`() -> String { PhoneWords.format("mainSessionGone", []) }
     public static func `mainSessionHandedOver`() -> String { PhoneWords.format("mainSessionHandedOver", []) }
     public static func `mainSessionKindAnswer`() -> String { PhoneWords.format("mainSessionKindAnswer", []) }
     public static func `mainSessionKindChange`() -> String { PhoneWords.format("mainSessionKindChange", []) }
@@ -2972,7 +2973,9 @@ public enum PhoneMessages {
     public static func `mainSessionKindValidate`() -> String { PhoneWords.format("mainSessionKindValidate", []) }
     public static func `mainSessionMessage`() -> String { PhoneWords.format("mainSessionMessage", []) }
     public static func `mainSessionMessageAbout`(`name`: String) -> String { PhoneWords.format("mainSessionMessageAbout", [`name`]) }
+    public static func `mainSessionNoModel`() -> String { PhoneWords.format("mainSessionNoModel", []) }
     public static func `mainSessionNoTasksYet`() -> String { PhoneWords.format("mainSessionNoTasksYet", []) }
+    public static func `mainSessionNothingYet`() -> String { PhoneWords.format("mainSessionNothingYet", []) }
     public static func `mainSessionOutcomeDone`() -> String { PhoneWords.format("mainSessionOutcomeDone", []) }
     public static func `mainSessionOutcomeDropped`() -> String { PhoneWords.format("mainSessionOutcomeDropped", []) }
     public static func `mainSessionOutcomeFailed`() -> String { PhoneWords.format("mainSessionOutcomeFailed", []) }
@@ -11871,6 +11874,7 @@ extension PhoneWords {
         "mainSessionCardsWaiting": ["count"],
         "mainSessionEmpty": [],
         "mainSessionGeneral": [],
+        "mainSessionGone": [],
         "mainSessionHandedOver": [],
         "mainSessionKindAnswer": [],
         "mainSessionKindChange": [],
@@ -11878,7 +11882,9 @@ extension PhoneWords {
         "mainSessionKindValidate": [],
         "mainSessionMessage": [],
         "mainSessionMessageAbout": ["name"],
+        "mainSessionNoModel": [],
         "mainSessionNoTasksYet": [],
+        "mainSessionNothingYet": [],
         "mainSessionOutcomeDone": [],
         "mainSessionOutcomeDropped": [],
         "mainSessionOutcomeFailed": [],

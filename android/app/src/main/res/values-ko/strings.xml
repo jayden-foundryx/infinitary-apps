@@ -3195,8 +3195,9 @@
     <plurals name="mainSessionCardsWaiting">
         <item quantity="other">카드 %1$s개 대기 중</item>
     </plurals>
-    <string name="mainSessionEmpty">아직 아무것도 없습니다. 아이디어를 이야기해 보세요. 정한 내용은 작업으로 선원들에게 전달됩니다.</string>
+    <string name="mainSessionEmpty">먼저 메시지를 쓰거나 무언가를 첨부하세요.</string>
     <string name="mainSessionGeneral">일반</string>
+    <string name="mainSessionGone">이 프로젝트는 제거되어 이 대화는 더 이상 메시지를 받지 않습니다.</string>
     <string name="mainSessionHandedOver">선원들에게 전달함</string>
     <string name="mainSessionKindAnswer">질문에 답하기</string>
     <string name="mainSessionKindChange">변경하기</string>
@@ -3204,7 +3205,9 @@
     <string name="mainSessionKindValidate">원인 찾기</string>
     <string name="mainSessionMessage">메시지 입력</string>
     <string name="mainSessionMessageAbout">%1$s에 대한 메시지</string>
+    <string name="mainSessionNoModel">여기서 답할 수 있는 로그인된 모델이 아직 없습니다. 설정에서 제공자에 로그인하세요.</string>
     <string name="mainSessionNoTasksYet">일등항해사가 작업으로 만들고 있습니다.</string>
+    <string name="mainSessionNothingYet">아직 아무것도 없습니다. 아이디어를 이야기해 보세요. 정한 내용은 작업으로 선원들에게 전달됩니다.</string>
     <string name="mainSessionOutcomeDone">완료</string>
     <string name="mainSessionOutcomeDropped">중단됨</string>
     <string name="mainSessionOutcomeFailed">실패함</string>

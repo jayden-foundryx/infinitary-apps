@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "بانتظار موافقة على %1$@.";
 "localYesWhy" = "تطلب مؤسستك موافقة على هذا الحاسوب قبل أن يتحكم فيه جهاز آخر.";
 "mainSessionCardUnread" = "بطاقة لم تعد قراءتها ممكنة";
-"mainSessionEmpty" = "لا شيء هنا بعد. ناقش فكرة، وما تستقر عليه يذهب إلى الطاقم على شكل مهام.";
+"mainSessionEmpty" = "اكتب رسالة أو أرفق شيئًا أولًا.";
 "mainSessionGeneral" = "عام";
+"mainSessionGone" = "أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.";
 "mainSessionHandedOver" = "سُلّمت إلى الطاقم";
 "mainSessionKindAnswer" = "الإجابة عن سؤال";
 "mainSessionKindChange" = "إجراء التغيير";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "البحث عن السبب";
 "mainSessionMessage" = "اكتب رسالة";
 "mainSessionMessageAbout" = "راسل بشأن %1$@";
+"mainSessionNoModel" = "لا يوجد بعد نموذج مسجّل الدخول يمكنه الرد هنا. سجّل الدخول إلى مزوّد في الإعدادات.";
 "mainSessionNoTasksYet" = "يحوّلها نائب القبطان إلى مهام.";
+"mainSessionNothingYet" = "لا شيء هنا بعد. ناقش فكرة، وما تستقر عليه يذهب إلى الطاقم على شكل مهام.";
 "mainSessionOutcomeDone" = "اكتملت";
 "mainSessionOutcomeDropped" = "أُسقطت";
 "mainSessionOutcomeFailed" = "فشلت";

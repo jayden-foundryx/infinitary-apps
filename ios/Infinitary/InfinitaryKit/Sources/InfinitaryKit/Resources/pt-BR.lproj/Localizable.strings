@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Aguardando permissão em %1$@.";
 "localYesWhy" = "Sua organização pede uma permissão neste computador antes que outro dispositivo o controle.";
 "mainSessionCardUnread" = "Um cartão que não pode mais ser lido";
-"mainSessionEmpty" = "Ainda não há nada aqui. Converse sobre uma ideia, e o que você decidir vai para a tripulação como tarefas.";
+"mainSessionEmpty" = "Escreva uma mensagem ou anexe algo primeiro.";
 "mainSessionGeneral" = "Geral";
+"mainSessionGone" = "Este projeto foi removido, então a conversa dele não recebe mais mensagens.";
 "mainSessionHandedOver" = "Entregue à tripulação";
 "mainSessionKindAnswer" = "Responder a uma pergunta";
 "mainSessionKindChange" = "Fazer a alteração";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Encontrar a causa";
 "mainSessionMessage" = "escreva uma mensagem";
 "mainSessionMessageAbout" = "mensagem sobre %1$@";
+"mainSessionNoModel" = "Ainda não há um modelo conectado que possa responder aqui. Entre em um provedor em Ajustes.";
 "mainSessionNoTasksYet" = "Seu imediato está transformando isso em tarefas.";
+"mainSessionNothingYet" = "Ainda não há nada aqui. Converse sobre uma ideia, e o que você decidir vai para a tripulação como tarefas.";
 "mainSessionOutcomeDone" = "Concluída";
 "mainSessionOutcomeDropped" = "Abandonada";
 "mainSessionOutcomeFailed" = "Falhou";

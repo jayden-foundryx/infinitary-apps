@@ -3195,8 +3195,9 @@
     <plurals name="mainSessionCardsWaiting">
         <item quantity="other">%1$s thẻ đang chờ</item>
     </plurals>
-    <string name="mainSessionEmpty">Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.</string>
+    <string name="mainSessionEmpty">Hãy viết tin nhắn hoặc đính kèm nội dung trước.</string>
     <string name="mainSessionGeneral">Chung</string>
+    <string name="mainSessionGone">Dự án này đã bị gỡ, nên cuộc trò chuyện của nó không nhận thêm tin nhắn.</string>
     <string name="mainSessionHandedOver">Đã giao cho thủy thủ đoàn</string>
     <string name="mainSessionKindAnswer">Trả lời câu hỏi</string>
     <string name="mainSessionKindChange">Thực hiện thay đổi</string>
@@ -3204,7 +3205,9 @@
     <string name="mainSessionKindValidate">Tìm nguyên nhân</string>
     <string name="mainSessionMessage">viết tin nhắn</string>
     <string name="mainSessionMessageAbout">tin nhắn về %1$s</string>
+    <string name="mainSessionNoModel">Chưa có mô hình nào đã đăng nhập có thể trả lời ở đây. Hãy đăng nhập một nhà cung cấp trong Cài đặt.</string>
     <string name="mainSessionNoTasksYet">Thuyền phó của bạn đang chuyển việc này thành tác vụ.</string>
+    <string name="mainSessionNothingYet">Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.</string>
     <string name="mainSessionOutcomeDone">Xong</string>
     <string name="mainSessionOutcomeDropped">Đã bỏ qua</string>
     <string name="mainSessionOutcomeFailed">Thất bại</string>

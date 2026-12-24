@@ -3429,8 +3429,9 @@
         <item quantity="many">%1$s cartões em espera</item>
         <item quantity="other">%1$s cartões em espera</item>
     </plurals>
-    <string name="mainSessionEmpty">Ainda não há nada aqui. Converse sobre uma ideia, e o que você decidir vai para a tripulação como tarefas.</string>
+    <string name="mainSessionEmpty">Escreva uma mensagem ou anexe algo primeiro.</string>
     <string name="mainSessionGeneral">Geral</string>
+    <string name="mainSessionGone">Este projeto foi removido, então a conversa dele não recebe mais mensagens.</string>
     <string name="mainSessionHandedOver">Entregue à tripulação</string>
     <string name="mainSessionKindAnswer">Responder a uma pergunta</string>
     <string name="mainSessionKindChange">Fazer a alteração</string>
@@ -3438,7 +3439,9 @@
     <string name="mainSessionKindValidate">Encontrar a causa</string>
     <string name="mainSessionMessage">escreva uma mensagem</string>
     <string name="mainSessionMessageAbout">mensagem sobre %1$s</string>
+    <string name="mainSessionNoModel">Ainda não há um modelo conectado que possa responder aqui. Entre em um provedor em Ajustes.</string>
     <string name="mainSessionNoTasksYet">Seu imediato está transformando isso em tarefas.</string>
+    <string name="mainSessionNothingYet">Ainda não há nada aqui. Converse sobre uma ideia, e o que você decidir vai para a tripulação como tarefas.</string>
     <string name="mainSessionOutcomeDone">Concluída</string>
     <string name="mainSessionOutcomeDropped">Abandonada</string>
     <string name="mainSessionOutcomeFailed">Falhou</string>

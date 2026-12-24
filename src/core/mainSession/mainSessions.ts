@@ -1,0 +1,733 @@
+import { randomUUID } from "node:crypto";
+import type { AttachmentRef } from "@shared/attachments";
+import type { CutOff } from "@shared/authFailure";
+import type { Card } from "@shared/cards";
+import type { FmUsage } from "@shared/events";
+import * as m from "@shared/i18n/messages.generated";
+import {
+  GENERAL_MAIN_SESSION,
+  type Handover,
+  MAIN_SESSION_PAGE_MAX,
+  type MainSessionChange,
+  type MainSessionEntry,
+  type MainSessionPage,
+  type MainSessionReadRequest,
+  type MainSessionSendResult,
+  type MainSessionSummary,
+} from "@shared/mainSession";
+import { cutText } from "@shared/textCut";
+import type { JobExit } from "../jobs/jobManager";
+import type { HandoverFacts } from "../orchestrator/handoverNote";
+import type { MainSessionRepository } from "../prompts/mainSession";
+import type { Told } from "../session/conversationRules";
+import type { SessionImage } from "../session/session";
+import type { BoundTool } from "../session/tools";
+import type { InboxRow, InboxStore } from "../storage/inboxStore";
+import type { TaskRecord } from "../storage/taskRecords";
+import type { TaskService } from "../tasks/taskService";
+import type { TaskChange } from "../tasks/taskWriter";
+import { MainConversation, type OpenedMainSession } from "./conversation";
+import { type HandOverInput, mainSessionTools } from "./mainSessionTools";
+import { scratchCopy } from "./scratch";
+import type { KeptHandover, KeptWith, MainSessionStore } from "./store";
+
+/** Each main session's inbox lane and the owner of its programs: this, then its id. */
+export const MAIN_SESSION_LANE = "main-session-";
+/** A quiet session lets its model session go after this long; the next message resumes it. */
+const IDLE_MS = 15 * 60_000;
+/** The most of one report a result hands the model; `handed_over` reads the rest. */
+const REPORT_MAX = 12_000;
+const RECAP_ENTRIES = 30;
+const RECAP_ENTRY_MAX = 1_500;
+const LISTED_HANDOVERS = 20;
+
+/** One project as a main session sees it. */
+export type MainSessionProject = {
+  id: string;
+  name: string;
+  repositories: MainSessionRepository[];
+};
+
+/** The captain's message, its attachments already kept. */
+export type MainSessionMessage = {
+  id: string;
+  /** What the captain typed. */
+  text: string;
+  /** The same as the model reads it: pasted text and attached files after the words. */
+  served: string;
+  attached: string[];
+  kept: KeptWith;
+};
+
+export type MainSessionsOptions = {
+  store: MainSessionStore;
+  inbox: InboxStore;
+  tasks: Pick<TaskService, "get" | "byKey" | "graph" | "capture" | "reportEntries" | "together">;
+  now: () => number;
+  /** The projects that have a main session, in the order they are listed. */
+  projects: () => MainSessionProject[];
+  scratchDir: (id: string) => string;
+  /** Removes every transcript and scratch copy, for the purge. */
+  removeFiles: () => Promise<void>;
+  /** The first mate's door for a handover (`FirstmateAgent.handOver`, `pokeInbox`). */
+  firstmate: {
+    handOver(words: string, handover: HandoverFacts, attachments: AttachmentRef[]): string;
+    pokeInbox(): void;
+  };
+  openCards: () => Card[];
+  open(
+    id: string,
+    project: MainSessionProject | undefined,
+    tools: BoundTool[],
+  ): Promise<Omit<OpenedMainSession, "key" | "recap"> & { resumed: boolean }>;
+  key: () => string | undefined;
+  /** Why the seat's account cannot serve now, in a sentence; undefined when it can. */
+  pause: () => string | undefined;
+  loadImages: (refs: readonly AttachmentRef[]) => SessionImage[];
+  usage: (id: string, opened: OpenedMainSession, usage: FmUsage) => void;
+  cutOff: (accountId: string, cutOff: CutOff) => void;
+  push: (change: MainSessionChange) => void;
+  log: (line: string) => void;
+};
+
+/** What a task's end means to the conversation that asked for it. */
+function outcomeOf(task: TaskRecord): "done" | "dropped" | "failed" {
+  if (task.closedReason === "failed") return "failed";
+  return task.status === "dropped" ? "dropped" : "done";
+}
+
+/**
+ * The captain's main sessions (docs/main-sessions.md): one conversation for
+ * each project and a general one, what each hands to the first mate, and
+ * the way each result comes back. It owns no task: a handover becomes tasks
+ * only by the first mate's tools, and results are read from the task
+ * record, so a restart finds whatever a stop kept it from hearing.
+ */
+export class MainSessions {
+  private readonly conversations = new Map<string, MainConversation>();
+  /** The last summary each view was told, to tell only what changed. */
+  private readonly told = new Map<string, string>();
+  private reading = false;
+  private disposed = false;
+  /** The open handovers' messages and tasks, by id: what a task change is read for. */
+  private watched = new Set<string>();
+
+  constructor(private readonly options: MainSessionsOptions) {}
+
+  static laneOf(id: string): string {
+    return `${MAIN_SESSION_LANE}${id}`;
+  }
+
+  /** Boot: replies cut mid-word are closed, results missed are found, and waiting messages run. */
+  start(): void {
+    this.options.store.closeStreaming();
+    this.settle();
+    for (const id of this.options.store.ids()) this.conversation(id).poke();
+  }
+
+  /** The ticker's beat: retries due, quiet sessions let go, and a changed standing told. */
+  tick(): void {
+    if (this.disposed) return;
+    for (const conversation of this.conversations.values()) {
+      conversation.poke();
+      conversation.rest(IDLE_MS);
+    }
+    for (const summary of this.list()) {
+      const before = this.told.get(summary.id);
+      if (before !== undefined && before !== JSON.stringify(summary)) this.tell(summary.id, []);
+      this.told.set(summary.id, JSON.stringify(summary));
+    }
+  }
+
+  async dispose(): Promise<void> {
+    this.disposed = true;
+    await Promise.all([...this.conversations.values()].map((each) => each.dispose()));
+  }
+
+  /**
+   * Settings' purge: every conversation with its waiting messages, its
+   * transcripts and its scratch copies. Each session's last write lands
+   * before the folders go; the client's own copies stay, as the first mate's do.
+   */
+  async purge(): Promise<void> {
+    const { inbox, store } = this.options;
+    const ids = store.ids();
+    await Promise.all([...this.conversations.values()].map((each) => each.dispose()));
+    this.conversations.clear();
+    this.watched.clear();
+    store.together(() => {
+      for (const id of ids) inbox.deleteFor(MainSessions.laneOf(id));
+      store.purge();
+    });
+    this.told.clear();
+    await this.options.removeFiles();
+    for (const summary of this.list()) this.tell(summary.id, []);
+  }
+
+  list(): MainSessionSummary[] {
+    return [
+      this.summary(GENERAL_MAIN_SESSION),
+      ...this.options.projects().map((project) => this.summary(project.id, project)),
+    ];
+  }
+
+  read(request: MainSessionReadRequest): MainSessionPage {
+    const limit = Math.min(request.limit, MAIN_SESSION_PAGE_MAX);
+    const page = this.options.store.page(request.id, limit, request.before);
+    // The record keeps a reply paragraph by paragraph; a view reads it to the last word.
+    const draft = this.conversations.get(request.id)?.draft();
+    if (!draft) return page;
+    return {
+      ...page,
+      entries: page.entries.map((entry) => (entry.id === draft.id ? draft : entry)),
+    };
+  }
+
+  /** Whether a message can be sent there, before its attachments are kept. */
+  knows(id: string): boolean {
+    return id === GENERAL_MAIN_SESSION || this.project(id) !== undefined;
+  }
+
+  send(message: MainSessionMessage): MainSessionSendResult {
+    const { store, inbox } = this.options;
+    if (!this.knows(message.id)) return { ok: false, text: m.mainSessionGone() };
+    const text = message.text.trim();
+    if (!text && message.attached.length === 0) return { ok: false, text: m.mainSessionEmpty() };
+    const lane = this.lane(message.id);
+    const entry: MainSessionEntry = {
+      type: "captain",
+      id: randomUUID().slice(0, 12),
+      at: this.options.now(),
+      text,
+      ...(message.attached.length > 0 ? { attached: message.attached } : {}),
+    };
+    store.together(() => {
+      store.open(message.id, entry.at);
+      store.add(message.id, entry, message.kept);
+      // i18n-exempt: served only to the main session's model
+      inbox.enqueue(lane, `[captain message ${entry.id}]\n${message.served}`, entry.id, "captain");
+      // The captain writing again is a try again: what waited out a failure goes with it, in order.
+      inbox.endOutage(lane);
+    });
+    // Writing in a conversation is reading it.
+    store.markRead(message.id);
+    this.tell(message.id, [entry]);
+    this.conversation(message.id).poke();
+    return { ok: true };
+  }
+
+  markRead(id: string): void {
+    if (this.options.store.unread(id) === 0) return;
+    this.options.store.markRead(id);
+    this.tell(id, []);
+  }
+
+  async stop(id: string): Promise<void> {
+    await this.conversations.get(id)?.stop();
+  }
+
+  /** A background program ended: a session's own next turn hears it; undefined for any other owner's. */
+  jobEnded(end: JobExit): Told | undefined {
+    if (!end.ownerId.startsWith(MAIN_SESSION_LANE)) return undefined;
+    const id = end.ownerId.slice(MAIN_SESSION_LANE.length);
+    const how = end.interrupted
+      ? // i18n-exempt: served only to the main session's model
+        "was stopped with the app"
+      : // i18n-exempt: served only to the main session's model
+        `ended with exit code ${end.exitCode ?? "unknown"}`;
+    this.options.inbox.enqueue(
+      this.lane(id),
+      // i18n-exempt: served only to the main session's model
+      `[background program] "${cutText(end.command, 200)}" ${how}.${end.tail ? `\n${end.tail}` : ""}`,
+      `job-${end.jobId}`,
+      "agent",
+    );
+    if (!this.disposed) this.conversation(id).poke();
+    return "kept";
+  }
+
+  /** A committed task change: only one that touches work handed over is read. */
+  heard(change: Pick<TaskChange, "taskIds" | "events">): void {
+    if (this.watched.size === 0) return;
+    if (
+      change.taskIds.some((taskId) => this.watched.has(taskId)) ||
+      change.events.some((event) => event.ref !== null && this.watched.has(event.ref))
+    )
+      this.moved();
+  }
+
+  /** Something handed over moved: read each open handover again, once. */
+  moved(): void {
+    if (this.watched.size === 0) return;
+    if (this.reading || this.disposed) return;
+    this.reading = true;
+    // Never inside the change that told of it: a listener writes nothing of its own there.
+    queueMicrotask(() => {
+      this.reading = false;
+      if (!this.disposed) this.settle();
+    });
+  }
+
+  private project(id: string): MainSessionProject | undefined {
+    return this.options.projects().find((project) => project.id === id);
+  }
+
+  private lane(id: string): string {
+    const lane = MainSessions.laneOf(id);
+    this.options.inbox.reserveServiceRecipient(lane);
+    return lane;
+  }
+
+  private conversation(id: string): MainConversation {
+    const known = this.conversations.get(id);
+    if (known) return known;
+    const { store, inbox, now } = this.options;
+    const made = new MainConversation(id, this.lane(id), {
+      store,
+      inbox,
+      now,
+      open: (session) => this.open(session),
+      key: (session) => this.key(session),
+      paused: () => this.options.pause() !== undefined,
+      pictures: (row) => this.pictures(row),
+      fromCaptain: (row) => this.entryOf(id, row)?.type === "captain",
+      changed: (session, entries) => this.tell(session, entries),
+      usage: this.options.usage,
+      cutOff: this.options.cutOff,
+      log: this.options.log,
+    });
+    this.conversations.set(id, made);
+    return made;
+  }
+
+  private entryOf(id: string, row: InboxRow): MainSessionEntry | undefined {
+    return row.ref ? this.options.store.entry(id, row.ref) : undefined;
+  }
+
+  private pictures(row: InboxRow): SessionImage[] {
+    const kept = row.ref ? this.options.store.keptWith(row.ref).pictures : [];
+    if (kept.length === 0) return [];
+    try {
+      return this.options.loadImages(kept);
+    } catch (caught) {
+      // i18n-exempt: a log line for developers
+      this.options.log(`a main session's picture could not be read: ${String(caught)}`);
+      return [];
+    }
+  }
+
+  private summary(id: string, project = this.project(id)): MainSessionSummary {
+    const conversation = this.conversations.get(id);
+    const why = this.options.key()
+      ? (this.options.pause() ?? conversation?.trouble)
+      : m.mainSessionNoModel();
+    const state = conversation?.working() ? "working" : why ? "paused" : "idle";
+    return {
+      id,
+      ...(project ? { name: project.name } : {}),
+      state,
+      unread: this.options.store.unread(id),
+      ...(state === "paused" && why ? { why } : {}),
+    };
+  }
+
+  private tell(id: string, entries: MainSessionEntry[]): void {
+    const summary = this.summary(id);
+    this.told.set(id, JSON.stringify(summary));
+    this.options.push({ summary, entries });
+  }
+
+  /** What a session is opened on: another model, account or set of repositories opens it anew. */
+  private key(id: string): string | undefined {
+    const seat = this.options.key();
+    return seat && `${seat} ${JSON.stringify(this.project(id) ?? null)}`;
+  }
+
+  private async open(id: string): Promise<OpenedMainSession> {
+    const key = this.key(id);
+    if (!key) throw new Error(m.mainSessionNoModel());
+    const { resumed, ...opened } = await this.options.open(id, this.project(id), this.tools(id));
+    const recap = resumed ? undefined : this.recap(id);
+    return { ...opened, key, ...(recap ? { recap } : {}) };
+  }
+
+  /** The conversation so far, for a model that remembers none of it: a new sign-in, model kind or prompt. */
+  private recap(id: string): string | undefined {
+    const waiting = new Set(this.options.inbox.allFor(this.lane(id)).map((row) => row.ref));
+    const lines = this.options.store
+      .page(id, RECAP_ENTRIES)
+      .entries.filter((entry) => !waiting.has(entry.id))
+      .flatMap((entry) => {
+        if (entry.type === "captain")
+          // i18n-exempt: served only to the main session's model
+          return `[captain message ${entry.id}]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
+        if (entry.type === "reply") return `[you]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
+        // i18n-exempt: served only to the main session's model
+        if (entry.type === "handover") return `[you handed over] ${entry.handover.title}`;
+        if (entry.type === "result")
+          return `[result] ${this.options.tasks.get(entry.taskId)?.title ?? entry.taskId}: ${entry.outcome}`;
+        return [];
+      });
+    if (lines.length === 0) return undefined;
+    // i18n-exempt: served only to the main session's model
+    return `[earlier in this conversation, which you do not remember; answer none of it again]\n\n${lines.join("\n\n")}\n\n[now]`;
+  }
+
+  private tools(id: string): BoundTool[] {
+    return mainSessionTools({
+      handOver: (input) => this.handOver(id, input),
+      scratchCopy: (name) => this.copy(id, name),
+      handedOver: (task) => this.handedOver(id, task),
+    });
+  }
+
+  private repository(id: string, name: string): MainSessionRepository {
+    const repositories = this.project(id)?.repositories ?? [];
+    const wanted = name.trim().toLowerCase();
+    const found = repositories.find(
+      (repo) => repo.id === name.trim() || repo.name.toLowerCase() === wanted,
+    );
+    if (found) return found;
+    // i18n-exempt: a refusal served only to the main session's model
+    throw new Error(
+      repositories.length > 0
+        ? `"${name}" is not a repository of this project. Name one of: ${repositories.map((repo) => `${repo.name} (${repo.id})`).join(", ")}.`
+        : "This session has no repository. Leave repositories out, or have the captain take it to that project's main session.",
+    );
+  }
+
+  private async copy(id: string, name: string): Promise<string> {
+    const repo = this.repository(id, name);
+    if (repo.path === null)
+      // i18n-exempt: a refusal served only to the main session's model
+      throw new Error(
+        `${repo.name} stands only on another computer, so it cannot be copied here. Hand over a question about it, or work from what you know.`,
+      );
+    const { dir, made } = await scratchCopy(
+      { ...repo, path: repo.path },
+      this.options.scratchDir(id),
+    );
+    // i18n-exempt: served only to the main session's model
+    return made
+      ? `Your copy of ${repo.name}, at its last commit, is ${dir}. It has no remote and never merges.`
+      : `Your copy of ${repo.name} is already at ${dir}, with whatever you did there. To start over, delete that folder and ask again.`;
+  }
+
+  /**
+   * One handover, checked and delivered (docs/main-sessions.md, "Handing
+   * over"): the captain's words are read from this conversation's own
+   * record by their ids, so the model can choose which of them ask for the
+   * work and can never write them.
+   */
+  private handOver(id: string, input: HandOverInput): string {
+    const { store, firstmate } = this.options;
+    const words = this.captainWords(id, input.messages);
+    const repositories = this.projectRepositories(id, input);
+    const validation = input.validated_by
+      ? this.validation(id, input.validated_by, input)
+      : undefined;
+    const project = this.project(id);
+    const handover: Handover = {
+      id: randomUUID().slice(0, 12),
+      sessionId: id,
+      kind: input.kind,
+      title: input.title.trim(),
+      goal: input.goal.trim(),
+      captainWords: words.text,
+      decisions: (input.decisions ?? []).map((each) => each.trim()).filter(Boolean),
+      repoIds: repositories.map((repo) => repo.id),
+      ...(validation ? { validatedBy: validation.id } : {}),
+    };
+    if (!handover.title || !handover.goal)
+      // i18n-exempt: a refusal served only to the main session's model
+      throw new Error("A handover needs a title and a goal.");
+    // The message and this session's own record of it stand or fall together.
+    const entry = this.options.tasks.together(() =>
+      store.addHandover(
+        handover,
+        firstmate.handOver(
+          words.text,
+          {
+            id: handover.id,
+            kind: handover.kind,
+            title: handover.title,
+            goal: handover.goal,
+            decisions: handover.decisions,
+            ...(project ? { project: project.name } : {}),
+            repositories: repositories.map(({ id: repoId, name }) => ({ id: repoId, name })),
+            ...(validation ? { validatedBy: validation.key } : {}),
+            ...(words.kept.files.length > 0 ? { files: words.kept.files } : {}),
+          },
+          words.kept.pictures,
+        ),
+        this.options.now(),
+      ),
+    );
+    this.watch();
+    this.tell(id, [entry]);
+    firstmate.pokeInbox();
+    // i18n-exempt: served only to the main session's model
+    return `Handed over as ${handover.id}. The first mate makes the tasks; each result comes back here by itself.`;
+  }
+
+  private captainWords(id: string, messages: readonly string[]): { text: string; kept: KeptWith } {
+    const { store } = this.options;
+    const named = [...new Set(messages.map((each) => each.trim()).filter(Boolean))];
+    const found = named.map((message) => ({ message, entry: store.entry(id, message) }));
+    const wrong = found.filter(({ entry }) => entry?.type !== "captain");
+    if (named.length === 0 || wrong.length > 0) {
+      const recent = store
+        .page(id, MAIN_SESSION_PAGE_MAX)
+        .entries.flatMap((entry) =>
+          entry.type === "captain" ? [`${entry.id}: ${cutText(entry.text, 80)}`] : [],
+        )
+        .slice(-10);
+      // i18n-exempt: a refusal served only to the main session's model
+      throw new Error(
+        `${wrong.length > 0 ? `No message of the captain's here has the id ${wrong.map(({ message }) => message).join(", ")}. ` : ""}Name in messages the captain's messages that ask for this work or agree to it, by id. Their latest: ${recent.join(" | ") || "none yet"}`,
+      );
+    }
+    const entries = found.flatMap(({ entry }) => (entry?.type === "captain" ? [entry] : []));
+    entries.sort((a, b) => a.at - b.at);
+    const kept = entries.map((entry) => store.keptWith(entry.id));
+    return {
+      text: entries
+        .map((entry) => entry.text || `[${(entry.attached ?? []).join(", ")}]`)
+        .join("\n\n"),
+      kept: {
+        pictures: kept.flatMap((each) => each.pictures),
+        files: kept.flatMap((each) => each.files),
+      },
+    };
+  }
+
+  private projectRepositories(id: string, input: HandOverInput): MainSessionRepository[] {
+    const named = (input.repositories ?? []).filter((each) => each.trim());
+    if (named.length > 0)
+      return [...new Map(named.map((n) => this.repository(id, n)).map((r) => [r.id, r])).values()];
+    const all = this.project(id)?.repositories ?? [];
+    if (all.length <= 1) return all;
+    // i18n-exempt: a refusal served only to the main session's model
+    throw new Error(
+      `This project holds several repositories. Name the ones this work touches in repositories: ${all.map((repo) => repo.name).join(", ")}.`,
+    );
+  }
+
+  /** The validation a fix stands on: this session's own, reported, and answered by the captain since. */
+  private validation(id: string, name: string, input: HandOverInput): TaskRecord {
+    const { store } = this.options;
+    const task = this.ownTask(id, name);
+    const validated = store
+      .handoversOfTask(task.id)
+      .some((kept) => kept.handover.sessionId === id && kept.handover.kind === "validate");
+    // i18n-exempt: refusals served only to the main session's model
+    if (input.kind !== "change")
+      throw new Error("Only a change is validated by an earlier task. Leave validated_by out.");
+    if (!validated)
+      throw new Error(`${task.key} is not a validation you handed over. Leave validated_by out.`);
+    const result = this.resultOf(id, task.id);
+    if (result?.type !== "result" || result.outcome !== "done")
+      throw new Error(`${task.key} has not brought back a cause yet. Wait for its result.`);
+    const answered = input.messages.some((message) => {
+      const entry = store.entry(id, message.trim());
+      return entry?.type === "captain" && entry.at >= result.at;
+    });
+    if (!answered)
+      throw new Error(
+        `The captain has not answered ${task.key}'s findings in the messages you named. Tell them the cause, ask whether it is right, and name the message that confirms it.`,
+      );
+    return task;
+  }
+
+  private ownTask(id: string, name: string): TaskRecord {
+    const { store, tasks } = this.options;
+    const task = tasks.get(name.trim()) ?? tasks.byKey(name.trim().toUpperCase());
+    if (task && store.handoversOfTask(task.id).some((kept) => kept.handover.sessionId === id))
+      return task;
+    // i18n-exempt: a refusal served only to the main session's model
+    throw new Error(
+      `${name} is not a task you handed over. Call handed_over without a task to see them.`,
+    );
+  }
+
+  // i18n-exempt: served only to the main session's model
+  private handedOver(id: string, name?: string): string {
+    const { store, tasks } = this.options;
+    if (name) {
+      const task = this.ownTask(id, name);
+      // i18n-exempt: served only to the main session's model
+      return `${task.key} "${task.title}": ${this.standing(task)}\n\n${task.outcome ?? "It has not reported yet."}`;
+    }
+    const handovers = store.handoversOf(id, LISTED_HANDOVERS);
+    // i18n-exempt: served only to the main session's model
+    if (handovers.length === 0) return "You have handed nothing over yet.";
+    return handovers
+      .map((kept) => {
+        const made = kept.taskIds.flatMap((taskId) => tasks.get(taskId) ?? []);
+        return [
+          `${kept.handover.title} (${kept.handover.kind}, ${new Date(kept.at).toISOString()})`,
+          ...(made.length > 0
+            ? made.map((task) => `- ${task.key} "${task.title}": ${this.standing(task)}`)
+            : // i18n-exempt: served only to the main session's model
+              ["- the first mate has made no task of it yet"]),
+        ].join("\n");
+      })
+      .join("\n\n");
+  }
+
+  private standing(task: TaskRecord): string {
+    const cards = this.options.openCards().filter((card) => card.taskId === task.id);
+    const state =
+      task.status === "open"
+        ? // i18n-exempt: served only to the main session's model
+          "waiting to start"
+        : task.status === "active"
+          ? // i18n-exempt: served only to the main session's model
+            `in progress${task.activity ? `, ${task.activity}` : ""}`
+          : // i18n-exempt: served only to the main session's model
+            `closed, ${task.closedReason ?? task.status}`;
+    // i18n-exempt: served only to the main session's model
+    return cards.length > 0 ? `${state}, with a card waiting on the captain` : state;
+  }
+
+  /** The newest result of the task's this session was told. */
+  private resultOf(id: string, taskId: string): MainSessionEntry | undefined {
+    const { store, tasks } = this.options;
+    return [
+      `result-${taskId}`,
+      ...tasks.reportEntries(taskId).map((each) => `result-${taskId}-${each.eventId}`),
+    ]
+      .flatMap((entry) => store.entry(id, entry) ?? [])
+      .sort((a, b) => a.at - b.at)
+      .at(-1);
+  }
+
+  /**
+   * Reads each handover still open against the task record: its tasks, the
+   * results it has not told yet and the cards its tasks wait on. Every
+   * entry has one id for one fact, so reading twice tells once.
+   */
+  private settle(): void {
+    const open = this.options.store.openHandovers();
+    if (open.length === 0) return;
+    const cards = this.options.openCards();
+    for (const kept of open) {
+      try {
+        this.settleOne(kept, cards);
+      } catch (caught) {
+        // i18n-exempt: a log line for developers
+        this.options.log(`a handover could not be read: ${String(caught)}`);
+      }
+    }
+    this.watch();
+  }
+
+  private watch(): void {
+    this.watched = new Set(
+      this.options.store.openHandovers().flatMap((kept) => [kept.askId, ...kept.taskIds]),
+    );
+  }
+
+  private settleOne(kept: KeptHandover, cards: readonly Card[]): void {
+    const { store, tasks } = this.options;
+    const id = kept.handover.sessionId;
+    const { made, successors } = this.tasksOf(kept.askId);
+    const added: MainSessionEntry[] = [];
+    if (made.some((task) => !kept.taskIds.includes(task.id)))
+      added.push(
+        store.together(() =>
+          store.setHandoverTasks(kept, [
+            ...new Set([...kept.taskIds, ...made.map((task) => task.id)]),
+          ]),
+        ),
+      );
+    const findings = kept.handover.kind === "validate" || kept.handover.kind === "answer";
+    for (const task of made) {
+      const closed = task.status === "done" || task.status === "dropped";
+      // Work carried on by another task has its result there.
+      if (closed && successors.has(task.id)) continue;
+      const report = findings
+        ? tasks
+            .reportEntries(task.id)
+            .filter((each) => each.declared.finished)
+            .at(-1)
+        : undefined;
+      if (report) this.result(id, task, `result-${task.id}-${report.eventId}`, "done", added);
+      // Findings that came back stand, however their task is closed after.
+      if (closed && !report) this.result(id, task, `result-${task.id}`, outcomeOf(task), added);
+    }
+    const shown = new Set(
+      (tasks.capture.getAsk(kept.askId)?.deliveryFacts.entries ?? []).map((each) => each.ref),
+    );
+    const own = new Set(made.map((task) => task.id));
+    for (const card of cards) {
+      if (!(card.taskId && own.has(card.taskId)) && !shown.has(card.id)) continue;
+      const entry: MainSessionEntry = {
+        type: "card",
+        id: `card-${id}-${card.id}`,
+        at: this.options.now(),
+        cardId: card.id,
+      };
+      if (store.add(id, entry)) added.push(entry);
+    }
+    const settled =
+      made.length > 0 && made.every((task) => task.status === "done" || task.status === "dropped");
+    if (settled) store.setSettled(kept.handover.id, true);
+    if (added.length === 0) return;
+    this.tell(id, added);
+    this.conversation(id).poke();
+  }
+
+  /** The tasks the first mate made of the message, with whatever carries each on now. */
+  private tasksOf(askId: string): { made: TaskRecord[]; successors: Set<string> } {
+    const { tasks } = this.options;
+    const made = new Map<string, TaskRecord>();
+    const successors = new Set<string>();
+    const queue = [...tasks.capture.workOfAsk(askId)];
+    for (let taskId = queue.shift(); taskId !== undefined; taskId = queue.shift()) {
+      const task = made.has(taskId) ? undefined : tasks.get(taskId);
+      if (!task) continue;
+      made.set(taskId, task);
+      const carrier = tasks.graph.carrierOf(taskId)?.id;
+      const next = carrier && carrier !== taskId ? carrier : tasks.graph.escalatedTo(taskId).at(-1);
+      if (!next) continue;
+      successors.add(taskId);
+      queue.push(next);
+    }
+    return { made: [...made.values()], successors };
+  }
+
+  /** One result, kept in the conversation and on the session's lane in one write. */
+  private result(
+    id: string,
+    task: TaskRecord,
+    entryId: string,
+    outcome: "done" | "dropped" | "failed",
+    added: MainSessionEntry[],
+  ): void {
+    const { store, inbox } = this.options;
+    const entry: MainSessionEntry = {
+      type: "result",
+      id: entryId,
+      at: this.options.now(),
+      taskId: task.id,
+      outcome,
+    };
+    const report = task.outcome ?? "";
+    // i18n-exempt: served only to the main session's model
+    const body = [
+      `[result] ${task.key} "${task.title}": ${outcome === "done" ? "done" : outcome === "failed" ? "it failed" : "it was dropped"}${task.closedReason ? ` (${task.closedReason})` : ", and its task is still open"}.`,
+      report
+        ? `Its last report, the crew's words:\n${cutText(report, REPORT_MAX)}${report.length > REPORT_MAX ? `\n[cut: handed_over with task ${task.key} reads it whole]` : ""}`
+        : "It left no report.",
+      "Tell the captain what came of it.",
+    ].join("\n");
+    const lane = this.lane(id);
+    const told = store.together(() => {
+      if (!store.add(id, entry)) return false;
+      inbox.enqueue(lane, body, entryId, "agent");
+      return true;
+    });
+    if (told) added.push(entry);
+  }
+}

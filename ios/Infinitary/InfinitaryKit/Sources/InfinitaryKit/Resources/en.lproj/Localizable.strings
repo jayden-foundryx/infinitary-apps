@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Waiting for a yes on %1$@.";
 "localYesWhy" = "Your organization asks for a yes on this computer before another device drives it.";
 "mainSessionCardUnread" = "A card that can no longer be read";
-"mainSessionEmpty" = "Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.";
+"mainSessionEmpty" = "Write a message or attach something first.";
 "mainSessionGeneral" = "General";
+"mainSessionGone" = "This project was removed, so its conversation takes no more messages.";
 "mainSessionHandedOver" = "Handed to the crew";
 "mainSessionKindAnswer" = "Answer a question";
 "mainSessionKindChange" = "Make the change";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Find the cause";
 "mainSessionMessage" = "write a message";
 "mainSessionMessageAbout" = "message about %1$@";
+"mainSessionNoModel" = "No signed-in model can answer here yet. Sign in to a provider in Settings.";
 "mainSessionNoTasksYet" = "Your first mate is making tasks of it.";
+"mainSessionNothingYet" = "Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.";
 "mainSessionOutcomeDone" = "Done";
 "mainSessionOutcomeDropped" = "Dropped";
 "mainSessionOutcomeFailed" = "Failed";

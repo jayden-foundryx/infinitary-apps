@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "%1$@ で許可待ち。";
 "localYesWhy" = "組織の設定により、ほかのデバイスがこのコンピューターを操作する前に、このコンピューターでの許可が必要です。";
 "mainSessionCardUnread" = "読み込めなくなったカード";
-"mainSessionEmpty" = "まだ何もありません。アイデアを話し合い、決まったことはタスクとして乗組員に渡ります。";
+"mainSessionEmpty" = "先にメッセージを書くか、何かを添付してください。";
 "mainSessionGeneral" = "全般";
+"mainSessionGone" = "このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。";
 "mainSessionHandedOver" = "乗組員に引き渡し済み";
 "mainSessionKindAnswer" = "質問への回答";
 "mainSessionKindChange" = "変更の実施";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "原因の特定";
 "mainSessionMessage" = "メッセージを入力";
 "mainSessionMessageAbout" = "%1$@ についてのメッセージ";
+"mainSessionNoModel" = "ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。";
 "mainSessionNoTasksYet" = "一等航海士がタスクにしています。";
+"mainSessionNothingYet" = "まだ何もありません。アイデアを話し合い、決まったことはタスクとして乗組員に渡ります。";
 "mainSessionOutcomeDone" = "完了";
 "mainSessionOutcomeDropped" = "取りやめ";
 "mainSessionOutcomeFailed" = "失敗";

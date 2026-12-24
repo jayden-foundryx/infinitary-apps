@@ -393,6 +393,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.scheduler.stop();
       // An attach still in flight would make the first mate's folders after the quit.
       const firstmate = services.firstmate.dispose();
+      const mainSessions = services.mainSessions.dispose();
       const crew = services.supervisor.disposeAll();
       const placedCopies = services.placed.stopCopies();
       // Every task browser goes with the app, its site data with it, and
@@ -432,6 +433,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       const catalog = services.vault.closeCustomCatalog();
       return Promise.all([
         firstmate,
+        mainSessions,
         crew,
         placedCopies,
         records,

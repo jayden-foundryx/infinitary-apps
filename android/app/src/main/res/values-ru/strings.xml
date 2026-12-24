@@ -3546,8 +3546,9 @@
         <item quantity="many">Ждут %1$s карточек</item>
         <item quantity="other">Ждёт %1$s карточки</item>
     </plurals>
-    <string name="mainSessionEmpty">Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.</string>
+    <string name="mainSessionEmpty">Сначала напишите сообщение или прикрепите что-нибудь.</string>
     <string name="mainSessionGeneral">Общий</string>
+    <string name="mainSessionGone">Этот проект убран, поэтому его разговор больше не принимает сообщения.</string>
     <string name="mainSessionHandedOver">Передано экипажу</string>
     <string name="mainSessionKindAnswer">Ответить на вопрос</string>
     <string name="mainSessionKindChange">Внести изменение</string>
@@ -3555,7 +3556,9 @@
     <string name="mainSessionKindValidate">Найти причину</string>
     <string name="mainSessionMessage">напишите сообщение</string>
     <string name="mainSessionMessageAbout">сообщение о %1$s</string>
+    <string name="mainSessionNoModel">Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках.</string>
     <string name="mainSessionNoTasksYet">Ваш старпом составляет из этого задачи.</string>
+    <string name="mainSessionNothingYet">Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.</string>
     <string name="mainSessionOutcomeDone">Готово</string>
     <string name="mainSessionOutcomeDropped">Снята</string>
     <string name="mainSessionOutcomeFailed">Не удалась</string>

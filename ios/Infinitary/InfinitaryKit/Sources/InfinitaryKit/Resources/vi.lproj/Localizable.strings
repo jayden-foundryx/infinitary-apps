@@ -2841,8 +2841,9 @@
 "localYesWaitingOn" = "Đang chờ đồng ý trên %1$@.";
 "localYesWhy" = "Tổ chức của bạn yêu cầu sự đồng ý trên máy tính này trước khi thiết bị khác điều khiển nó.";
 "mainSessionCardUnread" = "Thẻ không còn đọc được";
-"mainSessionEmpty" = "Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.";
+"mainSessionEmpty" = "Hãy viết tin nhắn hoặc đính kèm nội dung trước.";
 "mainSessionGeneral" = "Chung";
+"mainSessionGone" = "Dự án này đã bị gỡ, nên cuộc trò chuyện của nó không nhận thêm tin nhắn.";
 "mainSessionHandedOver" = "Đã giao cho thủy thủ đoàn";
 "mainSessionKindAnswer" = "Trả lời câu hỏi";
 "mainSessionKindChange" = "Thực hiện thay đổi";
@@ -2850,7 +2851,9 @@
 "mainSessionKindValidate" = "Tìm nguyên nhân";
 "mainSessionMessage" = "viết tin nhắn";
 "mainSessionMessageAbout" = "tin nhắn về %1$@";
+"mainSessionNoModel" = "Chưa có mô hình nào đã đăng nhập có thể trả lời ở đây. Hãy đăng nhập một nhà cung cấp trong Cài đặt.";
 "mainSessionNoTasksYet" = "Thuyền phó của bạn đang chuyển việc này thành tác vụ.";
+"mainSessionNothingYet" = "Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.";
 "mainSessionOutcomeDone" = "Xong";
 "mainSessionOutcomeDropped" = "Đã bỏ qua";
 "mainSessionOutcomeFailed" = "Thất bại";
