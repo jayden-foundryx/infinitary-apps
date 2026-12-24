@@ -107016,6 +107016,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization asks for a yes on this computer before another device drives it.`;
   }
+  function mainSessionAskBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعداد الموافقة لديك يوقف هذا الاستدعاء حتى تجيب. لا تتيح موافقتك له تغيير ملفات مشروعك نفسها، ولا يحمل أي تسجيل دخول.`;
+      case "cs":
+        return `Vaše nastavení schvalování drží toto volání, dokud neodpovíte. Ani se souhlasem nemůže měnit vlastní soubory projektu a nemá žádné přihlášení.`;
+      case "de":
+        return `Deine Freigabe-Einstellung hält diesen Aufruf an, bis du antwortest. Auch mit einem Ja kann er die eigenen Dateien deines Projekts nicht ändern, und er hat keine Anmeldung.`;
+      case "es":
+        return `Tu ajuste de aprobación retiene esta llamada hasta que respondas. Ni con un sí puede cambiar los archivos propios de tu proyecto, y no lleva ningún inicio de sesión.`;
+      case "fr":
+        return `Votre réglage d’approbation retient cet appel jusqu’à votre réponse. Même avec un oui, il ne peut pas modifier les fichiers de votre projet, et il ne porte aucune connexion.`;
+      case "ja":
+        return `承認の設定により、回答するまでこの呼び出しは止まっています。許可してもプロジェクト自体のファイルは変更できず、サインイン情報も渡りません。`;
+      case "ko":
+        return `승인 설정에 따라 답할 때까지 이 호출이 멈춰 있습니다. 허락해도 프로젝트 자체의 파일은 바꿀 수 없고, 로그인 정보도 전달되지 않습니다.`;
+      case "pl":
+        return `Twoje ustawienie zatwierdzania wstrzymuje to wywołanie, dopóki nie odpowiesz. Nawet po zgodzie nie może zmienić własnych plików projektu i nie ma żadnego logowania.`;
+      case "pt-BR":
+        return `Sua configuração de aprovação segura esta chamada até você responder. Mesmo com um sim, ela não pode mudar os arquivos do próprio projeto e não leva nenhum login.`;
+      case "ru":
+        return `Ваша настройка одобрения удерживает этот вызов до вашего ответа. Даже с согласием он не может менять собственные файлы проекта и не получает никакого входа.`;
+      case "vi":
+        return `Thiết lập phê duyệt của bạn giữ lệnh gọi này cho đến khi bạn trả lời. Dù bạn đồng ý, nó không thể thay đổi tệp của chính dự án và không mang theo đăng nhập nào.`;
+      case "zh-Hans":
+        return `你的批准设置会保留这次调用，直到你回答。即使同意，它也不能更改项目本身的文件，并且不带任何登录信息。`;
+      case "zh-Hant":
+        return `你的核准設定會保留這次呼叫，直到你回答。即使同意，它也不能更改專案本身的檔案，而且不帶任何登入資訊。`;
+      case "en-XA":
+        return `[Ýöûŕ áþþŕöṽáļ šéţţîñĝ ĥöļðš ţĥîš çáļļ ûñţîļ ýöû áñšŵéŕ. Å ýéš çáñ'ţ ļéţ îţ çĥáñĝé ýöûŕ þŕöĵéçţ'š öŵñ ƒîļéš, áñð îţ çáŕŕîéš ñö šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.‬`;
+    }
+    return `Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.`;
+  }
+  function mainSessionAskTitle(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تسمح لمحادثة ${project} بإجراء هذا الاستدعاء؟`;
+      case "cs":
+        return `Povolit konverzaci projektu ${project} toto volání?`;
+      case "de":
+        return `Darf die Unterhaltung zu ${project} diesen Aufruf ausführen?`;
+      case "es":
+        return `¿Permitir que la conversación de ${project} haga esta llamada?`;
+      case "fr":
+        return `Autoriser la conversation ${project} à faire cet appel ?`;
+      case "ja":
+        return `${project} の会話にこの呼び出しを許可しますか？`;
+      case "ko":
+        return `${project} 대화가 이 호출을 하도록 허락할까요?`;
+      case "pl":
+        return `Pozwolić rozmowie projektu ${project} na to wywołanie?`;
+      case "pt-BR":
+        return `Deixar a conversa de ${project} fazer esta chamada?`;
+      case "ru":
+        return `Разрешить разговору проекта ${project} этот вызов?`;
+      case "vi":
+        return `Cho phép cuộc trò chuyện ${project} thực hiện lệnh gọi này?`;
+      case "zh-Hans":
+        return `允许“${project}”的对话进行这次调用吗？`;
+      case "zh-Hant":
+        return `允許「${project}」的對話進行這次呼叫嗎？`;
+      case "en-XA":
+        return `[Ļéţ ţĥé ${project} çöñṽéŕšáţîöñ ɱáķé ţĥîš çáļļ? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the ‬${project}‮ conversation make this call?‬`;
+    }
+    return `Let the ${project} conversation make this call?`;
+  }
+  function mainSessionAskTitleGeneral() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تسمح لهذه المحادثة بإجراء هذا الاستدعاء؟`;
+      case "cs":
+        return `Povolit této konverzaci toto volání?`;
+      case "de":
+        return `Darf diese Unterhaltung diesen Aufruf ausführen?`;
+      case "es":
+        return `¿Permitir que esta conversación haga esta llamada?`;
+      case "fr":
+        return `Autoriser cette conversation à faire cet appel ?`;
+      case "ja":
+        return `この会話にこの呼び出しを許可しますか？`;
+      case "ko":
+        return `이 대화가 이 호출을 하도록 허락할까요?`;
+      case "pl":
+        return `Pozwolić tej rozmowie na to wywołanie?`;
+      case "pt-BR":
+        return `Deixar esta conversa fazer esta chamada?`;
+      case "ru":
+        return `Разрешить этому разговору этот вызов?`;
+      case "vi":
+        return `Cho phép cuộc trò chuyện này thực hiện lệnh gọi này?`;
+      case "zh-Hans":
+        return `允许这个对话进行这次调用吗？`;
+      case "zh-Hant":
+        return `允許這個對話進行這次呼叫嗎？`;
+      case "en-XA":
+        return `[Ļéţ ţĥîš çöñṽéŕšáţîöñ ɱáķé ţĥîš çáļļ? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let this conversation make this call?‬`;
+    }
+    return `Let this conversation make this call?`;
+  }
   function mainSessionEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -299514,6 +299620,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     localYesUpdateThere,
     localYesWaitingOn,
     localYesWhy,
+    mainSessionAskBody,
+    mainSessionAskTitle,
+    mainSessionAskTitleGeneral,
     mainSessionEmpty,
     mainSessionGone,
     mainSessionNoModel,
@@ -307075,6 +307184,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "localYesUpdateThere": [],
     "localYesWaitingOn": ["computer"],
     "localYesWhy": [],
+    "mainSessionAskBody": [],
+    "mainSessionAskTitle": ["project"],
+    "mainSessionAskTitleGeneral": [],
     "mainSessionEmpty": [],
     "mainSessionGone": [],
     "mainSessionNoModel": [],
