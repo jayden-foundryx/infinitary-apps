@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import {
+  SAVED_DATA_HISTORY_MESSAGE,
   SAVED_DATA_REFUSAL_MESSAGE,
   SAVED_DATA_REFUSAL_TITLE,
 } from "../../src/core/storage/savedDataCompatibility";
@@ -13,7 +14,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { seedProtectedProfile } from "./savedDataFixtures";
 
-for (const reason of ["database", "persisted-format"] as const) {
+for (const reason of ["database", "database-history", "persisted-format"] as const) {
   test(`${reason} incompatibility visibly protects saved work`, async () => {
     const userDataDir = scratchDir("fm-refusal-journey-");
     const db = openDatabase(userDataDir);
@@ -24,6 +25,8 @@ for (const reason of ["database", "persisted-format"] as const) {
       startPolicy: "on-request",
     });
     if (reason === "database") recordNewerMigration(db);
+    // The fork's own record contradicts the original's (docs/saved-data-compatibility.md).
+    if (reason === "database-history") db.exec("DELETE FROM fork_migrations");
     db.close();
     seedProtectedProfile(userDataDir, reason === "persisted-format");
     const protectedFiles = [
@@ -44,7 +47,9 @@ for (const reason of ["database", "persisted-format"] as const) {
       await expect(
         launched.page.getByRole("heading", { name: SAVED_DATA_REFUSAL_TITLE }),
       ).toBeVisible();
-      await expect(launched.page.getByRole("main")).toContainText(SAVED_DATA_REFUSAL_MESSAGE);
+      await expect(launched.page.getByRole("main")).toContainText(
+        reason === "database-history" ? SAVED_DATA_HISTORY_MESSAGE : SAVED_DATA_REFUSAL_MESSAGE,
+      );
       expect(await launched.page.evaluate(() => typeof window.infinitary)).toBe("undefined");
       await launched.page.screenshot({
         path: test.info().outputPath(`${reason}.png`),

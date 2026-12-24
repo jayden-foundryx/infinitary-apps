@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { DATABASE_VERSION, readDatabaseSnapshot } from "./db";
+import { readDatabaseSnapshot, savedHistory } from "./db";
 import { KNOWLEDGE_DB_FILE, KNOWLEDGE_SCHEMA_VERSION } from "./knowledgeStore";
 import { privateCopy } from "./privateCopy";
 
@@ -33,7 +33,8 @@ export const SOURCE_RUN_COPY_FILES = [
 /**
  * Whether this build would change how the record in `dataDir` is saved
  * when it opens it: a database migration the record has not had - in the
- * saved record or the knowledge collection - or no format marker yet. A
+ * saved record, the original's and the fork's own, or in the knowledge
+ * collection - or no format marker yet. A
  * database this build cannot read is not due: the compatibility guard and
  * the knowledge collection refuse it and never migrate it, so the kept copy
  * stays the last good one.
@@ -65,9 +66,20 @@ export function formatChangeDue(dataDir: string): boolean {
     }
   };
   return (
-    missing(join(dataDir, "firstmate.db"), DATABASE_VERSION) ||
+    recordChangeDue(join(dataDir, "firstmate.db")) ||
     missing(join(dataDir, "knowledge", KNOWLEDGE_DB_FILE), KNOWLEDGE_SCHEMA_VERSION)
   );
+}
+
+/** `savedHistory` decides, as it does for the guard, so the two never disagree on what is due. */
+function recordChangeDue(path: string): boolean {
+  if (!existsSync(path)) return false;
+  try {
+    const history = readDatabaseSnapshot(path, savedHistory);
+    return history === null || (history.kind === "known" && history.pending);
+  } catch {
+    return false;
+  }
 }
 
 /**
