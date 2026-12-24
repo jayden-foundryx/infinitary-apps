@@ -240,6 +240,8 @@ export function RunbooksTab() {
                       ? m.settingsRunbooksFilesClose()
                       : m.settingsRunbooksViewLabel({ name })
                   }
+                  // A line tall enough for accented capitals, its room taken from the padding.
+                  style={{ lineHeight: "calc(var(--text-sm) + 2px)", padding: "5px 12px" }}
                   pending={opening === book.id}
                   disabled={opening !== null}
                   onClick={() => void open(book.id)}
