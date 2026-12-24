@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { GateRuntime } from "@shared/actionGate";
+import type { GateRuntime, GateVerdict } from "@shared/actionGate";
 import type { CrewApproval } from "@shared/approvalMode";
 import { Type } from "typebox";
 import type { JobManager } from "../jobs/jobManager";
@@ -34,6 +34,15 @@ const STOPPED = /read-only file system|operation not permitted|permission denied
 
 // i18n-exempt: served to the main session's model
 const WHY_STOPPED = `If that was a write outside your own folders, the app stopped it: a main session changes only its scratch copies and temporary folder. ${HAND_IT_OVER}`;
+
+/**
+ * A command the captain's approval mode stopped. A yes for one call is asked
+ * on a crewmate's card, which this session has none of.
+ */
+function notApproved(verdict: Pick<GateVerdict, "key">): string {
+  // i18n-exempt: served to the main session's model
+  return `Refused: Crew actions is not Full access, so this command (${verdict.key}) needs an approval this conversation cannot ask for. Read files and use write and edit in your scratch copies without it, or hand the work to the first mate with hand_over. Do not try to get the same effect another way.`;
+}
 
 /** Writes standard input to the file named, making its folder; never through a link left in its place. */
 const WRITE = 'mkdir -p -- "$(dirname -- "$1")" && cat > "$1"';
@@ -104,7 +113,7 @@ export function workTools(host: WorkToolsHost): BoundTool[] {
           gateAction(host.runtime, CONFINED_SHELL_TOOL, { command }, undefined),
           signal,
         );
-        if (!verdict.run) throw new Error(verdict.text ?? "Refused.");
+        if (!verdict.run) throw new Error(notApproved(verdict));
         const wrap = await boundary.around(host.places, host.copies);
         const outcome = await host.jobs.run({
           ownerId: host.owner,

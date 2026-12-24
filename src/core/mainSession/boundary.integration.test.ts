@@ -359,7 +359,9 @@ describe("the file tools and reads", () => {
 
 it("asks the captain's mode for a command, and no mode lifts the wall", async () => {
   const asks = await world({ approval: { mode: "ask" } });
-  expect(await asks.bash(`touch ${asks.temp}/ran`)).not.toMatch(/^exit/);
+  const said = await asks.bash(`touch ${asks.temp}/ran`);
+  expect(said).toMatch(/^Refused: /);
+  expect(said).toContain("hand the work to the first mate with hand_over");
   expect(existsSync(join(asks.temp, "ran"))).toBe(false);
 });
 
