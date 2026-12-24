@@ -150,12 +150,6 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
-    // The crew camera journeys read the saved preferences as the app applies them (INF-14939).
-    paths: ["src/shared/preferences.ts"],
-    specs: ["crew-camera-keys.spec.ts", "crew-camera-cursor.spec.ts"],
-    request: true,
-  },
-  {
     // The terminal step journey runs the copy and press scripts inside a frame (INF-15543).
     paths: ["src/shared/plugins/frameCopyScript.ts", "src/shared/plugins/framePressScript.ts"],
     specs: ["terminal-step.spec.ts"],
