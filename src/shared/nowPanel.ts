@@ -6,13 +6,12 @@ import type { TaskView } from "./tasks";
  * The now panel's one rule (task-system design section 10, P4): which
  * board rows the panel shows and under which group. The Tasks panel, an
  * ordinary panel folder (src/panels/now/), reads it from the panel library
- * (`@infinitary/ui`), as its board's lanes do and as any panel that draws
- * tasks may; the record card's meta line names a row's state in the same
- * words.
+ * (`@infinitary/ui`), as any panel that draws tasks may; the board's five
+ * statuses are read from it (`boardStatus.ts`), and the record card's meta
+ * line names a row's state in the same words.
  *
  * Five groups, in the order the panel lists them - nearest to happening
- * first. The kanban board (FI3-979) names its row and columns with the same
- * five words.
+ * first.
  *
  * - `waiting` - a live task with a reachable ready decision. Rows shown by default.
  * - `working` - active, whether still working or idle with unmerged work.
@@ -164,8 +163,7 @@ export function workingRestOf(
 /**
  * Whether a task counts as working: listed in Working and not resting
  * there. The collapsed Tasks list, the top bar's pills and the app's own
- * status read this, so they agree; the board's Working column counts every
- * tile it lists, resting ones included.
+ * status read this, so they agree; the board lists a resting task in Idle.
  */
 export function countsAsWorking(task: NowGroupInput): boolean {
   return nowGroupOf(task) === "working" && workingRestOf(task) === null;

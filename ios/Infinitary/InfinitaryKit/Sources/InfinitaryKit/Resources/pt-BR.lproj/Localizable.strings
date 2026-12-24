@@ -3019,6 +3019,7 @@
 "nowPanelBoardEmptyBacklog" = "Nada no backlog";
 "nowPanelBoardEmptyDropped" = "Nada abandonado nesta semana";
 "nowPanelBoardEmptyEarlier" = "Nenhuma tarefa anterior corresponde";
+"nowPanelBoardEmptyIdle" = "Nada ocioso";
 "nowPanelBoardEmptyLanded" = "Nada concluído nesta semana";
 "nowPanelBoardEmptyQueued" = "Nada na fila";
 "nowPanelBoardEmptyWaiting" = "Nada aguarda você";
@@ -3054,7 +3055,10 @@
 "nowPanelBoardMoveClosed" = "Trabalho encerrado fica onde está. Abra o registro dela.";
 "nowPanelBoardMoveHeld" = "Ela está retida, então arrastar não pode iniciá-la. O Iniciar do registro dela pode.";
 "nowPanelBoardMoveNoMergeCard" = "Não há cartão de mesclagem aberto para ela, então nada pode concluí-la daqui.";
+"nowPanelBoardMoveNotIdle" = "O trabalho vai sozinho para Ociosas quando aguarda ou para. Para pará-lo, mova-o para o Backlog.";
+"nowPanelBoardMoveNotIdleByHand" = "O trabalho vai sozinho para Ociosas quando aguarda ou para. Nada é posto ali à mão.";
 "nowPanelBoardMoveNotWaiting" = "Só uma decisão pronta põe uma tarefa em Aguardando você.";
+"nowPanelBoardMoveNotWorking" = "Ela volta sozinha para Trabalhando quando seu tripulante continuar.";
 "nowPanelBoardMoveParentStart" = "As partes dela já estão planejadas. Inicie uma parte, não o contêiner.";
 "nowPanelBoardMoveParentToBacklog" = "As partes dela são o trabalho. Mova uma parte, não o contêiner.";
 "nowPanelBoardMoveParentToQueue" = "As partes dela são o trabalho. Ponha uma parte na fila, não o contêiner.";
@@ -3065,6 +3069,8 @@
 "nowPanelBoardMoveStarting" = "Ela está iniciando.";
 "nowPanelBoardMoveToBacklog" = "Agora ela aguarda a sua palavra. Os bloqueios e as retenções dela continuam.";
 "nowPanelBoardMoveWaitsForYou" = "Ela aguarda você. Abra o registro dela; movê-la não pode responder a essa espera.";
+"nowPanelBoardMovedNextBlocked" = "%1$@ foi para Próximas na fila. Ela inicia sozinha quando %2$@ terminar.";
+"nowPanelBoardMovedNextHeld" = "%1$@ foi para Próximas na fila. Ela inicia sozinha quando a retenção acabar.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ foi para Na fila. Ela inicia sozinha quando %2$@ terminar.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ foi para Na fila. Ela inicia sozinha quando a retenção acabar.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ foi para o Backlog. O trabalho dela fica guardado; Iniciar retoma.";
@@ -3095,7 +3101,6 @@
 "nowPanelBoardViewLanded" = "Concluídas · 7 d";
 "nowPanelBoardViews" = "Visualizações do quadro de tarefas";
 "nowPanelBoardWaitRecorded" = "Espera registrada %1$@";
-"nowPanelBoardWaitingNote" = "Cartões aguardando você";
 "nowPanelCloseSearch" = "Fechar busca";
 "nowPanelFilterLabel" = "Filtrar tarefas";
 "nowPanelFilterPlaceholder" = "chave ou título";
@@ -8023,6 +8028,11 @@
 "taskBacklogStartedOnReasonHeld" = "Seu imediato iniciou esta tarefa de novo a partir do Backlog: %1$@. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
 "taskBacklogStartedOnWords" = "Seu imediato iniciou esta tarefa de novo a partir do Backlog com base nas suas palavras: “%1$@”. O tripulante dela continua na mesma conversa.";
 "taskBacklogStartedOnWordsHeld" = "Seu imediato iniciou esta tarefa de novo a partir do Backlog com base nas suas palavras: “%1$@”. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
+"taskBoardIdle" = "ociosas";
+"taskBoardLanded" = "concluídas";
+"taskBoardNotStarted" = "Ainda não iniciada";
+"taskBoardPutAside" = "Um cartão que você deixou de lado";
+"taskBoardQueued" = "próximas na fila";
 "taskBrowserDriverCaptain" = "você tem o controle";
 "taskBrowserDriverCrewmate" = "o tripulante está conduzindo";
 "taskBrowserDriverNobody" = "ninguém está conduzindo";

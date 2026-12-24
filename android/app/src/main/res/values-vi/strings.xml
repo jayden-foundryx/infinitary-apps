@@ -3376,6 +3376,7 @@
     <string name="nowPanelBoardEmptyBacklog">Không có gì trong kho chờ</string>
     <string name="nowPanelBoardEmptyDropped">Không có gì bị bỏ qua tuần này</string>
     <string name="nowPanelBoardEmptyEarlier">Không có tác vụ cũ hơn nào khớp</string>
+    <string name="nowPanelBoardEmptyIdle">Không có gì đang nghỉ</string>
     <string name="nowPanelBoardEmptyLanded">Không có gì xong trong tuần này</string>
     <string name="nowPanelBoardEmptyQueued">Không có gì đang xếp hàng</string>
     <string name="nowPanelBoardEmptyWaiting">Không có gì đang chờ bạn</string>
@@ -3414,7 +3415,10 @@
     <string name="nowPanelBoardMoveClosed">Công việc đã đóng giữ nguyên vị trí. Hãy mở hồ sơ của tác vụ.</string>
     <string name="nowPanelBoardMoveHeld">Tác vụ đang tạm giữ nên kéo thả không thể khởi chạy. Bạn có thể dùng nút Bắt đầu trong hồ sơ.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Chưa có thẻ gộp cho tác vụ này nên không thể hoàn tất từ đây.</string>
+    <string name="nowPanelBoardMoveNotIdle">Công việc tự chuyển sang Đang nghỉ khi phải chờ hoặc dừng lại. Để dừng, hãy chuyển về Kho chờ.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Công việc tự chuyển sang Đang nghỉ khi phải chờ hoặc dừng lại. Không thể tự tay đưa gì vào đó.</string>
     <string name="nowPanelBoardMoveNotWaiting">Chỉ quyết định đã sẵn sàng mới đưa tác vụ vào mục Đang chờ bạn.</string>
+    <string name="nowPanelBoardMoveNotWorking">Tác vụ tự trở lại Đang làm khi thủy thủ làm tiếp.</string>
     <string name="nowPanelBoardMoveParentStart">Các phần của tác vụ đã được lập kế hoạch. Hãy khởi chạy một phần, không phải tác vụ gốc.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Các phần mới là công việc cần làm. Hãy di chuyển một phần, không phải tác vụ gốc.</string>
     <string name="nowPanelBoardMoveParentToQueue">Các phần mới là công việc cần làm. Hãy xếp hàng một phần, không phải tác vụ gốc.</string>
@@ -3425,6 +3429,8 @@
     <string name="nowPanelBoardMoveStarting">Tác vụ đang khởi chạy.</string>
     <string name="nowPanelBoardMoveToBacklog">Tác vụ hiện chờ lệnh của bạn. Các mục chặn và tạm giữ vẫn còn nguyên.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Tác vụ đang chờ bạn. Hãy mở hồ sơ của tác vụ; di chuyển không trả lời yêu cầu chờ đó.</string>
+    <string name="nowPanelBoardMovedNextBlocked">Đã chuyển %1$s sang Làm tiếp theo. Tác vụ sẽ tự bắt đầu khi %2$s xong.</string>
+    <string name="nowPanelBoardMovedNextHeld">Đã chuyển %1$s sang Làm tiếp theo. Tác vụ sẽ tự bắt đầu khi hết tạm giữ.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">Đã chuyển %1$s sang Đang xếp hàng. Tác vụ sẽ tự bắt đầu khi %2$s xong.</string>
     <string name="nowPanelBoardMovedQueuedHeld">Đã chuyển %1$s sang Đang xếp hàng. Tác vụ sẽ tự bắt đầu khi hết tạm giữ.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">Đã chuyển %1$s về Kho chờ. Công việc vẫn được giữ lại; nhấn Bắt đầu để làm tiếp.</string>
@@ -3445,9 +3451,6 @@
     <string name="nowPanelBoardQueueLabel">Xếp hàng</string>
     <string name="nowPanelBoardRange">%1$s–%2$s trên %3$s</string>
     <string name="nowPanelBoardReadOnly">Chỉ đọc</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="other">Hiện tất cả %1$s</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Bắt đầu</string>
     <string name="nowPanelBoardStartNowLabel">Bắt đầu ngay</string>
     <string name="nowPanelBoardStartedBacklogText">Lượt chạy sẽ dừng và công việc vẫn được giữ lại. Tác vụ sẽ chờ bạn nhấn Bắt đầu.</string>
@@ -3464,7 +3467,6 @@
     <string name="nowPanelBoardViewLanded">Xong · 7 ng</string>
     <string name="nowPanelBoardViews">Chế độ xem bảng tác vụ</string>
     <string name="nowPanelBoardWaitRecorded">Ghi nhận chờ %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Các thẻ đang chờ bạn</string>
     <string name="nowPanelCloseSearch">Đóng tìm kiếm</string>
     <string name="nowPanelFilterLabel">Lọc tác vụ</string>
     <string name="nowPanelFilterPlaceholder">mã hoặc tiêu đề</string>
@@ -8869,6 +8871,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ: %1$s. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.</string>
     <string name="taskBacklogStartedOnWords">Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ theo lời bạn: “%1$s”. Thủy thủ tiếp tục trong cùng cuộc trò chuyện.</string>
     <string name="taskBacklogStartedOnWordsHeld">Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ theo lời bạn: “%1$s”. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.</string>
+    <string name="taskBoardIdle">đang nghỉ</string>
+    <string name="taskBoardLanded">xong</string>
+    <string name="taskBoardNotStarted">Chưa bắt đầu</string>
+    <string name="taskBoardPutAside">Một thẻ bạn đã đặt sang một bên</string>
+    <string name="taskBoardQueued">làm tiếp theo</string>
     <string name="taskBrowserDriverCaptain">bạn đang điều khiển</string>
     <string name="taskBrowserDriverCrewmate">thủy thủ đang điều khiển</string>
     <string name="taskBrowserDriverNobody">không ai đang điều khiển</string>

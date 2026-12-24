@@ -3376,6 +3376,7 @@
     <string name="nowPanelBoardEmptyBacklog">待办列表为空</string>
     <string name="nowPanelBoardEmptyDropped">本周没有放弃的任务</string>
     <string name="nowPanelBoardEmptyEarlier">没有匹配的更早任务</string>
+    <string name="nowPanelBoardEmptyIdle">没有空闲的任务</string>
     <string name="nowPanelBoardEmptyLanded">本周没有完成的任务</string>
     <string name="nowPanelBoardEmptyQueued">没有排队的任务</string>
     <string name="nowPanelBoardEmptyWaiting">没有等你处理的事</string>
@@ -3414,7 +3415,10 @@
     <string name="nowPanelBoardMoveClosed">已关闭的工作会留在原处。请改为打开它的记录。</string>
     <string name="nowPanelBoardMoveHeld">它处于暂缓状态，所以拖动无法开始它。它记录中的“开始”可以。</string>
     <string name="nowPanelBoardMoveNoMergeCard">它没有显示合并卡片，所以无法从这里完成它。</string>
+    <string name="nowPanelBoardMoveNotIdle">工作在等待或停下时会自动进入“空闲”。要让它停下，请移到待办列表。</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">工作在等待或停下时会自动进入“空闲”，不能手动放入。</string>
     <string name="nowPanelBoardMoveNotWaiting">只有准备好的决定才会让任务进入“等你处理”。</string>
+    <string name="nowPanelBoardMoveNotWorking">它的船员继续工作时，它会自动回到“处理中”。</string>
     <string name="nowPanelBoardMoveParentStart">它的各个部分已经计划好了。请开始某个部分，而不是上层任务。</string>
     <string name="nowPanelBoardMoveParentToBacklog">真正的工作在各个部分里。请移动某个部分，而不是上层任务。</string>
     <string name="nowPanelBoardMoveParentToQueue">真正的工作在各个部分里。请把某个部分加入排队，而不是上层任务。</string>
@@ -3425,6 +3429,8 @@
     <string name="nowPanelBoardMoveStarting">它正在开始。</string>
     <string name="nowPanelBoardMoveToBacklog">现在它会等你的指示。它的前置任务和暂缓保持不变。</string>
     <string name="nowPanelBoardMoveWaitsForYou">它在等你。请打开它的记录；移动它无法回应这个等待。</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s 已移到“接下来”。%2$s 完成后它会自动开始。</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s 已移到“接下来”。暂缓结束后它会自动开始。</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s 已移到“排队中”。%2$s 完成后它会自动开始。</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s 已移到“排队中”。暂缓结束后它会自动开始。</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s 已移到待办列表。它的工作已保留；“开始”会接着做。</string>
@@ -3445,9 +3451,6 @@
     <string name="nowPanelBoardQueueLabel">加入排队</string>
     <string name="nowPanelBoardRange">第 %1$s–%2$s 个，共 %3$s 个</string>
     <string name="nowPanelBoardReadOnly">只读</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="other">显示全部 %1$s 个</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">开始</string>
     <string name="nowPanelBoardStartNowLabel">立即开始</string>
     <string name="nowPanelBoardStartedBacklogText">它这一轮会停止，工作会保留。它会等你点“开始”。</string>
@@ -3464,7 +3467,6 @@
     <string name="nowPanelBoardViewLanded">已完成 · 7 天</string>
     <string name="nowPanelBoardViews">任务看板视图</string>
     <string name="nowPanelBoardWaitRecorded">等待记录于 %1$s</string>
-    <string name="nowPanelBoardWaitingNote">等你处理的卡片</string>
     <string name="nowPanelCloseSearch">关闭搜索</string>
     <string name="nowPanelFilterLabel">筛选任务</string>
     <string name="nowPanelFilterPlaceholder">编号或标题</string>
@@ -8869,6 +8871,11 @@
     <string name="taskBacklogStartedOnReasonHeld">你的大副从待办列表重新开始了这个任务：%1$s。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的大副给它指引、重新开始它或移走它。</string>
     <string name="taskBacklogStartedOnWords">你的大副根据你的话从待办列表重新开始了这个任务：“%1$s”。它的船员在同一对话中继续。</string>
     <string name="taskBacklogStartedOnWordsHeld">你的大副根据你的话从待办列表重新开始了这个任务：“%1$s”。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的大副给它指引、重新开始它或移走它。</string>
+    <string name="taskBoardIdle">空闲</string>
+    <string name="taskBoardLanded">完成</string>
+    <string name="taskBoardNotStarted">尚未开始</string>
+    <string name="taskBoardPutAside">你放到一边的卡片</string>
+    <string name="taskBoardQueued">接下来</string>
     <string name="taskBrowserDriverCaptain">由你操作</string>
     <string name="taskBrowserDriverCrewmate">船员正在操作</string>
     <string name="taskBrowserDriverNobody">没有人在操作</string>

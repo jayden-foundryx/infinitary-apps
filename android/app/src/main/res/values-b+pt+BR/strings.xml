@@ -3612,6 +3612,7 @@
     <string name="nowPanelBoardEmptyBacklog">Nada no backlog</string>
     <string name="nowPanelBoardEmptyDropped">Nada abandonado nesta semana</string>
     <string name="nowPanelBoardEmptyEarlier">Nenhuma tarefa anterior corresponde</string>
+    <string name="nowPanelBoardEmptyIdle">Nada ocioso</string>
     <string name="nowPanelBoardEmptyLanded">Nada concluído nesta semana</string>
     <string name="nowPanelBoardEmptyQueued">Nada na fila</string>
     <string name="nowPanelBoardEmptyWaiting">Nada aguarda você</string>
@@ -3652,7 +3653,10 @@
     <string name="nowPanelBoardMoveClosed">Trabalho encerrado fica onde está. Abra o registro dela.</string>
     <string name="nowPanelBoardMoveHeld">Ela está retida, então arrastar não pode iniciá-la. O Iniciar do registro dela pode.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Não há cartão de mesclagem aberto para ela, então nada pode concluí-la daqui.</string>
+    <string name="nowPanelBoardMoveNotIdle">O trabalho vai sozinho para Ociosas quando aguarda ou para. Para pará-lo, mova-o para o Backlog.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">O trabalho vai sozinho para Ociosas quando aguarda ou para. Nada é posto ali à mão.</string>
     <string name="nowPanelBoardMoveNotWaiting">Só uma decisão pronta põe uma tarefa em Aguardando você.</string>
+    <string name="nowPanelBoardMoveNotWorking">Ela volta sozinha para Trabalhando quando seu tripulante continuar.</string>
     <string name="nowPanelBoardMoveParentStart">As partes dela já estão planejadas. Inicie uma parte, não o contêiner.</string>
     <string name="nowPanelBoardMoveParentToBacklog">As partes dela são o trabalho. Mova uma parte, não o contêiner.</string>
     <string name="nowPanelBoardMoveParentToQueue">As partes dela são o trabalho. Ponha uma parte na fila, não o contêiner.</string>
@@ -3663,6 +3667,8 @@
     <string name="nowPanelBoardMoveStarting">Ela está iniciando.</string>
     <string name="nowPanelBoardMoveToBacklog">Agora ela aguarda a sua palavra. Os bloqueios e as retenções dela continuam.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Ela aguarda você. Abra o registro dela; movê-la não pode responder a essa espera.</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s foi para Próximas na fila. Ela inicia sozinha quando %2$s terminar.</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s foi para Próximas na fila. Ela inicia sozinha quando a retenção acabar.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s foi para Na fila. Ela inicia sozinha quando %2$s terminar.</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s foi para Na fila. Ela inicia sozinha quando a retenção acabar.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s foi para o Backlog. O trabalho dela fica guardado; Iniciar retoma.</string>
@@ -3687,11 +3693,6 @@
     <string name="nowPanelBoardQueueLabel">Pôr na fila</string>
     <string name="nowPanelBoardRange">%1$s–%2$s de %3$s</string>
     <string name="nowPanelBoardReadOnly">Somente leitura</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Mostrar todas (%1$s)</item>
-        <item quantity="many">Mostrar todas (%1$s)</item>
-        <item quantity="other">Mostrar todas (%1$s)</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Iniciar</string>
     <string name="nowPanelBoardStartNowLabel">Iniciar agora</string>
     <string name="nowPanelBoardStartedBacklogText">O turno dela para e o trabalho fica. Ela aguarda o seu Iniciar.</string>
@@ -3708,7 +3709,6 @@
     <string name="nowPanelBoardViewLanded">Concluídas · 7 d</string>
     <string name="nowPanelBoardViews">Visualizações do quadro de tarefas</string>
     <string name="nowPanelBoardWaitRecorded">Espera registrada %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cartões aguardando você</string>
     <string name="nowPanelCloseSearch">Fechar busca</string>
     <string name="nowPanelFilterLabel">Filtrar tarefas</string>
     <string name="nowPanelFilterPlaceholder">chave ou título</string>
@@ -9431,6 +9431,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Seu imediato iniciou esta tarefa de novo a partir do Backlog: %1$s. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.</string>
     <string name="taskBacklogStartedOnWords">Seu imediato iniciou esta tarefa de novo a partir do Backlog com base nas suas palavras: “%1$s”. O tripulante dela continua na mesma conversa.</string>
     <string name="taskBacklogStartedOnWordsHeld">Seu imediato iniciou esta tarefa de novo a partir do Backlog com base nas suas palavras: “%1$s”. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.</string>
+    <string name="taskBoardIdle">ociosas</string>
+    <string name="taskBoardLanded">concluídas</string>
+    <string name="taskBoardNotStarted">Ainda não iniciada</string>
+    <string name="taskBoardPutAside">Um cartão que você deixou de lado</string>
+    <string name="taskBoardQueued">próximas na fila</string>
     <string name="taskBrowserDriverCaptain">você tem o controle</string>
     <string name="taskBrowserDriverCrewmate">o tripulante está conduzindo</string>
     <string name="taskBrowserDriverNobody">ninguém está conduzindo</string>

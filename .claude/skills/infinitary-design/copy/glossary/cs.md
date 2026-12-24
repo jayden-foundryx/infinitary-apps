@@ -113,6 +113,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | direction (a standing knowledge entry) | zásada | Kept apart from its kinds: instruction "pokyn", advice "rada". |
 | Disagreements (Knowledge) | Rozpory | |
 | discard | zahodit | |
+| Done (board column) | Hotovo | The task board's fifth column. |
 | Done / Got it | Hotovo / Rozumím | |
 | drop (a task) | vzdát | "Vzdát úkol", "Vzdáno"; kept apart from discard. |
 | dropdown (a card question's closed list of options) | rozbalovací seznam | A long list of like names, such as projects, on a card. |
@@ -157,6 +158,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | hub (a company's own service Claude Code access goes through) | hub | Masculine. |
 | idle (a count under Working) | nečinné | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks; "Nečinné: 2". |
 | idle (a crewmate or a task) | nečinný | "Nečinný" as a label. |
+| Idle (board column) | Nečinné | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated and never declined; "aplikace Infinitary" where a case is needed ("v aplikaci Infinitary"). |
 | intake round (a docs site guide) | příjmové kolo | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Integrace | The Settings section; one of them is "integrace", feminine. |
@@ -235,8 +237,9 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | put aside (a card) | dát stranou, stranou | Kept apart from "odloženo". |
 | put off (a card, until a time, an event or your word) | odloženo | |
 | put off by you (sub-line under Working) | odloženo vámi | |
+| Queue next (board column) | Další ve frontě | The task board's column for work with its go, waiting to start. |
 | queued | ve frontě | |
-| Queued (board lane) | Ve frontě | |
+| Queued (Tasks group) | Ve frontě | |
 | Quick answer (a card's mark) | Rychlá odpověď | The chip on a quick answer's card. |
 | rail | lišta | |
 | Reasoning | Uvažování | |

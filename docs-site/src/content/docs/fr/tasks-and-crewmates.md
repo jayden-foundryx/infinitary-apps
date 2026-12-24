@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "41248ce08cde3cb6"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -113,10 +113,12 @@ Pour lire en toutes lettres l’état d’une tâche et sa raison, laissez le po
 ## Le tableau des tâches {#the-task-board}
 
 Pour une vue plus complète, appuyez sur **Ouvrir le tableau des tâches** dans l’en-tête de Tâches.
-Le tableau affiche En attente de vous en haut, puis trois colonnes : Réserve, En attente et En cours.
+Le tableau affiche cinq colonnes, toujours dans cet ordre : Réserve, À suivre, Au repos, En cours et Terminées.
+Au repos réunit le travail commencé qui n’avance pas en ce moment, avec la raison sur chaque vignette, et toutes les tâches en attente de vous, en premier et mises en évidence.
+Quand le tableau est étroit, à côté d’autre chose, les colonnes se placent l’une au-dessus de l’autre.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Le tableau des tâches : une rangée des étiquettes du projet, une tâche en attente de vous en haut, puis les colonnes Réserve, En attente et En cours." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="Le tableau des tâches : une rangée des étiquettes du projet, une tâche en attente de vous en haut, puis les colonnes Réserve, En attente et En cours." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Le tableau des tâches : une rangée de boutons de projet et cinq colonnes, Réserve, À suivre, Au repos, En cours et Terminées, avec les tâches en attente de vous en premier dans Au repos." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="Le tableau des tâches : une rangée de boutons de projet et cinq colonnes, Réserve, À suivre, Au repos, En cours et Terminées, avec les tâches en attente de vous en premier dans Au repos." width="876" height="493" />
 
 Ses vues listent aussi toute la réserve, Terminées · 7 j et le travail écarté cette semaine.
 Tapez une clé ou un titre dans **Rechercher une tâche** pour restreindre chaque colonne, y compris le travail terminé plus ancien.
@@ -124,13 +126,14 @@ Quand votre projet a des étiquettes, le tableau en affiche une rangée, et appu
 
 Pour déplacer une tâche, faites glisser sa vignette vers une autre colonne, ou utilisez son menu ⋯ :
 
-- Vers **En attente**, elle démarre d’elle-même dès qu’elle le peut.
+- Vers **À suivre**, elle démarre d’elle-même dès qu’elle le peut.
 - Vers **En cours**, elle démarre maintenant.
 - De retour dans **Réserve**, elle attend de nouveau votre feu vert.
   Une tâche déjà démarrée garde son travail.
 - Vers le bac **Écarter la tâche**, elle est écartée.
 
 Un déplacement qui lancerait le travail ou l’écarterait demande d’abord une fois.
+**Au repos** et **Terminées** n’acceptent aucune vignette : une tâche y arrive d’elle-même, et le tableau le dit.
 Le tableau ne fusionne jamais rien : une fusion n’a lieu que sur la carte de fusion de la tâche.
 
 Un équipier peut arrêter sa propre tâche quand les instructions du projet, une vérification ou vos mots disent de faire une pause avant que sa revue continue.

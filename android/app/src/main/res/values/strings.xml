@@ -3494,6 +3494,7 @@
     <string name="nowPanelBoardEmptyBacklog">Nothing in the backlog</string>
     <string name="nowPanelBoardEmptyDropped">Nothing dropped this week</string>
     <string name="nowPanelBoardEmptyEarlier">No earlier tasks match</string>
+    <string name="nowPanelBoardEmptyIdle">Nothing idle</string>
     <string name="nowPanelBoardEmptyLanded">Nothing done this week</string>
     <string name="nowPanelBoardEmptyQueued">Nothing queued</string>
     <string name="nowPanelBoardEmptyWaiting">Nothing waits on you</string>
@@ -3533,7 +3534,10 @@
     <string name="nowPanelBoardMoveClosed">Closed work stays where it is. Open its record instead.</string>
     <string name="nowPanelBoardMoveHeld">It is held, so a drag cannot start it. Its record\'s Start can.</string>
     <string name="nowPanelBoardMoveNoMergeCard">No merge card is up for it, so nothing can finish it from here.</string>
+    <string name="nowPanelBoardMoveNotIdle">Work goes to Idle by itself when it waits or stops. To stop it, move it to Backlog.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Work goes to Idle by itself when it waits or stops. Nothing is put there by hand.</string>
     <string name="nowPanelBoardMoveNotWaiting">Only a ready decision puts a task in Waiting on you.</string>
+    <string name="nowPanelBoardMoveNotWorking">It goes back to Working by itself when its crewmate carries on.</string>
     <string name="nowPanelBoardMoveParentStart">Its parts are already planned. Start a part, not the container.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Its parts are the work. Move a part, not the container.</string>
     <string name="nowPanelBoardMoveParentToQueue">Its parts are the work. Queue a part, not the container.</string>
@@ -3544,6 +3548,8 @@
     <string name="nowPanelBoardMoveStarting">It is starting.</string>
     <string name="nowPanelBoardMoveToBacklog">It now waits for your word. Its blockers and holds stay.</string>
     <string name="nowPanelBoardMoveWaitsForYou">It waits for you. Open its record; moving it cannot answer that wait.</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s moved to Queue next. It starts on its own once %2$s is done.</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s moved to Queue next. It starts on its own once its hold ends.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s moved to Queued. It starts on its own once %2$s is done.</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s moved to Queued. It starts on its own once its hold ends.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s moved to Backlog. Its work is kept; Start picks it up.</string>
@@ -3566,10 +3572,6 @@
     <string name="nowPanelBoardQueueLabel">Queue it</string>
     <string name="nowPanelBoardRange">%1$s–%2$s of %3$s</string>
     <string name="nowPanelBoardReadOnly">Read-only</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Show all %1$s</item>
-        <item quantity="other">Show all %1$s</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Start</string>
     <string name="nowPanelBoardStartNowLabel">Start now</string>
     <string name="nowPanelBoardStartedBacklogText">Its turn stops and its work stays. It waits for your Start.</string>
@@ -3586,7 +3588,6 @@
     <string name="nowPanelBoardViewLanded">Done · 7d</string>
     <string name="nowPanelBoardViews">Task board views</string>
     <string name="nowPanelBoardWaitRecorded">Wait recorded %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cards waiting for you</string>
     <string name="nowPanelCloseSearch">Close search</string>
     <string name="nowPanelFilterLabel">Filter tasks</string>
     <string name="nowPanelFilterPlaceholder">key or title</string>
@@ -9150,6 +9151,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Your first mate started this task again from the backlog: %1$s. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.</string>
     <string name="taskBacklogStartedOnWords">Your first mate started this task again from the backlog on your words: “%1$s”. Its crewmate carries on in the same conversation.</string>
     <string name="taskBacklogStartedOnWordsHeld">Your first mate started this task again from the backlog on your words: “%1$s”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.</string>
+    <string name="taskBoardIdle">idle</string>
+    <string name="taskBoardLanded">done</string>
+    <string name="taskBoardNotStarted">Not started yet</string>
+    <string name="taskBoardPutAside">A card you put aside</string>
+    <string name="taskBoardQueued">queue next</string>
     <string name="taskBrowserDriverCaptain">you have control</string>
     <string name="taskBrowserDriverCrewmate">the crewmate is driving</string>
     <string name="taskBrowserDriverNobody">nobody is driving</string>

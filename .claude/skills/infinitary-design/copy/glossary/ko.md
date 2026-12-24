@@ -87,6 +87,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | dictation / dictation key | 받아쓰기 / 받아쓰기 키 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing knowledge entry) | 지침 | Its kinds: instruction 지시, advice 조언 |
 | discard | 폐기, 폐기하다 | |
+| Done (board column) | 완료 | The task board's fifth column. |
 | Done / Got it | 완료 / 확인 | |
 | draft | 초안 | |
 | drop (a task) | 중단 | As the feed already says 중단됨 |
@@ -126,6 +127,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
 | idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | 유휴 | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated |
 | inspector | 상세 보기 | Avoids 검사, which is the checks |
 | intake round (a docs site guide) | 접수 라운드 | A scheduled task that reads new issues and pull requests and drafts replies; 접수 as a desk takes in what arrives |
@@ -198,6 +200,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | push | 푸시 | "Pushed the branch" is 분기를 푸시했어요 |
 | put off (a card, until a time, an event or your word) | 미룸 | |
 | put off by you (sub-line under Working) | 선장님이 미룸 | |
+| Queue next (board column) | 다음 차례 | The task board's column for work with its go, waiting to start. |
 | queued / queue | 대기열 | |
 | Quick / Default / Careful | 빠르게 / 기본 / 신중하게 | |
 | Quick answer (a card's mark) | 빠른 답변 | The chip on a quick answer's card. |

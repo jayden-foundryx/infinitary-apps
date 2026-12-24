@@ -29,7 +29,7 @@ export function boardTargetAt(x: number, y: number): BoardTarget | null {
     ?.closest("[data-board-drop]")
     ?.getAttribute("data-board-drop");
   switch (drop) {
-    case "waiting":
+    case "idle":
     case "backlog":
     case "queued":
     case "working":

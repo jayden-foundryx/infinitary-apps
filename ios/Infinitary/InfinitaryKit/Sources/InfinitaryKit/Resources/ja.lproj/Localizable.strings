@@ -3019,6 +3019,7 @@
 "nowPanelBoardEmptyBacklog" = "バックログは空です";
 "nowPanelBoardEmptyDropped" = "今週取りやめたものはありません";
 "nowPanelBoardEmptyEarlier" = "一致する以前のタスクはありません";
+"nowPanelBoardEmptyIdle" = "アイドルのものはありません";
 "nowPanelBoardEmptyLanded" = "今週完了したものはありません";
 "nowPanelBoardEmptyQueued" = "待機中のものはありません";
 "nowPanelBoardEmptyWaiting" = "あなたを待っているものはありません";
@@ -3054,7 +3055,10 @@
 "nowPanelBoardMoveClosed" = "終了した作業はその場に残ります。代わりに記録を開いてください。";
 "nowPanelBoardMoveHeld" = "保留中のため、ドラッグでは開始できません。記録の「開始」なら開始できます。";
 "nowPanelBoardMoveNoMergeCard" = "マージカードが表示されていないため、ここから完了させることはできません。";
+"nowPanelBoardMoveNotIdle" = "作業は待つか止まると自動で「アイドル」に移ります。止めるには「バックログ」に移動してください。";
+"nowPanelBoardMoveNotIdleByHand" = "作業は待つか止まると自動で「アイドル」に移ります。手動では入れられません。";
 "nowPanelBoardMoveNotWaiting" = "タスクが「あなた待ち」に入るのは、判断の準備ができたときだけです。";
+"nowPanelBoardMoveNotWorking" = "担当の乗組員が再開すると、自動で「作業中」に戻ります。";
 "nowPanelBoardMoveParentStart" = "パートはすでに計画されています。親タスクではなく、パートを開始してください。";
 "nowPanelBoardMoveParentToBacklog" = "作業の実体はパートです。親タスクではなく、パートを移動してください。";
 "nowPanelBoardMoveParentToQueue" = "作業の実体はパートです。親タスクではなく、パートを待機させてください。";
@@ -3065,6 +3069,8 @@
 "nowPanelBoardMoveStarting" = "開始しています。";
 "nowPanelBoardMoveToBacklog" = "これであなたの指示を待ちます。依存関係と保留はそのまま残ります。";
 "nowPanelBoardMoveWaitsForYou" = "あなたを待っています。記録を開いてください。移動しても、その待ちには答えられません。";
+"nowPanelBoardMovedNextBlocked" = "%1$@ を「次に開始」に移動しました。%2$@ が終わると自動で開始します。";
+"nowPanelBoardMovedNextHeld" = "%1$@ を「次に開始」に移動しました。保留が解けると自動で開始します。";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ を「待機中」に移動しました。%2$@ が終わると自動で開始します。";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ を「待機中」に移動しました。保留が解けると自動で開始します。";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ をバックログに移動しました。作業は保持され、「開始」で再開します。";
@@ -3095,7 +3101,6 @@
 "nowPanelBoardViewLanded" = "完了 · 7日";
 "nowPanelBoardViews" = "タスクボードの表示";
 "nowPanelBoardWaitRecorded" = "%1$@ に待ちを記録";
-"nowPanelBoardWaitingNote" = "あなたを待っているカード";
 "nowPanelCloseSearch" = "検索を閉じる";
 "nowPanelFilterLabel" = "タスクを絞り込む";
 "nowPanelFilterPlaceholder" = "キーまたはタイトル";
@@ -8023,6 +8028,11 @@
 "taskBacklogStartedOnReasonHeld" = "一等航海士がこのタスクをバックログから再開しました: %1$@。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。";
 "taskBacklogStartedOnWords" = "一等航海士があなたの言葉を受けてこのタスクをバックログから再開しました:「%1$@」。担当の乗組員が同じ会話で続けます。";
 "taskBacklogStartedOnWordsHeld" = "一等航海士があなたの言葉を受けてこのタスクをバックログから再開しました:「%1$@」。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。";
+"taskBoardIdle" = "アイドル";
+"taskBoardLanded" = "完了";
+"taskBoardNotStarted" = "まだ開始していません";
+"taskBoardPutAside" = "あなたが脇に置いたカード";
+"taskBoardQueued" = "次に開始";
 "taskBrowserDriverCaptain" = "あなたが操作中";
 "taskBrowserDriverCrewmate" = "乗組員が操作中";
 "taskBrowserDriverNobody" = "誰も操作していません";

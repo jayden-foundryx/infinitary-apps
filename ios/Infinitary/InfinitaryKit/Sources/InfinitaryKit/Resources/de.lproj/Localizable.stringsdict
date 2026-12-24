@@ -1939,22 +1939,6 @@
       <string>%1$@ von %2$ld Teilen fertig</string>
     </dict>
   </dict>
-  <key>nowPanelBoardShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld anzeigen</string>
-      <key>other</key>
-      <string>Alle %1$ld anzeigen</string>
-    </dict>
-  </dict>
   <key>nowPanelRowFailedCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

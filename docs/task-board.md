@@ -1,6 +1,6 @@
 # The task board
 
-The task board shows every task the Tasks panel reads, on the stage beside the cards, as a focused board: Waiting on you above the work not yet done in three columns, Backlog, Queued and Working, with the whole backlog, this week's done work, dropped work and older finds in short paged lists.
+The task board shows every task the Tasks panel reads, on the stage beside the cards, as a focused board of five fixed statuses, always in this order: Backlog, Queue next, Idle, Working and Done, with what waits on you, the whole backlog, this week's done work, dropped work and older finds in short paged lists.
 However many tasks there are, it draws a page of each lane at a time and counts every lane whole, so a busy week never becomes one long scroll.
 Its look is the design skill's `components/now/TaskBoard.prompt.md`.
 
@@ -9,10 +9,11 @@ The same folder added from elsewhere does everything below under its own id (`te
 
 | Piece | Where |
 | --- | --- |
+| Which of the five statuses a task has, and an Idle tile's words | `src/shared/boardStatus.ts` (`boardStatusOf`, `waitsOnYou`, `boardReadingOf`), on top of the shared groups of `src/shared/nowPanel.ts` |
 | The board's view | `src/panels/now/cards/board.tsx`, its stylesheet `src/panels/now/board.css` |
-| What it lists, where, its words, chips, count, pages, earlier matches and arrows | `src/panels/now/boardTiles.ts` (`boardTilesOf`, `boardLaneOf`, `tileWordOf`, `boardChipsOf`, `boardPageOf`, `boardEarlierOf`, `boardNavMove`, `boardTagChipsOf`, `boardTagRowsOf`) |
+| What it lists, where, its words, chips, count, pages, earlier matches and arrows | `src/panels/now/boardTiles.ts` (`boardTilesOf`, `boardColumnOf`, `tileWordOf`, `boardChipsOf`, `boardPageOf`, `boardEarlierOf`, `boardNavMove`, `boardTagChipsOf`, `boardTagRowsOf`) |
 | Its tag row and the By tag table | `src/panels/now/boardTags.tsx` (`BoardTagChips`, `BoardTagTable`) |
-| What a move does, and a tile's ⋯ menu | `src/panels/now/boardMoves.ts` (`boardMoveOf`, `boardMenuOf`, `dropAskOf`, `moveContextOf`) |
+| What a move does, and a tile's ⋯ menu | `src/panels/now/boardMoves.ts` (`boardDropOf`, `boardMoveOf`, `boardMenuOf`, `dropAskOf`, `moveContextOf`) |
 | Picking a tile up with the pointer | `src/panels/now/boardDrag.ts` (`useTileDrag`) |
 | The card, its header button and its commands | the folder's `manifest.json`: `cards.board` (`wide`, `fill`), the header's `board` button, and the commands `board`, `board-find`, `board-backlog`, `board-done`, `board-dropped`, `board-tags`, `board-move` |
 | Queue and unqueue, and their one guard | `inf:task:run`'s `queue-task` and `unqueue-task`, `TaskService.starts.setQueued`, their words in `src/shared/taskQueue.ts` |
@@ -29,7 +30,8 @@ There is only ever one board: the card's name, `board`, is its id, so a second p
 The board is one of the Tasks panel's cards on the stack (entry id `panel-card:now/board`): it pages with the cards, is never persisted, and is never a card the first mate wrote or a feed line.
 The app draws its title row - Tasks and Hide - and the board draws the rest in a page of its own, as any panel's card from the app's own lib: the title row is the app's for every panel's card, where it names who made the panel, and the board's count, chips and Find live in its page, so they sit on the board's own row beneath.
 It is a wide card: up to 800 px, giving way to the docks, the docks folding only when the stage is under 560 px; and a card of `fill` height, so it takes the stage's height and its own rows and foot stay while its body scrolls.
-Under about 700 px the columns scroll sideways with the rest of the body; text never shrinks.
+While its body is under 720 px wide, as beside a chat or under a larger text size, the five lanes stand one above the other in the same order, each tile on one or two lines with three a page, so nothing scrolls sideways and text never shrinks (`BOARD_COLUMNS_MIN_WIDTH`).
+The board measures its own width, not the window's.
 
 While it is open the card keeps its project chip, Find, its tag, its view, each lane's page, the selected tile and its scroll (`card.keep`), so paging away and back finds it as it was.
 The Board's Backlog column keeps its page apart from the Backlog list's, since their pages are five and twenty long.
@@ -41,14 +43,28 @@ There is no setting for any of it.
 
 The board reads the same sequenced `tasks.board` the Tasks panel paints.
 It reads the whole board, the week's closed rows included, so while it shows the window's lighter first read gives way to the whole one (`docs/task-retention.md`, "A view's first board read").
-Each ordinary task appears once, under its own shared group (`nowGroupOf`, `src/shared/nowPanel.ts`), named with the panel's words, in one of its lanes:
+Each ordinary task appears once, in exactly one of five statuses, read by one rule from the facts its row already holds and never saved (`boardStatusOf`, `src/shared/boardStatus.ts`):
 
-- Waiting on you, with "Decisions, not another stage" beside its label.
-- Backlog, Queued, Working and Done · 7d; Backlog also counts crew filings the captain has not opened (`· N new`) and tasks that could not start (`· N could not start`).
-- Dropped · 7d: work dropped in the board's seven days, read-only.
+| Status | What is in it | The shared group it comes from (`nowGroupOf`) |
+| --- | --- | --- |
+| Backlog | Work with no go yet, and started work put back there; it also counts crew filings the captain has not opened (`· N new`) and tasks that could not start (`· N could not start`) | Backlog |
+| Queue next | Work with its go, waiting to start | Queued |
+| Idle | Everything waiting on the captain, and started work that is not moving: waiting on checks or other work, interrupted, or with no continuing work | Waiting on you, and Working without a working light |
+| Working | Started work whose crew, or whose background work the host has evidence of, is moving (`workingLightOf` reads `now`), and work between two models in a switch | Working |
+| Done | Work finished in the board's seven days | Done · 7d |
+
+Work dropped in those seven days is in none of them: the foot's Dropped · 7d lists it, read-only.
+
+Idle leads with what waits on the captain, each tile with an accent edge and the words "Waiting on you" before its reason, so a wait is never below other idle work.
+A task that waits on the captain is there whether or not it has started: an unstarted one says "Not started yet", and a card the captain put aside says so.
+It sits in Idle rather than in Backlog or Queue next because it needs an answer first, and those two columns can run to many pages.
+Every other Idle tile says why in a few words, such as "Idle · Waiting for checks", "Interrupted" or "Idle · No continuing work" (`boardReadingOf`).
+The view button Waiting on you, with its count, is above every view, so a wait shows from any list.
+
+The Tasks panel's list, the iPhone, iPad and Android task lists and the command line keep the shared groups (`nowGroupOf`); only the board reads the five statuses.
 
 Work closed before the seven days is still on the board as the parent of open or recently closed work, such as a plan whose parts are still open, for a put-aside card, or for the Tasks panel's Pinned.
-It is never in Done · 7d or Dropped · 7d here, nor in the Tasks panel's done · 7d group (`closedPastWeek`, `src/shared/tasks.ts`); a put-aside card still lists it under Waiting on you, and its parts' tiles still read part of its key.
+It is never in Done · 7d or Dropped · 7d here, nor in the Tasks panel's done · 7d group (`closedPastWeek`, `src/shared/tasks.ts`); a put-aside card still lists it in Idle and under Waiting on you, and its parts' tiles still read part of its key.
 The iPhone and iPad task list (`PhoneBoard.groups`, from the board's `at`) and the command line's lanes (`laneOf` in `src/core/axi/captainCommands.ts`) read the same rule.
 Pinned work closed before the seven days is in no lane, list or count here, and it brings no old closed parent with it (`pinnedPastWeek`, `src/shared/taskPin.ts`).
 Find still reaches it: done work of this kind lists under Earlier matches like any older done work (`boardEarlierOf`).
@@ -60,37 +76,36 @@ Find reaches a part by its key or title, and each part keeps its full record.
 Ordinary parent/child tasks keep the lane and nesting rules above.
 Lanes sort by priority, then oldest first; Done and Dropped newest first.
 Backlog leads with the tasks that could not start, by priority then oldest among them, since someone already pressed Start on them (`backlogOrder` in `src/panels/now/rows.ts`); the Tasks panel's Backlog group and the phone's Backlog list them first too, and a folded Backlog group still lists them.
-Working lists last the tasks resting at its end, waiting on others and then put off by you, as the panel does (`restingLast`), and their tiles read the posture's words, such as Waiting for the maintainers.
+Idle lists last the tasks resting, waiting on others and then put off by you, as the panel's Working does (`restingLast`), and their tiles read the posture's words, such as Waiting for the maintainers.
 An empty lane says so in its place ("Nothing queued").
 Unstarted list rows name their wait and its recorded time from the shared `queueWait`; kanban tiles use the optional grouped wait projection described below.
 
-Under the app's title row the board has one row of its own: the count of every task in Waiting on you and the four lanes of work, the project chips (All projects, then each project's key, only when two or more projects have tiles), and Find (a task's key or title, for this board alone).
+Under the app's title row the board has one row of its own: the count of every task in the five columns, the project chips (All projects, then each project's key, only when two or more projects have tiles), and Find (a task's key or title, for this board alone).
 The chip and Find narrow every lane before it is paged, and every count is the whole narrowed lane's, never only the tiles drawn.
 
 Under that row, while one project's tags apply (the pressed project, or the only project with tags; `docs/task-tags.md`), sits the tag row in the chips' look: All tags, each tag alphabetically with its count, even at 0, then No tag (`boardTagChipsOf`).
-A count is how many tiles of Waiting on you and the four lanes pressing it would show, after the project chip and Find.
+A count is how many tiles of the five columns pressing it would show, after the project chip and Find.
 The pressed tag narrows every view as the chip and Find do; it is the board's own, apart from the Tasks panel's, and stays until All tags lets go of it or the project chip moves to a project that lacks it.
 The row is one Tab stop: ← and → move along it, Home and End go to its ends, and Enter or Space presses.
 
 ### The views
 
-Under that row are the views, a row of buttons: Board, Backlog with its count (and `· N new`, then `· N could not start`), Done · 7d with its count, By tag while one project's tags apply, and Earlier matches with its count only while Find has words.
+Under that row are the views, a row of buttons: Board, Waiting on you with its count, accented while it is above zero, Backlog with its count (and `· N new`, then `· N could not start`), Done · 7d with its count, By tag while one project's tags apply, and Earlier matches with its count only while Find has words.
 The pressed one is the view shown; Board opens first.
-Every view but By tag draws Waiting on you above it, at most three of its tasks as one-line rows, and Show all N when there are more, which opens Waiting on you as a list of its own.
 
-- **Board**: the work not yet done in three columns, Backlog, Queued and Working, five tiles a page.
+- **Board**: the five columns, five tiles a page, or three while the lanes are stacked.
   Each column shows its range ("6–10 of 12") and Previous and Next in its foot once it has a second page; the Backlog view opens the whole backlog as a list.
-  Done · 7d is not a column: its view button, with its count, opens it.
+  Done draws the newest of the week's finished work; its view button opens the whole list.
   Five is a page, never a limit on how much work runs.
-- **Backlog**, **Done · 7d**, Waiting on you's own list, **Dropped · 7d** (the foot's Dropped · N) and **Earlier matches**: one lane as a list, twenty one-line rows a page - the key, the title and the status - with Previous and Next above the rows and the range with Previous and Next below them, the rows scrolling between while the list has the room.
+- **Waiting on you**, **Backlog**, **Done · 7d**, **Dropped · 7d** (the foot's Dropped · N) and **Earlier matches**: one lane as a list, twenty one-line rows a page - the key, the title and the status - with Previous and Next above the rows and the range with Previous and Next below them, the rows scrolling between while the list has the room.
   A child whose parent is on another page stands alone there as part of it, so paging never hides or repeats a task.
   At either end of a lane, Previous or Next stays, dim, so focus stays on it.
-- **By tag**: a table, "Tasks by tag", of each of the project's tags, then No tag, against Waiting on you, Backlog, Queued, Working and Done · 7d (`boardTagRowsOf`).
+- **By tag**: a table, "Tasks by tag", of each of the project's tags, then No tag, against Backlog, Queue next, Idle, Working and Done (`boardTagRowsOf`).
   Its counts are whole, never paged: a task with two tags counts in both rows, and the project chip and Find narrow them.
   Its rows are one Tab stop: ↑ and ↓ move, Home and End go to the ends, and Enter or a click opens the Board view with that tag pressed.
   Opening By tag lets go of the board's tag, and the tag row steps aside while the table shows.
 
-Nothing draws more than a page of a lane: with 60 in the backlog and 300 done this week, the Board draws at most eighteen tiles and a list at most twenty-three.
+Nothing draws more than a page of a lane: with 60 in the backlog and 300 done this week, the Board draws at most twenty-five tiles and a list at most twenty.
 After a live change a lane's page is clamped to the pages it still has.
 
 ### Find and the earlier matches
@@ -107,19 +122,20 @@ Open and active work at priority 0, 1 or 3 adds the priority mark between the st
 The mark has its own place, so a blocked, held or first mate task still shows it, and urgent is no longer the dim word; the tile's accessible label and the mark's rest label name the priority's word.
 The same mark leads a Tasks row's title, sits before the key in a card list row, a card's head and a past card's strip, and the crew summary names it as the record does, a Priority cell.
 Nothing in the window sets priority, and the mark reorders nothing.
-Its existing two-line status area holds the lifecycle word, grouped wait names and the earliest recorded event; full recorded-since dates stay on the task card.
+Its status area is two lines, more where an Idle tile's reason or a recorded wait needs them to read whole, and holds the lifecycle word, grouped wait names and the earliest recorded event; full recorded-since dates stay on the task card.
 When its one wait is another task whose line goes further, or ends in a hold, the second line names where it stops instead of the event, as `Waiting on INF-12 · INF-9 waits until 12:00 PM`, and wraps rather than widening the column (INF-5578).
 Without the optional structured waits it keeps the previous reason and recorded-since presentation.
+A tile that waits on the captain keeps its waiting words and reason there instead of the grouped names.
 A crew filing's wait words wrap onto the status area's second line instead of ending in an ellipsis, so the reason reads whole on the tile.
 A crew filing the first mate has judged adds one dim line under its status, `First mate: <verdict>`, cut with an ellipsis (`crewFiling`, `docs/task-record.md`, "A task waiting to start"); the tile's description carries it, its summary and record show it whole, and a list row never shows it, so the row stays one line.
-Pressing Start, or dragging a tile to Working, shows it in Queued at once, labeled Starting, and moves it to Working when its crewmate begins.
-A Starting tile in Queued refuses Back to backlog and Start now with "It is starting.".
-Dragging a tile to Queued that nothing holds is a Start.
+Pressing Start, or dragging a tile to Working, shows it in Queue next at once, labeled Starting, and moves it to Working when its crewmate begins.
+A Starting tile in Queue next refuses Back to backlog and Start now with "It is starting.".
+Dragging a tile to Queue next that nothing holds is a Start.
 A Start tells the first mate first (`captain-start`, `docs/inbox.md`): it applies the standing directions that bear on the task, then starts it.
 A task assigned to the first mate is the exception (`docs/task-graph.md`, "A task assigned to the first mate"): its Start hands it to the first mate at once, with no Starting label and no crewmate, since the first mate does the work with its own tools.
-The view's `firstmate` fact (`assigned` or `handed`) moves a handed one to Working, read as With your first mate, with Start and the Queued moves off (`taskMovesOf`); one not yet handed stays in Backlog, read as Your first mate does it when you press Start.
+The view's `firstmate` fact (`assigned` or `handed`) moves a handed one out of Backlog, read as With your first mate, with Start and the Queued moves off (`taskMovesOf`); one not yet handed stays in Backlog, read as Your first mate does it when you press Start.
 Either way its tile and its Tasks row carry the dim word first mate, after blocked and held.
-Dragging a task that waits to Queued tells the first mate the same way and starts nothing; the ready sweep starts it when its wait ends.
+Dragging a task that waits to Queue next tells the first mate the same way and starts nothing; the ready sweep starts it when its wait ends.
 A queued task the ready sweep starts for the first time shows Starting too, while the first mate applies the standing directions that bear on it (`docs/task-graph.md`, "A queued task's go").
 A confirmed failure returns it to Backlog with Could not start, first in Backlog, and the Backlog header and the Backlog view's button count those tasks, as the collapsed Tasks header does.
 Every start that began no crewmate ends in one place (`TaskStarts.returnStart`), whoever started it: the captain's Start, the ready sweep, or the first mate.
@@ -143,19 +159,22 @@ A click, Enter or a rest writes nothing; the moves below are the board's only wr
 ## Moves
 
 A tile on the Board moves by dragging it onto a column or the Drop task tray, and any tile or list row by its ⋯ menu; a list's rows are never dragged, so a row of the Backlog list moves by its menu, and nothing is dragged between views.
-Each move is one of the panel API's moves (`tasks.run`, the Tasks folder asks for `moves`), which run the record's own path on `inf:task:run` (Start, Drop task, queue and unqueue), or a pointer at the task's card (`point.showCard`); none changes priority, order, project, parent or dependencies (`boardMoveOf`).
+Each move is one of the panel API's moves (`tasks.run`, the Tasks folder asks for `moves`), which run the record's own path on `inf:task:run` (Start, Drop task, queue and unqueue), or a pointer at the task's card (`point.showCard`); none changes priority, order, project, parent or dependencies.
+The menu's moves are `boardMenuOf` and `boardMoveOf`, which name the shared groups and which the phones' menus also follow; what a drop on one of the five columns does is `boardDropOf`, on top of them.
+A column is a reading of the record, so no drop ever writes a status: it runs the move that makes the reading true, or is refused with its reason.
 A move counts only from the captain's own click or key in the board's page, and lands on the task's record as the captain's, from the task card, as the record's own buttons' moves do: the app's own panels name no panel.
 
 - Backlog, or Back to backlog on the menu, takes never-started work at once: `unqueue-task`, its blockers and holds kept.
-  It takes started work at once too, from Working or Back to backlog on a Working tile's menu (INF-2062): its turn stops, its work stays, and nothing wakes it until Start ("A started task in the backlog").
-- Queued, or Queue it on a Backlog row's menu, takes never-started work with no parts: `queue-task`, at once while a blocker or hold stands, and after asking once when it could start at once.
+  It takes started work at once too, from Idle or Working or by Back to backlog on its menu (INF-2062): its turn stops, its work stays, and nothing wakes it until Start ("A started task in the backlog").
+- Queue next, or Queue it on a Backlog row's menu, takes never-started work with no parts: `queue-task`, at once while a blocker or hold stands, and after asking once when it could start at once.
 - Working, or Start now on a Backlog row's menu, is the record's Start (`start-task`): it asks once, and refuses blocked, held, parent, queued, started and closed work.
   Started work in the backlog is the exception: Start asks once and picks it up again.
-- Waiting on you is never a target: only a reachable ready decision puts a task there.
-- Done · 7d is not a column on the Board, so it takes no drop.
+  An interrupted Idle tile dropped there continues, as Continue on its menu does (`continue-task`); any other Idle tile is refused, since only its crewmate moving puts it in Working.
+- Idle never takes a drop: no one can make a task idle, so the refusal says that a task is there when it waits or stops by itself, and that Back to backlog sets it aside.
+- Done takes no drop: work gets there by finishing.
   Show the card, on a waiting tile's menu, brings the task's waiting card forward, its merge card included; the card's own button merges, the board never does.
 - The Drop task tray, in the foot only while a tile is in the air, is the record's Drop task: `drop-task` on never-started work with the effects its record lists (`dropAskOf`, from `tasks.detail`), `stop-task` once started, whichever the row's `moves` allow; it asks once in the record's words and refuses open parts.
-- A waiting tile goes nowhere but Drop task; Done and Dropped tiles never move; a drop on a tile's own lane changes nothing.
+- A tile that waits on the captain goes nowhere but Drop task, and a refused drop says to answer its card; Done and Dropped tiles never move; a drop on a tile's own lane changes nothing.
 
 Queue is an operation for never-started work only; unqueue takes started work as well.
 `TaskService.starts.setQueued` is their one guard, at write time: a parent whose parts do the work, closed work, and Queue it on started work are refused as text, and nothing is written.
@@ -216,8 +235,10 @@ When a live change takes the focused tile away - another surface moved its task,
 
 - ⌘B opens or focuses the board; Find on task board opens it with focus in Find, Show the backlog, Show done tasks and Show dropped tasks open it on that list with focus on its rows, and Show tasks by tag opens By tag with focus on its first row; while no tags apply, command search says why Show tasks by tag cannot run.
   Each puts the same card up with the place in its data (`{ "focus": "find" }`), and the board answers each time it is put up once (`card.revision`), keeping the one it answered with its place, so a board paged back to moves no focus.
-- F6 lands on it like any shown card, giving its page focus, and Tab goes through its own row, the views, then the tiles as one stop among the lanes' Show all, Previous and Next, then the foot.
-- ↑ ↓ move within a lane and onto its other pages, Home and End to the lane's real first and last task, turning its page and bringing the tile into view; ← → go to the nearest drawn tile in the next column that has one; ↓ from Waiting on you's last row goes to the first column's top, and ↑ from any lane's top back to it (`boardNavMove`).
+- F6 lands on it like any shown card, giving its page focus, and Tab goes through its own row, the views, then the tiles as one stop among the lanes' Previous and Next, then the foot.
+- ↑ ↓ move within a lane and onto its other pages, Home and End to the lane's real first and last task, turning its page and bringing the tile into view; ← → go to the nearest drawn tile in the next column that has one.
+  While the lanes are stacked, ↓ from a lane's last tile goes to the next lane's first and ↑ from its first to the lane above's last, and ← → go to the first tile of the lane above or below (`boardNavMove`).
+  The tiles' first stop is the first drawn one that waits on the captain, else the first tile.
 - Enter opens the tile's task; Space opens its ⋯ menu, where ↑ ↓ move, Enter picks and Esc closes; ↓ in Find goes to the tiles.
 - Move the selected task, chosen by name in command search, opens the board with the selected tile's menu open.
 - Esc closes the menu or the summary, then lets go of a move that asks, then clears Find, then hides the board: the board's page hears it first, and an Escape it did not use hides the card.
@@ -227,7 +248,7 @@ When a live change takes the focused tile away - another surface moved its task,
 
 ## Tests
 
-- Unit: `src/panels/now/boardTiles.test.ts` (lanes, words, chips, tags, counts, pages, earlier matches and the arrows), `boardMoves.test.ts` (every drop and the menu, on the moves the app's own rule gives each row), `src/core/personal/appPanels.test.ts` (the folder compiles for the frame realm on the panel library alone, its card view as the app lists it, and the lint passes), `src/renderer/src/app/stackActions.test.ts` (a panel card's aim as the turn's hint), `src/renderer/src/plugins/panelCards.test.ts` (a card put up again is one more revision), `src/shared/keymap.test.ts` (keys saved under `tasks.board*` carried over); `src/core/tasks/taskService.graph.test.ts` and `src/core/orchestrator/hostOps.start.test.ts` (queue and unqueue, and a refused Start's text); `src/core/tasks/taskProtocol.detail.test.ts` (the search's limit of 50).
+- Unit: `src/shared/boardStatus.test.ts` (every task in exactly one of the five statuses, and an Idle tile's words), `src/panels/now/boardTiles.test.ts` (lanes, words, chips, tags, counts, pages, earlier matches and the arrows), `boardMoves.test.ts` (every drop and the menu, on the moves the app's own rule gives each row), `src/core/personal/appPanels.test.ts` (the folder compiles for the frame realm on the panel library alone, its card view as the app lists it, and the lint passes), `src/renderer/src/app/stackActions.test.ts` (a panel card's aim as the turn's hint), `src/renderer/src/plugins/panelCards.test.ts` (a card put up again is one more revision), `src/shared/keymap.test.ts` (keys saved under `tasks.board*` carried over); `src/core/tasks/taskService.graph.test.ts` and `src/core/orchestrator/hostOps.start.test.ts` (queue and unqueue, and a refused Start's text); `src/core/tasks/taskProtocol.detail.test.ts` (the search's limit of 50).
 - E2E: `tests/e2e/task-board.spec.ts`, the journey by keys with a decision waiting behind the board, the window coming forward included, `tests/e2e/task-board-moves.spec.ts`, the moves by drag and by menu, `tests/e2e/task-board-pages.spec.ts`, 60 in the backlog and 300 done this week paged and reached by keys, `tests/e2e/key-hints.spec.ts`, the board's controls naming the keys its commands are given, changed and removed in Keyboard settings, `tests/e2e/key-reminder.spec.ts`, a mouse click on Backlog and Done · 7d naming their keys at the bottom of the window, and `tests/e2e/tasks-from-elsewhere.spec.ts`, the same folder added from elsewhere under another id running the board's journey by keys, drag and menu.
   Their helpers are `tests/e2e/taskBoard.ts`: they read inside the board's page - a tile, a lane, a view and its count, a lane's pages - take the panel whose card it is, press and drag with events dispatched in that page, and read where focus is from the page's own active element and the window's.
   The keyboard journey prepares the waiting card behind the board (`stagePrepared`) and completes the window's focus handoff (`windowComesForward`) before driving its keys, asserting that its tile keeps focus.
@@ -242,7 +263,7 @@ Its waiting section reads Cards waiting for you; a taskless card has only Show t
 Desktop kanban tiles replace their generic status reason with grouped standing wait names and the earliest recorded event, never a finish estimate.
 A tile whose one wait is a task whose line goes further or ends in a hold shows where that line stops in place of the event (`TaskView.waitChain`).
 The Tasks list and board list rows retain their existing presentation.
-Kanban columns keep their existing minimum and expand to the recorded event’s intrinsic width, using horizontal scrolling rather than clipping the time or shrinking text; where a line stops wraps instead, so a long key never widens the column.
+The five columns share the board's width equally, and a recorded event wraps rather than clipping its time, widening its column or shrinking its text; where a line stops wraps too.
 The task card reconciles every structured wait into its existing header, Checks and blocker or hold explanation, without another Wait section; the hover preview keeps its short status, blocker keys and one-row fact strip (INF-2528), its status naming where a lone wait's line stops and that task's hold (INF-5578).
 Checks keeps each named watch and its own next read separate from other runs’ results.
 Dependencies retain their keys and recorded-since dates; a wait with no recorded event shows no time, except background work, which says when it started (`docs/task-record.md`, "What a background-work wait says of time").

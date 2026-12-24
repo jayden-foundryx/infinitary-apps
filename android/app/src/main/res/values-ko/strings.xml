@@ -3376,6 +3376,7 @@
     <string name="nowPanelBoardEmptyBacklog">백로그가 비어 있어요</string>
     <string name="nowPanelBoardEmptyDropped">이번 주에 중단한 것이 없어요</string>
     <string name="nowPanelBoardEmptyEarlier">일치하는 이전 작업이 없어요</string>
+    <string name="nowPanelBoardEmptyIdle">유휴 상태인 것이 없어요</string>
     <string name="nowPanelBoardEmptyLanded">이번 주에 완료한 것이 없어요</string>
     <string name="nowPanelBoardEmptyQueued">대기열이 비어 있어요</string>
     <string name="nowPanelBoardEmptyWaiting">선장님을 기다리는 것이 없어요</string>
@@ -3414,7 +3415,10 @@
     <string name="nowPanelBoardMoveClosed">끝난 작업은 그대로 있어요. 대신 작업 기록을 여세요.</string>
     <string name="nowPanelBoardMoveHeld">보류 중이라 끌어다 놓아서는 시작할 수 없어요. 작업 기록의 시작으로는 할 수 있어요.</string>
     <string name="nowPanelBoardMoveNoMergeCard">이 작업에 올라온 병합 카드가 없어서 여기에서 끝낼 수 없어요.</string>
+    <string name="nowPanelBoardMoveNotIdle">작업은 기다리거나 멈추면 알아서 유휴로 옮겨져요. 멈추려면 백로그로 옮기세요.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">작업은 기다리거나 멈추면 알아서 유휴로 옮겨져요. 직접 넣을 수는 없어요.</string>
     <string name="nowPanelBoardMoveNotWaiting">결정이 준비되어야만 작업이 선장님을 기다림에 들어가요.</string>
+    <string name="nowPanelBoardMoveNotWorking">선원이 이어서 하면 알아서 작업 중으로 돌아가요.</string>
     <string name="nowPanelBoardMoveParentStart">부분들이 이미 계획되어 있어요. 상위 작업이 아니라 부분을 시작하세요.</string>
     <string name="nowPanelBoardMoveParentToBacklog">실제 작업은 부분들이에요. 상위 작업이 아니라 부분을 옮기세요.</string>
     <string name="nowPanelBoardMoveParentToQueue">실제 작업은 부분들이에요. 상위 작업이 아니라 부분을 대기열에 넣으세요.</string>
@@ -3425,6 +3429,8 @@
     <string name="nowPanelBoardMoveStarting">시작하는 중이에요.</string>
     <string name="nowPanelBoardMoveToBacklog">이제 선장님의 말을 기다려요. 막고 있는 작업과 보류는 그대로예요.</string>
     <string name="nowPanelBoardMoveWaitsForYou">선장님을 기다리고 있어요. 작업 기록을 여세요. 옮겨도 그 기다림에 답할 수 없어요.</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s을(를) 다음 차례로 옮겼어요. %2$s이(가) 끝나면 알아서 시작해요.</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s을(를) 다음 차례로 옮겼어요. 보류가 풀리면 알아서 시작해요.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s을(를) 대기열로 옮겼어요. %2$s이(가) 끝나면 알아서 시작해요.</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s을(를) 대기열로 옮겼어요. 보류가 풀리면 알아서 시작해요.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s을(를) 백로그로 옮겼어요. 작업 내용은 그대로이고, 시작을 누르면 이어서 해요.</string>
@@ -3445,9 +3451,6 @@
     <string name="nowPanelBoardQueueLabel">대기열에 넣기</string>
     <string name="nowPanelBoardRange">%3$s개 중 %1$s–%2$s</string>
     <string name="nowPanelBoardReadOnly">읽기 전용</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="other">%1$s개 모두 보기</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">시작</string>
     <string name="nowPanelBoardStartNowLabel">지금 시작</string>
     <string name="nowPanelBoardStartedBacklogText">이번 차례는 멈추고 작업 내용은 남아요. 선장님이 시작을 누르기를 기다려요.</string>
@@ -3464,7 +3467,6 @@
     <string name="nowPanelBoardViewLanded">완료 · 7일</string>
     <string name="nowPanelBoardViews">작업 보드 보기</string>
     <string name="nowPanelBoardWaitRecorded">기다림 기록 %1$s</string>
-    <string name="nowPanelBoardWaitingNote">선장님을 기다리는 카드</string>
     <string name="nowPanelCloseSearch">검색 닫기</string>
     <string name="nowPanelFilterLabel">작업 필터</string>
     <string name="nowPanelFilterPlaceholder">키 또는 제목</string>
@@ -8869,6 +8871,11 @@
     <string name="taskBacklogStartedOnReasonHeld">일등항해사가 이 작업을 백로그에서 다시 시작했어요: %1$s. 이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 일등항해사가 방향을 알려 주거나 다시 시작하거나 옮길 때까지 턴은 멈춰 둔 상태로 있어요.</string>
     <string name="taskBacklogStartedOnWords">일등항해사가 선장님의 말에 따라 이 작업을 백로그에서 다시 시작했어요: “%1$s”. 담당 선원이 같은 대화에서 이어서 해요.</string>
     <string name="taskBacklogStartedOnWordsHeld">일등항해사가 선장님의 말에 따라 이 작업을 백로그에서 다시 시작했어요: “%1$s”. 이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 일등항해사가 방향을 알려 주거나 다시 시작하거나 옮길 때까지 턴은 멈춰 둔 상태로 있어요.</string>
+    <string name="taskBoardIdle">유휴</string>
+    <string name="taskBoardLanded">완료</string>
+    <string name="taskBoardNotStarted">아직 시작 전</string>
+    <string name="taskBoardPutAside">선장님이 치워 둔 카드</string>
+    <string name="taskBoardQueued">다음 차례</string>
     <string name="taskBrowserDriverCaptain">선장님이 조작 중이에요</string>
     <string name="taskBrowserDriverCrewmate">선원이 조작 중이에요</string>
     <string name="taskBrowserDriverNobody">조작하는 사람이 없어요</string>

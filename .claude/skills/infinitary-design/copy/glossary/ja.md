@@ -93,6 +93,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | dictation key | 音声入力のキー | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing direction) | 方針 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 破棄 | Standard for dropping unsaved work. |
+| Done (board column) | 完了 | The task board's fifth column. |
 | Done / Got it | 完了 / 了解 | Note card buttons, quoted as 「完了」 and 「了解」 in sentences. |
 | draft (pull request) | ドラフト | GitHub's Japanese interface word. |
 | drop (a task) | 取りやめ | Softer than 中止 and distinct from 破棄. |
@@ -135,6 +136,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | How to get it (an ask for a secret) | 入手方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | ハブ | |
 | Idle (a task's state) | アイドル | 待機中 is Queued; both appear in one list. |
+| Idle (board column) | アイドル | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated or written in katakana. |
 | inspector | インスペクター | The Knowledge pane that reads one entry. |
 | intake round (a docs site guide) | 受付ラウンド | A scheduled task that reads new issues and pull requests and drafts replies; 受付 as a front desk takes in what arrives. |
@@ -204,7 +206,8 @@ A number placeholder sits directly against its counter with no space (「{count}
 | push | プッシュ | 「ブランチをプッシュしました」. |
 | put off (a card, until a time, an event or your word) | 後回し | |
 | put off by you (sub-line under Working) | あなたが後回し | |
-| queued | 待機中 | The Queued lane. |
+| Queue next (board column) | 次に開始 | The task board's column for work with its go, waiting to start. |
+| queued | 待機中 | The Tasks panel's Queued group. |
 | Quick | クイック | Rigor level. |
 | Quick answer (a card's mark) | クイック回答 | The chip on a quick answer's card. |
 | rail | パネル列 | The column of panels; レール would be opaque. |
