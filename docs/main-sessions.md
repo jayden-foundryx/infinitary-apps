@@ -111,6 +111,7 @@ A push into a folder on the computer meets the sandbox.
   It could not change one.
 
 `boundary.integration.test.ts` tries each refusal on the real sandbox of the computer it runs on.
+On a Mac, and on GitHub's Linux machines, where the `linux-test-tools` action installs bubblewrap, a missing sandbox fails that file; on any other computer without one its sandbox tests are skipped.
 
 ## Approvals in the conversation
 

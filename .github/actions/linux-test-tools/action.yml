@@ -1,5 +1,5 @@
 name: Prepare Linux integration test tools
-description: Provide the real file utility used by the universal packaging test.
+description: Provide the real file utility used by the universal packaging test, and the bubblewrap wall a main session's commands run behind.
 inputs:
   working-directory:
     description: Checkout containing the package installation helper.
@@ -11,3 +11,18 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       run: command -v file || timeout 600 scripts/apt-install.sh --no-install-recommends file
+    # src/core/mainSession/boundary.integration.test.ts tries that wall for
+    # real. Ubuntu may keep a person's own programs from making the namespaces
+    # it needs, so a disposable machine that refuses them has the limit lifted.
+    # The promise fails that file, never skips it, where no wall is found.
+    - name: Ensure bubblewrap can build a wall
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        command -v bwrap || timeout 600 scripts/apt-install.sh --no-install-recommends bubblewrap
+        wall() { bwrap --unshare-pid --unshare-ipc --cap-drop ALL --ro-bind / / --dev /dev --proc /proc true; }
+        if ! wall; then
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          wall
+        fi
+        echo "INFINITARY_TEST_WALL_PROMISED=1" >> "$GITHUB_ENV"
