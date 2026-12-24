@@ -9,11 +9,13 @@ const place = {
     { id: "repo-app", name: "app", path: "/repos/app" },
     { id: "repo-api", name: "api", path: null },
   ],
-  scratchDir: "/scratch/one",
+  scratchDir: "/scratch/one/copies",
+  tempDir: "/scratch/one/tmp",
 };
 
 /** The main session's role on the one session contract (docs/main-sessions.md). */
-it("is a rolling coding conversation in its scratch folder that a message can steer", () => {
+it("is a rolling conversation confined to reads, in a folder the host writes, that a message can steer", () => {
+  const reads = { readRefusal: async () => undefined };
   const spec = mainSessionSpec({
     owner: "main-session-one",
     place,
@@ -21,14 +23,18 @@ it("is a rolling coding conversation in its scratch folder that a message can st
     model: { provider: "fm-mock", id: "mock-1" },
     tools: [],
     recordDir: "/record",
-    tempDir: "/tmp-one",
+    reads,
+    ownDir: "/scratch/one",
+    clientDir: "/scratch/one/client",
     approval: () => ({ mode: "bypass" }) as never,
     summaryPoint: () => 80 as never,
   });
   expect(spec).toMatchObject({
     owner: "main-session-one",
     cwd: "/scratch/one",
+    scratch: "/scratch/one/client",
     builtins: "coding",
+    confined: reads,
     shape: { turns: "rolling", record: { dir: "/record" } },
     needs: { steer: "native" },
   });
@@ -40,8 +46,10 @@ it("tells the session what it can read, what it cannot, and what is never its to
   expect(told).toContain("app (repo-app): /repos/app");
   expect(told).toMatch(/api \(repo-api\): only on another computer/);
   expect(told).toContain("Never change anything in those folders");
+  expect(told).toContain("Those copies and /scratch/one/tmp are the only places you can write");
+  expect(told).toContain("Your commands hold no sign-in");
   expect(told).toContain("only they count as the captain's consent");
-  expect(mainSessionPrompt({ repositories: [], scratchDir: "/s" })).toContain(
+  expect(mainSessionPrompt({ repositories: [], scratchDir: "/s", tempDir: "/t" })).toContain(
     "No repository belongs to this session.",
   );
 });

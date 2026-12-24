@@ -37,11 +37,16 @@ export async function originAnswers(origin: string, cwd: string, timeoutMs: numb
 export async function cloneProject(
   origin: string,
   dir: string,
-  options: { bare: boolean; timeoutMs: number },
+  options: {
+    bare: boolean;
+    timeoutMs: number;
+    /** A whole clone copies an origin on this disk instead of naming its object files twice. */
+    ownObjects?: boolean;
+  },
 ): Promise<Cloned> {
   const remote = { timeoutMs: options.timeoutMs, env: NO_PROMPT };
   try {
-    if (!options.bare) return await cloneWhole(origin, dir, remote);
+    if (!options.bare) return await cloneWhole(origin, dir, remote, options.ownObjects);
     // Read before the repository is made: git fetches only between
     // repositories of one object format, which `init` fixes for good. An
     // origin with no commit to read is answered empty or refused below,
@@ -99,9 +104,14 @@ async function cloneWhole(
   origin: string,
   dir: string,
   remote: { timeoutMs: number; env: typeof NO_PROMPT },
+  ownObjects = false,
 ): Promise<Cloned> {
   // "--" so an origin starting with "-" can never be read as a git option.
-  await git(dirname(dir), ["clone", "--quiet", "--", origin, dir], remote);
+  await git(
+    dirname(dir),
+    ["clone", "--quiet", ...(ownObjects ? ["--no-hardlinks"] : []), "--", origin, dir],
+    remote,
+  );
   if (await hasCommit(dir)) return { empty: false };
   // No checkout: either nothing at all, or branches with no default to check out.
   if ((await git(dir, ["for-each-ref", "refs/remotes/origin"])) !== "") throw noDefaultBranch();

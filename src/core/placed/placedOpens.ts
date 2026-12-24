@@ -482,6 +482,6 @@ function refuseUnheld(
     throw new Error(
       `${name} held on another computer serves the coding built-ins on a rolling session only.`,
     );
-  if (spec.builtins !== "coding")
+  if (spec.builtins !== "coding" || spec.confined)
     throw new Error(`${name} held on another computer holds a crewmate's conversation only.`);
 }

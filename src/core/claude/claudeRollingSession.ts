@@ -1196,7 +1196,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       return;
     }
     this.deps.onBypassWithheld?.(this.config.accountId);
-    if (this.spec.builtins !== "coding" || this.spec.fenced) return;
+    if (this.spec.builtins !== "coding" || this.spec.fenced || this.spec.confined) return;
     this.reopen = true;
     void this.interrupt(CLAUDE_BYPASS_WITHHELD_TEXT, "policy");
   }
@@ -1211,13 +1211,13 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * answerer, so it moves to auto mode now and the turn goes on; a client
    * that will not move, or leaves auto mode again, stops the turn, and the
    * crewmate's retry starts a client whose prompts the action gate answers.
-   * A fenced crewmate's reads and the app's own tools run in ask-first mode
+   * A fenced crewmate's or confined session's reads and the app's own tools run in ask-first mode
    * as they are.
    */
   private bypassTurnedOff(permission: PermissionRead): void {
     this.bypassRefused = true;
     this.reopen = true;
-    if (this.spec.builtins !== "coding" || this.spec.fenced) return;
+    if (this.spec.builtins !== "coding" || this.spec.fenced || this.spec.confined) return;
     if (permission.movedToAuto) {
       void this.interrupt(CLAUDE_BYPASS_TURNED_OFF_TEXT);
       return;

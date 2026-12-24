@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "main-session-boundary",
+      "reason": "The app keeps each project's conversation to its own scratch folders, and no window opens that conversation yet; the home screen that shows it carries the release note."
+    }
+  ]
+}

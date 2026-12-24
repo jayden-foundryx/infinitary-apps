@@ -236,6 +236,14 @@ export type SessionBounds = {
 /** Variables, and folders to put first on the search path, that a session's shell carries. */
 export type TaskShell = { env: Readonly<Record<string, string>>; path: readonly string[] };
 
+/** The reads a confined session keeps (`SessionSpec.confined`): the refusal for one, or undefined. */
+export type ConfinedReads = {
+  readRefusal: (path: string, search?: boolean) => Promise<string | undefined>;
+};
+
+/** The one shell a confined session has: a tool of its role's own, run inside its wall. */
+export const CONFINED_SHELL_TOOL = "bash";
+
 /**
  * `maxContextTokens` is a ceiling; `belowPriceStep` summarizes before a
  * request crosses the model's first price step; the lower of the two wins.
@@ -280,6 +288,15 @@ export type SessionSpec = {
    * build it; a computer that runs work refuses it.
    */
   fenced?: true;
+  /**
+   * With the coding set, only its read-only tools, each asked of this rule
+   * before it opens or searches a path, and the backend's web tools: no
+   * shell, no file change, no subagent and no skill of the backend's own.
+   * The role's own tools do the rest inside its wall (a main session,
+   * docs/main-sessions.md, "The boundary"). Only this computer's Pi and
+   * Claude factories build it.
+   */
+  confined?: ConfinedReads;
   /**
    * The provider's own web search with the coding set (Claude's client
    * WebSearch, the Pi factory's Codex `web_search`): false takes it away, as

@@ -1360,6 +1360,7 @@ export async function createServices(
     routing: homeRouting,
     homeQuota,
     sessionFactories,
+    jobs,
     approval: crewApproval,
     cards: cardStore,
     recordUsage,

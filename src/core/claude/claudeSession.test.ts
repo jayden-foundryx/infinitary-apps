@@ -162,6 +162,69 @@ describe("the Claude crewmate's coding session", () => {
     expect(answer).toEqual({ systemMessage: instructions });
   });
 
+  // docs/main-sessions.md, "The boundary": under every mode, bypass included,
+  // the client has no shell or file change of its own to run.
+  it("hands a confined session the client's reads and the web, and refuses every other tool", async () => {
+    const { factory, harness } = scriptedQuery({
+      onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
+    });
+    const searched: [string, boolean | undefined][] = [];
+    const spec = {
+      ...codingSpec({
+        binding: { backend: "claude", accountId: "acct_claude" },
+        cwd: "/scratch/one",
+      }),
+      confined: {
+        readRefusal: async (path: string, search?: boolean) => {
+          searched.push([path, search]);
+          return path.includes("closed") ? "Refused: closed." : undefined;
+        },
+      },
+    };
+    const session = await scriptedClaudeFactory({
+      configDir: baseSpec.configDir,
+      query: factory,
+    }).open(spec);
+    await session.prompt("go");
+    const options = harness().options;
+    expect(options.tools).toEqual(["Read", "Grep", "Glob", "WebFetch", "WebSearch"]);
+    expect(options.plugins).toBeUndefined();
+    const gates = options.hooks?.PreToolUse?.flatMap((matcher) => matcher.hooks) ?? [];
+    const decide = async (tool_name: string, tool_input: unknown) => {
+      for (const gate of gates) {
+        const answer = (await gate(
+          { hook_event_name: "PreToolUse", tool_name, tool_input } as never,
+          undefined,
+          { signal: new AbortController().signal },
+        )) as { hookSpecificOutput?: { permissionDecision?: string } };
+        if (answer.hookSpecificOutput?.permissionDecision === "deny") return "deny";
+      }
+      return "allow";
+    };
+    for (const [tool, input] of [
+      ["Read", { file_path: "/repos/app/page.txt" }],
+      ["Grep", { pattern: "x", path: "/repos/app" }],
+      ["Glob", { pattern: "/repos/app/**/*.ts" }],
+      ["WebFetch", { url: "https://example.invalid" }],
+      ["mcp__infinitary__bash", { command: "true" }],
+    ] as const)
+      expect(await decide(tool, input), tool).toBe("allow");
+    expect(searched).toContainEqual(["/repos/app", true]);
+    for (const [tool, input] of [
+      ["Bash", { command: "true" }],
+      ["Write", { file_path: "/repos/app/page.txt", content: "" }],
+      ["Edit", { file_path: "/scratch/one/copies/a" }],
+      ["NotebookEdit", { notebook_path: "/repos/app/a.ipynb" }],
+      ["Agent", { prompt: "write it" }],
+      ["Skill", { skill: "one" }],
+      ["Read", { file_path: "/closed/key" }],
+      ["Grep", { pattern: "x", path: "/closed" }],
+      ["Glob", { pattern: "/closed/*" }],
+      ["Glob", { pattern: "/repos/*/../closed" }],
+    ] as const)
+      expect(await decide(tool, input), `${tool} ${JSON.stringify(input)}`).toBe("deny");
+  });
+
   // INF-6358's piece 4: an unsafe data reader's client keeps only its reads, and
   // the app's gate refuses any of them that leaves the working copy.
   it("hands a fenced session only the client's reads, each gated to its working copy", async () => {

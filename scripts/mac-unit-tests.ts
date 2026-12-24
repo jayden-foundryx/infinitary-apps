@@ -27,6 +27,8 @@ export const MAC_UNIT_FILES = [
   "src/core/jobs/jobManager.test.ts",
   "src/core/workspace/git.test.ts",
   "src/core/workspace/worktreeSeeds.integration.test.ts",
+  // The Seatbelt wall around a main session, tried on the system itself (docs/main-sessions.md).
+  "src/core/mainSession/boundary.integration.test.ts",
   "src/core/devices/relay.test.ts",
   "src/core/devices/remoteLogin.test.ts",
   "src/core/devices/remoteLoginDownload.test.ts",

@@ -6,7 +6,7 @@ import { Type } from "typebox";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import { SECRET_BRING_FLAGS, SECRETS_COMMAND } from "../secrets/commandWords";
 import { serveAnswerFiles } from "../session/answerFiles";
-import type { SessionSpec, TaskShell } from "../session/session";
+import { CONFINED_SHELL_TOOL, type SessionSpec, type TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
 import { type AppToolGrant, answerAppToolOp } from "./appToolCalls";
@@ -509,6 +509,17 @@ function servedUnderSandbox(tool: BoundTool): BoundTool {
       ...tool,
       run: async () => {
         throw new Error(programOutsideSandbox("tools"));
+      },
+    };
+  // A confined session's own shell runs in the app's wall, not in the client's sandbox.
+  if (tool.name === CONFINED_SHELL_TOOL)
+    return {
+      ...tool,
+      run: async () => {
+        // i18n-exempt: served to the session's model in English
+        throw new Error(
+          `${SANDBOXED}, and Infinitary would run this command outside it, so nothing ran. Hand work that must run something to the first mate.`,
+        );
       },
     };
   return tool;

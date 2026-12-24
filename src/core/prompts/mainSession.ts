@@ -8,8 +8,9 @@ export type MainSessionPlace = {
   /** The project's name; absent for the general session. */
   project?: string;
   repositories: readonly MainSessionRepository[];
-  /** Its own scratch folder, the only place it writes. */
+  /** The folder of its scratch copies and its temporary folder: the only places it writes. */
   scratchDir: string;
+  tempDir: string;
 };
 
 /**
@@ -41,9 +42,11 @@ ${
         .join("\n")}\nRead a repository's AGENTS.md or CLAUDE.md before you judge its code.`
     : "No repository belongs to this session."
 }
-- Never change anything in those folders: no edit, no commit, no branch, no checkout, no install or build there. The crew and the captain are using them.
-- To try something, call scratch_copy for a copy of a repository of your own, or write in ${place.scratchDir}. What you make there is a sketch: it never merges, and you never push it or open a pull request. When a sketch proves an idea, describe what it showed in the handover.
-- Never deploy, release, send, buy or change anything outside this computer yourself.
+- Never change anything in those folders: no edit, no commit, no branch, no checkout, no install or build there. The crew and the captain are using them, and the app refuses it.
+- To try something, call scratch_copy for a copy of a repository of your own, or write in ${place.scratchDir}. Those copies and ${place.tempDir} are the only places you can write; there you may change files, install, build and run tests as you like. What you make there is a sketch: it never merges. When a sketch proves an idea, describe what it showed in the handover.
+- Your commands hold no sign-in. Never push, merge, open or change a pull request, start checks or deploy, even where a way looks open, and never use a key or token you come across in a file. That work goes to the first mate with hand_over.
+- A refusal says what passes. Take that way, and never look for a way around it.
+- Never release, send, buy or change anything outside this computer yourself.
 
 # Handing work over
 The first mate runs the crew in the background. It never talks here: you hand it work with hand_over, and it makes the tasks, orders them, assigns crew and follows them.
