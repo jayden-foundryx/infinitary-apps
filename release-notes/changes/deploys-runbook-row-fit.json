@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "deploys-runbook-row-fit",
+      "reason": "Give each runbook's View button a line that fits its label, and move the keys that wait for Secrets into their own file; nothing a person sees or does changes."
+    }
+  ]
+}
