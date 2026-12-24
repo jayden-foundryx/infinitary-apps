@@ -2837,6 +2837,9 @@
 "localYesUpdateThere" = "Infinitary pozostaje tam bez zmian, dopóki osoba przy tamtym komputerze nie zezwoli na tę aktualizację.";
 "localYesWaitingOn" = "Oczekiwanie na zgodę na komputerze %1$@.";
 "localYesWhy" = "Twoja organizacja wymaga zgody na tym komputerze, zanim zacznie nim sterować inne urządzenie.";
+"mainSessionEmpty" = "Najpierw napisz wiadomość lub coś załącz.";
+"mainSessionGone" = "Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.";
+"mainSessionNoModel" = "Żaden zalogowany model nie może tu jeszcze odpowiedzieć. Zaloguj się do dostawcy w Ustawieniach.";
 "menuBrowserCopy" = "Kopiuj";
 "menuBrowserPaste" = "Wklej";
 "menuBrowserSelectAll" = "Zaznacz wszystko";

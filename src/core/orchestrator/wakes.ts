@@ -58,6 +58,7 @@ import {
   type ReferencedFile,
   referencedFilesLines,
 } from "./handedPictures";
+import { type HandoverFacts, handoverNote } from "./handoverNote";
 import type { HoldWay } from "./holds";
 import { IDLE_WORDS, type IdleFacts } from "./idleWakes";
 import { JOB_WORDS, type JobFacts } from "./jobWakes";
@@ -151,6 +152,8 @@ type CarrierFacts =
       through?: Through;
       /** The captain pressed Suggest tags, which sent these words (docs/task-tags.md, "Suggesting tags"). */
       tagSuggestion?: TagSuggestionFacts;
+      /** A main session handed these words over with the work they ask for (docs/main-sessions.md). */
+      handover?: HandoverFacts;
       /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
       place?: CaptainInputPlace;
       /** Spoken on a call with the first mate (docs/live-voice.md). */
@@ -311,6 +314,7 @@ export function captainTurn(
   tagSuggestion?: TagSuggestionFacts,
   place?: CaptainInputPlace,
   spoken?: true,
+  handover?: HandoverFacts,
 ): TypedWake {
   return {
     facts: {
@@ -323,6 +327,7 @@ export function captainTurn(
       ...(tagSuggestion ? { tagSuggestion } : {}),
       ...(place ? { place } : {}),
       ...(spoken ? { spoken } : {}),
+      ...(handover ? { handover } : {}),
     },
   };
 }
@@ -383,7 +388,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
       facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
     }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
-    }${
+    }${facts.handover ? `\n\n${handoverNote(facts.handover)}` : ""}${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX
         ? `\n\n${morePicturesFirstmateHint((facts.attachments?.length ?? 0) - TURN_IMAGES_MAX)}`
         : ""

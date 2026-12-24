@@ -1,5 +1,5 @@
 import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { fakeHost } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -37,6 +37,12 @@ it("purges every other task, every row and the first mate's transcripts past a f
     mkdirSync(paths.firstmateSessionsDir, { recursive: true });
     const firstmate = join(paths.firstmateSessionsDir, "seat.jsonl");
     writeFileSync(firstmate, `${JSON.stringify({ type: "session", id: "seat" })}\n`);
+    const mainSession = join(paths.mainSessionsDir, "general", "pi", "talk.jsonl");
+    const sketch = join(paths.mainSessionScratchDir, "general", "copies", "sketch.md");
+    for (const file of [mainSession, sketch]) {
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, "words\n");
+    }
 
     await expect(core.dispatch("inf:retention:purge", [])).rejects.toMatchObject({
       code: "EACCES",
@@ -44,6 +50,8 @@ it("purges every other task, every row and the first mate's transcripts past a f
     expect(core.services.tasks.list()).toEqual([]);
     expect(existsSync(join(paths.crewmatesDir, "t-rivets"))).toBe(false);
     expect(existsSync(firstmate)).toBe(false);
+    expect(existsSync(mainSession)).toBe(false);
+    expect(existsSync(sketch)).toBe(false);
     expect(existsSync(join(evidence, "footer.png"))).toBe(true);
   } finally {
     if (existsSync(evidence)) chmodSync(evidence, 0o700);

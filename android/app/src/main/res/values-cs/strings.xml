@@ -3536,6 +3536,9 @@
     <string name="localYesUpdateThere">Aplikace Infinitary tam zůstane beze změny, dokud tuto aktualizaci nepovolí osoba u toho počítače.</string>
     <string name="localYesWaitingOn">Čeká se na souhlas na počítači %1$s.</string>
     <string name="localYesWhy">Vaše organizace vyžaduje na tomto počítači souhlas, než ho začne ovládat jiné zařízení.</string>
+    <string name="mainSessionEmpty">Nejdřív napište zprávu nebo něco přiložte.</string>
+    <string name="mainSessionGone">Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.</string>
+    <string name="mainSessionNoModel">Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení.</string>
     <string name="menuBrowserCopy">Kopírovat</string>
     <string name="menuBrowserPaste">Vložit</string>
     <string name="menuBrowserSelectAll">Vybrat vše</string>

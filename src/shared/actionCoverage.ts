@@ -127,6 +127,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:converse": ["not-a-setting", "Conversation, not an app setting"],
   "inf:conversation:take-back": ["not-a-setting", "Conversation, not an app setting"],
+  "inf:main-sessions:send": ["not-a-setting", "Conversation, not an app setting"],
+  "inf:main-sessions:mark-read": ["not-a-setting", "View stamp"],
+  "inf:main-sessions:stop": ["not-a-setting", "Conversation, not an app setting"],
   "inf:projects:suggest-tags": [
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",

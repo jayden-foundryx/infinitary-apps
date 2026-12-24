@@ -70,6 +70,7 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.stopWorkPresentation();
   services.scheduler.stop();
   const firstmate = services.firstmate.dispose();
+  const mainSessions = services.mainSessions.dispose();
   const crew = services.supervisor.disposeAll();
   const placedCopies = services.placed.stopCopies();
   (services.browserData ?? services.browsers)?.closeAll();
@@ -81,7 +82,14 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.personal.dispose();
   services.sql.dispose();
   services.automaticPlacement.dispose();
-  await Promise.all([firstmate, crew, placedCopies, services.recordReader.dispose(), usageSent]);
+  await Promise.all([
+    firstmate,
+    mainSessions,
+    crew,
+    placedCopies,
+    services.recordReader.dispose(),
+    usageSent,
+  ]);
   services.stopGitRoute();
 }
 

@@ -2837,6 +2837,9 @@
 "localYesUpdateThere" = "Infinitary reste tel quel là-bas jusqu’à ce que la personne devant cet ordinateur autorise cette mise à jour.";
 "localYesWaitingOn" = "En attente d’un accord sur %1$@.";
 "localYesWhy" = "Votre organisation demande un accord sur cet ordinateur avant qu’un autre appareil le pilote.";
+"mainSessionEmpty" = "Écrivez d’abord un message ou joignez quelque chose.";
+"mainSessionGone" = "Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.";
+"mainSessionNoModel" = "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.";
 "menuBrowserCopy" = "Copier";
 "menuBrowserPaste" = "Coller";
 "menuBrowserSelectAll" = "Tout sélectionner";

@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
+import { pastedFilesSchema } from "./composer";
+import { messageFilesSchema, messagePicturesSchema } from "./pictureSets";
 
 /**
  * The main session: the captain's own conversation about one project, where
@@ -49,7 +52,14 @@ export type Handover = z.infer<typeof handoverSchema>;
 
 /** One entry of a main session's conversation, oldest first. */
 export const mainSessionEntrySchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("captain"), id: z.string(), at: z.number(), text: z.string() }),
+  z.object({
+    type: z.literal("captain"),
+    id: z.string(),
+    at: z.number(),
+    text: z.string(),
+    /** The names of the pictures and files sent with it, or a picture's number when it had none. */
+    attached: z.array(z.string()).optional(),
+  }),
   z.object({
     type: z.literal("reply"),
     id: z.string(),
@@ -86,5 +96,51 @@ export const mainSessionSummarySchema = z.object({
   state: z.enum(["idle", "working", "paused"]),
   /** Entries that arrived since the captain last read it. */
   unread: z.number().int().nonnegative(),
+  /** With `paused`: why, in a sentence the view shows as it is. */
+  why: z.string().optional(),
 });
 export type MainSessionSummary = z.infer<typeof mainSessionSummarySchema>;
+
+/** The most entries one read of a conversation answers. */
+export const MAIN_SESSION_PAGE_MAX = 200;
+
+/** One page of a main session's conversation: the newest entries, or those just before `before`. */
+export const mainSessionReadRequestSchema = z.object({
+  id: mainSessionIdSchema.max(64),
+  /** The oldest entry a view already holds, by its id. */
+  before: z.string().min(1).max(128).optional(),
+  limit: z.number().int().min(1).max(MAIN_SESSION_PAGE_MAX),
+});
+export type MainSessionReadRequest = z.infer<typeof mainSessionReadRequestSchema>;
+
+export const mainSessionPageSchema = z.object({
+  /** Oldest first. */
+  entries: z.array(mainSessionEntrySchema),
+  /** Older entries stand before these. */
+  hasMore: z.boolean(),
+});
+export type MainSessionPage = z.infer<typeof mainSessionPageSchema>;
+
+/** One message of the captain's, with attachments as `inf:converse` takes them. */
+export const mainSessionSendSchema = z.object({
+  id: mainSessionIdSchema.max(64),
+  text: z.string().max(CONVERSE_TEXT_MAX_CHARS),
+  files: pastedFilesSchema.optional(),
+  attachedFiles: messageFilesSchema.optional(),
+  images: messagePicturesSchema.optional(),
+});
+export type MainSessionSend = z.infer<typeof mainSessionSendSchema>;
+
+/** A send that was kept, or why it was not, in words a view shows as they are. */
+export const mainSessionSendResultSchema = z.discriminatedUnion("ok", [
+  z.object({ ok: z.literal(true) }),
+  z.object({ ok: z.literal(false), text: z.string().min(1) }),
+]);
+export type MainSessionSendResult = z.infer<typeof mainSessionSendResultSchema>;
+
+/** What changed in one session: its summary now, and each entry to add, or to replace by its id. */
+export const mainSessionChangeSchema = z.object({
+  summary: mainSessionSummarySchema,
+  entries: z.array(mainSessionEntrySchema),
+});
+export type MainSessionChange = z.infer<typeof mainSessionChangeSchema>;

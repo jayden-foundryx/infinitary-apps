@@ -3536,6 +3536,9 @@
     <string name="localYesUpdateThere">Infinitary там остаётся прежним, пока человек за этим компьютером не разрешит это обновление.</string>
     <string name="localYesWaitingOn">Ждёт согласия на %1$s.</string>
     <string name="localYesWhy">Ваша организация требует согласия на этом компьютере, прежде чем им будет управлять другое устройство.</string>
+    <string name="mainSessionEmpty">Сначала напишите сообщение или прикрепите что-нибудь.</string>
+    <string name="mainSessionGone">Этот проект убран, поэтому его разговор больше не принимает сообщения.</string>
+    <string name="mainSessionNoModel">Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках.</string>
     <string name="menuBrowserCopy">Скопировать</string>
     <string name="menuBrowserPaste">Вставить</string>
     <string name="menuBrowserSelectAll">Выбрать все</string>
