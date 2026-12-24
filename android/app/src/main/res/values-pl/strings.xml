@@ -3730,6 +3730,7 @@
     <string name="nowPanelBoardEmptyBacklog">Nic w backlogu</string>
     <string name="nowPanelBoardEmptyDropped">W tym tygodniu niczego nie porzucono</string>
     <string name="nowPanelBoardEmptyEarlier">Brak pasujących wcześniejszych zadań</string>
+    <string name="nowPanelBoardEmptyIdle">Nic nie jest bezczynne</string>
     <string name="nowPanelBoardEmptyLanded">W tym tygodniu niczego nie ukończono</string>
     <string name="nowPanelBoardEmptyQueued">Nic w kolejce</string>
     <string name="nowPanelBoardEmptyWaiting">Nic na ciebie nie czeka</string>
@@ -3771,7 +3772,10 @@
     <string name="nowPanelBoardMoveClosed">Zamknięta praca zostaje tam, gdzie jest. Zamiast tego otwórz jej dziennik.</string>
     <string name="nowPanelBoardMoveHeld">Ma blokadę, więc przeciągnięcie go nie uruchomi. Może to zrobić „Uruchom” w jego dzienniku.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Nie ma dla niego karty scalenia, więc stąd nie da się go zakończyć.</string>
+    <string name="nowPanelBoardMoveNotIdle">Praca sama trafia do „Bezczynne”, gdy czeka lub staje. Aby ją zatrzymać, przenieś ją do backlogu.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Praca sama trafia do „Bezczynne”, gdy czeka lub staje. Nic nie trafia tam ręcznie.</string>
     <string name="nowPanelBoardMoveNotWaiting">Zadanie trafia do „Czeka na ciebie” tylko dzięki gotowej decyzji.</string>
+    <string name="nowPanelBoardMoveNotWorking">Samo wróci do „W toku”, gdy jego członek załogi podejmie pracę.</string>
     <string name="nowPanelBoardMoveParentStart">Jego części są już zaplanowane. Uruchom część, a nie zadanie nadrzędne.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Pracą są jego części. Przenieś część, a nie zadanie nadrzędne.</string>
     <string name="nowPanelBoardMoveParentToQueue">Pracą są jego części. Dodaj do kolejki część, a nie zadanie nadrzędne.</string>
@@ -3782,6 +3786,8 @@
     <string name="nowPanelBoardMoveStarting">Uruchamia się.</string>
     <string name="nowPanelBoardMoveToBacklog">Czeka teraz na twoje słowo. Blokujące je zadania i jego blokady pozostają.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Czeka na ciebie. Otwórz jego dziennik – przeniesienie nie zastąpi twojej odpowiedzi.</string>
+    <string name="nowPanelBoardMovedNextBlocked">Zadanie %1$s przeniesione do „Następne w kolejce”. Uruchomi się samo po zakończeniu %2$s.</string>
+    <string name="nowPanelBoardMovedNextHeld">Zadanie %1$s przeniesione do „Następne w kolejce”. Uruchomi się samo, gdy skończy się jego blokada.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">Zadanie %1$s przeniesione do „W kolejce”. Uruchomi się samo po zakończeniu %2$s.</string>
     <string name="nowPanelBoardMovedQueuedHeld">Zadanie %1$s przeniesione do „W kolejce”. Uruchomi się samo, gdy skończy się jego blokada.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">Zadanie %1$s przeniesione do backlogu. Jego praca jest zachowana; „Uruchom” ją podejmie.</string>
@@ -3808,12 +3814,6 @@
     <string name="nowPanelBoardQueueLabel">Dodaj do kolejki</string>
     <string name="nowPanelBoardRange">%1$s–%2$s z %3$s</string>
     <string name="nowPanelBoardReadOnly">Tylko do odczytu</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Pokaż wszystkie (%1$s)</item>
-        <item quantity="few">Pokaż wszystkie (%1$s)</item>
-        <item quantity="many">Pokaż wszystkie (%1$s)</item>
-        <item quantity="other">Pokaż wszystkie (%1$s)</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Uruchom</string>
     <string name="nowPanelBoardStartNowLabel">Uruchom teraz</string>
     <string name="nowPanelBoardStartedBacklogText">Jego tura się zatrzyma, a praca zostanie. Będzie czekać na twoje „Uruchom”.</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardViewLanded">Gotowe · 7 dni</string>
     <string name="nowPanelBoardViews">Widoki tablicy zadań</string>
     <string name="nowPanelBoardWaitRecorded">Oczekiwanie zapisano %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karty czekające na ciebie</string>
     <string name="nowPanelCloseSearch">Zamknij wyszukiwanie</string>
     <string name="nowPanelFilterLabel">Filtruj zadania</string>
     <string name="nowPanelFilterPlaceholder">klucz lub tytuł</string>
@@ -9712,6 +9711,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu: %1$s. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój pierwszy oficer nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.</string>
     <string name="taskBacklogStartedOnWords">Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu na twoje słowa: „%1$s”. Jego członek załogi kontynuuje w tej samej rozmowie.</string>
     <string name="taskBacklogStartedOnWordsHeld">Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu na twoje słowa: „%1$s”. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój pierwszy oficer nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.</string>
+    <string name="taskBoardIdle">bezczynne</string>
+    <string name="taskBoardLanded">gotowe</string>
+    <string name="taskBoardNotStarted">Jeszcze nieuruchomione</string>
+    <string name="taskBoardPutAside">Karta odłożona przez ciebie na bok</string>
+    <string name="taskBoardQueued">następne w kolejce</string>
     <string name="taskBrowserDriverCaptain">masz kontrolę</string>
     <string name="taskBrowserDriverCrewmate">steruje członek załogi</string>
     <string name="taskBrowserDriverNobody">nikt nie steruje</string>

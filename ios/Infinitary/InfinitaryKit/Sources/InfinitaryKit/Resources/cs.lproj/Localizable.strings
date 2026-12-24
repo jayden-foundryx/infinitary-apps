@@ -3019,6 +3019,7 @@
 "nowPanelBoardEmptyBacklog" = "V backlogu nic není";
 "nowPanelBoardEmptyDropped" = "Tento týden nebylo nic vzdáno";
 "nowPanelBoardEmptyEarlier" = "Žádné odpovídající starší úkoly";
+"nowPanelBoardEmptyIdle" = "Nic není nečinné";
 "nowPanelBoardEmptyLanded" = "Tento týden nebylo nic dokončeno";
 "nowPanelBoardEmptyQueued" = "Ve frontě nic není";
 "nowPanelBoardEmptyWaiting" = "Nic na vás nečeká";
@@ -3054,7 +3055,10 @@
 "nowPanelBoardMoveClosed" = "Uzavřená práce zůstává, kde je. Otevřete raději záznam úkolu.";
 "nowPanelBoardMoveHeld" = "Je zadržen, takže ho přetažení nespustí. „Spustit“ v jeho záznamu ano.";
 "nowPanelBoardMoveNoMergeCard" = "Nemá zobrazenou kartu ke sloučení, takže ho odsud nic nedokončí.";
+"nowPanelBoardMoveNotIdle" = "Práce přejde do sloupce „Nečinné“ sama, když čeká nebo se zastaví. Chcete-li ji zastavit, přesuňte ji do backlogu.";
+"nowPanelBoardMoveNotIdleByHand" = "Práce přejde do sloupce „Nečinné“ sama, když čeká nebo se zastaví. Ručně se tam nic nedává.";
 "nowPanelBoardMoveNotWaiting" = "Do sloupce „Čeká na vás“ dá úkol jen připravené rozhodnutí.";
+"nowPanelBoardMoveNotWorking" = "Do sloupce „Probíhá“ se vrátí sám, jakmile jeho člen posádky naváže.";
 "nowPanelBoardMoveParentStart" = "Jeho části už jsou naplánované. Spusťte některou část, ne nadřazený úkol.";
 "nowPanelBoardMoveParentToBacklog" = "Práci tvoří jeho části. Přesuňte některou část, ne nadřazený úkol.";
 "nowPanelBoardMoveParentToQueue" = "Práci tvoří jeho části. Zařaďte do fronty některou část, ne nadřazený úkol.";
@@ -3065,6 +3069,8 @@
 "nowPanelBoardMoveStarting" = "Právě se spouští.";
 "nowPanelBoardMoveToBacklog" = "Teď čeká na váš pokyn. Jeho blokace a zadržení zůstávají.";
 "nowPanelBoardMoveWaitsForYou" = "Čeká na vás. Otevřete jeho záznam; přesunutím toto čekání nevyřešíte.";
+"nowPanelBoardMovedNextBlocked" = "Úkol %1$@ přesunut do sloupce „Další ve frontě“. Spustí se sám, jakmile skončí %2$@.";
+"nowPanelBoardMovedNextHeld" = "Úkol %1$@ přesunut do sloupce „Další ve frontě“. Spustí se sám, jakmile už nebude zadržen.";
 "nowPanelBoardMovedQueuedBlocked" = "Úkol %1$@ přesunut do fronty. Spustí se sám, jakmile skončí %2$@.";
 "nowPanelBoardMovedQueuedHeld" = "Úkol %1$@ přesunut do fronty. Spustí se sám, jakmile už nebude zadržen.";
 "nowPanelBoardMovedStartedToBacklog" = "Úkol %1$@ přesunut do backlogu. Jeho práce zůstává; „Spustit“ na ni naváže.";
@@ -3095,7 +3101,6 @@
 "nowPanelBoardViewLanded" = "Hotovo · 7 d";
 "nowPanelBoardViews" = "Zobrazení nástěnky úkolů";
 "nowPanelBoardWaitRecorded" = "Čekání zaznamenáno %1$@";
-"nowPanelBoardWaitingNote" = "Karty, které na vás čekají";
 "nowPanelCloseSearch" = "Zavřít hledání";
 "nowPanelFilterLabel" = "Filtrovat úkoly";
 "nowPanelFilterPlaceholder" = "zkratka nebo název";
@@ -8023,6 +8028,11 @@
 "taskBacklogStartedOnReasonHeld" = "Váš první důstojník tento úkol znovu spustil z backlogu: %1$@. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš první důstojník nenasměruje, nespustí znovu nebo nepřesune.";
 "taskBacklogStartedOnWords" = "Váš první důstojník tento úkol na základě vašich slov znovu spustil z backlogu: „%1$@“. Jeho člen posádky pokračuje ve stejné konverzaci.";
 "taskBacklogStartedOnWordsHeld" = "Váš první důstojník tento úkol na základě vašich slov znovu spustil z backlogu: „%1$@“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš první důstojník nenasměruje, nespustí znovu nebo nepřesune.";
+"taskBoardIdle" = "nečinné";
+"taskBoardLanded" = "hotovo";
+"taskBoardNotStarted" = "Zatím nespuštěno";
+"taskBoardPutAside" = "Karta, kterou jste dali stranou";
+"taskBoardQueued" = "další ve frontě";
 "taskBrowserDriverCaptain" = "ovládáte ho vy";
 "taskBrowserDriverCrewmate" = "ovládá ho člen posádky";
 "taskBrowserDriverNobody" = "nikdo ho neovládá";

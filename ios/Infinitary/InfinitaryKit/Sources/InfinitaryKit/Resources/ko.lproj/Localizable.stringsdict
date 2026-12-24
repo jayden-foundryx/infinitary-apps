@@ -1697,20 +1697,6 @@
       <string>부분 %2$ld개 중 %1$@개 완료</string>
     </dict>
   </dict>
-  <key>nowPanelBoardShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld개 모두 보기</string>
-    </dict>
-  </dict>
   <key>nowPanelRowFailedCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

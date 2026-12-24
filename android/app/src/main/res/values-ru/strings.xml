@@ -3730,6 +3730,7 @@
     <string name="nowPanelBoardEmptyBacklog">В бэклоге пусто</string>
     <string name="nowPanelBoardEmptyDropped">На этой неделе ничего не снято</string>
     <string name="nowPanelBoardEmptyEarlier">Нет подходящих более ранних задач</string>
+    <string name="nowPanelBoardEmptyIdle">Ничего не простаивает</string>
     <string name="nowPanelBoardEmptyLanded">На этой неделе ничего не завершено</string>
     <string name="nowPanelBoardEmptyQueued">В очереди пусто</string>
     <string name="nowPanelBoardEmptyWaiting">Вас ничего не ждёт</string>
@@ -3771,7 +3772,10 @@
     <string name="nowPanelBoardMoveClosed">Закрытая работа остаётся на месте. Откройте её журнал.</string>
     <string name="nowPanelBoardMoveHeld">Она задержана, поэтому перетаскивание её не запустит. Это может сделать «Запустить» в её журнале.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Для неё нет карточки слияния, поэтому завершить её отсюда нельзя.</string>
+    <string name="nowPanelBoardMoveNotIdle">Работа сама попадает в «Простаивает», когда ждёт или останавливается. Чтобы остановить её, переместите её в бэклог.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Работа сама попадает в «Простаивает», когда ждёт или останавливается. Вручную туда ничего не помещают.</string>
     <string name="nowPanelBoardMoveNotWaiting">В «Ждёт вас» задачу переносит только готовое решение.</string>
+    <string name="nowPanelBoardMoveNotWorking">Она сама вернётся в «В работе», когда её член экипажа продолжит.</string>
     <string name="nowPanelBoardMoveParentStart">Её части уже запланированы. Запустите часть, а не родительскую задачу.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Работа — в её частях. Переместите часть, а не родительскую задачу.</string>
     <string name="nowPanelBoardMoveParentToQueue">Работа — в её частях. Поставьте в очередь часть, а не родительскую задачу.</string>
@@ -3782,6 +3786,8 @@
     <string name="nowPanelBoardMoveStarting">Она запускается.</string>
     <string name="nowPanelBoardMoveToBacklog">Теперь она ждёт вашего слова. Её блокировки и задержки сохраняются.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Она ждёт вас. Откройте её журнал: перемещение не ответит на это ожидание.</string>
+    <string name="nowPanelBoardMovedNextBlocked">Задача %1$s перемещена в «Следующие». Запустится сама после завершения %2$s.</string>
+    <string name="nowPanelBoardMovedNextHeld">Задача %1$s перемещена в «Следующие». Запустится сама, когда задержка закончится.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">Задача %1$s теперь в очереди. Запустится сама после завершения %2$s.</string>
     <string name="nowPanelBoardMovedQueuedHeld">Задача %1$s теперь в очереди. Запустится сама, когда задержка закончится.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">Задача %1$s перемещена в бэклог. Её работа сохранена; «Запустить» продолжит её.</string>
@@ -3808,12 +3814,6 @@
     <string name="nowPanelBoardQueueLabel">Поставить в очередь</string>
     <string name="nowPanelBoardRange">%1$s–%2$s из %3$s</string>
     <string name="nowPanelBoardReadOnly">Только чтение</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Показать все %1$s</item>
-        <item quantity="few">Показать все %1$s</item>
-        <item quantity="many">Показать все %1$s</item>
-        <item quantity="other">Показать все %1$s</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Запустить</string>
     <string name="nowPanelBoardStartNowLabel">Запустить сейчас</string>
     <string name="nowPanelBoardStartedBacklogText">Её ход остановится, а работа сохранится. Она будет ждать, пока вы её не запустите.</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardViewLanded">Готово · 7 д</string>
     <string name="nowPanelBoardViews">Виды доски задач</string>
     <string name="nowPanelBoardWaitRecorded">Ожидание записано %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Карточки, которые ждут вас</string>
     <string name="nowPanelCloseSearch">Закрыть поиск</string>
     <string name="nowPanelFilterLabel">Фильтр задач</string>
     <string name="nowPanelFilterPlaceholder">номер или название</string>
@@ -9712,6 +9711,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Ваш старпом снова запустил эту задачу из бэклога: %1$s. Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.</string>
     <string name="taskBacklogStartedOnWords">Ваш старпом снова запустил эту задачу из бэклога по вашим словам: «%1$s». Член экипажа продолжает в том же разговоре.</string>
     <string name="taskBacklogStartedOnWordsHeld">Ваш старпом снова запустил эту задачу из бэклога по вашим словам: «%1$s». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.</string>
+    <string name="taskBoardIdle">простаивает</string>
+    <string name="taskBoardLanded">готово</string>
+    <string name="taskBoardNotStarted">Ещё не запущена</string>
+    <string name="taskBoardPutAside">Карточка, которую вы убрали в сторону</string>
+    <string name="taskBoardQueued">следующие</string>
     <string name="taskBrowserDriverCaptain">управляете вы</string>
     <string name="taskBrowserDriverCrewmate">управляет член экипажа</string>
     <string name="taskBrowserDriverNobody">никто не управляет</string>

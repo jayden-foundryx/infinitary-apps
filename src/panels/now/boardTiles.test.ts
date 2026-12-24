@@ -2,9 +2,12 @@ import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/con
 import { BOARD_RECENT_MS } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import {
+  BOARD_COLUMNS,
+  BOARD_LANE_LABELS,
   type BoardLane,
   type BoardTile,
   boardChipsOf,
+  boardColumnOf,
   boardCountOf,
   boardEarlierOf,
   boardLaneOf,
@@ -81,7 +84,15 @@ const keys = (tiles: Map<BoardLane, BoardTile[]>, lane: BoardLane) =>
   (tiles.get(lane) ?? []).map((tile) => tile.task.key);
 
 describe("the task board's lanes", () => {
-  it("places each task once under its own state, in the panel's names", () => {
+  it("places each task once in one of the five columns, in their order", () => {
+    expect(BOARD_COLUMNS).toEqual(["backlog", "queued", "idle", "working", "landed"]);
+    expect(BOARD_COLUMNS.map((lane) => BOARD_LANE_LABELS[lane])).toEqual([
+      "backlog",
+      "queue next",
+      "idle",
+      "working",
+      "done",
+    ]);
     const tasks = [
       task({ id: "b", key: "FI3-1", startPolicy: "on-request" }),
       task({ id: "q", key: "FI3-2", startPolicy: "when-ready" }),
@@ -99,12 +110,19 @@ describe("the task board's lanes", () => {
     expect(keys(tiles, "waiting")).toEqual(["FI3-6"]);
     expect(keys(tiles, "backlog")).toEqual(["FI3-1"]);
     expect(keys(tiles, "queued")).toEqual(["FI3-2"]);
-    expect(keys(tiles, "working")).toEqual(["FI3-3", "FI3-4", "FI3-5"]);
+    // What waits on the captain first, then the crewmates that are not moving.
+    expect(keys(tiles, "idle")).toEqual(["FI3-6", "FI3-4", "FI3-5"]);
+    expect(keys(tiles, "working")).toEqual(["FI3-3"]);
     expect(keys(tiles, "landed")).toEqual(["FI3-7"]);
     expect(keys(tiles, "dropped")).toEqual(["FI3-8"]);
+    const placed = BOARD_COLUMNS.flatMap((lane) => keys(tiles, lane));
+    expect(new Set(placed).size).toBe(placed.length);
+    for (const row of tasks.slice(0, 7)) {
+      expect(keys(tiles, boardColumnOf(row, 1) as BoardLane)).toContain(row.key);
+    }
     expect(boardLaneOf(tasks[8] as PanelTaskRow, 1)).toBeNull();
     expect(boardLaneOf(tasks[9] as PanelTaskRow, 1)).toBeNull();
-    // The count is Waiting on you and the four lanes of work; Dropped is aside.
+    // The count is the five columns; Waiting on you is part of Idle, and Dropped is aside.
     expect(boardCountOf(tiles)).toBe(7);
   });
 
@@ -181,7 +199,33 @@ describe("the task board's lanes", () => {
       closedAt: at - WEEK - DAY,
       minimizedCardId: "card-9",
     });
-    expect(keys(boardTilesOf({ ...board([aside]), at }, noFilter), "waiting")).toEqual(["FI3-9"]);
+    const tiles = boardTilesOf({ ...board([aside]), at }, noFilter);
+    expect(keys(tiles, "waiting")).toEqual(["FI3-9"]);
+    expect(keys(tiles, "idle")).toEqual(["FI3-9"]);
+  });
+
+  it("lists what waits on you first in Idle, each alone, whatever its priority or parent", () => {
+    const resting = { status: "active", activity: "idle" } as const;
+    const tiles = boardTilesOf(
+      board([
+        task({ id: "p", key: "FI3-1", priority: 0, ...resting }),
+        task({ id: "c", key: "FI3-2", priority: 3, parentId: "p", ...resting, waitingCardId: "k" }),
+        task({ id: "u", key: "FI3-3", priority: 2, waitingCardId: "l" }),
+        task({ id: "n", key: "FI3-4", priority: 1, parentId: "c", ...resting }),
+        task({ id: "m", key: "FI3-5", priority: 1, parentId: "p", ...resting }),
+      ]),
+      noFilter,
+    );
+    expect((tiles.get("idle") ?? []).map((tile) => [tile.task.key, tile.depth, tile.word])).toEqual(
+      [
+        ["FI3-3", 0, ""],
+        ["FI3-2", 0, "part of FI3-1"],
+        ["FI3-1", 0, ""],
+        ["FI3-5", 1, ""],
+        ["FI3-4", 0, "part of FI3-2"],
+      ],
+    );
+    expect(keys(tiles, "waiting")).toEqual(["FI3-3", "FI3-2"]);
   });
 
   it("folds only program parts across lanes, while Find reaches a part (INF-1137 friction 8)", () => {
@@ -669,10 +713,8 @@ describe("Find's earlier matches", () => {
 });
 
 describe("the board's arrows", () => {
-  // Waiting on you as rows above three columns 200 px apart.
+  // Three columns 200 px apart.
   const points: Record<string, TilePoint> = {
-    w1: { x: 400, y: 50 },
-    w2: { x: 400, y: 80 },
     q1: { x: 100, y: 300 },
     q2: { x: 100, y: 400 },
     q3: { x: 100, y: 500 },
@@ -682,7 +724,6 @@ describe("the board's arrows", () => {
   };
   const at = (id: string) => points[id];
   const layout = {
-    row: ["w1", "w2"],
     columns: [["q1", "q2", "q3"], ["k1", "k2"], ["d1"]],
   };
   const move = (from: string, key: string, shape = layout) => boardNavMove(shape, from, key, at);
@@ -698,16 +739,13 @@ describe("the board's arrows", () => {
   it("reaches a lane's tiles on its other pages, and its real ends", () => {
     // Page two of a list: q1..q3 drawn, the rest of the lane not.
     const paged = {
-      row: ["w1"],
       columns: [["p1", "p2", "p3", "q1", "q2", "q3", "z1", "z2"]],
     };
     expect(move("q1", "ArrowUp", paged)).toBe("p3");
     expect(move("q3", "ArrowDown", paged)).toBe("z1");
     expect(move("q2", "Home", paged)).toBe("p1");
     expect(move("q2", "End", paged)).toBe("z2");
-    // Up from the lane's real top goes into Waiting on you; down from there to a drawn tile.
-    expect(move("q1", "ArrowUp", { ...paged, columns: [["q1", "q2", "q3", "z1"]] })).toBe("w1");
-    expect(move("w1", "ArrowDown", paged)).toBe("q1");
+    expect(move("q1", "ArrowUp", { columns: [["q1", "q2", "q3", "z1"]] })).toBeNull();
   });
 
   it("moves left and right to the nearest drawn tile in the next column that has one", () => {
@@ -725,20 +763,19 @@ describe("the board's arrows", () => {
     ).toBe("d1");
   });
 
-  it("walks Waiting on you's rows, goes down into the first column, and up again to its last row", () => {
-    expect(move("w1", "ArrowDown")).toBe("w2");
-    expect(move("w2", "ArrowUp")).toBe("w1");
-    expect(move("w1", "End")).toBe("w2");
-    expect(move("w2", "Home")).toBe("w1");
-    expect(move("w1", "ArrowUp")).toBeNull();
-    expect(move("w1", "ArrowRight")).toBeNull();
-    // Down from its last row into the first column that draws a tile.
-    expect(move("w2", "ArrowDown")).toBe("q1");
-    expect(move("w2", "ArrowDown", { ...layout, columns: [[], ["k1", "k2"], ["d1"]] })).toBe("k1");
-    // Up from any column's top lands on its last row.
-    expect(move("q1", "ArrowUp")).toBe("w2");
-    expect(move("d1", "ArrowUp")).toBe("w2");
-    expect(move("k1", "ArrowUp", { ...layout, row: [] })).toBeNull();
+  it("goes on to the next lane and back where the lanes are stacked, passing one that draws nothing", () => {
+    const stacked = { ...layout, stacked: true };
+    expect(move("q1", "ArrowDown", stacked)).toBe("q2");
+    expect(move("q3", "ArrowDown", stacked)).toBe("k1");
+    expect(move("k1", "ArrowUp", stacked)).toBe("q3");
+    expect(move("q1", "ArrowUp", stacked)).toBeNull();
+    expect(move("d1", "ArrowDown", stacked)).toBeNull();
+    const gap = { stacked: true, columns: [["q1", "q2", "q3"], [], ["off"], ["d1"]] };
+    expect(move("q3", "ArrowDown", gap)).toBe("d1");
+    expect(move("d1", "ArrowUp", gap)).toBe("q3");
+    // Side by side, a column's end is its end.
+    expect(move("q3", "ArrowDown")).toBeNull();
+    expect(move("k1", "ArrowUp")).toBeNull();
   });
 
   it("moves on no other key", () => {
@@ -778,29 +815,29 @@ describe("the board's tags", () => {
   const table = (filter: { query: string; projectId: string | null }) =>
     boardTagRowsOf(current, filter).map((row) => [
       row.name,
-      row.counts.waiting,
       row.counts.backlog,
       row.counts.queued,
+      row.counts.idle,
       row.counts.working,
       row.counts.landed,
     ]);
 
-  it("counts each tag and No tag in Waiting on you and the four lanes, a two-tag task in both rows", () => {
+  it("counts each tag and No tag in the five columns, a two-tag task in both rows", () => {
     expect(table(noFilter)).toEqual([
-      // name, waiting, backlog, queued, working, done
-      ["bug", 1, 1, 0, 0, 1],
+      // name, backlog, queue next, idle, working, done
+      ["bug", 1, 0, 1, 0, 1],
       ["docs", 0, 0, 0, 0, 0],
-      ["ios", 0, 1, 1, 0, 0],
-      ["No tag", 0, 1, 0, 1, 0],
+      ["ios", 1, 1, 0, 0, 0],
+      ["No tag", 1, 0, 0, 1, 0],
     ]);
   });
 
   it("narrows its counts by the project chip and Find", () => {
     expect(table({ query: "", projectId: "proj-r1" })).toContainEqual(["No tag", 0, 0, 0, 1, 0]);
     expect(table({ query: "crash", projectId: null })).toEqual([
-      ["bug", 0, 1, 0, 0, 0],
+      ["bug", 1, 0, 0, 0, 0],
       ["docs", 0, 0, 0, 0, 0],
-      ["ios", 0, 1, 0, 0, 0],
+      ["ios", 1, 0, 0, 0, 0],
       ["No tag", 0, 0, 0, 1, 0],
     ]);
   });
@@ -819,17 +856,17 @@ describe("the board's tags", () => {
 
   it("a pressed tag narrows every lane", () => {
     const tiles = boardTilesOf(current, { ...noFilter, tag: "tag-b" });
-    expect(keys(tiles, "waiting")).toEqual(["FI3-1"]);
+    expect(keys(tiles, "idle")).toEqual(["FI3-1"]);
     expect(keys(tiles, "backlog")).toEqual(["FI3-2"]);
     expect(keys(tiles, "queued")).toEqual([]);
     expect(keys(tiles, "landed")).toEqual(["FI3-5"]);
   });
 });
 
-// INF-7344's approved plan: on the board, the Working column lists the tasks
-// that rest on someone outside, or on the captain's own put-off, last.
-describe("the Working column's resting tiles (INF-7344)", () => {
-  it("lists moving work first, then waiting on others, then put off by you", () => {
+// INF-7344's approved plan, with the owner's five statuses: the tasks that
+// rest on someone outside, or on the captain's own put-off, are in Idle, last.
+describe("the Idle column's resting tiles (INF-7344)", () => {
+  it("lists a wait on a clock first, then waiting on others, then put off by you", () => {
     const working = (id: string, key: string, workPosture: object) =>
       task({
         id,
@@ -845,11 +882,8 @@ describe("the Working column's resting tiles (INF-7344)", () => {
       working("turn", "FI3-3", { state: "active", reason: "turn" }),
       working("clock", "FI3-4", { state: "idle", reason: "timed-wait", putOff: "date" }),
     ];
-    expect(keys(boardTilesOf(board(tasks), noFilter), "working")).toEqual([
-      "FI3-3",
-      "FI3-4",
-      "FI3-2",
-      "FI3-1",
-    ]);
+    const tiles = boardTilesOf(board(tasks), noFilter);
+    expect(keys(tiles, "working")).toEqual(["FI3-3"]);
+    expect(keys(tiles, "idle")).toEqual(["FI3-4", "FI3-2", "FI3-1"]);
   });
 });

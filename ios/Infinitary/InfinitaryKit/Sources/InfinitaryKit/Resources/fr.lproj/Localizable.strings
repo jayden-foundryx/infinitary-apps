@@ -3019,6 +3019,7 @@
 "nowPanelBoardEmptyBacklog" = "Rien dans la réserve";
 "nowPanelBoardEmptyDropped" = "Rien d’écarté cette semaine";
 "nowPanelBoardEmptyEarlier" = "Aucune tâche plus ancienne ne correspond";
+"nowPanelBoardEmptyIdle" = "Rien au repos";
 "nowPanelBoardEmptyLanded" = "Rien de terminé cette semaine";
 "nowPanelBoardEmptyQueued" = "Rien en attente";
 "nowPanelBoardEmptyWaiting" = "Rien ne vous attend";
@@ -3054,7 +3055,10 @@
 "nowPanelBoardMoveClosed" = "Le travail clos reste où il est. Ouvrez plutôt sa fiche.";
 "nowPanelBoardMoveHeld" = "Elle est retenue, donc un glissement ne peut pas la démarrer. Démarrer dans sa fiche le peut.";
 "nowPanelBoardMoveNoMergeCard" = "Aucune carte de fusion n’est affichée pour elle, donc rien ne peut la terminer d’ici.";
+"nowPanelBoardMoveNotIdle" = "Le travail passe de lui-même dans Au repos quand il attend ou s’arrête. Pour l’arrêter, déplacez-le dans Réserve.";
+"nowPanelBoardMoveNotIdleByHand" = "Le travail passe de lui-même dans Au repos quand il attend ou s’arrête. Rien n’y est placé à la main.";
 "nowPanelBoardMoveNotWaiting" = "Seule une décision prête place une tâche dans En attente de vous.";
+"nowPanelBoardMoveNotWorking" = "Elle revient d’elle-même dans En cours quand son équipier reprend.";
 "nowPanelBoardMoveParentStart" = "Ses parties sont déjà planifiées. Démarrez une partie, pas le conteneur.";
 "nowPanelBoardMoveParentToBacklog" = "Ses parties sont le travail. Déplacez une partie, pas le conteneur.";
 "nowPanelBoardMoveParentToQueue" = "Ses parties sont le travail. Mettez en file une partie, pas le conteneur.";
@@ -3065,6 +3069,8 @@
 "nowPanelBoardMoveStarting" = "Elle démarre.";
 "nowPanelBoardMoveToBacklog" = "Elle attend maintenant votre feu vert. Ses blocages et retenues restent.";
 "nowPanelBoardMoveWaitsForYou" = "Elle vous attend. Ouvrez sa fiche ; la déplacer ne peut pas répondre à cette attente.";
+"nowPanelBoardMovedNextBlocked" = "%1$@ déplacée dans À suivre. Elle démarre d’elle-même une fois %2$@ terminé.";
+"nowPanelBoardMovedNextHeld" = "%1$@ déplacée dans À suivre. Elle démarre d’elle-même à la fin de sa retenue.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ déplacée dans En attente. Elle démarre d’elle-même une fois %2$@ terminé.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ déplacée dans En attente. Elle démarre d’elle-même à la fin de sa retenue.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ déplacée dans Réserve. Son travail est conservé ; Démarrer le reprend.";
@@ -3095,7 +3101,6 @@
 "nowPanelBoardViewLanded" = "Terminées · 7 j";
 "nowPanelBoardViews" = "Vues du tableau des tâches";
 "nowPanelBoardWaitRecorded" = "Attente enregistrée %1$@";
-"nowPanelBoardWaitingNote" = "Cartes qui vous attendent";
 "nowPanelCloseSearch" = "Fermer la recherche";
 "nowPanelFilterLabel" = "Filtrer les tâches";
 "nowPanelFilterPlaceholder" = "clé ou titre";
@@ -8023,6 +8028,11 @@
 "taskBacklogStartedOnReasonHeld" = "Votre second a redémarré cette tâche depuis Réserve : %1$@. L'app s'est arrêtée de façon inattendue deux fois pendant son tour, donc le tour reste retenu jusqu'à ce que votre second l'oriente, le relance ou le déplace.";
 "taskBacklogStartedOnWords" = "Votre second a redémarré cette tâche depuis Réserve sur vos mots : « %1$@ ». Son équipier continue dans la même conversation.";
 "taskBacklogStartedOnWordsHeld" = "Votre second a redémarré cette tâche depuis Réserve sur vos mots : « %1$@ ». L'app s'est arrêtée de façon inattendue deux fois pendant son tour, donc le tour reste retenu jusqu'à ce que votre second l'oriente, le relance ou le déplace.";
+"taskBoardIdle" = "au repos";
+"taskBoardLanded" = "terminées";
+"taskBoardNotStarted" = "Pas encore démarrée";
+"taskBoardPutAside" = "Une carte que vous avez mise de côté";
+"taskBoardQueued" = "à suivre";
 "taskBrowserDriverCaptain" = "vous avez la main";
 "taskBrowserDriverCrewmate" = "l’équipier pilote";
 "taskBrowserDriverNobody" = "personne ne pilote";
