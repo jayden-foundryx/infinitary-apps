@@ -1416,6 +1416,9 @@ commandFocusCardReplyWords
 commandFocusMainMessage		
 commandHomeUpdate		
 commandHomeUpdateWords		
+commandMainSessionNext		
+commandMainSessionPrevious		
+commandMainSessionStop		
 commandMessageDeleteToLineEnd		
 commandMessageDeleteToLineStart		
 commandMessageDeleteWordBefore		
@@ -2952,6 +2955,28 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionCardUnread		
+mainSessionCardsWaiting	count	count
+mainSessionEmpty		
+mainSessionGeneral		
+mainSessionHandedOver		
+mainSessionKindAnswer		
+mainSessionKindChange		
+mainSessionKindDeploy		
+mainSessionKindValidate		
+mainSessionMessage		
+mainSessionMessageAbout	name	
+mainSessionNoTasksYet		
+mainSessionOutcomeDone		
+mainSessionOutcomeDropped		
+mainSessionOutcomeFailed		
+mainSessionPaused		
+mainSessionReadFailed		
+mainSessionReading		
+mainSessionStop		
+mainSessionSwitcher		
+mainSessionToNewest		
+mainSessionWorking		
 menuBrowserCopy		
 menuBrowserPaste		
 menuBrowserSelectAll		
@@ -4827,6 +4852,7 @@ refuseNoOtherCardIsNew
 refuseNoPageToPointAt		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
+refuseNoReplyIsBeingWritten		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
 refuseNothingIsBeingFound		
@@ -4871,6 +4897,7 @@ refuseThisCardIsWorking
 refuseThisCardTakesNoReply		
 refuseThisCardWasNeverShared		
 refuseThisIsTheOnlyCard		
+refuseThisIsTheOnlyConversation		
 resetCommandDone		
 resetCommandHelp		
 resetCommandKept		

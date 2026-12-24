@@ -1,0 +1,338 @@
+import * as m from "@shared/i18n/messages.generated";
+import {
+  GENERAL_MAIN_SESSION,
+  type MainSessionChange,
+  type MainSessionEntry,
+  type MainSessionSummary,
+} from "@shared/mainSession";
+import { create } from "zustand";
+import { projectFocus } from "../app/projectFocus";
+import { useShellStore } from "../app/store";
+import { changesOff, isView, linkCameBack } from "../devices/viewWords";
+
+/**
+ * The window's reading of the main sessions (docs/renderer.md, "The home
+ * screen"): the list, the shown one and each conversation read so far. The
+ * one place that asks `mainSessions`, and the one starter of the store's
+ * `homeStage`: a home from before main sessions refuses the list
+ * (`src/shared/contract-changes/main-sessions.md`), and the window then
+ * keeps the first mate's own conversation and stack as they were.
+ */
+
+/** Entries read at a time: the newest on opening, older ones as the reader reaches them. */
+export const TALK_PAGE = 60;
+
+export type Talk = {
+  /** Oldest first. */
+  entries: readonly MainSessionEntry[];
+  hasMore: boolean;
+  /** `reading` until the newest page is in; `failed` when it could not be read. */
+  state: "reading" | "ready" | "failed";
+  readingOlder: boolean;
+};
+
+export type MainSessionsView = {
+  /**
+   * `loading` before the first answer, `refused` by a home from before main
+   * sessions, `away` while the first mate's computer is out of reach with
+   * nothing read yet, `failed` when a home that has them could not answer.
+   */
+  status: "loading" | "ready" | "refused" | "away" | "failed";
+  sessions: readonly MainSessionSummary[];
+  /** The one the captain chose; null follows the project in focus. */
+  chosen: string | null;
+  /** The project in focus, or null for All projects. */
+  focus: string | null;
+  talks: Readonly<Record<string, Talk>>;
+};
+
+const START: MainSessionsView = {
+  status: "loading",
+  sessions: [],
+  chosen: null,
+  focus: null,
+  talks: {},
+};
+
+export const useMainSessions = create<MainSessionsView>(() => START);
+
+const GENERAL: MainSessionSummary = { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0 };
+
+/** The session on screen: the chosen one, else the focused project's, else the general one. */
+export function shownSession(
+  view: Pick<MainSessionsView, "sessions" | "chosen" | "focus">,
+): MainSessionSummary {
+  const of = (id: string | null) =>
+    id === null ? undefined : view.sessions.find((session) => session.id === id);
+  return of(view.chosen) ?? of(view.focus) ?? of(GENERAL_MAIN_SESSION) ?? GENERAL;
+}
+
+/** `entries` with each of `changed` in place of the one with its id, or at its time's place. */
+export function withEntries(
+  entries: readonly MainSessionEntry[],
+  changed: readonly MainSessionEntry[],
+): MainSessionEntry[] {
+  const next = [...entries];
+  for (const entry of changed) {
+    const at = next.findIndex((held) => held.id === entry.id);
+    if (at >= 0) next[at] = entry;
+    else {
+      let place = next.length;
+      while (place > 0 && (next[place - 1]?.at ?? 0) > entry.at) place -= 1;
+      next.splice(place, 0, entry);
+    }
+  }
+  return next;
+}
+
+/**
+ * The newest page read again over what is held: what it holds is the record
+ * now. Entries before it stay only while the two meet; past a gap longer
+ * than a page they would hide what was missed, so they are read again.
+ */
+export function withNewestPage(
+  held: Pick<Talk, "entries" | "hasMore">,
+  page: { entries: readonly MainSessionEntry[]; hasMore: boolean },
+): Pick<Talk, "entries" | "hasMore"> {
+  const first = page.entries[0];
+  const meets = first ? held.entries.findIndex((entry) => entry.id === first.id) : -1;
+  if (!page.hasMore || meets < 0) return { entries: [...page.entries], hasMore: page.hasMore };
+  return { entries: [...held.entries.slice(0, meets), ...page.entries], hasMore: held.hasMore };
+}
+
+/** `sessions` with `summary` in its place, or last. */
+function withSummary(sessions: readonly MainSessionSummary[], summary: MainSessionSummary) {
+  return sessions.some((session) => session.id === summary.id)
+    ? sessions.map((session) => (session.id === summary.id ? summary : session))
+    : [...sessions, summary];
+}
+
+const get = useMainSessions.getState;
+const set = useMainSessions.setState;
+
+/** Rises whenever everything read belongs to another home, so an answer from before is dropped. */
+let reading = 0;
+/** Entries pushed while a session's newest page is being read, which may miss them. */
+const pushedMeanwhile = new Map<string, Map<string, MainSessionEntry>>();
+
+function patchTalk(id: string, patch: (talk: Talk) => Partial<Talk>): void {
+  set((view) => {
+    const talk = view.talks[id];
+    return talk ? { talks: { ...view.talks, [id]: { ...talk, ...patch(talk) } } } : {};
+  });
+}
+
+/** Reads a session's newest page; one already read keeps showing meanwhile. */
+export async function readTalk(id: string): Promise<void> {
+  if (pushedMeanwhile.has(id)) return;
+  const asked = reading;
+  const meanwhile = new Map<string, MainSessionEntry>();
+  pushedMeanwhile.set(id, meanwhile);
+  set((view) => ({
+    talks: {
+      ...view.talks,
+      [id]: {
+        ...(view.talks[id] ?? { entries: [], hasMore: false, readingOlder: false }),
+        state: view.talks[id]?.state === "ready" ? "ready" : "reading",
+      },
+    },
+  }));
+  try {
+    const page = await window.infinitary.mainSessions.read({ id, limit: TALK_PAGE });
+    if (asked !== reading) return;
+    patchTalk(id, (talk) => {
+      const read = withNewestPage(talk, page);
+      return {
+        entries: withEntries(read.entries, [...meanwhile.values()]),
+        hasMore: read.hasMore,
+        state: "ready",
+      };
+    });
+  } catch {
+    if (asked === reading)
+      patchTalk(id, (talk) => ({ state: talk.state === "ready" ? "ready" : "failed" }));
+  } finally {
+    if (pushedMeanwhile.get(id) === meanwhile) pushedMeanwhile.delete(id);
+  }
+}
+
+/** Reads the page before the oldest entry held. */
+export async function readOlder(id: string): Promise<void> {
+  const talk = get().talks[id];
+  const oldest = talk?.entries[0];
+  if (!talk?.hasMore || talk.readingOlder || !oldest) return;
+  const asked = reading;
+  patchTalk(id, () => ({ readingOlder: true }));
+  try {
+    const page = await window.infinitary.mainSessions.read({
+      id,
+      before: oldest.id,
+      limit: TALK_PAGE,
+    });
+    if (asked !== reading) return;
+    patchTalk(id, (now) =>
+      // The newest page may have been read anew meanwhile, from another oldest entry.
+      now.entries[0]?.id === oldest.id
+        ? {
+            entries: [
+              ...page.entries.filter((entry) => !now.entries.some((held) => held.id === entry.id)),
+              ...now.entries,
+            ],
+            hasMore: page.hasMore,
+            readingOlder: false,
+          }
+        : { readingOlder: false },
+    );
+  } catch {
+    if (asked === reading) patchTalk(id, () => ({ readingOlder: false }));
+  }
+}
+
+function heard({ summary, entries }: MainSessionChange): void {
+  if (get().status === "refused") return;
+  const meanwhile = pushedMeanwhile.get(summary.id);
+  for (const entry of entries) meanwhile?.set(entry.id, entry);
+  set((view) => {
+    const talk = view.talks[summary.id];
+    return {
+      sessions: withSummary(view.sessions, summary),
+      ...(talk && entries.length > 0
+        ? {
+            talks: {
+              ...view.talks,
+              [summary.id]: { ...talk, entries: withEntries(talk.entries, entries) },
+            },
+          }
+        : {}),
+    };
+  });
+}
+
+/** Whether the first mate that refused the list has main sessions at all. */
+async function whyRefused(): Promise<"refused" | "away" | "failed"> {
+  // The list can be refused before the window has read which computer this is.
+  const thisMac =
+    useShellStore.getState().thisMac ??
+    (await window.infinitary.devices.thisMac().catch(() => null));
+  if (changesOff(thisMac)) return "away";
+  // A view reads it from each welcome, and asks its first mate nothing to learn it.
+  if (isView(thisMac)) return thisMac.mainSessions ? "failed" : "refused";
+  try {
+    const { changes } = await window.infinitary.app.healthcheck();
+    return changes?.includes("main-sessions") ? "failed" : "refused";
+  } catch {
+    return "failed";
+  }
+}
+
+/** Reads the list, then what is shown; also the retry after a failure and after a lost link. */
+export async function readSessions(): Promise<void> {
+  const asked = reading;
+  try {
+    const sessions = await window.infinitary.mainSessions.list();
+    if (asked !== reading) return;
+    set({ status: "ready", sessions });
+    if (useShellStore.getState().homeStage === null)
+      useShellStore.setState({ homeStage: "home", conversation: null });
+    // Every conversation already opened may have moved on meanwhile.
+    const shown = shownSession(get()).id;
+    for (const id of new Set([shown, ...Object.keys(get().talks)])) void readTalk(id);
+  } catch {
+    const why = await whyRefused();
+    if (asked !== reading) return;
+    // What was read stays on screen; the link coming back reads it again.
+    if (get().status === "ready") return;
+    set({ status: why });
+    if (why === "refused") useShellStore.setState({ homeStage: null, homeBoard: null });
+  }
+}
+
+/** Shows a session, and reads it the first time it is shown. */
+export function chooseSession(id: string): void {
+  set({ chosen: id });
+  if (!get().talks[id]) void readTalk(id);
+}
+
+/** Tells the core the captain has read a session to its foot. */
+export function markSessionRead(id: string): void {
+  if (!get().sessions.some((session) => session.id === id && session.unread > 0)) return;
+  void window.infinitary.mainSessions.markRead(id).then(
+    () =>
+      set((view) => ({
+        sessions: view.sessions.map((session) =>
+          session.id === id ? { ...session, unread: 0 } : session,
+        ),
+      })),
+    () => undefined,
+  );
+}
+
+/** Cuts the reply being written; work already handed over goes on. */
+export function stopSession(id: string): void {
+  void window.infinitary.mainSessions.stop(id).catch(() => undefined);
+}
+
+/** The session the message box sends to, or null while this window has no main sessions. */
+export function sendsTo(): string | null {
+  return useShellStore.getState().homeStage === null ? null : shownSession(get()).id;
+}
+
+/**
+ * Follows the main sessions for as long as the window's shell is up. The
+ * home is drawn at once, before the first answer, so the window never opens
+ * on one screen and turns into another.
+ */
+export function followMainSessions(): () => void {
+  const api = window.infinitary.mainSessions;
+  useShellStore.setState({ homeStage: "home" });
+  const stops = [api.onChange(heard)];
+  const focused = () => {
+    const { focus } = projectFocus.state();
+    if (focus === get().focus) return;
+    // A project picked in the top bar brings its conversation.
+    set({ focus, chosen: null });
+    const { id } = shownSession(get());
+    if (get().status === "ready" && !get().talks[id]) void readTalk(id);
+  };
+  stops.push(projectFocus.subscribe(focused));
+  focused();
+  stops.push(
+    useShellStore.subscribe((s, before) => {
+      if (s.firstMates !== before.firstMates && before.firstMates) {
+        const shown = (mates: typeof s.firstMates) => mates?.shown;
+        if (shown(s.firstMates) !== shown(before.firstMates)) {
+          // Another first mate: nothing read so far is theirs.
+          reading += 1;
+          pushedMeanwhile.clear();
+          set({ ...START, focus: get().focus });
+          useShellStore.setState({ homeStage: "home" });
+          void readSessions();
+          return;
+        }
+      }
+      if (s.thisMac === before.thisMac) return;
+      const has = (mac: typeof s.thisMac) => isView(mac) && mac.mainSessions === true;
+      // Read again after a gap, or once its first mate updated to a version with them.
+      if (
+        linkCameBack(before.thisMac, s.thisMac) ||
+        s.thisMac?.caughtUp !== before.thisMac?.caughtUp ||
+        (changesOff(before.thisMac) && !changesOff(s.thisMac)) ||
+        has(s.thisMac) !== has(before.thisMac)
+      )
+        void readSessions();
+    }),
+  );
+  void readSessions();
+  return () => {
+    reading += 1;
+    pushedMeanwhile.clear();
+    for (const stop of stops) stop();
+    set(START);
+    useShellStore.setState({ homeStage: null, homeBoard: null });
+  };
+}
+
+/** The general session's name is the window's own word; a project's is the project's. */
+export function sessionName(session: MainSessionSummary): string {
+  return session.name ?? m.mainSessionGeneral();
+}

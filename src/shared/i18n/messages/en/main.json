@@ -1,0 +1,28 @@
+{
+  "mainSessionCardUnread": "A card that can no longer be read",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} card waiting",
+    "other": "{count} cards waiting"
+  },
+  "mainSessionEmpty": "Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.",
+  "mainSessionGeneral": "General",
+  "mainSessionHandedOver": "Handed to the crew",
+  "mainSessionKindAnswer": "Answer a question",
+  "mainSessionKindChange": "Make the change",
+  "mainSessionKindDeploy": "Deploy",
+  "mainSessionKindValidate": "Find the cause",
+  "mainSessionMessage": "write a message",
+  "mainSessionMessageAbout": "message about {name}",
+  "mainSessionNoTasksYet": "Your first mate is making tasks of it.",
+  "mainSessionOutcomeDone": "Done",
+  "mainSessionOutcomeDropped": "Dropped",
+  "mainSessionOutcomeFailed": "Failed",
+  "mainSessionPaused": "Paused",
+  "mainSessionReadFailed": "This conversation could not be read.",
+  "mainSessionReading": "Reading the conversation…",
+  "mainSessionStop": "Stop",
+  "mainSessionSwitcher": "Conversations",
+  "mainSessionToNewest": "Go to the newest",
+  "mainSessionWorking": "Working"
+}

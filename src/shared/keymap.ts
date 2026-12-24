@@ -120,11 +120,19 @@ export const RETIRED_COMMANDS: Readonly<Record<string, PanelCommandId | CommandI
   "crew-grouping.toggle": "crew-grouping.project",
 };
 
+const GONE_COMMANDS: ReadonlySet<string> = new Set([
+  "cards.close",
+  "crew.browse",
+  "computers.previous",
+  "computers.next",
+]);
+
 function carriedOver(changed: SavedKeymap["keys"]): SavedKeymap["keys"] {
   const keys: SavedKeymap["keys"] = {};
   for (const [id, bindings] of Object.entries(changed)) {
-    // INF-1879: Close retired; its custom binding cannot acquire another effect.
-    if (id === "cards.close") continue;
+    // Retired with nothing in their place, so a key saved for one runs nothing else: Close
+    // (INF-1879), and the crew around the first mate, which left the desktop home.
+    if (GONE_COMMANDS.has(id)) continue;
     const now = RETIRED_COMMANDS[id];
     if (now === undefined) keys[id] = bindings;
     else if (!Object.hasOwn(changed, now)) keys[now] = bindings;

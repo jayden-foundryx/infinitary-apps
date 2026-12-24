@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { armWatch } from "../../src/core/orchestrator/checkWatch";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -14,7 +14,6 @@ import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation
 import { taskWaitText } from "../../src/shared/taskWaits";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { emberRing } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -47,56 +46,6 @@ import { focusOn, pressKey } from "./windowKeys";
 const BLOCKER =
   "The crewmate cannot open a pull request because its session lacks the required tool.";
 const CHECKS = "The pull request checks are still running.";
-
-/**
- * The stage's cyan crewmates as painted, each as how far its accent ink
- * spreads from its centre in css px (the 90th percentile distance), any
- * ember crewmate left out. A plain solid's wires stay close; the beacon's
- * ring (INF-1543) and the wait ring (INF-676, INF-1777) carry the ink out
- * to most of the glyph's size.
- */
-async function cyanSpreads(page: Page): Promise<number[]> {
-  return page.evaluate(() => {
-    const groups: {
-      seed: { x: number; y: number };
-      points: { x: number; y: number }[];
-      ember: boolean;
-    }[] = [];
-    for (const layer of ["far", "near"]) {
-      const canvas = document.querySelector<HTMLCanvasElement>(
-        `canvas[data-crew-layer="${layer}"]`,
-      );
-      const ctx = canvas?.getContext("2d");
-      if (!canvas || !ctx) throw new Error(`crew ${layer} layer missing`);
-      const scale = canvas.width / Math.max(1, canvas.clientWidth);
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      for (let i = 0; i < data.length; i += 4) {
-        const [r = 0, g = 0, b = 0, a = 0] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-        if (a < 40) continue;
-        const ember = r - b > 90 && r > g;
-        if (!ember && b - r <= 60) continue;
-        const p = i / 4;
-        const point = { x: (p % canvas.width) / scale, y: Math.floor(p / canvas.width) / scale };
-        // Crewmates sit far further apart than one glyph and its ring are wide.
-        let group = groups.find((g) => Math.hypot(g.seed.x - point.x, g.seed.y - point.y) < 70);
-        if (!group) {
-          group = { seed: point, points: [], ember: false };
-          groups.push(group);
-        }
-        group.ember ||= ember;
-        if (!ember) group.points.push(point);
-      }
-    }
-    return groups
-      .filter((g) => !g.ember && g.points.length > 0)
-      .map(({ points }) => {
-        const cx = points.reduce((sum, p) => sum + p.x, 0) / points.length;
-        const cy = points.reduce((sum, p) => sum + p.y, 0) / points.length;
-        const d = points.map((p) => Math.hypot(p.x - cx, p.y - cy)).sort((m, n) => m - n);
-        return d[Math.floor(d.length * 0.9)] ?? 0;
-      });
-  });
-}
 
 /**
  * A zone where it is about noon at `at` (INF-4246). A wait's time names its day only when that
@@ -207,9 +156,7 @@ test("a cardless wait opens its record with the reported reason, while a real ch
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1440, height: 1000 });
-    // The stage reads below read the crew's live picture, which the figures
-    // give back while a card covers them (docs/renderer.md, "When the figures
-    // can be seen"), so the real choice's card is put aside first.
+    // The rows are read with no card over the stage, so the real choice's card is put aside first.
     await minimizeForLegacyView(page, "Which map should we use?");
     await expandDock(page, "now");
     const board = await page.evaluate(() => window.infinitary.tasks.board());
@@ -219,8 +166,7 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       return row.key;
     };
     // INF-676, the captain's direction A, and INF-1777, the captain's plan:
-    // the crewmate waiting on its checks keeps Working and its group, banked
-    // ice cyan - never ember - inside the wait ring on the stage, an accent
+    // the crewmate waiting on its checks keeps Working and its group, an accent
     // dot in the dashed accent ring and the dim word "checks" in its row; a
     // decision's row keeps its own mark.
     const checksMark = nowRow(page, key("checks")).locator("[data-task-mark]");
@@ -237,21 +183,11 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       "data-task-wait",
       /.*/,
     );
-    // INF-1543, the captain's direction A: the crewmate under Waiting on you
-    // wears the beacon, the row's ring round its solid, as the checks crewmate
-    // wears the wait ring; the idle crewmate whose wait is only reported keeps
-    // its plain solid.
+    // INF-1543: the crewmate under Waiting on you wears the row's own ring.
     await expect(nowRow(page, key("choice")).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-mark",
       "waiting",
     );
-    await expect
-      .poll(async () => {
-        const spreads = (await cyanSpreads(page)).sort((m, n) => m - n);
-        return spreads.length === 3 ? (spreads[1] ?? 0) / (spreads[0] ?? 1) : 0;
-      })
-      .toBeGreaterThan(1.5);
-    expect((await emberRing(page)).ember).toBe(0);
     const dir = process.env.FM_WAIT_PICTURES;
     if (dir) {
       mkdirSync(dir, { recursive: true });

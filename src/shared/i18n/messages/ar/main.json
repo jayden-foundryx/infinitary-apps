@@ -1,0 +1,32 @@
+{
+  "mainSessionCardUnread": "بطاقة لم تعد قراءتها ممكنة",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "zero": "لا بطاقات في الانتظار",
+    "one": "بطاقة واحدة في الانتظار",
+    "two": "بطاقتان في الانتظار",
+    "few": "{count} بطاقات في الانتظار",
+    "many": "{count} بطاقة في الانتظار",
+    "other": "{count} بطاقة في الانتظار"
+  },
+  "mainSessionEmpty": "لا شيء هنا بعد. ناقش فكرة، وما تستقر عليه يذهب إلى الطاقم على شكل مهام.",
+  "mainSessionGeneral": "عام",
+  "mainSessionHandedOver": "سُلّمت إلى الطاقم",
+  "mainSessionKindAnswer": "الإجابة عن سؤال",
+  "mainSessionKindChange": "إجراء التغيير",
+  "mainSessionKindDeploy": "نشر",
+  "mainSessionKindValidate": "البحث عن السبب",
+  "mainSessionMessage": "اكتب رسالة",
+  "mainSessionMessageAbout": "راسل بشأن {name}",
+  "mainSessionNoTasksYet": "يحوّلها نائب القبطان إلى مهام.",
+  "mainSessionOutcomeDone": "اكتملت",
+  "mainSessionOutcomeDropped": "أُسقطت",
+  "mainSessionOutcomeFailed": "فشلت",
+  "mainSessionPaused": "متوقفة مؤقتًا",
+  "mainSessionReadFailed": "تعذّرت قراءة هذه المحادثة.",
+  "mainSessionReading": "جارٍ قراءة المحادثة…",
+  "mainSessionStop": "إيقاف",
+  "mainSessionSwitcher": "المحادثات",
+  "mainSessionToNewest": "الانتقال إلى الأحدث",
+  "mainSessionWorking": "قيد العمل"
+}

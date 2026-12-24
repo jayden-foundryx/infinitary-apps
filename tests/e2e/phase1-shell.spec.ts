@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "../../src/shared/feed";
 import { scratchDir } from "../helpers/scratchDirs";
-import { firstmateClipDrawn, waitForFirstmateIdle } from "./crew";
+import { waitForFirstmateIdle } from "./crew";
 import { DICTATION_KEY } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
@@ -53,10 +53,7 @@ for (const theme of themes) {
         "data-screen-label",
         "Listening",
       );
-      await expect(page.getByRole("img", { name: "First mate - listening" })).toBeVisible();
       await expect(page.getByRole("img", { name: "Live voice level" })).toBeVisible();
-      // The tesseract has morphed into the listening rings before the shot.
-      await firstmateClipDrawn(page, "attend");
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-listening.png`) });
       await page.keyboard.up(DICTATION_KEY);
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
@@ -87,21 +84,17 @@ for (const theme of themes) {
       await page.keyboard.up(DICTATION_KEY);
     });
 
-    test("submitting a prompt heats Firstmate only while it spawns", async () => {
+    test("submitting a prompt puts the first mate to work only while it spawns", async () => {
       const { page } = launched;
-      // The app opens with a 2.1 s greet, and a submit during an emote waits
-      // for it to end, so a short turn can finish before working ever shows
-      // (INF-2045: run alone, this test submitted mid-greet and missed it).
-      // Start from idle so the submit heats the first mate at once.
       await waitForFirstmateIdle(page);
       const input = promptInput(page);
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} refactor the auth middleware`);
       await input.press("Enter");
-      await expect(page.getByRole("img", { name: "First mate - working" })).toBeVisible();
+      await expect(page.locator("[data-first-mate]")).toHaveAttribute("data-first-mate", "working");
       const key = await taskKey(page, "refactor the auth middleware");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
-      // Crew work is not a task card and does not animate the tesseract.
+      // Crew work is not the first mate's own turn.
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
         "data-screen-label",
         "Null state",
@@ -109,10 +102,7 @@ for (const theme of themes) {
       await expect(
         reportLine(page, key).filter({ hasText: reportSummary(MOCK_COMPLETION_TEXT) }),
       ).toBeVisible({ timeout: 20_000 });
-      await expect(page.getByRole("img", { name: "First mate - idle" })).toBeVisible({
-        timeout: 20_000,
-      });
-      await firstmateClipDrawn(page, "settle");
+      await waitForFirstmateIdle(page, 20_000);
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-idle.png`) });
     });
 

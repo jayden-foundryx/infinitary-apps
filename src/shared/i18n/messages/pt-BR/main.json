@@ -1,0 +1,29 @@
+{
+  "mainSessionCardUnread": "Um cartão que não pode mais ser lido",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} cartão em espera",
+    "many": "{count} cartões em espera",
+    "other": "{count} cartões em espera"
+  },
+  "mainSessionEmpty": "Ainda não há nada aqui. Converse sobre uma ideia, e o que você decidir vai para a tripulação como tarefas.",
+  "mainSessionGeneral": "Geral",
+  "mainSessionHandedOver": "Entregue à tripulação",
+  "mainSessionKindAnswer": "Responder a uma pergunta",
+  "mainSessionKindChange": "Fazer a alteração",
+  "mainSessionKindDeploy": "Implantar",
+  "mainSessionKindValidate": "Encontrar a causa",
+  "mainSessionMessage": "escreva uma mensagem",
+  "mainSessionMessageAbout": "mensagem sobre {name}",
+  "mainSessionNoTasksYet": "Seu imediato está transformando isso em tarefas.",
+  "mainSessionOutcomeDone": "Concluída",
+  "mainSessionOutcomeDropped": "Abandonada",
+  "mainSessionOutcomeFailed": "Falhou",
+  "mainSessionPaused": "Pausada",
+  "mainSessionReadFailed": "Não foi possível ler esta conversa.",
+  "mainSessionReading": "Lendo a conversa…",
+  "mainSessionStop": "Parar",
+  "mainSessionSwitcher": "Conversas",
+  "mainSessionToNewest": "Ir para o mais recente",
+  "mainSessionWorking": "Trabalhando"
+}

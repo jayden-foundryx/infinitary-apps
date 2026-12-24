@@ -83,6 +83,18 @@ describe("reading what is saved", () => {
     });
   });
 
+  // The desktop home's crew animation left with its keys: the crew was browsed and paged there.
+  it("drops a key saved for a command that left with nothing in its place", () => {
+    const { saved: read } = readSavedKeymap(
+      saved({
+        "crew.browse": [{ key: "u", meta: true }],
+        "computers.next": [{ key: "F7" }],
+        "cards.next": [{ key: "F8" }],
+      }),
+    );
+    expect(Object.keys(read.keys)).toEqual(["cards.next"]);
+  });
+
   it("carries a key saved under a retired command to the panel command that took it over", () => {
     // The catalog's `tasks.*` are the Tasks panel folder's own commands now.
     const before = saved({

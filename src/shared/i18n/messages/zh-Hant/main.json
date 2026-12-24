@@ -1,0 +1,27 @@
+{
+  "mainSessionCardUnread": "無法再讀取的卡片",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "{count} 張卡片等待處理"
+  },
+  "mainSessionEmpty": "這裡還沒有內容。把想法聊清楚，你確定下來的內容會作為任務交給船員。",
+  "mainSessionGeneral": "一般",
+  "mainSessionHandedOver": "已交給船員",
+  "mainSessionKindAnswer": "回答問題",
+  "mainSessionKindChange": "進行變更",
+  "mainSessionKindDeploy": "部署",
+  "mainSessionKindValidate": "找出原因",
+  "mainSessionMessage": "寫則訊息",
+  "mainSessionMessageAbout": "關於 {name} 的訊息",
+  "mainSessionNoTasksYet": "你的大副正在將其拆成任務。",
+  "mainSessionOutcomeDone": "已完成",
+  "mainSessionOutcomeDropped": "已放棄",
+  "mainSessionOutcomeFailed": "已失敗",
+  "mainSessionPaused": "已暫停",
+  "mainSessionReadFailed": "無法讀取此對話。",
+  "mainSessionReading": "正在讀取對話…",
+  "mainSessionStop": "停止",
+  "mainSessionSwitcher": "對話",
+  "mainSessionToNewest": "前往最新內容",
+  "mainSessionWorking": "處理中"
+}

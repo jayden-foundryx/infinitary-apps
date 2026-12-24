@@ -1648,6 +1648,9 @@
     <string name="commandFocusMainMessage">Go to the main message</string>
     <string name="commandHomeUpdate">Update the first mate\'s computer</string>
     <string name="commandHomeUpdateWords">update, computer, remote, restart, version</string>
+    <string name="commandMainSessionNext">Show the next conversation</string>
+    <string name="commandMainSessionPrevious">Show the previous conversation</string>
+    <string name="commandMainSessionStop">Stop the reply being written</string>
     <string name="commandMessageDeleteToLineEnd">Delete to the end of the line</string>
     <string name="commandMessageDeleteToLineStart">Delete back to the start of the line</string>
     <string name="commandMessageDeleteWordBefore">Delete the word before the cursor</string>
@@ -3304,6 +3307,31 @@
     <string name="localYesUpdateThere">Infinitary there stays as it is until the person at that computer allows this update.</string>
     <string name="localYesWaitingOn">Waiting for a yes on %1$s.</string>
     <string name="localYesWhy">Your organization asks for a yes on this computer before another device drives it.</string>
+    <string name="mainSessionCardUnread">A card that can no longer be read</string>
+    <plurals name="mainSessionCardsWaiting">
+        <item quantity="one">%1$s card waiting</item>
+        <item quantity="other">%1$s cards waiting</item>
+    </plurals>
+    <string name="mainSessionEmpty">Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.</string>
+    <string name="mainSessionGeneral">General</string>
+    <string name="mainSessionHandedOver">Handed to the crew</string>
+    <string name="mainSessionKindAnswer">Answer a question</string>
+    <string name="mainSessionKindChange">Make the change</string>
+    <string name="mainSessionKindDeploy">Deploy</string>
+    <string name="mainSessionKindValidate">Find the cause</string>
+    <string name="mainSessionMessage">write a message</string>
+    <string name="mainSessionMessageAbout">message about %1$s</string>
+    <string name="mainSessionNoTasksYet">Your first mate is making tasks of it.</string>
+    <string name="mainSessionOutcomeDone">Done</string>
+    <string name="mainSessionOutcomeDropped">Dropped</string>
+    <string name="mainSessionOutcomeFailed">Failed</string>
+    <string name="mainSessionPaused">Paused</string>
+    <string name="mainSessionReadFailed">This conversation could not be read.</string>
+    <string name="mainSessionReading">Reading the conversation…</string>
+    <string name="mainSessionStop">Stop</string>
+    <string name="mainSessionSwitcher">Conversations</string>
+    <string name="mainSessionToNewest">Go to the newest</string>
+    <string name="mainSessionWorking">Working</string>
     <string name="menuBrowserCopy">Copy</string>
     <string name="menuBrowserPaste">Paste</string>
     <string name="menuBrowserSelectAll">Select All</string>
@@ -5419,6 +5447,7 @@
     <string name="refuseNoPageToPointAt">No page is shown to point at</string>
     <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
+    <string name="refuseNoReplyIsBeingWritten">No reply is being written</string>
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
@@ -5463,6 +5492,7 @@
     <string name="refuseThisCardTakesNoReply">This card takes no reply</string>
     <string name="refuseThisCardWasNeverShared">This card was never shared as a link</string>
     <string name="refuseThisIsTheOnlyCard">This is the only card</string>
+    <string name="refuseThisIsTheOnlyConversation">This is the only conversation</string>
     <string name="resetCommandDone">Infinitary is reset. It opens on the welcome screen next time.</string>
     <string name="resetCommandHelp">Deletes everything Infinitary keeps here, once you confirm it is you.</string>
     <string name="resetCommandKept">You did not confirm, so nothing was reset.</string>

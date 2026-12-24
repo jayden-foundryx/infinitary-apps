@@ -1,0 +1,30 @@
+{
+  "mainSessionCardUnread": "Карточка, которую больше нельзя прочитать",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "Ждёт {count} карточка",
+    "few": "Ждут {count} карточки",
+    "many": "Ждут {count} карточек",
+    "other": "Ждёт {count} карточки"
+  },
+  "mainSessionEmpty": "Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.",
+  "mainSessionGeneral": "Общий",
+  "mainSessionHandedOver": "Передано экипажу",
+  "mainSessionKindAnswer": "Ответить на вопрос",
+  "mainSessionKindChange": "Внести изменение",
+  "mainSessionKindDeploy": "Развернуть",
+  "mainSessionKindValidate": "Найти причину",
+  "mainSessionMessage": "напишите сообщение",
+  "mainSessionMessageAbout": "сообщение о {name}",
+  "mainSessionNoTasksYet": "Ваш старпом составляет из этого задачи.",
+  "mainSessionOutcomeDone": "Готово",
+  "mainSessionOutcomeDropped": "Снята",
+  "mainSessionOutcomeFailed": "Не удалась",
+  "mainSessionPaused": "На паузе",
+  "mainSessionReadFailed": "Не удалось загрузить этот разговор.",
+  "mainSessionReading": "Загрузка разговора…",
+  "mainSessionStop": "Остановить",
+  "mainSessionSwitcher": "Разговоры",
+  "mainSessionToNewest": "К самому новому",
+  "mainSessionWorking": "Работает"
+}

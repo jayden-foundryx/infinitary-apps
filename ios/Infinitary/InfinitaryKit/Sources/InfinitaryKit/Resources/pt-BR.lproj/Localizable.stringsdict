@@ -2091,6 +2091,24 @@
       <string>%1$ld permissões encerradas.</string>
     </dict>
   </dict>
+  <key>mainSessionCardsWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cartão em espera</string>
+      <key>many</key>
+      <string>%1$ld cartões em espera</string>
+      <key>other</key>
+      <string>%1$ld cartões em espera</string>
+    </dict>
+  </dict>
   <key>modelWhyUnplaced</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

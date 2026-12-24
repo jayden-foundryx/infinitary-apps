@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "No se muestra ninguna página que señalar",
   "refuseNoPictureIsOpen": "Abre primero una imagen o un archivo de una tarjeta",
   "refuseNoReleaseNotesYet": "Aún no hay notas de la versión",
+  "refuseNoReplyIsBeingWritten": "No se está escribiendo ninguna respuesta",
   "refuseNoUpdateIsAvailable": "No hay ninguna actualización disponible",
   "refuseNoUpdateIsSavingWorkNow": "Ninguna actualización está guardando trabajo ahora",
   "refuseNothingIsBeingFound": "No se está buscando nada en esta tarjeta",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Esta tarjeta está trabajando",
   "refuseThisCardTakesNoReply": "Esta tarjeta no admite respuesta",
   "refuseThisCardWasNeverShared": "Esta tarjeta nunca se compartió como enlace",
-  "refuseThisIsTheOnlyCard": "Esta es la única tarjeta"
+  "refuseThisIsTheOnlyCard": "Esta es la única tarjeta",
+  "refuseThisIsTheOnlyConversation": "Esta es la única conversación"
 }

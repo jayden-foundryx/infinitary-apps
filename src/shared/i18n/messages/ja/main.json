@@ -1,0 +1,27 @@
+{
+  "mainSessionCardUnread": "読み込めなくなったカード",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "{count} 枚のカードが待機中"
+  },
+  "mainSessionEmpty": "まだ何もありません。アイデアを話し合い、決まったことはタスクとして乗組員に渡ります。",
+  "mainSessionGeneral": "全般",
+  "mainSessionHandedOver": "乗組員に引き渡し済み",
+  "mainSessionKindAnswer": "質問への回答",
+  "mainSessionKindChange": "変更の実施",
+  "mainSessionKindDeploy": "デプロイ",
+  "mainSessionKindValidate": "原因の特定",
+  "mainSessionMessage": "メッセージを入力",
+  "mainSessionMessageAbout": "{name} についてのメッセージ",
+  "mainSessionNoTasksYet": "一等航海士がタスクにしています。",
+  "mainSessionOutcomeDone": "完了",
+  "mainSessionOutcomeDropped": "取りやめ",
+  "mainSessionOutcomeFailed": "失敗",
+  "mainSessionPaused": "一時停止中",
+  "mainSessionReadFailed": "この会話を読み込めませんでした。",
+  "mainSessionReading": "会話を読み込み中…",
+  "mainSessionStop": "停止",
+  "mainSessionSwitcher": "会話",
+  "mainSessionToNewest": "最新へ移動",
+  "mainSessionWorking": "作業中"
+}

@@ -12,7 +12,6 @@ import {
 import { usePresence } from "../ambient/presence";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
-import { crewOrbit } from "../character/crew/crewSignal";
 import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
@@ -137,13 +136,6 @@ function SearchPanel({
         },
         panels,
         thisDesktop().keys,
-        // The crew's pages are project groups while the crew animation is grouped by project.
-        crewOrbit().byProject
-          ? {
-              "computers.previous": m.crewPreviousProjects(),
-              "computers.next": m.crewNextProjects(),
-            }
-          : {},
       );
   const cards = includeCards
     ? cardSearchRows(

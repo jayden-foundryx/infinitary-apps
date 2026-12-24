@@ -1572,6 +1572,9 @@
     <string name="commandFocusMainMessage">前往主消息框</string>
     <string name="commandHomeUpdate">更新大副所在的电脑</string>
     <string name="commandHomeUpdateWords">更新, 电脑, 远程, 重启, 版本</string>
+    <string name="commandMainSessionNext">显示下一个对话</string>
+    <string name="commandMainSessionPrevious">显示上一个对话</string>
+    <string name="commandMainSessionStop">停止正在写的回复</string>
     <string name="commandMessageDeleteToLineEnd">删除到行尾</string>
     <string name="commandMessageDeleteToLineStart">删除到行首</string>
     <string name="commandMessageDeleteWordBefore">删除光标前的词</string>
@@ -3188,6 +3191,30 @@
     <string name="localYesUpdateThere">在那台电脑前的人允许这次更新之前，那里的 Infinitary 保持不变。</string>
     <string name="localYesWaitingOn">正在等待 %1$s 上的许可。</string>
     <string name="localYesWhy">你的组织要求在其他设备操作这台电脑之前，先在这台电脑上获得许可。</string>
+    <string name="mainSessionCardUnread">无法再读取的卡片</string>
+    <plurals name="mainSessionCardsWaiting">
+        <item quantity="other">%1$s 张卡片等待处理</item>
+    </plurals>
+    <string name="mainSessionEmpty">这里还没有内容。把想法聊清楚，你确定下来的内容会作为任务交给船员。</string>
+    <string name="mainSessionGeneral">通用</string>
+    <string name="mainSessionHandedOver">已交给船员</string>
+    <string name="mainSessionKindAnswer">回答问题</string>
+    <string name="mainSessionKindChange">进行更改</string>
+    <string name="mainSessionKindDeploy">部署</string>
+    <string name="mainSessionKindValidate">查找原因</string>
+    <string name="mainSessionMessage">写条消息</string>
+    <string name="mainSessionMessageAbout">关于 %1$s 的消息</string>
+    <string name="mainSessionNoTasksYet">你的大副正在将其拆成任务。</string>
+    <string name="mainSessionOutcomeDone">完成</string>
+    <string name="mainSessionOutcomeDropped">已放弃</string>
+    <string name="mainSessionOutcomeFailed">失败</string>
+    <string name="mainSessionPaused">已暂停</string>
+    <string name="mainSessionReadFailed">无法读取此对话。</string>
+    <string name="mainSessionReading">正在读取对话…</string>
+    <string name="mainSessionStop">停止</string>
+    <string name="mainSessionSwitcher">对话</string>
+    <string name="mainSessionToNewest">前往最新内容</string>
+    <string name="mainSessionWorking">处理中</string>
     <string name="menuBrowserCopy">拷贝</string>
     <string name="menuBrowserPaste">粘贴</string>
     <string name="menuBrowserSelectAll">全选</string>
@@ -5223,6 +5250,7 @@
     <string name="refuseNoPageToPointAt">没有可指向的页面</string>
     <string name="refuseNoPictureIsOpen">请先打开卡片中的图片或文件</string>
     <string name="refuseNoReleaseNotesYet">还没有发布说明</string>
+    <string name="refuseNoReplyIsBeingWritten">没有正在写的回复</string>
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>
     <string name="refuseNothingIsBeingFound">此卡片中没有正在查找的内容</string>
@@ -5267,6 +5295,7 @@
     <string name="refuseThisCardTakesNoReply">这张卡片不接受回复</string>
     <string name="refuseThisCardWasNeverShared">这张卡片从未以链接分享</string>
     <string name="refuseThisIsTheOnlyCard">这是唯一一张卡片</string>
+    <string name="refuseThisIsTheOnlyConversation">这是唯一一个对话</string>
     <string name="resetCommandDone">Infinitary 已重置。下次打开时会显示欢迎界面。</string>
     <string name="resetCommandHelp">确认是你本人后，删除 Infinitary 在这里保存的一切。</string>
     <string name="resetCommandKept">你没有确认，所以没有重置任何内容。</string>

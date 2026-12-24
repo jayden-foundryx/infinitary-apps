@@ -1,0 +1,27 @@
+{
+  "mainSessionCardUnread": "Thẻ không còn đọc được",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "{count} thẻ đang chờ"
+  },
+  "mainSessionEmpty": "Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.",
+  "mainSessionGeneral": "Chung",
+  "mainSessionHandedOver": "Đã giao cho thủy thủ đoàn",
+  "mainSessionKindAnswer": "Trả lời câu hỏi",
+  "mainSessionKindChange": "Thực hiện thay đổi",
+  "mainSessionKindDeploy": "Triển khai",
+  "mainSessionKindValidate": "Tìm nguyên nhân",
+  "mainSessionMessage": "viết tin nhắn",
+  "mainSessionMessageAbout": "tin nhắn về {name}",
+  "mainSessionNoTasksYet": "Thuyền phó của bạn đang chuyển việc này thành tác vụ.",
+  "mainSessionOutcomeDone": "Xong",
+  "mainSessionOutcomeDropped": "Đã bỏ qua",
+  "mainSessionOutcomeFailed": "Thất bại",
+  "mainSessionPaused": "Đang tạm dừng",
+  "mainSessionReadFailed": "Không thể đọc cuộc trò chuyện này.",
+  "mainSessionReading": "Đang đọc cuộc trò chuyện…",
+  "mainSessionStop": "Dừng",
+  "mainSessionSwitcher": "Các cuộc trò chuyện",
+  "mainSessionToNewest": "Đến phần mới nhất",
+  "mainSessionWorking": "Đang làm việc"
+}

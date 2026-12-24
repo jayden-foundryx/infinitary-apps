@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "Není zobrazena žádná stránka, na kterou by šlo ukázat",
   "refuseNoPictureIsOpen": "Nejdřív otevřete obrázek nebo soubor v kartě",
   "refuseNoReleaseNotesYet": "Zatím žádné poznámky k vydání",
+  "refuseNoReplyIsBeingWritten": "Žádná odpověď se nepíše",
   "refuseNoUpdateIsAvailable": "Není k dispozici žádná aktualizace",
   "refuseNoUpdateIsSavingWorkNow": "Žádná aktualizace teď neukládá práci",
   "refuseNothingIsBeingFound": "V této kartě se nic nehledá",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Tato karta právě pracuje",
   "refuseThisCardTakesNoReply": "Tato karta nepřijímá odpověď",
   "refuseThisCardWasNeverShared": "Tato karta nebyla nikdy sdílena jako odkaz",
-  "refuseThisIsTheOnlyCard": "Toto je jediná karta"
+  "refuseThisIsTheOnlyCard": "Toto je jediná karta",
+  "refuseThisIsTheOnlyConversation": "Toto je jediná konverzace"
 }

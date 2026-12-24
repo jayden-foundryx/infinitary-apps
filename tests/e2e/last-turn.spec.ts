@@ -87,9 +87,8 @@ test.afterEach(async () => {
 
 /**
  * One entry per thing the page saw, in order: `busy:<true|false>` and
- * `reply` from the Firstmate's own events, `mate:<state>` each time the
- * Firstmate's bubble in the pair that stays appears or changes state, and
- * `state:<name>` when the character's canvas changes state.
+ * `reply` from the Firstmate's own events, and `mate:<state>` each time the
+ * Firstmate's bubble in the pair that stays appears or changes state.
  */
 async function recordOnPage(page: Page): Promise<void> {
   await page.evaluate(() => {
@@ -109,12 +108,6 @@ async function recordOnPage(page: Page): Promise<void> {
           if (record.target instanceof HTMLElement && isMate(record.target)) {
             log.push(`mate:${record.target.dataset.state}`);
           }
-          if (record.attributeName === "aria-label" && record.target instanceof HTMLCanvasElement) {
-            const name = record.target.getAttribute("aria-label") ?? "";
-            if (name.startsWith("First mate - ")) {
-              log.push(`state:${name.slice("First mate - ".length)}`);
-            }
-          }
           continue;
         }
         for (const node of record.addedNodes) {
@@ -131,7 +124,7 @@ async function recordOnPage(page: Page): Promise<void> {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ["data-state", "aria-label"],
+      attributeFilter: ["data-state"],
     });
   });
 }
@@ -312,7 +305,7 @@ async function settleReducedMotion(page: Page): Promise<void> {
   await saw(page, "motion:painted", from);
 }
 
-test("under reduced motion a turn still shows working, then the reply, while the character stands still", async () => {
+test("under reduced motion a turn still shows working, then the reply", async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [lastTurnWords, fileTask] });
   const { page } = launched;
   await recordOnPage(page);
@@ -321,12 +314,6 @@ test("under reduced motion a turn still shows working, then the reply, while the
   const seen = await saw(page, "mate:reply", from);
   expect(seen, seen.join(" > ")).toContain("mate:working");
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-  // The character never left its still frame: no state change from before
-  // the captain typed until the reply was in place.
-  expect(
-    seen.filter((entry) => entry.startsWith("state:")),
-    seen.join(" > "),
-  ).toEqual([]);
 });
 
 test("a message sent mid-turn receives its own card answer, not the running turn's earlier emote", async () => {

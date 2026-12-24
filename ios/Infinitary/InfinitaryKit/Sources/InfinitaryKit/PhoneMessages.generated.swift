@@ -1422,6 +1422,9 @@ public enum PhoneMessages {
     public static func `commandFocusMainMessage`() -> String { PhoneWords.format("commandFocusMainMessage", []) }
     public static func `commandHomeUpdate`() -> String { PhoneWords.format("commandHomeUpdate", []) }
     public static func `commandHomeUpdateWords`() -> String { PhoneWords.format("commandHomeUpdateWords", []) }
+    public static func `commandMainSessionNext`() -> String { PhoneWords.format("commandMainSessionNext", []) }
+    public static func `commandMainSessionPrevious`() -> String { PhoneWords.format("commandMainSessionPrevious", []) }
+    public static func `commandMainSessionStop`() -> String { PhoneWords.format("commandMainSessionStop", []) }
     public static func `commandMessageDeleteToLineEnd`() -> String { PhoneWords.format("commandMessageDeleteToLineEnd", []) }
     public static func `commandMessageDeleteToLineStart`() -> String { PhoneWords.format("commandMessageDeleteToLineStart", []) }
     public static func `commandMessageDeleteWordBefore`() -> String { PhoneWords.format("commandMessageDeleteWordBefore", []) }
@@ -2958,6 +2961,28 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionCardUnread`() -> String { PhoneWords.format("mainSessionCardUnread", []) }
+    public static func `mainSessionCardsWaiting`(`count`: Int) -> String { PhoneWords.format("mainSessionCardsWaiting", [`count`]) }
+    public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
+    public static func `mainSessionGeneral`() -> String { PhoneWords.format("mainSessionGeneral", []) }
+    public static func `mainSessionHandedOver`() -> String { PhoneWords.format("mainSessionHandedOver", []) }
+    public static func `mainSessionKindAnswer`() -> String { PhoneWords.format("mainSessionKindAnswer", []) }
+    public static func `mainSessionKindChange`() -> String { PhoneWords.format("mainSessionKindChange", []) }
+    public static func `mainSessionKindDeploy`() -> String { PhoneWords.format("mainSessionKindDeploy", []) }
+    public static func `mainSessionKindValidate`() -> String { PhoneWords.format("mainSessionKindValidate", []) }
+    public static func `mainSessionMessage`() -> String { PhoneWords.format("mainSessionMessage", []) }
+    public static func `mainSessionMessageAbout`(`name`: String) -> String { PhoneWords.format("mainSessionMessageAbout", [`name`]) }
+    public static func `mainSessionNoTasksYet`() -> String { PhoneWords.format("mainSessionNoTasksYet", []) }
+    public static func `mainSessionOutcomeDone`() -> String { PhoneWords.format("mainSessionOutcomeDone", []) }
+    public static func `mainSessionOutcomeDropped`() -> String { PhoneWords.format("mainSessionOutcomeDropped", []) }
+    public static func `mainSessionOutcomeFailed`() -> String { PhoneWords.format("mainSessionOutcomeFailed", []) }
+    public static func `mainSessionPaused`() -> String { PhoneWords.format("mainSessionPaused", []) }
+    public static func `mainSessionReadFailed`() -> String { PhoneWords.format("mainSessionReadFailed", []) }
+    public static func `mainSessionReading`() -> String { PhoneWords.format("mainSessionReading", []) }
+    public static func `mainSessionStop`() -> String { PhoneWords.format("mainSessionStop", []) }
+    public static func `mainSessionSwitcher`() -> String { PhoneWords.format("mainSessionSwitcher", []) }
+    public static func `mainSessionToNewest`() -> String { PhoneWords.format("mainSessionToNewest", []) }
+    public static func `mainSessionWorking`() -> String { PhoneWords.format("mainSessionWorking", []) }
     public static func `menuBrowserCopy`() -> String { PhoneWords.format("menuBrowserCopy", []) }
     public static func `menuBrowserPaste`() -> String { PhoneWords.format("menuBrowserPaste", []) }
     public static func `menuBrowserSelectAll`() -> String { PhoneWords.format("menuBrowserSelectAll", []) }
@@ -4833,6 +4858,7 @@ public enum PhoneMessages {
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
+    public static func `refuseNoReplyIsBeingWritten`() -> String { PhoneWords.format("refuseNoReplyIsBeingWritten", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
     public static func `refuseNoUpdateIsSavingWorkNow`() -> String { PhoneWords.format("refuseNoUpdateIsSavingWorkNow", []) }
     public static func `refuseNothingIsBeingFound`() -> String { PhoneWords.format("refuseNothingIsBeingFound", []) }
@@ -4877,6 +4903,7 @@ public enum PhoneMessages {
     public static func `refuseThisCardTakesNoReply`() -> String { PhoneWords.format("refuseThisCardTakesNoReply", []) }
     public static func `refuseThisCardWasNeverShared`() -> String { PhoneWords.format("refuseThisCardWasNeverShared", []) }
     public static func `refuseThisIsTheOnlyCard`() -> String { PhoneWords.format("refuseThisIsTheOnlyCard", []) }
+    public static func `refuseThisIsTheOnlyConversation`() -> String { PhoneWords.format("refuseThisIsTheOnlyConversation", []) }
     public static func `resetCommandDone`() -> String { PhoneWords.format("resetCommandDone", []) }
     public static func `resetCommandHelp`() -> String { PhoneWords.format("resetCommandHelp", []) }
     public static func `resetCommandKept`() -> String { PhoneWords.format("resetCommandKept", []) }
@@ -10301,6 +10328,9 @@ extension PhoneWords {
         "commandFocusMainMessage": [],
         "commandHomeUpdate": [],
         "commandHomeUpdateWords": [],
+        "commandMainSessionNext": [],
+        "commandMainSessionPrevious": [],
+        "commandMainSessionStop": [],
         "commandMessageDeleteToLineEnd": [],
         "commandMessageDeleteToLineStart": [],
         "commandMessageDeleteWordBefore": [],
@@ -11837,6 +11867,28 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionCardUnread": [],
+        "mainSessionCardsWaiting": ["count"],
+        "mainSessionEmpty": [],
+        "mainSessionGeneral": [],
+        "mainSessionHandedOver": [],
+        "mainSessionKindAnswer": [],
+        "mainSessionKindChange": [],
+        "mainSessionKindDeploy": [],
+        "mainSessionKindValidate": [],
+        "mainSessionMessage": [],
+        "mainSessionMessageAbout": ["name"],
+        "mainSessionNoTasksYet": [],
+        "mainSessionOutcomeDone": [],
+        "mainSessionOutcomeDropped": [],
+        "mainSessionOutcomeFailed": [],
+        "mainSessionPaused": [],
+        "mainSessionReadFailed": [],
+        "mainSessionReading": [],
+        "mainSessionStop": [],
+        "mainSessionSwitcher": [],
+        "mainSessionToNewest": [],
+        "mainSessionWorking": [],
         "menuBrowserCopy": [],
         "menuBrowserPaste": [],
         "menuBrowserSelectAll": [],
@@ -13712,6 +13764,7 @@ extension PhoneWords {
         "refuseNoPageToPointAt": [],
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
+        "refuseNoReplyIsBeingWritten": [],
         "refuseNoUpdateIsAvailable": [],
         "refuseNoUpdateIsSavingWorkNow": [],
         "refuseNothingIsBeingFound": [],
@@ -13756,6 +13809,7 @@ extension PhoneWords {
         "refuseThisCardTakesNoReply": [],
         "refuseThisCardWasNeverShared": [],
         "refuseThisIsTheOnlyCard": [],
+        "refuseThisIsTheOnlyConversation": [],
         "resetCommandDone": [],
         "resetCommandHelp": [],
         "resetCommandKept": [],
@@ -17877,6 +17931,7 @@ extension PhoneWords {
         "knowledgePanelMoreFindings": "count",
         "knowledgePanelSourceCount": "count",
         "localYesCliEnded": "count",
+        "mainSessionCardsWaiting": "count",
         "modelWhyUnplaced": "count",
         "nowPanelBoardDroppedToggle": "count",
         "nowPanelBoardListLabel": "count",

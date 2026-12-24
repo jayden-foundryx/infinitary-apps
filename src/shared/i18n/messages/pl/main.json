@@ -1,0 +1,30 @@
+{
+  "mainSessionCardUnread": "Karta, której nie można już odczytać",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "Czeka {count} karta",
+    "few": "Czekają {count} karty",
+    "many": "Czeka {count} kart",
+    "other": "Czeka {count} karty"
+  },
+  "mainSessionEmpty": "Jeszcze nic tu nie ma. Omów pomysł, a to, co ustalisz, trafi do załogi jako zadania.",
+  "mainSessionGeneral": "Ogólna",
+  "mainSessionHandedOver": "Przekazano załodze",
+  "mainSessionKindAnswer": "Odpowiedź na pytanie",
+  "mainSessionKindChange": "Wprowadzenie zmiany",
+  "mainSessionKindDeploy": "Wdrożenie",
+  "mainSessionKindValidate": "Znalezienie przyczyny",
+  "mainSessionMessage": "napisz wiadomość",
+  "mainSessionMessageAbout": "wiadomość o {name}",
+  "mainSessionNoTasksYet": "Twój pierwszy oficer robi z tego zadania.",
+  "mainSessionOutcomeDone": "Gotowe",
+  "mainSessionOutcomeDropped": "Porzucone",
+  "mainSessionOutcomeFailed": "Nieudane",
+  "mainSessionPaused": "Na pauzie",
+  "mainSessionReadFailed": "Nie udało się odczytać tej rozmowy.",
+  "mainSessionReading": "Odczytywanie rozmowy…",
+  "mainSessionStop": "Zatrzymaj",
+  "mainSessionSwitcher": "Rozmowy",
+  "mainSessionToNewest": "Przejdź do najnowszych",
+  "mainSessionWorking": "Pracuje"
+}

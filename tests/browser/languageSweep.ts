@@ -34,7 +34,6 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "[data-card-files-names]",
       "[data-card-file-line] > span:first-child",
       ".fm-sent-gone-name",
-      "[data-crew-model-name]",
       "[data-question-bubble-words]",
       "[data-voice-input-field]",
       "textarea",

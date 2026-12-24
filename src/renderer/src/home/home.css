@@ -1,0 +1,327 @@
+/*
+ * The desktop home (docs/renderer.md, "The home screen"; design skill
+ * components/cards/MainSession.prompt.md): the conversation with the main
+ * session on the void, unboxed, and the board of every task beside it. Its
+ * entries take the conversation's own shapes (app/conversation.css).
+ */
+.home {
+  /* A window overlay, as the card layer is: the columns are placed in the
+     window (home/homeColumns.ts), never in the stage a rail shifts. */
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.home[data-main-home="behind"] {
+  visibility: hidden;
+}
+
+.home-column,
+.home-board-place {
+  position: absolute;
+  top: calc(52px + var(--space-2));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-column {
+  /* Down to the message box, which grows upward from its foot. */
+  bottom: calc(
+    var(--prompt-floor) +
+    var(--prompt-height) +
+    var(--prompt-growth, 0px) +
+    var(--last-turn-lane, 0px) +
+    var(--space-2)
+  );
+  outline: none;
+}
+.home[data-main-home="front"] :is(.home-column, .home-board-place) {
+  pointer-events: auto;
+}
+.home-board-place {
+  /* Clear of the collapsed panels' headers at the window's foot. */
+  bottom: var(--space-8);
+}
+
+.home-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.home-switcher {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.home-session {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 200px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.home-session:hover {
+  color: var(--fg-1);
+}
+.home-session:focus-visible {
+  /* The strip scrolls, so a ring outside a tab would be cut. */
+  outline-offset: -2px;
+}
+.home-session[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--fg-1);
+}
+.home-session-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-session-unread {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.home-session-paused {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--warn);
+  border-radius: 50%;
+}
+.home-session .mark,
+.home-working .mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--hot);
+}
+:is(.home-session, .home-working) .mark :is(.o, .i) {
+  stroke: currentColor;
+}
+:is(.home-session, .home-working) .mark .i {
+  opacity: 0.45;
+}
+:is(.home-session, .home-working) .mark .d {
+  fill: currentColor;
+}
+
+.home-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.home-talk {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* home/Talk.tsx keeps the reader's place itself. */
+  overflow-anchor: none;
+  scrollbar-width: thin;
+}
+.home-talk:focus-visible {
+  outline-offset: -2px;
+}
+.home-entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100%;
+  box-sizing: border-box;
+  /* A short conversation stands at the foot, beside the message box. */
+  justify-content: flex-end;
+  padding: var(--space-4) var(--space-1);
+}
+/* Words read out, or read beside a mark, never drawn. */
+.home-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+.home-foot[data-home-state="paused"] {
+  color: var(--warn);
+}
+.home-working {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.home-instead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: auto;
+  max-width: 46ch;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  text-align: center;
+}
+.home-instead p {
+  margin: 0;
+}
+
+.home-attached {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.home-prose {
+  min-width: 0;
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.home-prose > * {
+  margin: 0;
+}
+.home-prose > * + * {
+  margin-top: var(--space-3);
+}
+.home-prose p {
+  white-space: pre-wrap;
+}
+.home-prose-heading,
+.home-prose strong {
+  font-weight: var(--weight-medium);
+}
+.home-prose :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+.home-prose li + li {
+  margin-top: var(--space-1);
+}
+.home-prose :is(code, pre) {
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+.home-prose code {
+  padding: 1px 4px;
+}
+.home-prose pre {
+  padding: var(--space-3);
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.home-handover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+.home-handover p {
+  margin: 0;
+}
+.home-handover-kind {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.home-handover-title {
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+.home-handover-goal {
+  color: var(--fg-2);
+}
+.home-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-1);
+}
+.home-task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+.home-task-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-task-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-board {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* The first-run greeting inside the conversation, in its flow, never over it. */
+.home-entries .fm-stage-greeting {
+  position: static;
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+  transform: none;
+}

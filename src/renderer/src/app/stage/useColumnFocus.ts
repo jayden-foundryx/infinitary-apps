@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { focusWithRing } from "../../design/focus";
-import type { CenterView } from "../stack";
+import { type CenterView, hasHome } from "../stack";
 import { useShellStore } from "../store";
 import {
   columnStart,
@@ -21,7 +21,8 @@ function standColumns(band: ColumnBand): void {
   const was = useShellStore.getState().viewBand;
   if (was === band) return;
   useShellStore.setState({ viewBand: band });
-  if (band < was) {
+  // The home is the conversation there, never one of the stage's columns.
+  if (band < was && !hasHome(useShellStore.getState())) {
     const keep = keepsConversation(band, lastColumn());
     const { conversation: open, closeConversation } = useShellStore.getState();
     if (!keep) closeConversation();

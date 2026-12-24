@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "가리킬 페이지가 표시되어 있지 않아요",
   "refuseNoPictureIsOpen": "먼저 카드의 사진이나 파일을 여세요",
   "refuseNoReleaseNotesYet": "아직 릴리스 노트가 없어요",
+  "refuseNoReplyIsBeingWritten": "작성 중인 답변이 없습니다",
   "refuseNoUpdateIsAvailable": "사용 가능한 업데이트가 없어요",
   "refuseNoUpdateIsSavingWorkNow": "지금 작업을 저장 중인 업데이트가 없어요",
   "refuseNothingIsBeingFound": "이 카드에서 찾고 있는 것이 없어요",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "이 카드는 처리 중이에요",
   "refuseThisCardTakesNoReply": "이 카드에는 답장할 수 없어요",
   "refuseThisCardWasNeverShared": "이 카드는 링크로 공유된 적이 없어요",
-  "refuseThisIsTheOnlyCard": "카드가 이것뿐이에요"
+  "refuseThisIsTheOnlyCard": "카드가 이것뿐이에요",
+  "refuseThisIsTheOnlyConversation": "대화가 하나뿐입니다"
 }

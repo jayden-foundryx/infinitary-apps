@@ -1,0 +1,28 @@
+{
+  "mainSessionCardUnread": "Eine Karte, die nicht mehr gelesen werden kann",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} Karte wartet",
+    "other": "{count} Karten warten"
+  },
+  "mainSessionEmpty": "Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.",
+  "mainSessionGeneral": "Allgemein",
+  "mainSessionHandedOver": "An die Crew übergeben",
+  "mainSessionKindAnswer": "Frage beantworten",
+  "mainSessionKindChange": "Änderung umsetzen",
+  "mainSessionKindDeploy": "Bereitstellen",
+  "mainSessionKindValidate": "Ursache finden",
+  "mainSessionMessage": "Nachricht schreiben",
+  "mainSessionMessageAbout": "Nachricht zu {name}",
+  "mainSessionNoTasksYet": "Dein erster Offizier macht Aufgaben daraus.",
+  "mainSessionOutcomeDone": "Fertig",
+  "mainSessionOutcomeDropped": "Aufgegeben",
+  "mainSessionOutcomeFailed": "Fehlgeschlagen",
+  "mainSessionPaused": "Pausiert",
+  "mainSessionReadFailed": "Diese Unterhaltung konnte nicht gelesen werden.",
+  "mainSessionReading": "Unterhaltung wird gelesen …",
+  "mainSessionStop": "Stoppen",
+  "mainSessionSwitcher": "Unterhaltungen",
+  "mainSessionToNewest": "Zum Neuesten",
+  "mainSessionWorking": "Arbeitet"
+}
