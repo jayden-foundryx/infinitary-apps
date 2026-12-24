@@ -29,9 +29,21 @@ import { scratchDir } from "./scratchDirs";
 
 type Answer = { out?: string; err?: string; code?: number; hangs?: true };
 
+/**
+ * A key made for one run. ssh2's generator drops a public key's leading zero
+ * byte, one key in 256, and writes one nothing can read; it reads such a key
+ * well when ssh-keygen wrote it. So a broken one is made again.
+ */
+function newKey() {
+  for (;;) {
+    const key = utils.generateKeyPairSync("ed25519");
+    if (!(utils.parseKey(key.private) instanceof Error)) return key;
+  }
+}
+
 /** The stand-in server: it takes one user's key and answers commands from a table. */
 export async function standInServer(userKey: { public: string }) {
-  let hostKey = utils.generateKeyPairSync("ed25519");
+  let hostKey = newKey();
   const allowed = utils.parseKey(userKey.public);
   if (allowed instanceof Error) throw allowed;
   const commands: string[] = [];
@@ -92,7 +104,7 @@ export async function standInServer(userKey: { public: string }) {
     /** The same address answers with another host key, as a reinstalled or impersonated server does. */
     changeHostKey: async () => {
       await close();
-      hostKey = utils.generateKeyPairSync("ed25519");
+      hostKey = newKey();
       await listen();
     },
   };
@@ -117,7 +129,7 @@ export async function deployWorld(options: { now?: () => number } = {}) {
   const first = await commit("Raise the harbour light");
   const second = await commit("Mend the <b>pier</b>");
 
-  const userKey = utils.generateKeyPairSync("ed25519");
+  const userKey = newKey();
   const server = await standInServer(userKey);
 
   const db = openDatabase(join(dir, "data"));
