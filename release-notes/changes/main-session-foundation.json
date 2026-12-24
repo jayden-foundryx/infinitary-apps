@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "main-session-foundation",
+      "reason": "Records the main session direction and the shapes its later changes share; nothing in the app changes yet."
+    }
+  ]
+}
