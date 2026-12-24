@@ -161,8 +161,7 @@ export type OrbitFrame = {
   clustered?: boolean;
   /**
    * How far that scene reaches from the Firstmate's center, px, clear air
-   * included; the view fits the scene to the window's height from it, and
-   * the width to the room the panels leave (./sceneFrame.ts).
+   * included; the view fits the scene to the window's height from it.
    */
   scene?: { halfWidth: number; halfHeight: number };
   crew: CrewmateFrame[];

@@ -891,6 +891,7 @@ it("tells the window the card requests its home takes at each welcome, and drops
           crewmateFiles: mac.crewmateFiles,
           seenUpdates: mac.seenUpdates,
           cardDrafts: mac.cardDrafts,
+          mainSessions: mac.mainSessions,
         }
       : undefined;
   link?.onState?.(state);
@@ -901,6 +902,7 @@ it("tells the window the card requests its home takes at each welcome, and drops
     crewmateFiles: true,
     seenUpdates: true,
     cardDrafts: true,
+    mainSessions: true,
   });
   // The home came back on major 12, listing none of these changes.
   state = { ...state, homeVersion: "12.0.0", homeChanges: [] };
@@ -912,6 +914,7 @@ it("tells the window the card requests its home takes at each welcome, and drops
     crewmateFiles: undefined,
     seenUpdates: undefined,
     cardDrafts: undefined,
+    mainSessions: undefined,
   });
 });
 

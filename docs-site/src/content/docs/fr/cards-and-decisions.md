@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9d7e569be61670c2"
+    "cddfcf045174be26"
   "#the-stack":
     "82d05670c5b68780"
   "#which-project-a-card-is-about":
@@ -50,7 +50,7 @@ description: Comment votre second et votre équipage vous apportent réponses et
 
 Une carte est la façon dont votre second ou un équipier vous apporte quelque chose.
 Elle porte une réponse, un constat ou une décision, avec les éléments qui l’appuient.
-Les cartes apparaissent au milieu de la fenêtre, par-dessus votre second.
+Les cartes apparaissent au milieu de la fenêtre, par-dessus votre conversation.
 
 ## La pile {#the-stack}
 

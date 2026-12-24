@@ -2323,6 +2323,26 @@
       <string>Отозвано %1$ld согласия.</string>
     </dict>
   </dict>
+  <key>mainSessionCardsWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ждёт %1$ld карточка</string>
+      <key>few</key>
+      <string>Ждут %1$ld карточки</string>
+      <key>many</key>
+      <string>Ждут %1$ld карточек</string>
+      <key>other</key>
+      <string>Ждёт %1$ld карточки</string>
+    </dict>
+  </dict>
   <key>modelWhyUnplaced</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

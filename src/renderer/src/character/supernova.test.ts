@@ -2,9 +2,10 @@
 // "every vertex and crewmate ends where it started" and the blast's front
 // stays inside the crew's canvas it is painted on).
 import { describe, expect, it } from "vitest";
-import { CREW_FIT } from "./crew/CrewOrbit";
 import { placeSupernovaVertices, SN_SPARKS, type SnPt, SUPERNOVA, snFront } from "./supernova";
 
+/** The crew's square, px (docs/crew-orbits.md). */
+const CREW_SQUARE_PX = 560;
 const SIZE = 280;
 const C = SIZE / 2;
 const R = SIZE * 0.27;
@@ -47,7 +48,7 @@ describe("the supernova's vertices", () => {
 
 describe("the blast's front", () => {
   it("runs out to its reach and never leaves the crew's square", () => {
-    const edge = CREW_FIT.extentPx / 2;
+    const edge = CREW_SQUARE_PX / 2;
     expect(snFront(0)).toBe(0);
     let peak = 0;
     for (let et = 0; et <= 1; et += 0.001) {

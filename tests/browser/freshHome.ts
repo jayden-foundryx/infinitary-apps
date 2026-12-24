@@ -79,6 +79,11 @@ export function subscribed(home: Answers): Answers {
   return { ...home, "inf:app:first-run": { ...firstRun, gateOpen: false } };
 }
 
+function withoutMainSessions(health: Answers["inf:app:healthcheck"]): typeof health {
+  if (!health || typeof health === "function") return health;
+  return { ...health, changes: health.changes?.filter((name) => name !== "main-sessions") };
+}
+
 function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   // The shell's installed keys, as main holds them for a home that changed none.
   const keymap = new InstalledKeymap({
@@ -103,8 +108,12 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
       },
     ]),
   );
+  const { "inf:main-sessions:list": _list, ...read } = plain as Answers;
   return {
-    ...(plain as Answers),
+    ...read,
+    // A first mate from before main sessions (./bridge.ts): the tests written on the first
+    // mate's own conversation keep it, and main-home.test.tsx answers the list itself.
+    "inf:app:healthcheck": withoutMainSessions(read["inf:app:healthcheck"]),
     ...(askedAnswers as Answers),
     "inf:keyboard:keymap": () => keymap.current(),
     "inf:keyboard:panels": (panels) => keymap.setPanels(panels),

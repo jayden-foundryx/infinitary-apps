@@ -1,11 +1,11 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
-import { emberRing, waitForFirstmateIdle } from "./crew";
+import { expect, type Page, test } from "@playwright/test";
+import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock, expectTaskMark, nowRow, taskKey } from "./rails";
+import { dockSummaryParts, expandDock, expectTaskMark, nowRow, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   backgroundPosture,
@@ -13,7 +13,17 @@ import {
   WORK_POSTURE_QUIET_MARKER,
 } from "./scenarios/backgroundPosture";
 
-test("a background job keeps both indicators active alongside a question; its exit and restart become captain-held idle", async () => {
+/** What the collapsed Tasks panel counts of the crew; it is left open again. */
+async function expectCounts(page: Page, counts: string[]): Promise<void> {
+  await page
+    .locator('[data-side-panel="now"]')
+    .getByRole("button", { name: "Collapse Tasks" })
+    .click();
+  await expect.poll(() => dockSummaryParts(page, "now")).toEqual(counts);
+  await expandDock(page, "now");
+}
+
+test("a background job keeps the Tasks row active alongside a question; its exit and restart become captain-held idle", async () => {
   let app = await launchApp({ scenarios: [backgroundPosture], withMockProvider: true });
   try {
     const { page } = app;
@@ -31,10 +41,6 @@ test("a background job keeps both indicators active alongside a question; its ex
       .poll(async () => (await posture())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /1 working.*0 idle/,
-    );
     const task = await posture();
     if (!task) throw new Error("missing task");
     expect(task.flags.needsYou).toBe(true);
@@ -55,19 +61,11 @@ test("a background job keeps both indicators active alongside a question; its ex
       .poll(async () => (await posture())?.workPosture)
       .toEqual({ state: "idle", reason: "captain" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /0 working.*1 idle/,
-    );
     await page.screenshot({ path: test.info().outputPath("work-posture-captain.png") });
     const userDataDir = app.userDataDir;
     await app.close();
     app = await launchApp({ scenarios: [backgroundPosture], userDataDir, withMockProvider: true });
     await expectTaskMark(app.page, key);
-    await expect(app.page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /0 working.*1 idle/,
-    );
     expect(
       (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
         (t) => t.key === key,
@@ -78,7 +76,7 @@ test("a background job keeps both indicators active alongside a question; its ex
   }
 });
 
-test("both visible indicators stay hot for a background job and cool when no work continues", async () => {
+test("the Tasks row and its panel count a background job as working, and as idle when no work continues", async () => {
   const app = await launchApp({ scenarios: [backgroundPosture], withMockProvider: true });
   try {
     const { page } = app;
@@ -96,21 +94,14 @@ test("both visible indicators stay hot for a background job and cool when no wor
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /1 working.*0 idle/,
-    );
+    await expectCounts(page, ["0 waiting", "1 working"]);
     await expect(nowRow(page, key).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-wait",
       "job",
     );
     await expandDock(page, "activity");
     await waitForFirstmateIdle(page, 5_000);
-    // INF-1777, the captain's plan: "when crewmate is waiting for a background command, it
-    // should be orange" - banked ember inside the wait ring, its row an ember dot in the dashed ring.
-    await expect.poll(async () => (await emberRing(page)).ember).toBeGreaterThan(0);
-    await expect.poll(async () => (await emberRing(page)).ring).toBeGreaterThan(20);
-    await page.screenshot({ path: test.info().outputPath("work-posture-active-orbit.png") });
+    await page.screenshot({ path: test.info().outputPath("work-posture-active.png") });
     const row = await task();
     if (!row) throw new Error("missing task");
     const worktreeDir = readSavedData(
@@ -127,13 +118,8 @@ test("both visible indicators stay hot for a background job and cool when no wor
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "idle", reason: "inactive" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /0 working.*1 idle/,
-    );
+    await expectCounts(page, ["0 waiting", "0 working", "1 idle"]);
     await waitForFirstmateIdle(page, 5_000);
-    // No work continues: the wait ring and the ember are gone.
-    await expect.poll(async () => (await emberRing(page)).ember).toBe(0);
     // A collapsed dock's frame never paints, so the frame wait below needs Tasks shown.
     await expandDock(page, "now");
     await nowRow(page, key)

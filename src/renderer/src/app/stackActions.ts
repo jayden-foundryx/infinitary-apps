@@ -30,7 +30,11 @@ import {
   conversationShown,
   departureIndex,
   type EntryFrom,
+  type HomeStage,
+  hasHome,
   heldEntryId,
+  homeShown,
+  homeStageAfter,
   indexKeeping,
   isHeldEntry,
   isPanelCard,
@@ -59,7 +63,6 @@ import {
   withoutShown,
 } from "./stack";
 import { columnChange, conversationOnScreen } from "./stage/viewColumns";
-import { noteCardPress } from "./stageCleared";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 import { typingInShownCard } from "./typingInCard";
 
@@ -140,6 +143,18 @@ export type StackSlice = {
    * a view of the stage of its own: window memory, never saved.
    */
   conversation: ConversationEntry | null;
+  /**
+   * What stands on the home while main sessions are served (`HomeStage`),
+   * or null where they are not (../home/mainSessions.ts, its one starter).
+   */
+  homeStage: HomeStage | null;
+  /** Brings the main session's conversation to the front; whatever is on the stack stays there. */
+  goHome: () => void;
+  /** Shows the stack over the conversation, as the pager's keys do from it. */
+  openStack: () => void;
+  /** The board beside the conversation, or null while the home has no room for one. */
+  homeBoard: HomeBoard | null;
+  setHomeBoard: (board: HomeBoard | null) => void;
   /** The stage's last stamped change of view (`ViewMove`). */
   viewMove: ViewMove;
   /**
@@ -305,6 +320,9 @@ export type StackSlice = {
   noteNewDrawn: (entry: StackEntry) => void;
 };
 
+/** The board the home hosts: its panel's card, and how often a command asked for the keyboard in it. */
+export type HomeBoard = { card: PanelCardEntry; focus: number };
+
 /** A seen intent of the shared intent table (`src/shared/intents.ts`). */
 export type SeenIntent = Extract<CardIntent, { kind: "seen" }>;
 
@@ -316,6 +334,7 @@ export type SeenIntent = Extract<CardIntent, { kind: "seen" }>;
 function pageTo(s: ShellState, dir: 1 | -1): Partial<ShellState> {
   const count = stackOf(s).length;
   const at = Math.min(Math.max(0, s.cardIndex), count - 1);
+  if (homeShown(s)) return stackInFront(s, at);
   if (conversationShown(s)) {
     forgetConversationVisit();
     return {
@@ -327,7 +346,23 @@ function pageTo(s: ShellState, dir: 1 | -1): Partial<ShellState> {
     };
   }
   const cardIndex = pagedIndex(at, count, dir);
-  return { cardIndex, unreadCardIds: withoutShown(s, cardIndex) };
+  return {
+    cardIndex,
+    unreadCardIds: withoutShown(s, cardIndex),
+    ...(hasHome(s) ? { homeStage: "stack" as const } : {}),
+  };
+}
+
+/** The stack comes forward over the home's conversation, at entry `at`; an empty one has nothing to show. */
+function stackInFront(s: ShellState, at: number): Partial<ShellState> {
+  if (stackOf(s).length === 0) return {};
+  const cardIndex = Math.max(0, at);
+  return {
+    homeStage: "stack",
+    cardIndex,
+    listOpen: true,
+    unreadCardIds: withoutShown(s, cardIndex),
+  };
 }
 
 /** Brings a card put aside back, then `then`: the shared owner accepts the restore before this window shows it. */
@@ -380,10 +415,13 @@ function holdOf(
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */
 function toFront(
-  s: Pick<ShellState, "records" | "conversation" | "listOpen" | "viewMove">,
+  s: Pick<ShellState, "records" | "conversation" | "listOpen" | "viewMove" | "homeStage">,
   held: OpenRecord,
   replaces: (record: OpenRecord) => boolean,
-): Pick<ShellState, "records" | "cardIndex" | "listOpen" | "conversation" | "viewMove"> {
+): Pick<
+  ShellState,
+  "records" | "cardIndex" | "listOpen" | "conversation" | "viewMove" | "homeStage"
+> {
   const conversation = s.conversation;
   const covering = conversation != null && conversation.opened === undefined;
   const replacingOpener =
@@ -392,6 +430,7 @@ function toFront(
   return {
     records: [held, ...s.records.filter((record) => !replaces(record))],
     cardIndex: 0,
+    homeStage: homeShown(s) ? "entry" : s.homeStage,
     // In the list view a view comes forward in front of the list.
     listOpen: true,
     // Closing the held entry (or its replacement tab) resumes the same reading visit.
@@ -453,6 +492,7 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
     cardView: s.cardView,
     listOpen: returned && shown.length >= LIST_LEAST ? (returned.listOpen ?? listOpen) : listOpen,
     conversation: returned?.conversation ?? s.conversation,
+    homeStage: homeStageAfter(s, !shownClosing || opener >= 0, shown.length),
   };
   return {
     records,
@@ -463,9 +503,25 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
     // The resting list's lit row is not shown, nor the entry behind the
     // conversation, so it stays new.
     unreadCardIds:
-      listRests(after) || conversationShown(after)
+      homeShown(after) || listRests(after) || conversationShown(after)
         ? unreadCardIds
         : withoutShown({ ...s, records, unreadCardIds }, cardIndex),
+  };
+}
+
+/** A panel card's kept place or aim, on the stack and on the board the home hosts. */
+function patchedCard(
+  s: ShellState,
+  panel: string,
+  id: string,
+  patch: Partial<Pick<PanelCardEntry, "kept" | "aim">>,
+): Partial<ShellState> {
+  const board = s.homeBoard;
+  return {
+    ...patchPanelCard(s, panel, id, patch),
+    ...(board && board.card.panel === panel && board.card.id === id
+      ? { homeBoard: { ...board, card: { ...board.card, ...patch } } }
+      : {}),
   };
 }
 
@@ -573,8 +629,31 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     viewBand: 1,
     cardColumnShift: 0,
     columnFocus: { view: "stack", seq: 0 },
+    homeStage: null,
+    goHome: () => {
+      if (!hasHome(get())) return;
+      set({ homeStage: "home" });
+    },
+    openStack: () =>
+      set((s) => {
+        const entry = stackEntry(s);
+        if (!homeShown(s) || !entry) return {};
+        return {
+          ...stackInFront(s, s.cardIndex),
+          // It takes the keyboard once it is drawn, as a card pointed at does.
+          cardFocusRequest: s.cardFocusRequest + 1,
+          cardFocusTarget: entry.id,
+          cardFocusPresses: pressesSoFar(),
+        };
+      }),
+    homeBoard: null,
+    setHomeBoard: (homeBoard) => set({ homeBoard }),
     focusColumn: (view) => {
       const s = get();
+      if (view === "conversation" && hasHome(s)) {
+        s.goHome();
+        return true;
+      }
       const facts = {
         band: s.viewBand,
         count: stackOf(s).length,
@@ -605,10 +684,26 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // Showing the list leaves the conversation, and a card a tile opened
       // no longer goes back to it.
       if (get().conversation) forgetConversationVisit();
-      set((s) => ({ listOpen: stackOf(s).length < LIST_LEAST, conversation: null }));
+      set((s) => ({
+        listOpen: stackOf(s).length < LIST_LEAST,
+        conversation: null,
+        ...(hasHome(s) && stackOf(s).length > 0 ? { homeStage: "stack" as const } : {}),
+      }));
     },
     showView: (view) => {
       const s = get();
+      if (hasHome(s)) {
+        if (view === "conversation") {
+          s.goHome();
+          return;
+        }
+        if (homeShown(s)) {
+          s.openStack();
+          if (s.cardView !== view) get().setCardView(view);
+          else if (view === "list") get().showList();
+          return;
+        }
+      }
       // Side by side a segment puts the keyboard in its view's column.
       if (sideBySide(s) && get().focusColumn(view)) return;
       const from = centerView(s);
@@ -724,6 +819,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       ),
     // One conversation: opening it again shows it at the round asked.
     openConversation: (entry = {}) => {
+      // With main sessions served, the conversation is the home itself.
+      if (hasHome(get())) {
+        get().goHome();
+        return;
+      }
       forgetConversationVisit();
       set((s) => ({ conversation: entry, viewMove: moveTo(s, "conversation", "slide") }));
       // Side by side its column takes the keyboard, at the round asked.
@@ -801,6 +901,22 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       ),
     emitPanelCard: (panel, card, front) => {
       const before = get();
+      const board = before.homeBoard;
+      if (front && board && board.card.panel === panel && board.card.id === card.id) {
+        // The board stands beside the conversation: it takes the ask there, never a second one.
+        set({
+          homeStage: "home",
+          homeBoard: {
+            card: {
+              ...board.card,
+              ...(card.data !== undefined ? { data: card.data } : {}),
+              revision: board.card.revision + 1,
+            },
+            focus: board.focus + 1,
+          },
+        });
+        return board.card.id;
+      }
       const open = before.records.filter((held) => isPanelCard(held, panel));
       const id = card.id ?? freshPanelCardId(open);
       const revised = open.find((held) => held.panelCard.id === id);
@@ -828,7 +944,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => {
         const entryId = panelCardEntryId(panel, id);
         const at = s.records.findIndex((held) => isPanelCard(held, panel, id));
-        const active = shownEntry(s);
+        const active = homeShown(s) ? stackEntry(s) : shownEntry(s);
         if (front) {
           return {
             ...toFront(s, { panelCard: entry }, (held) => isPanelCard(held, panel, id)),
@@ -848,15 +964,17 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           records,
           cardIndex,
           unreadCardIds:
-            shown[cardIndex]?.id === entryId ? s.unreadCardIds : [...s.unreadCardIds, entryId],
+            !homeShown(s) && shown[cardIndex]?.id === entryId
+              ? s.unreadCardIds
+              : [...s.unreadCardIds, entryId],
         };
       });
       return id;
     },
     closePanelCard: (panel, id) => set((s) => closeHeld(s, (held) => isPanelCard(held, panel, id))),
     closePanelCards: (panel) => set((s) => closeHeld(s, (held) => isPanelCard(held, panel))),
-    keepPanelCard: (panel, id, kept) => set((s) => patchPanelCard(s, panel, id, { kept })),
-    aimPanelCard: (panel, id, aim) => set((s) => patchPanelCard(s, panel, id, { aim })),
+    keepPanelCard: (panel, id, kept) => set((s) => patchedCard(s, panel, id, { kept })),
+    aimPanelCard: (panel, id, aim) => set((s) => patchedCard(s, panel, id, { aim })),
     closeRecord: () => {
       if (conversationShown(get())) get().closeConversation();
       else get().closeHeldEntry(stackEntry(get())?.id ?? "");
@@ -910,6 +1028,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         // Pointed at from anywhere, it opens in front of the list.
         listOpen: true,
         ...(conversationShown(s) ? { conversation: null } : {}),
+        ...(homeShown(s) ? { homeStage: "entry" as const } : {}),
         cardFocusRequest: s.cardFocusRequest + 1,
         cardFocusTarget: cardId,
         cardFocusPresses: since,
@@ -997,7 +1116,6 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       if (changesOff(s.thisMac)) return;
       const cards = stackOf(s).filter((entry) => !isHeldEntry(entry));
       const ids = cards.map((card) => card.id);
-      noteCardPress(ids);
       // Each held view hides as its own Hide does, its reading place let go.
       const heldIds = new Set(s.records.map(heldEntryId));
       for (const record of s.records) {
@@ -1058,6 +1176,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         return {
           cardIndex,
           unreadCardIds: withoutShown(s, cardIndex),
+          ...(hasHome(s) ? { homeStage: "stack" as const, listOpen: true } : {}),
           newPass: newPassAfter(shown, shown[at], entry, s.unreadCardIds, s.newPass),
           // The new card shows in front, so the conversation it stood behind closes.
           ...(leaving

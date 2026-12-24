@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: Quién es tu primer oficial, qué hace y qué no hace, cómo hablar
 ---
 
 Tu primer oficial es con quien hablas en Infinitary.
-Está dibujado en el centro de la ventana y dirige a tu tripulación.
+Hablas con él en el centro de la ventana, y dirige a tu tripulación.
 
 ## Lo que hace tu primer oficial {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ Todo lo que necesite los archivos de tu proyecto, una compilación o mirar qué 
 Cada tripulante trabaja en su propia copia de trabajo de tu proyecto, así que tus propios archivos se quedan como están.
 Consulta [Tareas y tripulantes](/es/tasks-and-crewmates/).
 
+## Una conversación para cada proyecto {#a-conversation-for-each-project}
+
+En la ventana de tu computadora, cada uno de tus proyectos tiene su propia conversación, y **General** es para todo lo demás.
+Habla ahí de una idea, y lo que acuerden pasa a la tripulación como tareas.
+Las pestañas sobre la conversación muestran cuáles tienen algo nuevo o están trabajando.
+El tablero con todas tus tareas está al lado, salvo que la ventana sea demasiado estrecha para ambos.
+Los resultados vuelven a la conversación, y las tarjetas también, con sus botones.
+
 ## Hablar con tu primer oficial {#talking-to-your-first-mate}
 
 Escribe en el cuadro de mensaje de la parte inferior de la ventana y envíalo.
-Tus dos últimos mensajes y las respuestas cortas de tu primer oficial se quedan justo encima del cuadro.
+Mientras hay una tarjeta abierta, tus dos últimos mensajes y las respuestas cortas de tu primer oficial se quedan justo encima del cuadro.
 Una respuesta que diste en una tarjeta también aparece ahí, junto a una pequeña marca de tarjeta y el título de la tarjeta.
 El más antiguo de los dos se desvanece después de unos segundos.
 Presiona esas líneas para leer [toda la conversación](#the-whole-conversation).

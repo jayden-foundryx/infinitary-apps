@@ -178,9 +178,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       const again = launched.page;
       const firstCard = shownCard(again, FIRST_CREWMATE_CARD_TITLE);
       await expect(firstCard).toBeVisible({ timeout: 20_000 });
-      // The captain's choice on INF-9608's review: put the first card away so
-      // the second crewmate's open stage still checks the crew's Working state
-      // word end to end.
+      // Put the first card away, so a note for the second crewmate would show.
       await firstCard.getByRole("button", { name: "Keep the fix" }).click();
       await expectNoCard(again, FIRST_CREWMATE_CARD_TITLE);
       const second = `${FIRST_CREWMATE_ASK} again`;
@@ -191,9 +189,6 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       });
       // A note would commit in the same step that tells the window of the start.
       expect(await openTitles(again)).not.toContain(FIRST_CREWMATE_TITLE);
-      await expect(again.locator('[data-crew-state-word="working"][data-on="true"]')).toBeVisible({
-        timeout: 20_000,
-      });
       const record = await again.evaluate(() => window.infinitary.app.firstRun());
       expect(record.firstCrewmateNoteId).toBe(noteId);
     });

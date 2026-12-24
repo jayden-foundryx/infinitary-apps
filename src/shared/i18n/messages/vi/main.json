@@ -2,7 +2,32 @@
   "mainSessionAskBody": "Thiết lập phê duyệt của bạn giữ lệnh gọi này cho đến khi bạn trả lời. Dù bạn đồng ý, nó không thể thay đổi tệp của chính dự án và không mang theo đăng nhập nào.",
   "mainSessionAskTitle": "Cho phép cuộc trò chuyện {project} thực hiện lệnh gọi này?",
   "mainSessionAskTitleGeneral": "Cho phép cuộc trò chuyện này thực hiện lệnh gọi này?",
+  "mainSessionCardUnread": "Thẻ không còn đọc được",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "{count} thẻ đang chờ"
+  },
   "mainSessionEmpty": "Hãy viết tin nhắn hoặc đính kèm nội dung trước.",
+  "mainSessionGeneral": "Chung",
   "mainSessionGone": "Dự án này đã bị gỡ, nên cuộc trò chuyện của nó không nhận thêm tin nhắn.",
-  "mainSessionNoModel": "Chưa có mô hình nào đã đăng nhập có thể trả lời ở đây. Hãy đăng nhập một nhà cung cấp trong Cài đặt."
+  "mainSessionHandedOver": "Đã giao cho thủy thủ đoàn",
+  "mainSessionKindAnswer": "Trả lời câu hỏi",
+  "mainSessionKindChange": "Thực hiện thay đổi",
+  "mainSessionKindDeploy": "Triển khai",
+  "mainSessionKindValidate": "Tìm nguyên nhân",
+  "mainSessionMessage": "viết tin nhắn",
+  "mainSessionMessageAbout": "tin nhắn về {name}",
+  "mainSessionNoModel": "Chưa có mô hình nào đã đăng nhập có thể trả lời ở đây. Hãy đăng nhập một nhà cung cấp trong Cài đặt.",
+  "mainSessionNoTasksYet": "Thuyền phó của bạn đang chuyển việc này thành tác vụ.",
+  "mainSessionNothingYet": "Chưa có gì ở đây. Hãy bàn về một ý tưởng, và điều bạn chốt lại sẽ được giao cho thủy thủ đoàn dưới dạng tác vụ.",
+  "mainSessionOutcomeDone": "Xong",
+  "mainSessionOutcomeDropped": "Đã bỏ qua",
+  "mainSessionOutcomeFailed": "Thất bại",
+  "mainSessionPaused": "Đang tạm dừng",
+  "mainSessionReadFailed": "Không thể đọc cuộc trò chuyện này.",
+  "mainSessionReading": "Đang đọc cuộc trò chuyện…",
+  "mainSessionStop": "Dừng",
+  "mainSessionSwitcher": "Các cuộc trò chuyện",
+  "mainSessionToNewest": "Đến phần mới nhất",
+  "mainSessionWorking": "Đang làm việc"
 }

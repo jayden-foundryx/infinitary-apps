@@ -7,6 +7,7 @@ import type { ThisMac } from "@shared/devices";
 import { CREWMATE_TAB_FILES } from "./crewmateTabFiles";
 
 const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
+const MAIN_SESSIONS_CHANGE = contractChange("main-sessions");
 
 /** What a view's cards ask of the first mate there, as `ThisMac` carries it (docs/view.md, "What the cards there read"). */
 export type HomeCardReads = Pick<
@@ -17,6 +18,7 @@ export type HomeCardReads = Pick<
   | "crewmateFiles"
   | "seenUpdates"
   | "cardDrafts"
+  | "mainSessions"
 >;
 
 /**
@@ -36,5 +38,6 @@ export function homeCardReads(
     ...(listsChange(changes, CREWMATE_TAB_FILES) ? { crewmateFiles: true } : {}),
     ...(readsSeenUpdate(version ?? undefined, changes ?? undefined) ? { seenUpdates: true } : {}),
     ...(listsChange(changes, CARD_DRAFTS_CHANGE) ? { cardDrafts: true } : {}),
+    ...(listsChange(changes, MAIN_SESSIONS_CHANGE) ? { mainSessions: true } : {}),
   };
 }

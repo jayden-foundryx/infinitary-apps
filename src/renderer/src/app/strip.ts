@@ -1,5 +1,6 @@
 import { type StripPage, type StripRound, stripRounds } from "@shared/conversation";
 import type { LastTurn } from "@shared/lastTurn";
+import type { MainSessionEntry } from "@shared/mainSession";
 import type { CallCaption } from "../call/callCaption";
 import { LAST_TURN_CARD_ROW, LAST_TURN_ROUND } from "./promptGeometry";
 
@@ -44,6 +45,34 @@ export function shownStrip(
       ].slice(-STRIP_ROUNDS)
     : recorded;
   return cardUp ? strip.slice(-1) : strip;
+}
+
+/**
+ * The strip over a main session's home: a call's words as they are said, or,
+ * while a card stands over the conversation, its newest round, so an answer
+ * to a message sent from there is seen. At rest the conversation itself
+ * holds them.
+ */
+export function homeStrip(
+  entries: readonly MainSessionEntry[],
+  cardUp: boolean,
+  caption: CallCaption | null,
+): ShownRound[] {
+  if (caption)
+    return [{ key: `call:${caption.key}`, kind: "caption", you: caption.you, mate: caption.mate }];
+  if (!cardUp) return [];
+  const at = entries.findLastIndex((entry) => entry.type === "captain");
+  const asked = entries[at];
+  if (asked?.type !== "captain") return [];
+  const reply = entries.slice(at + 1).findLast((entry) => entry.type === "reply");
+  return [
+    {
+      key: `main:${asked.id}`,
+      kind: "caption",
+      you: asked.text || (asked.attached ?? []).join(", "),
+      mate: reply?.type === "reply" ? reply.text : "",
+    },
+  ];
 }
 
 /** A press of a card's button, or a line under a crewmate's card, is one row; a message keeps its reply line. */

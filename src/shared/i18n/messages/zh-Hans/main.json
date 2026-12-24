@@ -2,7 +2,32 @@
   "mainSessionAskBody": "你的批准设置会保留这次调用，直到你回答。即使同意，它也不能更改项目本身的文件，并且不带任何登录信息。",
   "mainSessionAskTitle": "允许“{project}”的对话进行这次调用吗？",
   "mainSessionAskTitleGeneral": "允许这个对话进行这次调用吗？",
+  "mainSessionCardUnread": "无法再读取的卡片",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "{count} 张卡片等待处理"
+  },
   "mainSessionEmpty": "请先写一条消息或添加附件。",
+  "mainSessionGeneral": "通用",
   "mainSessionGone": "该项目已移除，因此它的对话不再接收消息。",
-  "mainSessionNoModel": "目前没有已登录的模型可以在此回答。请在设置中登录一个服务商。"
+  "mainSessionHandedOver": "已交给船员",
+  "mainSessionKindAnswer": "回答问题",
+  "mainSessionKindChange": "进行更改",
+  "mainSessionKindDeploy": "部署",
+  "mainSessionKindValidate": "查找原因",
+  "mainSessionMessage": "写条消息",
+  "mainSessionMessageAbout": "关于 {name} 的消息",
+  "mainSessionNoModel": "目前没有已登录的模型可以在此回答。请在设置中登录一个服务商。",
+  "mainSessionNoTasksYet": "你的大副正在将其拆成任务。",
+  "mainSessionNothingYet": "这里还没有内容。把想法聊清楚，你确定下来的内容会作为任务交给船员。",
+  "mainSessionOutcomeDone": "完成",
+  "mainSessionOutcomeDropped": "已放弃",
+  "mainSessionOutcomeFailed": "失败",
+  "mainSessionPaused": "已暂停",
+  "mainSessionReadFailed": "无法读取此对话。",
+  "mainSessionReading": "正在读取对话…",
+  "mainSessionStop": "停止",
+  "mainSessionSwitcher": "对话",
+  "mainSessionToNewest": "前往最新内容",
+  "mainSessionWorking": "处理中"
 }

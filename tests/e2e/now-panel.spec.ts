@@ -310,7 +310,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
 
     await hideRecord(page).click();
     await expect(recordCard(page)).toHaveCount(0);
-    await expect(page.locator("[data-character-frame]")).toBeVisible();
+    await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     // The panel is untouched by the pane: still one working row.
     await expect(nowRow(page, statusKey)).toBeVisible();
   });

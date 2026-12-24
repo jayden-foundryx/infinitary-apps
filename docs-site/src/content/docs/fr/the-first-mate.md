@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: Qui est votre second, ce qu’il fait et ne fait pas, comment lui p
 ---
 
 Votre second est celui à qui vous parlez dans Infinitary.
-Il est dessiné au milieu de la fenêtre, et il dirige votre équipage.
+Vous lui parlez au milieu de la fenêtre, et il dirige votre équipage.
 
 ## Ce que fait votre second {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ Tout ce qui demande les fichiers de votre projet, une compilation ou un examen d
 Chaque équipier travaille dans sa propre copie de travail de votre projet, si bien que vos propres fichiers restent tels quels.
 Voir [Tâches et équipiers](/fr/tasks-and-crewmates/).
 
+## Une conversation pour chaque projet {#a-conversation-for-each-project}
+
+Dans la fenêtre de votre ordinateur, chacun de vos projets a sa propre conversation, et **Général** sert à tout le reste.
+Discutez-y d’une idée, et ce sur quoi vous vous mettez d’accord part à l’équipage sous forme de tâches.
+Les onglets au-dessus de la conversation montrent lesquelles ont du nouveau ou travaillent.
+Le tableau de toutes vos tâches se tient à côté, sauf si la fenêtre est trop étroite pour les deux.
+Les résultats reviennent dans la conversation, et les cartes aussi, avec leurs boutons.
+
 ## Parler à votre second {#talking-to-your-first-mate}
 
 Tapez dans la zone de message en bas de la fenêtre et envoyez.
-Vos deux derniers messages et les courtes réponses de votre second restent juste au-dessus de la zone.
+Tant qu’une carte est ouverte, vos deux derniers messages et les courtes réponses de votre second restent juste au-dessus de la zone.
 Une réponse que vous avez donnée sur une carte s’y affiche aussi, à côté d’une petite marque de carte et du titre de la carte.
 Le plus ancien des deux s’estompe après quelques secondes.
 Appuyez sur ces lignes pour lire [toute la conversation](#the-whole-conversation).

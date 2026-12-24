@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import type { BrowserCommandContext } from "vitest/node";
-import type { IdleReading, LayoutProbe, LayoutReading } from "./browserProvided";
+import type { LayoutProbe, LayoutReading } from "./browserProvided";
 
 /**
  * The journeys' own Playwright helpers, run on a plain page of the browser
@@ -72,73 +72,6 @@ export async function layoutReadings(
         ));
       readings.push({ losses, accepted });
     }
-    return readings;
-  });
-}
-
-/**
- * Drives the opening order the first mate's character goes through at
- * launch on a stand-in canvas, and reads `waitForFirstmateIdle` of
- * `tests/e2e/crew.ts` after each step: an undrawn idle, a drawn greet, then
- * an idle on a hidden canvas, drawn or, with `released`, given back as the
- * character does while it cannot be seen (0 x 0). Each reading waits until
- * the helper has read the step's label, so whether it resolved is read after
- * it looked.
- */
-export async function firstmateIdleReadings(
-  context: BrowserCommandContext,
-  released = false,
-): Promise<IdleReading[]> {
-  const { waitForFirstmateIdle } = await context.project.import<typeof import("../e2e/crew")>(
-    join(context.project.config.root, "tests/e2e/crew.ts"),
-  );
-  return onPlainPage(context, async (page) => {
-    await page.setContent('<canvas role="img" aria-label="First mate - idle" hidden></canvas>');
-    await page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>('[role="img"]');
-      if (!canvas) throw new Error("Missing character fixture");
-      const read = canvas.toDataURL.bind(canvas);
-      canvas.toDataURL = (...args) => {
-        canvas.dataset.read = canvas.getAttribute("aria-label") ?? "";
-        return read(...args);
-      };
-    });
-    const character = page.getByRole("img", { name: /^First mate - /, includeHidden: true });
-    let resolved = false;
-    const idle = waitForFirstmateIdle(page).then(() => {
-      resolved = true;
-    });
-    const readings: IdleReading[] = [];
-    const readAfter = async (label: string) => {
-      await character.evaluate(
-        (node, label) =>
-          new Promise<void>((done) => {
-            const check = () =>
-              node.getAttribute("data-read") === label ? done() : requestAnimationFrame(check);
-            check();
-          }),
-        label,
-      );
-      readings.push({ read: await character.getAttribute("data-read"), resolved });
-    };
-    // The helper has read the undrawn idle.
-    await readAfter("First mate - idle");
-    await character.evaluate((node) => {
-      const canvas = node as HTMLCanvasElement;
-      canvas.setAttribute("aria-label", "First mate - greet");
-      canvas.getContext("2d")?.fillRect(0, 0, 10, 10);
-    });
-    await readAfter("First mate - greet");
-    await character.evaluate((node, released) => {
-      const canvas = node as HTMLCanvasElement;
-      if (released) {
-        canvas.width = 0;
-        canvas.height = 0;
-      }
-      canvas.setAttribute("aria-label", "First mate - idle");
-    }, released);
-    await idle;
-    readings.push({ read: await character.getAttribute("data-read"), resolved });
     return readings;
   });
 }

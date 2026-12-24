@@ -9,7 +9,7 @@
 // black hole (./rush.ts).
 //
 // The character publishes when its warp began and when it stopped; the
-// orbit (./orbit.ts) and the crew canvases (./CrewOrbit.tsx) read the frame
+// orbit (./orbit.ts) and the crew canvases (the phones' painters) read the frame
 // each frame. Both run on stage time (../stageClock.ts). DOM-free and
 // time-injected; the shared instance is a module ref like the rush's.
 

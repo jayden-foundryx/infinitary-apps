@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9d7e569be61670c2"
+    "cddfcf045174be26"
   "#the-stack":
     "82d05670c5b68780"
   "#which-project-a-card-is-about":
@@ -50,7 +50,7 @@ description: Cách thuyền phó và thủy thủ đoàn của bạn mang đến
 
 Thẻ là cách thuyền phó hoặc một thủy thủ mang đến cho bạn điều gì đó.
 Mỗi thẻ mang một câu trả lời, một phát hiện hoặc một quyết định, kèm bằng chứng đứng sau nó.
-Thẻ hiện lên ở giữa cửa sổ, phía trên thuyền phó của bạn.
+Thẻ hiện lên ở giữa cửa sổ, phía trên cuộc trò chuyện của bạn.
 
 ## Chồng thẻ {#the-stack}
 

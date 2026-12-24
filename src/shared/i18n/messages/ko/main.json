@@ -2,7 +2,32 @@
   "mainSessionAskBody": "승인 설정에 따라 답할 때까지 이 호출이 멈춰 있습니다. 허락해도 프로젝트 자체의 파일은 바꿀 수 없고, 로그인 정보도 전달되지 않습니다.",
   "mainSessionAskTitle": "{project} 대화가 이 호출을 하도록 허락할까요?",
   "mainSessionAskTitleGeneral": "이 대화가 이 호출을 하도록 허락할까요?",
+  "mainSessionCardUnread": "더 이상 불러올 수 없는 카드",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "other": "카드 {count}개 대기 중"
+  },
   "mainSessionEmpty": "먼저 메시지를 쓰거나 무언가를 첨부하세요.",
+  "mainSessionGeneral": "일반",
   "mainSessionGone": "이 프로젝트는 제거되어 이 대화는 더 이상 메시지를 받지 않습니다.",
-  "mainSessionNoModel": "여기서 답할 수 있는 로그인된 모델이 아직 없습니다. 설정에서 제공자에 로그인하세요."
+  "mainSessionHandedOver": "선원들에게 전달함",
+  "mainSessionKindAnswer": "질문에 답하기",
+  "mainSessionKindChange": "변경하기",
+  "mainSessionKindDeploy": "배포",
+  "mainSessionKindValidate": "원인 찾기",
+  "mainSessionMessage": "메시지 입력",
+  "mainSessionMessageAbout": "{name}에 대한 메시지",
+  "mainSessionNoModel": "여기서 답할 수 있는 로그인된 모델이 아직 없습니다. 설정에서 제공자에 로그인하세요.",
+  "mainSessionNoTasksYet": "일등항해사가 작업으로 만들고 있습니다.",
+  "mainSessionNothingYet": "아직 아무것도 없습니다. 아이디어를 이야기해 보세요. 정한 내용은 작업으로 선원들에게 전달됩니다.",
+  "mainSessionOutcomeDone": "완료",
+  "mainSessionOutcomeDropped": "중단됨",
+  "mainSessionOutcomeFailed": "실패함",
+  "mainSessionPaused": "일시 정지됨",
+  "mainSessionReadFailed": "이 대화를 불러올 수 없었습니다.",
+  "mainSessionReading": "대화를 불러오는 중…",
+  "mainSessionStop": "중지",
+  "mainSessionSwitcher": "대화",
+  "mainSessionToNewest": "최신으로 이동",
+  "mainSessionWorking": "작업 중"
 }
