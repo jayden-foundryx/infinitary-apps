@@ -524,7 +524,9 @@ export function boardNavMove(
       const step = key === "ArrowLeft" ? -1 : 1;
       for (let next = c + step; next >= 0 && next < layout.columns.length; next += step) {
         const beside = drawn(layout.columns[next] ?? []);
-        if (beside.length > 0) return nearest(beside, point, "y", at);
+        // One lane above another has no tile beside this one: the lane's first, where what waits is.
+        if (beside.length > 0)
+          return layout.stacked ? (beside[0] ?? null) : nearest(beside, point, "y", at);
       }
       return null;
     }

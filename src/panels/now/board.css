@@ -459,6 +459,8 @@
   overflow: hidden;
 }
 
+/* An Idle tile's reason is why it is there, so it reads whole at a glance. */
+[data-board-lane="idle"] > .fm-board-card .fm-board-tile-status,
 .fm-board-tile:hover .fm-board-tile-status,
 .fm-board-tile:focus-visible .fm-board-tile-status {
   -webkit-line-clamp: unset;
@@ -574,6 +576,21 @@
     grid-row: 2;
     grid-column: 1 / -1;
   }
+}
+
+/* A stacked lane is a column in a narrow place, not a list: its titles and reasons wrap once. */
+.fm-board-tile[data-board-row="stacked"] .fm-board-tile-title,
+.fm-board-tile[data-board-row="stacked"] .fm-board-tile-status,
+.fm-board-tile[data-board-row="stacked"]:hover .fm-board-tile-status,
+.fm-board-tile[data-board-row="stacked"]:focus-visible .fm-board-tile-status {
+  -webkit-line-clamp: 2;
+}
+
+[data-board-lane="idle"]
+  > .fm-board-rows
+  .fm-board-tile[data-board-row="stacked"]
+  .fm-board-tile-status {
+  -webkit-line-clamp: unset;
 }
 
 /* In a stacked lane a wait or a verdict takes its own line under the row. */
@@ -792,7 +809,14 @@
   display: block;
 }
 .fm-board-tile:not([data-board-row]) .fm-board-tile-status[data-board-structured-wait] {
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: unset;
+}
+/* A column is too narrow for the word and the names on one line, so they wrap. */
+.fm-board-tile:not([data-board-row]) .fm-board-wait-head {
+  display: block;
+}
+.fm-board-tile:not([data-board-row]) .fm-board-wait-names {
+  white-space: normal;
 }
 
 /* The board's tag row, under the project chips and Find inside the same

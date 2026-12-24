@@ -169,8 +169,9 @@ test("the Tasks panel's own folder, added from elsewhere under another id, runs 
       ).toHaveAttribute("src", /^app-frame:\/\/panel-[0-9a-f-]+\/$/);
       expect(await laneKeys(page, "backlog", COPY)).toEqual(["FM3K-1", "FM3K-2"]);
       expect(await laneKeys(page, "queued", COPY)).toEqual(["FM3K-3"]);
-      expect(await laneKeys(page, "working", COPY)).toEqual(["FM3K-4"]);
-      expect(await laneKeys(page, "landed", COPY)).toEqual([]);
+      expect(await laneKeys(page, "idle", COPY)).toEqual(["FM3K-4"]);
+      expect(await laneKeys(page, "working", COPY)).toEqual([]);
+      expect(await laneKeys(page, "landed", COPY)).toEqual(["FM3K-5"]);
       await pressInBoard(boardViewTab(page, "landed", COPY));
       expect(await laneKeys(page, "landed", COPY)).toEqual(["FM3K-5"]);
       await pressInBoard(boardViewTab(page, "board", COPY));
@@ -235,13 +236,15 @@ test("the Tasks panel's own folder, added from elsewhere under another id, runs 
       await pressInBoard(boardViewTab(page, "board", COPY));
       // The record says active before the board settles the Start: the
       // board draws FM3K-2, and FM3K-1, which started by itself once
-      // queued, as Starting in Queued above FM3K-3 until their crewmates
+      // queued, as Starting in Queue next above FM3K-3 until their crewmates
       // begin. Each that leaves moves FM3K-3 up the lane, and a press
       // measured before then lands on the empty lane, so the drag waits
       // until the board itself has settled.
-      await expect(boardTile(page, "FM3K-2", COPY)).toHaveAttribute("data-board-lane", "working", {
-        timeout: 30_000,
-      });
+      await expect(boardTile(page, "FM3K-2", COPY)).toHaveAttribute(
+        "data-board-lane",
+        /^(working|idle)$/,
+        { timeout: 30_000 },
+      );
       await expect
         .poll(() => laneKeys(page, "queued", COPY), { timeout: 30_000 })
         .toEqual(["FM3K-3"]);

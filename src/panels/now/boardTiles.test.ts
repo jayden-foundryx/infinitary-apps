@@ -770,6 +770,9 @@ describe("the board's arrows", () => {
     expect(move("k1", "ArrowUp", stacked)).toBe("q3");
     expect(move("q1", "ArrowUp", stacked)).toBeNull();
     expect(move("d1", "ArrowDown", stacked)).toBeNull();
+    // ← and → pass from lane to lane, onto each one's first tile.
+    expect(move("k1", "ArrowLeft", stacked)).toBe("q1");
+    expect(move("q3", "ArrowRight", stacked)).toBe("k1");
     const gap = { stacked: true, columns: [["q1", "q2", "q3"], [], ["off"], ["d1"]] };
     expect(move("q3", "ArrowDown", gap)).toBe("d1");
     expect(move("d1", "ArrowUp", gap)).toBe("q3");

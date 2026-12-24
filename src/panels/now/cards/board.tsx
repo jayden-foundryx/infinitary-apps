@@ -537,8 +537,11 @@ export default function TaskBoardCard({
   );
   const selected =
     place.selectedTaskId && listedIds.has(place.selectedTaskId) ? place.selectedTaskId : null;
-  // The tiles' one Tab stop: the selected tile while it is drawn, else the first.
-  const stop = selected && shownIds.includes(selected) ? selected : (shownIds[0] ?? null);
+  // The tiles' one Tab stop: the selected tile while it is drawn, else what
+  // waits on the captain, else the first.
+  const calls = lane("waiting").find((tile) => shownIds.includes(tile.task.id));
+  const stop =
+    selected && shownIds.includes(selected) ? selected : (calls?.task.id ?? shownIds[0] ?? null);
 
   // A selected task the board no longer lists is no longer the turn's hint.
   useEffect(() => {
