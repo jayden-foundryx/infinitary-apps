@@ -3085,6 +3085,7 @@
 "nowPanelBoardEmptyBacklog" = "백로그가 비어 있어요";
 "nowPanelBoardEmptyDropped" = "이번 주에 중단한 것이 없어요";
 "nowPanelBoardEmptyEarlier" = "일치하는 이전 작업이 없어요";
+"nowPanelBoardEmptyIdle" = "유휴 상태인 것이 없어요";
 "nowPanelBoardEmptyLanded" = "이번 주에 완료한 것이 없어요";
 "nowPanelBoardEmptyQueued" = "대기열이 비어 있어요";
 "nowPanelBoardEmptyWaiting" = "선장님을 기다리는 것이 없어요";
@@ -3120,7 +3121,10 @@
 "nowPanelBoardMoveClosed" = "끝난 작업은 그대로 있어요. 대신 작업 기록을 여세요.";
 "nowPanelBoardMoveHeld" = "보류 중이라 끌어다 놓아서는 시작할 수 없어요. 작업 기록의 시작으로는 할 수 있어요.";
 "nowPanelBoardMoveNoMergeCard" = "이 작업에 올라온 병합 카드가 없어서 여기에서 끝낼 수 없어요.";
+"nowPanelBoardMoveNotIdle" = "작업은 기다리거나 멈추면 알아서 유휴로 옮겨져요. 멈추려면 백로그로 옮기세요.";
+"nowPanelBoardMoveNotIdleByHand" = "작업은 기다리거나 멈추면 알아서 유휴로 옮겨져요. 직접 넣을 수는 없어요.";
 "nowPanelBoardMoveNotWaiting" = "결정이 준비되어야만 작업이 선장님을 기다림에 들어가요.";
+"nowPanelBoardMoveNotWorking" = "선원이 이어서 하면 알아서 작업 중으로 돌아가요.";
 "nowPanelBoardMoveParentStart" = "부분들이 이미 계획되어 있어요. 상위 작업이 아니라 부분을 시작하세요.";
 "nowPanelBoardMoveParentToBacklog" = "실제 작업은 부분들이에요. 상위 작업이 아니라 부분을 옮기세요.";
 "nowPanelBoardMoveParentToQueue" = "실제 작업은 부분들이에요. 상위 작업이 아니라 부분을 대기열에 넣으세요.";
@@ -3131,6 +3135,8 @@
 "nowPanelBoardMoveStarting" = "시작하는 중이에요.";
 "nowPanelBoardMoveToBacklog" = "이제 선장님의 말을 기다려요. 막고 있는 작업과 보류는 그대로예요.";
 "nowPanelBoardMoveWaitsForYou" = "선장님을 기다리고 있어요. 작업 기록을 여세요. 옮겨도 그 기다림에 답할 수 없어요.";
+"nowPanelBoardMovedNextBlocked" = "%1$@을(를) 다음 차례로 옮겼어요. %2$@이(가) 끝나면 알아서 시작해요.";
+"nowPanelBoardMovedNextHeld" = "%1$@을(를) 다음 차례로 옮겼어요. 보류가 풀리면 알아서 시작해요.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@을(를) 대기열로 옮겼어요. %2$@이(가) 끝나면 알아서 시작해요.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@을(를) 대기열로 옮겼어요. 보류가 풀리면 알아서 시작해요.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@을(를) 백로그로 옮겼어요. 작업 내용은 그대로이고, 시작을 누르면 이어서 해요.";
@@ -3161,7 +3167,6 @@
 "nowPanelBoardViewLanded" = "완료 · 7일";
 "nowPanelBoardViews" = "작업 보드 보기";
 "nowPanelBoardWaitRecorded" = "기다림 기록 %1$@";
-"nowPanelBoardWaitingNote" = "선장님을 기다리는 카드";
 "nowPanelCloseSearch" = "검색 닫기";
 "nowPanelFilterLabel" = "작업 필터";
 "nowPanelFilterPlaceholder" = "키 또는 제목";
@@ -8084,6 +8089,8 @@
 "shellVoiceNotNow" = "나중에";
 "shellVoiceOpenSettings" = "시스템 설정 열기";
 "shellVoiceOpenWindowsSettings" = "Windows 설정 열기";
+"sourceRunReleaseText" = "소스에서 시작한 Infinitary는 %1$@ 폴더를 열어요. %2$@에 있는 작업은 그대로 있고 아무것도 바뀌지 않았어요. 소스에서 그 작업을 열려면 이 컴퓨터에서 Infinitary를 모두 종료한 다음 %3$@ 설정으로 소스에서 시작하세요.";
+"sourceRunReleaseTitle" = "작업은 설치된 앱의 폴더에 그대로 있어요";
 "starAskButton" = "GitHub에서 별 누르기";
 "starAskLabel" = "오픈 소스";
 "starAskWords" = "Infinitary는 오픈 소스예요. 유용하다고 느끼셨다면 GitHub에서 별을 눌러 주세요. 더 많은 사람이 찾는 데 도움이 돼요.";
@@ -8093,6 +8100,11 @@
 "taskBacklogStartedOnReasonHeld" = "일등항해사가 이 작업을 백로그에서 다시 시작했어요: %1$@. 이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 일등항해사가 방향을 알려 주거나 다시 시작하거나 옮길 때까지 턴은 멈춰 둔 상태로 있어요.";
 "taskBacklogStartedOnWords" = "일등항해사가 선장님의 말에 따라 이 작업을 백로그에서 다시 시작했어요: “%1$@”. 담당 선원이 같은 대화에서 이어서 해요.";
 "taskBacklogStartedOnWordsHeld" = "일등항해사가 선장님의 말에 따라 이 작업을 백로그에서 다시 시작했어요: “%1$@”. 이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 일등항해사가 방향을 알려 주거나 다시 시작하거나 옮길 때까지 턴은 멈춰 둔 상태로 있어요.";
+"taskBoardIdle" = "유휴";
+"taskBoardLanded" = "완료";
+"taskBoardNotStarted" = "아직 시작 전";
+"taskBoardPutAside" = "선장님이 치워 둔 카드";
+"taskBoardQueued" = "다음 차례";
 "taskBrowserDriverCaptain" = "선장님이 조작 중이에요";
 "taskBrowserDriverCrewmate" = "선원이 조작 중이에요";
 "taskBrowserDriverNobody" = "조작하는 사람이 없어요";

@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "41248ce08cde3cb6"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -113,10 +113,12 @@ Um den Status einer Aufgabe und seinen Grund in Worten zu lesen, halte den Zeige
 ## Das Aufgabenboard {#the-task-board}
 
 Für eine ausführlichere Ansicht drück in der Kopfzeile von Aufgaben auf **Aufgabenboard öffnen**.
-Das Board zeigt oben „Wartet auf dich“, darunter drei Spalten: Backlog, Eingereiht und Arbeitet.
+Das Board zeigt fünf Spalten, immer in dieser Reihenfolge: Backlog, Als Nächstes, Im Leerlauf, Arbeitet und Erledigt.
+Im Leerlauf steht begonnene Arbeit, die gerade nicht vorangeht, mit dem Grund auf jeder Kachel, und jede Aufgabe, die auf dich wartet, zuerst und hervorgehoben.
+Ist das Board neben etwas anderem schmal, stehen die Spalten untereinander.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Das Aufgabenboard: eine Reihe mit den Tags des Projekts, oben eine Aufgabe, die auf dich wartet, darunter die Spalten Backlog, Eingereiht und Arbeitet." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="Das Aufgabenboard: eine Reihe mit den Tags des Projekts, oben eine Aufgabe, die auf dich wartet, darunter die Spalten Backlog, Eingereiht und Arbeitet." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Das Aufgabenboard: eine Reihe mit Projektschaltflächen und fünf Spalten, Backlog, Als Nächstes, Im Leerlauf, Arbeitet und Erledigt, mit den Aufgaben, die auf dich warten, zuerst im Leerlauf." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="Das Aufgabenboard: eine Reihe mit Projektschaltflächen und fünf Spalten, Backlog, Als Nächstes, Im Leerlauf, Arbeitet und Erledigt, mit den Aufgaben, die auf dich warten, zuerst im Leerlauf." width="876" height="493" />
 
 Seine Ansichten listen auch das ganze Backlog, Fertig · 7 T. und die in dieser Woche aufgegebene Arbeit auf.
 Gib in **Aufgabe suchen** ein Kürzel oder einen Titel ein, um jede Spalte einzugrenzen, auch ältere fertige Arbeit.
@@ -124,13 +126,14 @@ Hat dein Projekt Tags, zeigt das Board sie in einer Reihe, und wenn du auf eines
 
 Um eine Aufgabe zu verschieben, zieh ihre Kachel in eine andere Spalte oder nutz ihr Menü ⋯:
 
-- Nach **Eingereiht**: Sie startet von selbst, sobald es geht.
+- Nach **Als Nächstes**: Sie startet von selbst, sobald es geht.
 - Nach **Arbeitet**: Sie startet sofort.
 - Zurück nach **Backlog**: Sie wartet wieder auf dein Wort.
   Eine Aufgabe, die schon gestartet wurde, behält ihre Arbeit.
 - In die Ablage **Aufgabe aufgeben**: Sie wird aufgegeben.
 
 Bei einem Verschieben, das Arbeit starten oder aufgeben würde, wird vorher einmal nachgefragt.
+**Im Leerlauf** und **Erledigt** nehmen keine Kachel an: Eine Aufgabe kommt von selbst dorthin, und das Board sagt es dir.
 Das Board führt nie etwas zusammen: Ein Zusammenführen geschieht nur auf der Karte zum Zusammenführen der Aufgabe.
 
 Ein Crewmitglied kann seine Aufgabe selbst stoppen, wenn die Anweisungen des Projekts, eine Prüfung oder deine Worte sagen, vor dem weiteren Review anzuhalten.

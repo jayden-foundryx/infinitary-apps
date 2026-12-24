@@ -90,6 +90,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | dictation / dictation key | 听写 / 听写键 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 丢弃 | |
+| Done (board column) | 完成 | The task board's fifth column. |
 | Done / Got it | 完成 / 知道了 | |
 | drop (a task) | 放弃 | |
 | dropdown (a card question's closed list of options) | 下拉列表 | A long list of like names, such as projects, on a card. |
@@ -132,6 +133,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
 | idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | 空闲 | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated. |
 | inspector | 检查器 | The Knowledge pane that reads one entry, as Apple's apps say. |
 | intake round (a docs site guide) | 受理轮次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
@@ -206,6 +208,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Put aside (a card) | 放到一边 | The card's own button; a card set aside without an answer. |
 | put off (a card, until a time, an event or your word) | 已推迟 | |
 | put off by you (sub-line under Working) | 你已推迟 | |
+| Queue next (board column) | 接下来 | The task board's column for work with its go, waiting to start. |
 | queued | 排队中 | |
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | rail | 侧栏 | |

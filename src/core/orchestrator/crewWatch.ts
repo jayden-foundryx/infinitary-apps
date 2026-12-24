@@ -231,9 +231,8 @@ export class CrewWatch {
    * worktree retire it, and so does every directory under the worktrees
    * area that no record explains - the same rule as a close: the work is
    * saved on a hidden kept ref first, and only a failed save keeps a tree.
-   * Every task branch (marked as a task's, or `fm/task-*`) that no live row explains - no record at all,
-   * or a row that is closed without a worktree, or open and not yet
-   * started - is deleted too, its work saved on the kept ref first
+   * Every task branch (marked as a task's, or `fm/task-*`) whose row is closed without a worktree, or
+   * open and not yet started - and in the default workspace, one with no record at all - is deleted too, its work saved on the kept ref first
    * (`leftoverBranches.ts`); only one that could not be deleted is named.
    */
   async reconcileFleetHygiene(): Promise<void> {

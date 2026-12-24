@@ -88,6 +88,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | dictation / dictation key | dictado / tecla de dictado | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing instruction in Knowledge) | directriz | Feminine; "directrices" in the plural. |
 | discard | descartar | "Descartada". |
+| Done (board column) | Terminadas | The task board's fifth column. |
 | Done / Got it | Hecho / Entendido | |
 | draft (a pull request) | borrador | As in GitHub's Spanish docs. |
 | drop (a task) | abandonar | "Abandonada", kept apart from "descartar". |
@@ -128,6 +129,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | How to get it (an ask for a secret) | Cómo conseguirlo | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | en reposo | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | En reposo | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | ronda de recepción | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations, an integration | Integraciones, una integración | A Settings tab and each connection in it. |
@@ -198,6 +200,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | push | insertar | GitHub's Spanish docs say "insertar" for git push: "Insertó la rama". |
 | put off (a card, until a time, an event or your word) | pospuesto | |
 | put off by you (sub-line under Working) | pospuesto por ti | |
+| Queue next (board column) | Siguientes en cola | The task board's column for work with its go, waiting to start. |
 | queued | en cola | |
 | Quick answer (a card's mark) | Respuesta rápida | The chip on a quick answer's card. |
 | quota, rate limit (never said) | asignación de tu plan | |

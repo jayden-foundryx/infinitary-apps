@@ -91,6 +91,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | dictation / dictation key | dictée / touche de dictée | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing instruction in Knowledge) | consigne | Feminine; a standing instruction, never "direction". |
 | discard | abandonner | "Abandonnée", "Abandon impossible". |
+| Done (board column) | Terminées | The task board's fifth column. |
 | Done / Got it (a note's button) | Terminé / Compris | |
 | drop (a task) | écarter | "Écartée", kept apart from "abandonner" so each English word keeps one French word. |
 | dropdown (a card question's closed list of options) | liste déroulante | A long list of like names, such as projects, on a card. |
@@ -131,6 +132,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | How to get it (an ask for a secret) | Comment l’obtenir | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | au repos | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | Au repos | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated; "d’Infinitary" with elision. |
 | intake round (a docs site guide) | tournée de réception | A scheduled task that reads new issues and pull requests and drafts replies; "tournée" reads as a regular pass, feminine. |
 | Integrations | Intégrations | The Settings section. |
@@ -197,6 +199,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | push | pousser | GitHub's French docs say "pousser"; "Branche poussée". |
 | put off (a card, until a time, an event or your word) | reporté | |
 | put off by you (sub-line under Working) | reporté par vous | |
+| Queue next (board column) | À suivre | The task board's column for work with its go, waiting to start. |
 | queued | en attente | |
 | Quick answer (a card's mark) | Réponse rapide | The chip on a quick answer's card. |
 | quota, rate limit (never said) | allocation de votre forfait | |

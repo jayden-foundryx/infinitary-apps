@@ -11,6 +11,7 @@ import { findOnPath } from "@core/userBin";
 import { runLabelOf } from "@shared/codeNames";
 import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
 import { ALLOW_UPDATES, ALLOW_UPDATES_LINE, ROOT_UPDATER } from "@shared/passwordFreeUpdates";
+import { RELEASE_DATA_SETTING } from "@shared/userDataFolders";
 import { app } from "electron";
 import type { StartEntry } from "./besideRun";
 import {
@@ -32,7 +33,7 @@ import { ownRunFlavor } from "./workContext";
  * settings that chose its data folder; an installed app reads neither.
  */
 const CARRIED = [
-  ...["USER_DATA_DIR", "FOLDER_SPELLING"].flatMap((name) =>
+  ...["USER_DATA_DIR", "FOLDER_SPELLING", RELEASE_DATA_SETTING].flatMap((name) =>
     SETTING_PREFIXES.map((prefix) => `${prefix}${name}`),
   ),
   "PI_OFFLINE",

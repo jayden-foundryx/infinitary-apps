@@ -1,9 +1,9 @@
 /* The task board, the Tasks panel's card (./cards/board.tsx;
    docs/task-board.md; the design skill's components/now/TaskBoard): under
    the app's own title row, one row of its own - the count, the project
-   chips and Find - and its views, then Waiting on you above the view - the
-   Board's three columns, or one lane as a paged list - the foot and its
-   live line. The card fills the stage's height, so the board's own rows
+   chips and Find - and its views, then the view - the Board's five columns,
+   stacked where the card is narrow, or one lane as a paged list - the foot
+   and its live line. The card fills the stage's height, so the board's own rows
    and its foot stay while its body scrolls; a page bounds what it draws. */
 
 .fm-board {
@@ -116,7 +116,7 @@
   white-space: nowrap;
 }
 
-/* The views: Board, Backlog, Done · 7d, and Earlier matches while Find has
+/* The views: Board, Waiting on you, Backlog, Done · 7d, and Earlier matches while Find has
    words, each with its whole count; the pressed one is the view shown. */
 .fm-board-views {
   display: flex;
@@ -155,9 +155,14 @@
   border-color: var(--accent);
 }
 
-/* The body scrolls as one, never past a page of tiles: down for Waiting on
-   you and the view, sideways once the columns reach their narrowest. Text
-   never shrinks. */
+/* Waiting on you while anything waits: its count in the accent, as its tiles' edge is. */
+.fm-board-view[data-board-view-calls] > .fm-board-n {
+  color: var(--accent);
+  font-weight: var(--weight-medium);
+}
+
+/* The body scrolls as one, never past a page of tiles, and never sideways:
+   below the width five columns need, the lanes stack. Text never shrinks. */
 .fm-board-body {
   flex: 1;
   min-height: 0;
@@ -203,11 +208,17 @@
   margin: 0;
 }
 
-/* The Board's three columns of work not yet done: Backlog, Queued and Working. */
+/* The Board's five columns, Backlog, Queue next, Idle, Working and Done, of
+   one width; narrower than five of them fit, one above the other. */
 .fm-board-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(min-content, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+.fm-board-columns[data-board-stacked] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
 /* A column's foot: where its page sits and Previous and Next. */
@@ -262,7 +273,7 @@
 }
 
 /* A lane as a list: its head and foot stay while a page of rows scrolls
-   between them, the list filling what Waiting on you leaves of the body. */
+   between them, the list filling the body. */
 .fm-board-list {
   flex: 1 0 200px;
   min-height: 200px;
@@ -312,12 +323,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  min-width: 156px;
+  min-width: 0;
 }
 
 .fm-board-column + .fm-board-column {
   border-inline-start: 1px solid var(--line-1);
   padding-inline-start: var(--space-3);
+}
+
+.fm-board-columns[data-board-stacked] > .fm-board-column {
+  gap: 0;
+}
+
+.fm-board-columns[data-board-stacked] > .fm-board-column + .fm-board-column {
+  border-inline-start: none;
+  padding-inline-start: 0;
+  border-top: 1px solid var(--line-1);
+  padding-top: var(--space-2);
 }
 
 /* A tile and what rides with it: its ⋯ menu and a move's confirmation. */
@@ -437,6 +459,8 @@
   overflow: hidden;
 }
 
+/* An Idle tile's reason is why it is there, so it reads whole at a glance. */
+[data-board-lane="idle"] > .fm-board-card .fm-board-tile-status,
 .fm-board-tile:hover .fm-board-tile-status,
 .fm-board-tile:focus-visible .fm-board-tile-status {
   -webkit-line-clamp: unset;
@@ -470,7 +494,17 @@
   color: var(--fg-2);
 }
 
-/* A row of a list or of Waiting on you: the same face on one line - the
+/* Waits on the captain: the accent down its leading edge, in a column, a
+   stacked lane or a list, so it stands out among the tiles around it. */
+.fm-board-tile[data-board-waits] {
+  border-inline-start: 2px solid var(--accent);
+}
+
+.fm-board-tile[data-board-waits] .fm-board-tile-word-status {
+  color: var(--accent);
+}
+
+/* A row of a list or of a stacked lane: the same face on one line - the
    head, the title, the status - with no card around it; stacked when the
    rows are narrow. */
 .fm-board-rows {
@@ -478,11 +512,6 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-}
-
-/* Waiting on you: up to three rows above the view. */
-.fm-board-band .fm-board-rows {
-  margin-top: var(--space-1);
 }
 
 .fm-board-tile[data-board-row] {
@@ -494,6 +523,10 @@
   padding-inline-end: calc(var(--space-3) + 28px);
   background: transparent;
   border-color: transparent;
+}
+
+.fm-board-tile[data-board-row][data-board-waits] {
+  border-inline-start-color: var(--accent);
 }
 
 .fm-board-tile[data-board-row]:hover,
@@ -532,6 +565,39 @@
     top: var(--space-1);
     transform: none;
   }
+
+  /* A stacked lane keeps to two lines: the key beside its status, then the title. */
+  .fm-board-tile[data-board-row="stacked"] {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .fm-board-tile[data-board-row="stacked"] > .fm-board-tile-title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+/* A stacked lane is a column in a narrow place, not a list: its titles and reasons wrap once. */
+.fm-board-tile[data-board-row="stacked"] .fm-board-tile-title,
+.fm-board-tile[data-board-row="stacked"] .fm-board-tile-status,
+.fm-board-tile[data-board-row="stacked"]:hover .fm-board-tile-status,
+.fm-board-tile[data-board-row="stacked"]:focus-visible .fm-board-tile-status {
+  -webkit-line-clamp: 2;
+}
+
+[data-board-lane="idle"]
+  > .fm-board-rows
+  .fm-board-tile[data-board-row="stacked"]
+  .fm-board-tile-status {
+  -webkit-line-clamp: unset;
+}
+
+/* In a stacked lane a wait or a verdict takes its own line under the row. */
+.fm-board-tile[data-board-row="stacked"] > .fm-board-tile-verdict,
+.fm-board-tile[data-board-row="stacked"] > .fm-board-tile-since,
+.fm-board-tile[data-board-row="stacked"] > .fm-board-tile-status ~ .fm-board-tile-status {
+  grid-column: 1 / -1;
 }
 
 /* A move asking once on the tile where it landed: dashed, its status
@@ -714,7 +780,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Group only kanban names; the recorded event keeps its room at narrow widths. */
+/* Group only kanban names; the recorded event wraps whole at narrow widths. */
 .fm-board-wait {
   display: block;
   min-width: 0;
@@ -741,25 +807,16 @@
 }
 .fm-board-wait-event {
   display: block;
-  white-space: nowrap;
-}
-/* Where a line of waits stops wraps: a long key never widens the column (INF-5578 finding 4). */
-.fm-board-wait-event[data-board-wait-chain] {
-  white-space: normal;
 }
 .fm-board-tile:not([data-board-row]) .fm-board-tile-status[data-board-structured-wait] {
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: unset;
 }
-
-/* The dated event, not an unbounded wait name, owns a kanban tile's intrinsic minimum.
-   Keep the existing project-label query inside its full-width head; list rows keep their owner. */
-.fm-board-tile:has([data-board-structured-wait]) {
-  container-type: normal;
-  min-width: min-content;
+/* A column is too narrow for the word and the names on one line, so they wrap. */
+.fm-board-tile:not([data-board-row]) .fm-board-wait-head {
+  display: block;
 }
-.fm-board-tile:has([data-board-structured-wait]) > .fm-board-tile-head {
-  container-type: inline-size;
-  width: 100%;
+.fm-board-tile:not([data-board-row]) .fm-board-wait-names {
+  white-space: normal;
 }
 
 /* The board's tag row, under the project chips and Find inside the same
@@ -780,7 +837,7 @@
   color: var(--fg-3);
 }
 
-/* By tag: each tag and No tag against the five lanes, whole counts. */
+/* By tag: each tag and No tag against the five columns, whole counts. */
 .fm-board-tag-table {
   width: 100%;
   border-collapse: collapse;

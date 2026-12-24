@@ -103,6 +103,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | dictation / dictation key | диктовка / клавиша диктовки | The key pressed or held to talk; on a call, tapped to mute or unmute. |
 | direction (a standing knowledge entry) | указание | Kept apart from its kinds: instruction "инструкция", advice "совет". |
 | discard | отбросить | |
+| Done (board column) | Готово | The task board's fifth column. |
 | Done / Got it | Готово / Понятно | |
 | drop (a task) | снять | "Снять задачу", "задача снята"; kept apart from discard. |
 | dropdown (a card question's closed list of options) | выпадающий список | A long list of like names, such as projects, on a card. |
@@ -147,6 +148,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | How to get it (an ask for a secret) | Как его получить | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | хаб | |
 | idle (a task or crewmate count) | простаивает | |
+| Idle (board column) | Простаивает | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated or declined: "в Infinitary", "приложение Infinitary". |
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Интеграции | The Settings section; one of them is "интеграция". |
@@ -227,8 +229,9 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | put aside (a card) | убрать в сторону | "Убрана в сторону", "В стороне"; kept apart from "отложено", put off. |
 | put off (a card, until a time, an event or your word) | отложено | |
 | put off by you (sub-line under Working) | отложено вами | |
+| Queue next (board column) | Следующие | The task board's column for work with its go, waiting to start. |
 | queued | в очереди | |
-| Queued (board lane) | В очереди | |
+| Queued (Tasks group) | В очереди | |
 | Quick answer (a card's mark) | Быстрый ответ | The chip on a quick answer's card. |
 | rail | колонка | The side column; kept apart from "панель". |
 | Reasoning | Рассуждения | |

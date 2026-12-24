@@ -123,7 +123,7 @@ pnpm install
 pnpm dev
 ```
 
-A run from source opens [your own saved data](docs/saved-data-compatibility.md#a-run-from-source), as the installed app does, so quit the installed app first. To run on throwaway data instead, set `INFINITARY_USER_DATA_DIR` to an empty folder. The pages under [`docs/`](docs/README.md) cover [updates from source](docs/alpha.md#updates-from-source) and [local code signing](docs/local-code-signing.md).
+A run from source keeps [its own saved data](docs/saved-data-compatibility.md#a-run-from-source), apart from the installed app's, so both can be open. To open the installed app's data instead, quit the installed app and set `INFINITARY_RELEASE_DATA=1`. To run on throwaway data, set `INFINITARY_USER_DATA_DIR` to an empty folder. The pages under [`docs/`](docs/README.md) cover [updates from source](docs/alpha.md#updates-from-source) and [local code signing](docs/local-code-signing.md).
 
 ## Contributing
 

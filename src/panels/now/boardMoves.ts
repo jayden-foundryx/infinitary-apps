@@ -13,8 +13,9 @@ import {
   dropWaitingLine,
   PIN_WORDS,
   taskStatusOf,
+  waitsOnYou,
 } from "@infinitary/ui";
-import type { BoardColumn, BoardLane } from "./boardTiles";
+import type { BoardColumn, BoardLane, RecordLane } from "./boardTiles";
 import * as m from "./messages.generated";
 import { isCardOnly } from "./rows";
 
@@ -28,6 +29,9 @@ type DropEffects = NonNullable<PanelTaskDetail["dropEffects"]>;
  * record's own path), or points at the task's card, and none changes
  * priority, order, project, parent or dependencies. Which of the record's
  * ends a drop takes is the row's own say (`moves`, from the record's rule).
+ *
+ * The lanes below are the record's own (`nowGroupOf`), as the phone's row
+ * moves read them too; `boardDropOf` puts the board's five columns on them.
  *
  * - Backlog takes never-started work at once: it waits for the captain's
  *   word again, its blockers and holds kept. It takes started work at once
@@ -49,8 +53,12 @@ type DropEffects = NonNullable<PanelTaskDetail["dropEffects"]>;
  *   changes nothing.
  */
 
-/** Where a tile can be dropped: a lane, or the foot's Drop task tray. */
-export type BoardTarget = "waiting" | BoardColumn | "drop";
+/** Where a tile can be dropped: one of the five columns, or the foot's Drop task tray. */
+export type BoardTarget = BoardColumn | "drop";
+
+/** Where a move by the record's own grouping goes; the phone's row moves name the same ones. */
+export type RecordTarget = "waiting" | "backlog" | "queued" | "working" | "landed" | "drop";
+type RecordColumn = Exclude<RecordTarget, "waiting" | "drop">;
 
 export type BoardMoveContext = {
   /** The task's completion card while it is up on the stack, else null. */
@@ -92,7 +100,12 @@ export type BoardMove =
   | { kind: "none"; text: string }
   | { kind: "refused"; text: string }
   /** A move written at once: what it will do, and what it did once written. */
-  | { kind: "now"; op: "queue-task" | "unqueue-task"; text: string; done: string }
+  | {
+      kind: "now";
+      op: "queue-task" | "unqueue-task" | "continue-task";
+      text: string;
+      done: string;
+    }
   | BoardAsk
   /** Brings the task's completion card forward; it writes nothing. */
   | { kind: "card"; cardId: string; text: string };
@@ -142,14 +155,82 @@ const blockedOf = (task: PanelTaskRow) => task.flags.blocked || task.blockedBy.l
 const hasParts = (task: PanelTaskRow) => task.children.total > 0;
 
 /** Whether a tile in `lane` can be picked up at all: Done and Dropped tiles never move. */
-export function boardMovable(lane: BoardLane): boolean {
+export function boardMovable(lane: BoardLane | RecordLane): boolean {
   return lane !== "landed" && lane !== "dropped";
 }
 
-export function boardMoveOf(
+/**
+ * The lane the record's own grouping gives a tile the board draws in `lane`:
+ * Idle holds what waits on the captain and what rests in Working.
+ */
+export function recordLaneOf(task: PanelTaskRow, lane: BoardLane): RecordLane {
+  if (lane !== "idle") return lane;
+  return waitsOnYou(task) ? "waiting" : "working";
+}
+
+/** Interrupted work whose record offers Continue: not a turn held after the app stopped under it twice. */
+function continuesOf(task: PanelTaskRow): boolean {
+  return (
+    !waitsOnYou(task) &&
+    taskStatusOf(task).mark === "interrupted" &&
+    task.moves?.["continue-task"].ok !== false
+  );
+}
+
+/**
+ * What dropping a tile on one of the board's five columns, or the Drop task
+ * tray, does: the record's own moves (`boardMoveOf`) under the column's
+ * name, so no drop can make a task look idle or working when it is not.
+ *
+ * - Idle never takes a tile: a task is there because it waits or stopped. A
+ *   working one is told that Backlog stops it.
+ * - Working, from Idle, is Continue on interrupted work, exactly as its menu
+ *   and its record run it. A task that waits on the captain is answered on
+ *   its card, and any other goes back when its crewmate carries on.
+ */
+export function boardDropOf(
   task: PanelTaskRow,
   from: BoardLane,
   target: BoardTarget,
+  context: BoardMoveContext,
+): BoardMove {
+  const lane = recordLaneOf(task, from);
+  if (target === from || (target === "idle" && lane === "waiting")) {
+    return boardMoveOf(task, lane, lane as RecordTarget, context);
+  }
+  if (target === "idle") {
+    if (!boardMovable(from)) return { kind: "refused", text: m.nowPanelBoardMoveClosed() };
+    return {
+      kind: "refused",
+      text: lane === "working" ? m.nowPanelBoardMoveNotIdle() : m.nowPanelBoardMoveNotIdleByHand(),
+    };
+  }
+  if (target === "working" && from === "idle" && lane === "working") {
+    return continuesOf(task)
+      ? {
+          kind: "now",
+          op: "continue-task",
+          text: m.nowPanelBoardMenuContinueDetail(),
+          done: m.nowPanelBoardDoneContinued({ key: task.key }),
+        }
+      : { kind: "refused", text: m.nowPanelBoardMoveNotWorking() };
+  }
+  const move = boardMoveOf(task, lane, target, context);
+  if (target !== "queued" || move.kind !== "now") return move;
+  // The column is Queue next here; the record's own words name the Tasks group.
+  return {
+    ...move,
+    done: blockedOf(task)
+      ? m.nowPanelBoardMovedNextBlocked({ key: task.key, waitsOn: keyList(task.blockedBy) })
+      : m.nowPanelBoardMovedNextHeld({ key: task.key }),
+  };
+}
+
+/** What moving a task from one of the record's own lanes to another does, whatever columns the board draws. */
+export function boardMoveOf(
+  task: PanelTaskRow,
+  from: RecordLane,
+  target: RecordTarget,
   context: BoardMoveContext,
 ): BoardMove {
   const key = task.key;
@@ -276,7 +357,7 @@ export function boardMoveOf(
  * once; from the backlog, Working is Start, which asks once. Queued never
  * takes started work.
  */
-function startedMoveOf(task: PanelTaskRow, from: BoardLane, target: BoardColumn): BoardMove {
+function startedMoveOf(task: PanelTaskRow, from: RecordLane, target: RecordColumn): BoardMove {
   const key = task.key;
   if (target === "backlog") {
     return task.moves?.["unqueue-task"].ok === false
@@ -407,7 +488,7 @@ export type BoardMenuEntry =
  */
 export function boardMenuOf(
   task: PanelTaskRow,
-  lane: BoardLane,
+  lane: RecordLane,
   context: BoardMoveContext,
 ): BoardMenuEntry[] {
   if (isCardOnly(task)) return [{ id: "card", label: m.nowPanelBoardMenuShowCard() }];
@@ -417,11 +498,7 @@ export function boardMenuOf(
     entries.push({ id: "card", label: m.nowPanelBoardMenuShowCard() });
   // The row's own Continue says no where its record offers none, such as a turn held
   // after the app stopped under it twice (recordBarOf).
-  if (
-    lane === "working" &&
-    taskStatusOf(task).mark === "interrupted" &&
-    task.moves?.["continue-task"].ok !== false
-  ) {
+  if (lane === "working" && continuesOf(task)) {
     entries.push({
       id: "continue",
       label: m.nowPanelBoardMenuContinue(),

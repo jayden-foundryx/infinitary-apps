@@ -3085,6 +3085,7 @@
 "nowPanelBoardEmptyBacklog" = "Nichts im Backlog";
 "nowPanelBoardEmptyDropped" = "Diese Woche nichts aufgegeben";
 "nowPanelBoardEmptyEarlier" = "Keine früheren Aufgaben passen";
+"nowPanelBoardEmptyIdle" = "Nichts im Leerlauf";
 "nowPanelBoardEmptyLanded" = "Diese Woche nichts fertig";
 "nowPanelBoardEmptyQueued" = "Nichts eingereiht";
 "nowPanelBoardEmptyWaiting" = "Nichts wartet auf dich";
@@ -3120,7 +3121,10 @@
 "nowPanelBoardMoveClosed" = "Abgeschlossene Arbeit bleibt, wo sie ist. Öffne stattdessen ihr Protokoll.";
 "nowPanelBoardMoveHeld" = "Sie wird zurückgehalten, daher kann Ziehen sie nicht starten. „Starten“ in ihrem Protokoll kann es.";
 "nowPanelBoardMoveNoMergeCard" = "Für sie liegt keine Karte zum Zusammenführen bereit, daher kann sie hier nichts abschließen.";
+"nowPanelBoardMoveNotIdle" = "Arbeit kommt von selbst nach „Im Leerlauf“, wenn sie wartet oder anhält. Um sie anzuhalten, verschiebe sie ins Backlog.";
+"nowPanelBoardMoveNotIdleByHand" = "Arbeit kommt von selbst nach „Im Leerlauf“, wenn sie wartet oder anhält. Von Hand kommt nichts dorthin.";
 "nowPanelBoardMoveNotWaiting" = "Nur eine anstehende Entscheidung bringt eine Aufgabe nach „Wartet auf dich“.";
+"nowPanelBoardMoveNotWorking" = "Sie kommt von selbst zurück nach „In Arbeit“, sobald ihr Crewmitglied weitermacht.";
 "nowPanelBoardMoveParentStart" = "Ihre Teile sind schon geplant. Starte einen Teil, nicht den Container.";
 "nowPanelBoardMoveParentToBacklog" = "Ihre Teile sind die Arbeit. Verschieb einen Teil, nicht den Container.";
 "nowPanelBoardMoveParentToQueue" = "Ihre Teile sind die Arbeit. Reih einen Teil ein, nicht den Container.";
@@ -3131,6 +3135,8 @@
 "nowPanelBoardMoveStarting" = "Sie startet gerade.";
 "nowPanelBoardMoveToBacklog" = "Sie wartet jetzt auf dein Wort. Was sie blockiert oder zurückhält, bleibt bestehen.";
 "nowPanelBoardMoveWaitsForYou" = "Sie wartet auf dich. Öffne ihr Protokoll; Verschieben kann dieses Warten nicht beantworten.";
+"nowPanelBoardMovedNextBlocked" = "%1$@ nach „Als Nächstes“ verschoben. Sie startet von selbst, sobald %2$@ fertig ist.";
+"nowPanelBoardMovedNextHeld" = "%1$@ nach „Als Nächstes“ verschoben. Sie startet von selbst, sobald sie nicht mehr zurückgehalten wird.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ nach „Eingereiht“ verschoben. Sie startet von selbst, sobald %2$@ fertig ist.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ nach „Eingereiht“ verschoben. Sie startet von selbst, sobald sie nicht mehr zurückgehalten wird.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ ins Backlog verschoben. Ihre Arbeit bleibt erhalten; „Starten“ setzt sie fort.";
@@ -3161,7 +3167,6 @@
 "nowPanelBoardViewLanded" = "Fertig · 7 T.";
 "nowPanelBoardViews" = "Ansichten des Aufgabenboards";
 "nowPanelBoardWaitRecorded" = "Warten erfasst %1$@";
-"nowPanelBoardWaitingNote" = "Karten, die auf dich warten";
 "nowPanelCloseSearch" = "Suche schließen";
 "nowPanelFilterLabel" = "Aufgaben filtern";
 "nowPanelFilterPlaceholder" = "Schlüssel oder Titel";
@@ -8082,6 +8087,8 @@
 "shellVoiceNotNow" = "Nicht jetzt";
 "shellVoiceOpenSettings" = "Systemeinstellungen öffnen";
 "shellVoiceOpenWindowsSettings" = "Windows-Einstellungen öffnen";
+"sourceRunReleaseText" = "Aus dem Quellcode gestartet öffnet Infinitary %1$@. Deine Arbeit in %2$@ ist noch da, und nichts darin wurde geändert. Um sie aus dem Quellcode zu öffnen, beende Infinitary überall auf diesem Computer und starte es dann aus dem Quellcode mit gesetztem %3$@.";
+"sourceRunReleaseTitle" = "Deine Arbeit ist noch im Ordner der installierten App";
 "starAskButton" = "Auf GitHub mit einem Stern markieren";
 "starAskLabel" = "Open Source";
 "starAskWords" = "Infinitary ist Open Source. Wenn du es nützlich findest, hilft ein Stern auf GitHub mehr Menschen, es zu entdecken.";
@@ -8091,6 +8098,11 @@
 "taskBacklogStartedOnReasonHeld" = "Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet: %1$@. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.";
 "taskBacklogStartedOnWords" = "Dein erster Offizier hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$@“. Ihr Crewmitglied macht im selben Gespräch weiter.";
 "taskBacklogStartedOnWordsHeld" = "Dein erster Offizier hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$@“. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.";
+"taskBoardIdle" = "im Leerlauf";
+"taskBoardLanded" = "erledigt";
+"taskBoardNotStarted" = "Noch nicht begonnen";
+"taskBoardPutAside" = "Eine Karte, die du beiseitegelegt hast";
+"taskBoardQueued" = "als Nächstes";
 "taskBrowserDriverCaptain" = "du hast die Steuerung";
 "taskBrowserDriverCrewmate" = "das Crewmitglied steuert";
 "taskBrowserDriverNobody" = "niemand steuert";

@@ -6,6 +6,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { BOARD_STATUS_TITLES, BOARD_STATUSES, boardReadingOf } from "../../src/shared/boardStatus";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { expectClearOf } from "./layout";
@@ -18,15 +19,18 @@ import {
   boardEntry,
   boardEntryId,
   boardFocusOn,
+  boardStacked,
   boardsOnStage,
   boardTile,
   boardView,
+  boardViewCount,
   boardViewTab,
   focusedTileKey,
   hideBoard,
   laneKeys,
   openBoardButton,
   pressInBoard,
+  waitingKeys,
 } from "./taskBoard";
 import {
   commandSearch,
@@ -202,18 +206,36 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
         "data-stage-entry-id",
         boardEntryId(),
       );
-      // Each task once, under its own state's lane: the Board's columns are
-      // the work not yet done, Backlog first, and Done · 7d is a list of its own.
+      // Each task once, in one of the five fixed columns, and Done · 7d is a list of its own too.
       expect(await boardView(page)).toBe("board");
-      expect(await laneKeys(page, "waiting")).toEqual(["FM3K-1"]);
+      expect(await boardStacked(page)).toBe(false);
+      await expect(boardEntry(page).locator("[data-board-lane-head] > :first-child")).toHaveText(
+        BOARD_STATUSES.map((status) => BOARD_STATUS_TITLES[status]),
+      );
       expect(await laneKeys(page, "backlog")).toEqual(["FM3K-2", "FM3K-3", "WEB-1"]);
       expect(await laneKeys(page, "queued")).toEqual(["FM3K-4"]);
-      expect(await laneKeys(page, "working")).toEqual(["FM3K-5"]);
-      expect(await laneKeys(page, "landed")).toEqual([]);
+      // What waits on the captain first in Idle, marked, then the crewmate that stands idle.
+      expect(await laneKeys(page, "idle")).toEqual(["FM3K-1", "FM3K-5"]);
+      expect(await waitingKeys(page)).toEqual(["FM3K-1"]);
+      // Each Idle tile says why it is there, in the shared rule's words.
+      const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+      for (const key of ["FM3K-1", "FM3K-5"]) {
+        const task = tasks.find((row) => row.key === key);
+        if (!task) throw new Error(`${key} is not on the board`);
+        const { word, reason } = boardReadingOf(task);
+        expect(reason).toBeTruthy();
+        await expect(boardTile(page, key).locator("[data-board-status]")).toHaveText(
+          `${word} · ${reason}`,
+        );
+      }
+      expect(await laneKeys(page, "working")).toEqual([]);
+      expect(await laneKeys(page, "landed")).toEqual(["FM3K-6"]);
       await pressInBoard(boardViewTab(page, "landed"));
       await expect(boardViewTab(page, "landed")).toHaveAttribute("aria-pressed", "true");
       expect(await laneKeys(page, "landed")).toEqual(["FM3K-6"]);
-      // Waiting on you stays above every view.
+      // Waiting on you keeps its count above every view, and opens its own list.
+      await expect(boardViewCount(page, "waiting")).toHaveText("1");
+      await pressInBoard(boardViewTab(page, "waiting"));
       expect(await laneKeys(page, "waiting")).toEqual(["FM3K-1"]);
       expect(await laneKeys(page, "dropped")).toEqual([]);
       await expandDock(page, "now");
@@ -226,7 +248,7 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
     await test.step("⌘B opens the board with focus on its tiles, the window coming forward keeps it there, and a repeat finds the same board", async () => {
       await pressWindowKey(app, "b", ["meta"]);
       await expect(boardEntry(page)).toBeVisible();
-      // Hide let go of the Done · 7d view: a new board opens on the Board.
+      // Hide let go of the Waiting on you view: a new board opens on the Board.
       expect(await boardView(page)).toBe("board");
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-1");
       // The decision behind the board is prepared in a page of its own while
@@ -235,20 +257,19 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
       await stagePrepared(page);
       await windowComesForward(app, page);
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-1");
-      await press("ArrowDown", "FM3K-2");
+      await press("ArrowDown", "FM3K-5");
       await press("ArrowUp", "FM3K-1");
       await pressWindowKey(app, "b", ["meta"]);
       await expect(boardsOnStage(page)).toHaveCount(1);
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-1");
     });
 
-    await test.step("the arrows reach Waiting on you and every column, and a tile the keyboard rests on opens its summary", async () => {
-      await press("ArrowDown", "FM3K-2");
-      await press("ArrowRight", "FM3K-4");
-      await press("ArrowRight", "FM3K-5");
+    await test.step("the arrows reach every column that has a tile, and a tile the keyboard rests on opens its summary", async () => {
+      // Working is empty, so → from Idle passes it to Done.
+      await press("ArrowRight", "FM3K-6");
+      await press("ArrowLeft", "FM3K-1");
       await press("ArrowLeft", "FM3K-4");
-      await press("ArrowUp", "FM3K-1");
-      await press("ArrowDown", "FM3K-2");
+      await press("ArrowLeft", "FM3K-2");
       await press("ArrowRight", "FM3K-4");
       await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, "cards");
       // The tile lights as its own rest does, as the lit task reaches it (INF-237); no other does.
@@ -275,8 +296,6 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
       await press("ArrowDown", "FM3K-3");
       await press("End", "WEB-1");
       await press("Home", "FM3K-2");
-      await press("ArrowUp", "FM3K-1");
-      await press("ArrowDown", "FM3K-2");
       await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, "alpha");
       await expectClearOf(
         page,
@@ -367,10 +386,6 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
         "aria-pressed",
         "true",
       );
-      await page.keyboard.press("ArrowUp");
-      await expect.poll(() => focusedTileKey(page)).toBe("FM3K-1");
-      await page.keyboard.press("ArrowDown");
-      await expect.poll(() => focusedTileKey(page)).toBe("FM3K-7");
       await page.keyboard.press("Enter");
       await expect(page.locator(SHOWN_ENTRY)).toHaveAttribute(
         "data-stage-entry-id",

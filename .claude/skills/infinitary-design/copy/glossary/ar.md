@@ -95,6 +95,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | dictation / dictation key | الإملاء / مفتاح الإملاء | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing knowledge entry) | توجيه | Plural "توجيهات"; its kinds are "تعليمة" (instruction) and "نصيحة" (advice). |
 | discard | تجاهل | The word Arabic interfaces use for discarding changes; "تم التجاهل" for "Discarded". |
+| Done (board column) | منجزة | The task board's fifth column. |
 | drop (a task) | إسقاط | "أُسقطت" for "Dropped". |
 | dropdown (a card question's closed list of options) | قائمة منسدلة | A long list of like names, such as projects, on a card. |
 | Dynamic routing | التوزيع الديناميكي | |
@@ -138,6 +139,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | How to get it (an ask for a secret) | كيف تحصل عليه | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | مركز وسيط | |
 | idle (a count under Working) | خامل | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | خاملة | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated, written in Latin letters inside the Arabic sentence. |
 | inspector | التفاصيل | The side pane that shows one entry. |
 | intake round (a docs site guide) | جولة الاستقبال | A scheduled task that reads new issues and pull requests and drafts replies; الاستقبال as a desk receives what arrives. |
@@ -213,6 +215,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | push | دفع | "دُفع الفرع" for "Pushed the branch". |
 | put off (a card, until a time, an event or your word) | مؤجَّلة | |
 | put off by you (sub-line under Working) | أجّلتَها | |
+| Queue next (board column) | التالية في الانتظار | The task board's column for work with its go, waiting to start. |
 | queued | في قائمة الانتظار | |
 | Quick | سريع | |
 | Quick answer (a card's mark) | إجابة سريعة | The chip on a quick answer's card. |

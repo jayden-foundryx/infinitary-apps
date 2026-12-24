@@ -95,6 +95,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | dictation / dictation key | Diktat / Diktiertaste | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing knowledge entry) | Vorgabe | Kept apart from its kinds: instruction "Anweisung", advice "Rat" |
 | discard | verwerfen | |
+| Done (board column) | Erledigt | The task board's fifth column. |
 | Done / Got it | Fertig / Verstanden | |
 | drop (a task) | aufgeben | Kept apart from discard. |
 | dropdown (a card question's closed list of options) | Auswahlliste | A long list of like names, such as projects, on a card. |
@@ -137,6 +138,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
 | idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | Im Leerlauf | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
 | Integrations | Integrationen | The Settings section; one of them is "eine Integration". |
@@ -204,8 +206,9 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | push | pushen | "Den Branch gepusht", as GitHub's German docs say it. |
 | put off (a card, until a time, an event or your word) | verschoben | |
 | put off by you (sub-line under Working) | von dir verschoben | |
+| Queue next (board column) | Als Nächstes | The task board's column for work with its go, waiting to start. |
 | queued | eingereiht | |
-| Queued (board lane) | Eingereiht | |
+| Queued (Tasks group) | Eingereiht | |
 | Quick answer (a card's mark) | Schnelle Antwort | The chip on a quick answer's card. |
 | rail | Leiste | |
 | Reasoning | Denkaufwand | |
