@@ -54,11 +54,7 @@ export function startMainSessions({
   routing,
   homeQuota,
   sessionFactories,
-  jobs,
-  approval,
-  cards,
-  supervisor,
-  decisions,
+  crew: { jobs, approval, cards, supervisor, decisions },
   recordUsage,
   ticker,
   emit,
@@ -76,13 +72,16 @@ export function startMainSessions({
   routing: Pick<HomeRouting, "availableModels" | "capabilityFor" | "slots">;
   homeQuota: Pick<HomeQuota, "quota" | "noteCutOff">;
   sessionFactories: SessionFactories;
-  /** Runs each session's commands, inside its wall. */
-  jobs: Pick<JobManager, "run">;
-  approval: (machineId: string) => CrewApproval;
-  cards: CardStore;
-  supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
-  /** The model that reviews a call under Automatic review. */
-  decisions: ActionGateOptions["models"];
+  /** What a session shares with the crew. */
+  crew: {
+    /** Runs each session's commands, inside its wall. */
+    jobs: Pick<JobManager, "run">;
+    approval: (machineId: string) => CrewApproval;
+    cards: CardStore;
+    supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
+    /** The model that reviews a call under Automatic review. */
+    decisions: ActionGateOptions["models"];
+  };
   recordUsage: HomeUsage["recordUsage"];
   ticker: Pick<Ticker, "now" | "register">;
   emit: CoreEventSink;
