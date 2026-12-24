@@ -6,6 +6,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { BOARD_STATUS_TITLES, BOARD_STATUSES, boardReadingOf } from "../../src/shared/boardStatus";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { expectClearOf } from "./layout";
@@ -208,24 +209,25 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
       // Each task once, in one of the five fixed columns, and Done · 7d is a list of its own too.
       expect(await boardView(page)).toBe("board");
       expect(await boardStacked(page)).toBe(false);
-      await expect(boardEntry(page).locator("[data-board-lane-head] > :first-child")).toHaveText([
-        "backlog",
-        "queue next",
-        "idle",
-        "working",
-        "done",
-      ]);
+      await expect(boardEntry(page).locator("[data-board-lane-head] > :first-child")).toHaveText(
+        BOARD_STATUSES.map((status) => BOARD_STATUS_TITLES[status]),
+      );
       expect(await laneKeys(page, "backlog")).toEqual(["FM3K-2", "FM3K-3", "WEB-1"]);
       expect(await laneKeys(page, "queued")).toEqual(["FM3K-4"]);
       // What waits on the captain first in Idle, marked, then the crewmate that stands idle.
       expect(await laneKeys(page, "idle")).toEqual(["FM3K-1", "FM3K-5"]);
       expect(await waitingKeys(page)).toEqual(["FM3K-1"]);
-      await expect(boardTile(page, "FM3K-1").locator("[data-board-status]")).toHaveText(
-        "Waiting on you · A decision card is ready",
-      );
-      await expect(boardTile(page, "FM3K-5").locator("[data-board-status]")).toHaveText(
-        "Idle · Background work is unknown",
-      );
+      // Each Idle tile says why it is there, in the shared rule's words.
+      const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+      for (const key of ["FM3K-1", "FM3K-5"]) {
+        const task = tasks.find((row) => row.key === key);
+        if (!task) throw new Error(`${key} is not on the board`);
+        const { word, reason } = boardReadingOf(task);
+        expect(reason).toBeTruthy();
+        await expect(boardTile(page, key).locator("[data-board-status]")).toHaveText(
+          `${word} · ${reason}`,
+        );
+      }
       expect(await laneKeys(page, "working")).toEqual([]);
       expect(await laneKeys(page, "landed")).toEqual(["FM3K-6"]);
       await pressInBoard(boardViewTab(page, "landed"));

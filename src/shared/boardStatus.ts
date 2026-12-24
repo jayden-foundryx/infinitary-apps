@@ -9,7 +9,7 @@ import {
 import type { TaskView } from "./tasks";
 
 /**
- * The task board's five fixed statuses (docs/task-board.md, "Lanes"), read
+ * The task board's five fixed statuses (docs/task-board.md, "What it shows"), read
  * on top of the shared grouping: `nowGroupOf` still says which Tasks group a
  * task is in, for the Tasks panel, the command line and the phone, and this
  * says which column of the board it is in. Every task the grouping lists is
