@@ -88,6 +88,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | dictation / dictation key | 聽寫 / 聽寫鍵 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 捨棄 | Standard in Taiwan software. |
+| Done (board column) | 完成 | The task board's fifth column. |
 | Done / Got it | 完成 / 知道了 | The note's two buttons. |
 | drop (a task) | 放棄 | Kept apart from 捨棄 so both words stay distinct. |
 | dropdown (a card question's closed list of options) | 下拉選單 | A long list of like names, such as projects, on a card. |
@@ -131,6 +132,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | How to get it (an ask for a secret) | 取得方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中轉服務 | |
 | idle (a count under Working) | 閒置 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | 閒置 | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated. |
 | inspector | 檢閱器 | The Knowledge pane that reads one entry, as Apple's Taiwan apps say. |
 | intake round (a docs site guide) | 受理輪次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
@@ -203,6 +205,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | push | 推送 | Standard. |
 | put off (a card, until a time, an event or your word) | 已延後 | |
 | put off by you (sub-line under Working) | 你已延後 | |
+| Queue next (board column) | 接下來 | The task board's column for work with its go, waiting to start. |
 | queued | 排入佇列 | Taiwan writes 佇列 for a queue; 队列 is mainland. |
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | quota, rate limit (never said) | 方案額度 | Never 配額. |

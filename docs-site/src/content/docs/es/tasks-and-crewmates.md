@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "41248ce08cde3cb6"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -113,10 +113,12 @@ Para leer en palabras el estado de una tarea y su motivo, deja el puntero sobre 
 ## El tablero de tareas {#the-task-board}
 
 Para una vista más completa, presiona **Abrir el tablero de tareas** en el encabezado de Tareas.
-El tablero muestra Esperándote arriba, y luego tres columnas: Pendientes, En cola y Trabajando.
+El tablero muestra cinco columnas, siempre en este orden: Pendientes, Siguientes en cola, En reposo, Trabajando y Terminadas.
+En reposo reúne el trabajo empezado que ahora no avanza, con el motivo en cada ficha, y todas las tareas que te esperan, primero y destacadas.
+Cuando el tablero es estrecho, junto a otra cosa, las columnas se colocan una encima de otra.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="El tablero de tareas: una fila con las etiquetas del proyecto, una tarea que te espera arriba, y luego las columnas Backlog, Queued y Working." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="El tablero de tareas: una fila con las etiquetas del proyecto, una tarea que te espera arriba, y luego las columnas Backlog, Queued y Working." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="El tablero de tareas: una fila de botones de proyecto y cinco columnas, Pendientes, Siguientes en cola, En reposo, Trabajando y Terminadas, con las tareas que te esperan primero en En reposo." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="El tablero de tareas: una fila de botones de proyecto y cinco columnas, Pendientes, Siguientes en cola, En reposo, Trabajando y Terminadas, con las tareas que te esperan primero en En reposo." width="876" height="493" />
 
 Sus vistas también enumeran todos los pendientes, Terminadas · 7 d y el trabajo abandonado esta semana.
 Escribe una clave o un título en **Buscar una tarea** para filtrar todas las columnas, incluido el trabajo terminado más antiguo.
@@ -124,13 +126,14 @@ Cuando tu proyecto tiene etiquetas, el tablero muestra una fila con ellas, y pre
 
 Para mover una tarea, arrastra su ficha a otra columna, o usa su menú ⋯:
 
-- A **En cola**, empieza sola cuando puede.
+- A **Siguientes en cola**, empieza sola cuando puede.
 - A **Trabajando**, empieza ahora.
 - De vuelta a **Pendientes**, vuelve a esperar tu palabra.
   Una tarea que ya empezó conserva su trabajo.
 - A la bandeja **Abandonar tarea**, se abandona.
 
 Un movimiento que iniciaría trabajo o lo abandonaría pregunta primero una vez.
+**En reposo** y **Terminadas** no aceptan fichas: una tarea llega ahí por sí sola, y el tablero lo dice.
 El tablero nunca fusiona nada: una fusión solo ocurre en la tarjeta de fusión de la tarea.
 
 Un tripulante puede detener su propia tarea cuando las instrucciones del proyecto, una comprobación o tus palabras dicen que se pause antes de que siga su revisión.

@@ -59,7 +59,7 @@ export function boardTile(page: Page, key: string, panel = BOARD_PANEL): Locator
 
 /**
  * One of the board's views as its button: `board`, `backlog`, `landed`
- * (Done · 7d) or `earlier` (while Find has words); `aria-pressed` says
+ * (Done · 7d), `waiting` (Waiting on you) or `earlier` (while Find has words); `aria-pressed` says
  * which is shown.
  */
 export function boardViewTab(page: Page, view: string, panel = BOARD_PANEL): Locator {
@@ -71,15 +71,14 @@ export function boardViewCount(page: Page, view: string, panel = BOARD_PANEL): L
   return boardEntry(page, panel).locator(`[data-board-view-count="${view}"]`);
 }
 
-/** The view the shown board draws under Waiting on you: `board`, or the lane its list shows. */
+/** The view the shown board draws: `board`, or the lane its list shows. */
 export function boardView(page: Page, panel = BOARD_PANEL): Promise<string | null> {
   return boardEntry(page, panel).getAttribute("data-board-view");
 }
 
 /**
  * A lane's pages on the shown board: its range ("21–40 of 300"), its
- * Previous and Next, and Show all where Waiting on you opens its list. A
- * list draws Previous and Next above and below its rows; these are the
+ * Previous and Next. A list draws Previous and Next above and below its rows; these are the
  * first of each.
  */
 export function boardPager(page: Page, lane: string, panel = BOARD_PANEL) {
@@ -88,7 +87,6 @@ export function boardPager(page: Page, lane: string, panel = BOARD_PANEL) {
     range: board.locator(`[data-board-range="${lane}"]`),
     previous: board.locator(`[data-board-page-prev="${lane}"]`).first(),
     next: board.locator(`[data-board-page-next="${lane}"]`).first(),
-    browse: board.locator(`[data-board-browse="${lane}"]`),
   };
 }
 
@@ -97,6 +95,18 @@ export async function laneCount(page: Page, lane: string, panel = BOARD_PANEL): 
   return Number(
     await boardEntry(page, panel).locator(`[data-board-count="${lane}"]`).first().textContent(),
   );
+}
+
+/** Whether the shown board sets its lanes one above the other, as it does where it is narrow. */
+export async function boardStacked(page: Page, panel = BOARD_PANEL): Promise<boolean> {
+  return (await boardEntry(page, panel).locator("[data-board-stacked]").count()) > 0;
+}
+
+/** The keys of the drawn tiles marked as waiting on the captain, in order. */
+export function waitingKeys(page: Page, panel = BOARD_PANEL): Promise<string[]> {
+  return boardEntry(page, panel)
+    .locator("[data-board-tile][data-board-waits]")
+    .evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute("data-board-key") ?? ""));
 }
 
 /** The keys of the tiles drawn in one lane of the shown board, in order: one page of it. */
@@ -173,7 +183,7 @@ export function boardLive(page: Page, panel = BOARD_PANEL): Locator {
   return boardEntry(page, panel).locator("[data-board-live]");
 }
 
-/** A lane of the shown board as a drop: `waiting`, a column, or `drop` for the tray. */
+/** A lane of the shown board as a drop: a column, or `drop` for the tray. */
 export function boardDrop(page: Page, target: string, panel = BOARD_PANEL): Locator {
   return boardEntry(page, panel).locator(`[data-board-drop="${target}"]`);
 }

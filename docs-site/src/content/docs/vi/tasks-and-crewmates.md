@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "41248ce08cde3cb6"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -113,10 +113,12 @@ Trong mỗi nhóm của Tác vụ, tác vụ khẩn hơn được liệt kê tr�
 ## Bảng tác vụ {#the-task-board}
 
 Để có cái nhìn đầy đủ hơn, hãy nhấn **Mở bảng tác vụ** ở đầu mục Tác vụ.
-Bảng hiển thị Đang chờ bạn ở trên cùng, rồi ba cột: Kho chờ, Đang xếp hàng và Đang làm.
+Bảng hiển thị năm cột, luôn theo thứ tự này: Kho chờ, Làm tiếp theo, Đang nghỉ, Đang làm và Xong.
+Đang nghỉ chứa công việc đã bắt đầu nhưng hiện không tiến triển, với lý do trên từng ô, và mọi tác vụ đang chờ bạn, ở đầu và được làm nổi bật.
+Khi bảng hẹp vì nằm cạnh thứ khác, các cột xếp chồng lên nhau.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Bảng tác vụ: một hàng nhãn của dự án, một tác vụ đang chờ bạn ở trên cùng, rồi các cột Kho chờ, Đang xếp hàng và Đang làm." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="Bảng tác vụ: một hàng nhãn của dự án, một tác vụ đang chờ bạn ở trên cùng, rồi các cột Kho chờ, Đang xếp hàng và Đang làm." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="Bảng tác vụ: một hàng nút dự án và năm cột, Kho chờ, Làm tiếp theo, Đang nghỉ, Đang làm và Xong, với các tác vụ đang chờ bạn ở đầu cột Đang nghỉ." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="Bảng tác vụ: một hàng nút dự án và năm cột, Kho chờ, Làm tiếp theo, Đang nghỉ, Đang làm và Xong, với các tác vụ đang chờ bạn ở đầu cột Đang nghỉ." width="876" height="493" />
 
 Các chế độ xem của bảng còn liệt kê toàn bộ kho chờ, Xong · 7 ng, và công việc đã bỏ qua trong tuần này.
 Gõ một mã hoặc tiêu đề vào **Tìm một tác vụ** để thu hẹp mọi làn, kể cả công việc đã xong từ lâu hơn.
@@ -124,13 +126,14 @@ Khi dự án của bạn có nhãn, bảng hiển thị một hàng nhãn, và n
 
 Để di chuyển một tác vụ, hãy kéo ô của nó sang cột khác, hoặc dùng menu ⋯ của nó:
 
-- Sang **Đang xếp hàng**, nó tự bắt đầu khi có thể.
+- Sang **Làm tiếp theo**, nó tự bắt đầu khi có thể.
 - Sang **Đang làm**, nó bắt đầu ngay.
 - Trở lại **Kho chờ**, nó lại chờ lời của bạn.
   Một tác vụ đã bắt đầu vẫn giữ công việc của nó.
 - Vào khay **Bỏ qua tác vụ**, nó bị bỏ qua.
 
 Một thao tác di chuyển sẽ khởi chạy hoặc bỏ qua công việc sẽ hỏi lại một lần trước.
+**Đang nghỉ** và **Xong** không nhận ô nào: tác vụ tự đến đó, và bảng sẽ nói như vậy.
 Bảng không bao giờ gộp gì cả: việc gộp chỉ diễn ra trên thẻ gộp của tác vụ.
 
 Một thủy thủ có thể tự dừng tác vụ của mình khi hướng dẫn của dự án, một lượt kiểm tra hoặc lời của bạn bảo tạm dừng trước khi lượt rà soát tiếp tục.

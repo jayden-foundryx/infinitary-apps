@@ -102,7 +102,8 @@ export const PRESSING_STATUS = [
 /** The reason beside Backlog on started work that went back there (INF-2062). */
 export const STARTED_BACKLOG_REASON = "Started · its work waits for your Start";
 
-const words: Record<TaskStatus, string> = {
+/** Each status's word, as the app's own answers and every reading say it. */
+export const TASK_STATUS_WORDS: Record<TaskStatus, string> = {
   backlog: "Backlog",
   queued: "Queued",
   starting: "Starting",
@@ -135,8 +136,8 @@ const words: Record<TaskStatus, string> = {
 export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatusReading {
   const reading = (mark: TaskStatus, reason: string): TaskStatusReading => ({
     mark,
-    word: words[mark],
-    reason: reason === words[mark] ? "" : reason,
+    word: TASK_STATUS_WORDS[mark],
+    reason: reason === TASK_STATUS_WORDS[mark] ? "" : reason,
   });
   const connecting = task.place?.reach === "connecting";
   // Its computer being updated reads updating whatever its reach (`computer-updating.md`).

@@ -60,6 +60,7 @@ import { macVersionArgument, majorVersion, platformArgument } from "@shared/plat
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { remoteAllowed } from "@shared/remoteAccess";
+import { userDataFolderOf } from "@shared/userDataFolders";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
@@ -114,6 +115,7 @@ import { removeOldCompileCache } from "./oldCompileCache";
 import { startOwnDisplay, xvfbFailedWords } from "./ownDisplay";
 import { choosePresenceReading, presenceWatch } from "./presence";
 import { followSecondLaunches, watchRefusedLaunch } from "./refusedLaunch";
+import { sayReleaseDataIsElsewhere } from "./releaseDataNotice";
 import { resetsFor } from "./reset/wiring";
 import {
   clearWindowAnswers,
@@ -312,8 +314,9 @@ export async function startApp(
 
   // userData is decided before anything reads it - above all before the
   // single-instance lock, which lives inside it (./userDataDir.ts). The
-  // release and pnpm dev open <appData>/infinitary, the person's own saved
-  // data; the local dev bundle opens <appData>/infinitary-dev. In dev, an
+  // release opens <appData>/infinitary; the local dev bundle and a run from
+  // source open <appData>/infinitary-dev, and a run from source the release's
+  // only when asked with INFINITARY_RELEASE_DATA=1. In dev, an
   // isolated dir can be requested via INFINITARY_USER_DATA_DIR so e2e runs
   // get fresh state without touching real data; packaged builds ignore it.
   const folderSpelling = folderSpellingFor({ packaged: app.isPackaged, env: process.env });
@@ -368,7 +371,7 @@ export async function startApp(
   }
   const isolatedUserDataDir = userDataChoice.kind === "isolated" ? userDataChoice.dir : undefined;
   choosePresenceReading(Boolean(isolatedUserDataDir));
-  // pnpm dev on the person's own data folder: a run from source with nothing isolating it.
+  // A run from source with nothing isolating it: on the development folder, or the release's when asked.
   const sourceOnOwnData = !app.isPackaged && userDataChoice.kind === "flavor";
   // An isolated run is started from outside, which starts it again; only a person's app starts
   // itself again. A development one notes the words it would start with in the file
@@ -1346,9 +1349,18 @@ export async function startApp(
       // another computer reads none, and ends below. Once a stop was asked, the stop alone ends
       // the run, with its own reason, after that disposal.
       if (windowless) deferCoreDisposal(app, () => shell.dispose());
+      // A run from source on the development folder says once that the
+      // installed app's work is where it was (./releaseDataNotice.ts).
+      if (sourceOnOwnData && !besideRun && userDataChoice.flavor === "dev")
+        await sayReleaseDataIsElsewhere({
+          release: join(app.getPath("appData"), userDataFolderOf(folderSpelling, "release")),
+          own: dataDir,
+          windowless,
+          hidden: hideWindow,
+        });
       // Before a run from source first opens the person's own record, and
-      // before any run whose build would migrate it past what the installed
-      // app opens, it keeps a copy to go back to
+      // before any run whose build would migrate it past what an installed
+      // app or the local dev bundle opens, it keeps a copy to go back to
       // (src/core/storage/sourceRunCopy.ts); beside a command,
       // the command's first mate holds the record and this window opens none.
       if (sourceOnOwnData && !besideRun) {

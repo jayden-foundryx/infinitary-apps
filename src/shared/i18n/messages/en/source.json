@@ -1,0 +1,4 @@
+{
+  "sourceRunReleaseText": "Infinitary started from source opens {own}. Your work in {release} is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with {setting} set.",
+  "sourceRunReleaseTitle": "Your work is still in the installed app's folder"
+}

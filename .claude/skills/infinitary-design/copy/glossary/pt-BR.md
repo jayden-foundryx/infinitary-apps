@@ -88,6 +88,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | dictation / dictation key | ditado / tecla de ditado | The key pressed or held to talk; on a call, tapped to mute or unmute. |
 | direction (a standing instruction in Knowledge) | diretriz | Feminine; "diretrizes" in the plural. |
 | discard | descartar | |
+| Done (board column) | Concluídas | The task board's fifth column. |
 | draft | rascunho | As in GitHub's Portuguese docs. |
 | drop (a task) | abandonar | "Abandonada", as the board's lines say. |
 | dropdown (a card question's closed list of options) | lista suspensa | A long list of like names, such as projects, on a card. |
@@ -126,6 +127,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
+| Idle (board column) | Ociosas | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated; masculine article: "o Infinitary". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
 | Integrations | Integrações | The Settings section. |
@@ -193,6 +195,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | push | push, fazer push | As in GitHub's Portuguese docs: "Fez push do branch". |
 | put off (a card, until a time, an event or your word) | adiado | |
 | put off by you (sub-line under Working) | adiado por você | |
+| Queue next (board column) | Próximas na fila | The task board's column for work with its go, waiting to start. |
 | queued | na fila | "Enter põe na fila". |
 | Quick answer (a card's mark) | Resposta rápida | The chip on a quick answer's card. |
 | quota, rate limit, usage (avoided) | franquia | |

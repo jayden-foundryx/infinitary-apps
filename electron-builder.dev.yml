@@ -5,8 +5,8 @@ extends: ./electron-builder.yml
 appId: com.getinfinitary.infinitary.dev
 productName: Infinitary Dev
 # Stamps the bundle's own package.json as the dev flavor, so the local app
-# keeps its state in <appData>/infinitary-dev like `pnpm dev` does and
-# never opens the installed release's <appData>/infinitary
+# keeps its state in <appData>/infinitary-dev, the folder `pnpm dev` shares
+# with it, and never opens the installed release's <appData>/infinitary
 # (src/shared/userDataFolders.ts, src/main/userDataDir.ts).
 extraMetadata:
   infinitaryBuildFlavor: dev

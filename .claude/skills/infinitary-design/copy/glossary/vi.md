@@ -95,6 +95,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | direction (a standing instruction in Knowledge) | chỉ dẫn | A standing instruction in Knowledge. |
 | discard | hủy bỏ | "Đã hủy bỏ", "Không thể hủy bỏ". |
 | disk image (.dmg) | ảnh đĩa | macOS's own word. |
+| Done (board column) | Xong | The task board's fifth column. |
 | Done / Got it (a note's button) | Xong / Đã hiểu | |
 | drop (a task) | bỏ qua | "Đã bỏ qua", kept apart from "hủy bỏ" (discard). |
 | dropdown (a card question's closed list of options) | danh sách thả xuống | A long list of like names, such as projects, on a card. |
@@ -137,6 +138,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | How to get it (an ask for a secret) | Cách lấy | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | đang nghỉ | The tasks under Working whose row mark is not the ember working mark. |
+| Idle (board column) | Đang nghỉ | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Tích hợp | The Settings section. |
@@ -211,6 +213,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Put aside (a card) | Đặt sang một bên | |
 | put off (a card, until a time, an event or your word) | đã hoãn | |
 | put off by you (sub-line under Working) | bạn đã hoãn | |
+| Queue next (board column) | Làm tiếp theo | The task board's column for work with its go, waiting to start. |
 | queued | đang xếp hàng | |
 | Quick answer (a card's mark) | Trả lời nhanh | The chip on a quick answer's card. |
 | quota, rate limit (never said) | hạn mức gói của bạn | |

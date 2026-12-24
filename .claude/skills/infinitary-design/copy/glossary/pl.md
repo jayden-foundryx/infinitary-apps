@@ -102,6 +102,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Diagnostics / Contribution (Sharing) | Diagnostyka / Wkład | The two Sharing switches; what Diagnostics sends is "dane diagnostyczne". |
 | direction (a standing knowledge entry) | wytyczna | Kept apart from its kinds: instruction "polecenie", advice "rada". |
 | discard | odrzucić | |
+| Done (board column) | Gotowe | The task board's fifth column. |
 | Done / Got it | Gotowe / Rozumiem | |
 | draft (a pull request or an automation) | wersja robocza | |
 | drop (a task) | porzucić | "Porzuć zadanie", "zadanie porzucone"; kept apart from discard. |
@@ -144,6 +145,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | How to get it (an ask for a secret) | Jak go zdobyć | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | hub | |
 | idle (a task or crewmate count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a crewmate. |
+| Idle (board column) | Bezczynne | The task board's column for work that waits or stopped. |
 | Infinitary | Infinitary | Never translated or declined: "w Infinitary", "aplikacja Infinitary". |
 | intake round (a docs site guide) | przegląd zgłoszeń | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Integracje | The Settings section; one of them is "integracja". |
@@ -223,8 +225,9 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | put aside (a card) | odłożyć na bok | "Odłożona na bok", "Na boku"; kept apart from "odroczone", put off. |
 | put off (a card, until a time, an event or your word) | odroczone | "Odroczona" for a card. |
 | put off by you (sub-line under Working) | odroczone przez ciebie | |
+| Queue next (board column) | Następne w kolejce | The task board's column for work with its go, waiting to start. |
 | queued | w kolejce | |
-| Queued (board lane) | W kolejce | |
+| Queued (Tasks group) | W kolejce | |
 | Quick answer (a card's mark) | Szybka odpowiedź | The chip on a quick answer's card. |
 | rail | pasek boczny | The side column, as macOS Polish names a sidebar; kept apart from "panel". |
 | Reasoning | Rozumowanie | |

@@ -3085,6 +3085,7 @@
 "nowPanelBoardEmptyBacklog" = "Nada en pendientes";
 "nowPanelBoardEmptyDropped" = "Nada abandonado esta semana";
 "nowPanelBoardEmptyEarlier" = "Ninguna tarea anterior coincide";
+"nowPanelBoardEmptyIdle" = "Nada en reposo";
 "nowPanelBoardEmptyLanded" = "Nada terminado esta semana";
 "nowPanelBoardEmptyQueued" = "Nada en cola";
 "nowPanelBoardEmptyWaiting" = "Nada te espera";
@@ -3120,7 +3121,10 @@
 "nowPanelBoardMoveClosed" = "El trabajo cerrado se queda donde está. Abre su registro.";
 "nowPanelBoardMoveHeld" = "Está retenida, así que arrastrarla no puede iniciarla. Iniciar en su registro sí puede.";
 "nowPanelBoardMoveNoMergeCard" = "No tiene ninguna tarjeta de fusión a la vista, así que nada puede terminarla desde aquí.";
+"nowPanelBoardMoveNotIdle" = "El trabajo pasa solo a En reposo cuando espera o se detiene. Para detenerlo, muévelo a Pendientes.";
+"nowPanelBoardMoveNotIdleByHand" = "El trabajo pasa solo a En reposo cuando espera o se detiene. Nada se pone ahí a mano.";
 "nowPanelBoardMoveNotWaiting" = "Solo una decisión lista pone una tarea en Esperándote.";
+"nowPanelBoardMoveNotWorking" = "Vuelve sola a Trabajando cuando su tripulante continúa.";
 "nowPanelBoardMoveParentStart" = "Sus partes ya están planificadas. Inicia una parte, no el contenedor.";
 "nowPanelBoardMoveParentToBacklog" = "Sus partes son el trabajo. Mueve una parte, no el contenedor.";
 "nowPanelBoardMoveParentToQueue" = "Sus partes son el trabajo. Pon en cola una parte, no el contenedor.";
@@ -3131,6 +3135,8 @@
 "nowPanelBoardMoveStarting" = "Se está iniciando.";
 "nowPanelBoardMoveToBacklog" = "Ahora espera tu palabra. Sus bloqueos y retenciones se mantienen.";
 "nowPanelBoardMoveWaitsForYou" = "Te está esperando. Abre su registro; moverla no puede responder a esa espera.";
+"nowPanelBoardMovedNextBlocked" = "%1$@ se movió a Siguientes en cola. Se inicia por su cuenta cuando %2$@ termine.";
+"nowPanelBoardMovedNextHeld" = "%1$@ se movió a Siguientes en cola. Se inicia por su cuenta cuando termine su retención.";
 "nowPanelBoardMovedQueuedBlocked" = "%1$@ se movió a En cola. Se inicia por su cuenta cuando %2$@ termine.";
 "nowPanelBoardMovedQueuedHeld" = "%1$@ se movió a En cola. Se inicia por su cuenta cuando termine su retención.";
 "nowPanelBoardMovedStartedToBacklog" = "%1$@ se movió a Pendientes. Su trabajo se conserva; Iniciar lo retoma.";
@@ -3161,7 +3167,6 @@
 "nowPanelBoardViewLanded" = "Terminadas · 7 d";
 "nowPanelBoardViews" = "Vistas del tablero de tareas";
 "nowPanelBoardWaitRecorded" = "Espera registrada %1$@";
-"nowPanelBoardWaitingNote" = "Tarjetas que te esperan";
 "nowPanelCloseSearch" = "Cerrar búsqueda";
 "nowPanelFilterLabel" = "Filtrar tareas";
 "nowPanelFilterPlaceholder" = "clave o título";
@@ -8082,6 +8087,8 @@
 "shellVoiceNotNow" = "Ahora no";
 "shellVoiceOpenSettings" = "Abrir Configuración del Sistema";
 "shellVoiceOpenWindowsSettings" = "Abrir Configuración de Windows";
+"sourceRunReleaseText" = "Infinitary iniciado desde el código fuente abre %1$@. Tu trabajo en %2$@ sigue ahí y no se cambió nada. Para abrirlo desde el código fuente, cierra Infinitary en todas partes en esta computadora y luego inícialo desde el código fuente con %3$@.";
+"sourceRunReleaseTitle" = "Tu trabajo sigue en la carpeta de la app instalada";
 "starAskButton" = "Dar una estrella en GitHub";
 "starAskLabel" = "Código abierto";
 "starAskWords" = "Infinitary es de código abierto. Si te resulta útil, una estrella en GitHub ayuda a que más personas lo descubran.";
@@ -8091,6 +8098,11 @@
 "taskBacklogStartedOnReasonHeld" = "Tu primer oficial volvió a iniciar esta tarea desde Pendientes: %1$@. La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu primer oficial lo guíe, lo reinicie o lo mueva.";
 "taskBacklogStartedOnWords" = "Tu primer oficial volvió a iniciar esta tarea desde Pendientes por tus palabras: «%1$@». Su tripulante continúa en la misma conversación.";
 "taskBacklogStartedOnWordsHeld" = "Tu primer oficial volvió a iniciar esta tarea desde Pendientes por tus palabras: «%1$@». La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu primer oficial lo guíe, lo reinicie o lo mueva.";
+"taskBoardIdle" = "en reposo";
+"taskBoardLanded" = "terminadas";
+"taskBoardNotStarted" = "Aún sin iniciar";
+"taskBoardPutAside" = "Una tarjeta que apartaste";
+"taskBoardQueued" = "siguientes en cola";
 "taskBrowserDriverCaptain" = "tienes el control";
 "taskBrowserDriverCrewmate" = "el tripulante lo está manejando";
 "taskBrowserDriverNobody" = "nadie lo está manejando";
