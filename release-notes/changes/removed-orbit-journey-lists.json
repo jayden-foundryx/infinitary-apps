@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "removed-orbit-journey-lists",
-      "reason": "Drop the journeys removed with the desktop's orbit from the lists that place journeys on test machines; nothing a person sees or does changes."
+      "reason": "Stop expecting a journey removed with the desktop's orbit in the test that places journeys on test machines; nothing a person sees or does changes."
     }
   ]
 }
