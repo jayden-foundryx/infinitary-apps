@@ -72,6 +72,24 @@ An original app whose own list already reaches 189 does not know such a record f
 The version number has no other reader: the copy a run from source keeps asks the same `savedHistory` as the guard (`formatChangeDue`), the one-time folder move calls the guard, a home move and a standby copy the file whole for the guard at the other end to read, and the exports read tables by name.
 To undo the fork's migrations by hand, with the app stopped, drop their tables and `fork_migrations` and delete the mark; the original's app then opens the record again.
 
+## Main sessions
+
+`main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
+Only `MainSessionStore` writes them, and no published view reads them.
+A profile from before starts with none: a session's row appears when the captain first writes to it.
+An older build refuses the profile ("The fork's own migrations"); with the migration undone, its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
+Dropping the four tables and the migration's entry reverses it, once the deploys' are gone.
+
+## Deploy recipes, host keys and deploys
+
+`deploy_recipes`, `deploy_host_keys` and `deploy_runs` hold what `docs/deploys.md` describes, and start empty.
+`DeployStore` is their only writer, and no published view reads them.
+They hold references to secrets and never a value, and no deploy's output.
+A production confirm is not among them: it lives in memory, so opening the record on another version or computer allows no deploy.
+A start ends every deploy still open as interrupted.
+A recipe a later version cannot read counts as not approved.
+The migration history guard refuses a build that predates the tables; dropping the three tables and the migration's entry reverses it ("The fork's own migrations").
+
 ## A run from source
 
 `pnpm dev` and `pnpm start` open the development folder, `<appData>/infinitary-dev`, and take every development name that follows it: the background labels, the run label, the standby lock and the Secrets custody name (`runFlavor`, `src/main/userDataDir.ts`).
@@ -1483,21 +1501,3 @@ The home's place in a computer's events keeps its stay in a `stay` file in the t
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
 Dropping both columns reverses the migration.
-
-## Main sessions
-
-`main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
-Only `MainSessionStore` writes them, and no published view reads them.
-A profile from before starts with none: a session's row appears when the captain first writes to it.
-An older build refuses the profile ("The fork's own migrations"); with the migration undone, its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
-Dropping the four tables and the migration's entry reverses it, once the deploys' are gone.
-
-## Deploy recipes, host keys and deploys
-
-`deploy_recipes`, `deploy_host_keys` and `deploy_runs` hold what `docs/deploys.md` describes, and start empty.
-`DeployStore` is their only writer, and no published view reads them.
-They hold references to secrets and never a value, and no deploy's output.
-A production confirm is not among them: it lives in memory, so opening the record on another version or computer allows no deploy.
-A start ends every deploy still open as interrupted.
-A recipe a later version cannot read counts as not approved.
-The migration history guard refuses a build that predates the tables; dropping the three tables and the migration's entry reverses it ("The fork's own migrations").
