@@ -3109,6 +3109,7 @@
 "nowPanelBoardEmptyBacklog" = "В бэклоге пусто";
 "nowPanelBoardEmptyDropped" = "На этой неделе ничего не снято";
 "nowPanelBoardEmptyEarlier" = "Нет подходящих более ранних задач";
+"nowPanelBoardEmptyIdle" = "Ничего не простаивает";
 "nowPanelBoardEmptyLanded" = "На этой неделе ничего не завершено";
 "nowPanelBoardEmptyQueued" = "В очереди пусто";
 "nowPanelBoardEmptyWaiting" = "Вас ничего не ждёт";
@@ -3144,7 +3145,10 @@
 "nowPanelBoardMoveClosed" = "Закрытая работа остаётся на месте. Откройте её журнал.";
 "nowPanelBoardMoveHeld" = "Она задержана, поэтому перетаскивание её не запустит. Это может сделать «Запустить» в её журнале.";
 "nowPanelBoardMoveNoMergeCard" = "Для неё нет карточки слияния, поэтому завершить её отсюда нельзя.";
+"nowPanelBoardMoveNotIdle" = "Работа сама попадает в «Простаивает», когда ждёт или останавливается. Чтобы остановить её, переместите её в бэклог.";
+"nowPanelBoardMoveNotIdleByHand" = "Работа сама попадает в «Простаивает», когда ждёт или останавливается. Вручную туда ничего не помещают.";
 "nowPanelBoardMoveNotWaiting" = "В «Ждёт вас» задачу переносит только готовое решение.";
+"nowPanelBoardMoveNotWorking" = "Она сама вернётся в «В работе», когда её член экипажа продолжит.";
 "nowPanelBoardMoveParentStart" = "Её части уже запланированы. Запустите часть, а не родительскую задачу.";
 "nowPanelBoardMoveParentToBacklog" = "Работа — в её частях. Переместите часть, а не родительскую задачу.";
 "nowPanelBoardMoveParentToQueue" = "Работа — в её частях. Поставьте в очередь часть, а не родительскую задачу.";
@@ -3155,6 +3159,8 @@
 "nowPanelBoardMoveStarting" = "Она запускается.";
 "nowPanelBoardMoveToBacklog" = "Теперь она ждёт вашего слова. Её блокировки и задержки сохраняются.";
 "nowPanelBoardMoveWaitsForYou" = "Она ждёт вас. Откройте её журнал: перемещение не ответит на это ожидание.";
+"nowPanelBoardMovedNextBlocked" = "Задача %1$@ перемещена в «Следующие». Запустится сама после завершения %2$@.";
+"nowPanelBoardMovedNextHeld" = "Задача %1$@ перемещена в «Следующие». Запустится сама, когда задержка закончится.";
 "nowPanelBoardMovedQueuedBlocked" = "Задача %1$@ теперь в очереди. Запустится сама после завершения %2$@.";
 "nowPanelBoardMovedQueuedHeld" = "Задача %1$@ теперь в очереди. Запустится сама, когда задержка закончится.";
 "nowPanelBoardMovedStartedToBacklog" = "Задача %1$@ перемещена в бэклог. Её работа сохранена; «Запустить» продолжит её.";
@@ -3185,7 +3191,6 @@
 "nowPanelBoardViewLanded" = "Готово · 7 д";
 "nowPanelBoardViews" = "Виды доски задач";
 "nowPanelBoardWaitRecorded" = "Ожидание записано %1$@";
-"nowPanelBoardWaitingNote" = "Карточки, которые ждут вас";
 "nowPanelCloseSearch" = "Закрыть поиск";
 "nowPanelFilterLabel" = "Фильтр задач";
 "nowPanelFilterPlaceholder" = "номер или название";
@@ -8108,6 +8113,8 @@
 "shellVoiceNotNow" = "Не сейчас";
 "shellVoiceOpenSettings" = "Открыть Системные настройки";
 "shellVoiceOpenWindowsSettings" = "Открыть Параметры Windows";
+"sourceRunReleaseText" = "Infinitary, запущенное из исходного кода, открывает %1$@. Ваша работа в %2$@ по-прежнему на месте, и в ней ничего не изменилось. Чтобы открыть её из исходного кода, завершите Infinitary везде на этом компьютере, затем запустите его из исходного кода с параметром %3$@.";
+"sourceRunReleaseTitle" = "Ваша работа по-прежнему в папке установленного приложения";
 "starAskButton" = "Поставить звезду на GitHub";
 "starAskLabel" = "Открытый код";
 "starAskWords" = "Infinitary — проект с открытым кодом. Если он вам полезен, звезда на GitHub поможет большему числу людей узнать о нём.";
@@ -8117,6 +8124,11 @@
 "taskBacklogStartedOnReasonHeld" = "Ваш старпом снова запустил эту задачу из бэклога: %1$@. Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.";
 "taskBacklogStartedOnWords" = "Ваш старпом снова запустил эту задачу из бэклога по вашим словам: «%1$@». Член экипажа продолжает в том же разговоре.";
 "taskBacklogStartedOnWordsHeld" = "Ваш старпом снова запустил эту задачу из бэклога по вашим словам: «%1$@». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.";
+"taskBoardIdle" = "простаивает";
+"taskBoardLanded" = "готово";
+"taskBoardNotStarted" = "Ещё не запущена";
+"taskBoardPutAside" = "Карточка, которую вы убрали в сторону";
+"taskBoardQueued" = "следующие";
 "taskBrowserDriverCaptain" = "управляете вы";
 "taskBrowserDriverCrewmate" = "управляет член экипажа";
 "taskBrowserDriverNobody" = "никто не управляет";

@@ -87,7 +87,7 @@ export function BoardTagChips({
   );
 }
 
-/** Each tag and No tag against the five lanes, whole counts; a row opens the Board view on its tag. */
+/** Each tag and No tag against the five columns, whole counts; a row opens the Board view on its tag. */
 export function BoardTagTable({
   rows,
   onOpen,

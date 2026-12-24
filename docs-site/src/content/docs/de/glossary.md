@@ -131,7 +131,7 @@ source:
   "#task":
     "bc882632075774be"
   "#task-board":
-    "b4b120a22e0f5ee7"
+    "adfabaa5a5a15d6a"
   "#thread":
     "8c87d9a34ac8bb94"
   "#w":
@@ -463,7 +463,7 @@ Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/).
 
 ### Aufgabenboard {#task-board}
 
-Eine ausführlichere Ansicht deiner Aufgaben: **Wartet auf dich** oben, dann die Spalten Backlog, Eingereiht und Arbeitet.
+Eine ausführlichere Ansicht deiner Aufgaben in fünf Spalten: Backlog, Als Nächstes, Im Leerlauf, Arbeitet und Erledigt, mit dem, was auf dich wartet, zuerst im Leerlauf.
 Drück **Aufgabenboard öffnen** in der Kopfzeile der Aufgaben.
 Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/#the-task-board).
 

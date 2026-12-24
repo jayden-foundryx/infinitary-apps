@@ -21,6 +21,7 @@ import {
   boardLive,
   boardMenu,
   boardPager,
+  boardStacked,
   boardTile,
   boardViewCount,
   boardViewTab,
@@ -28,6 +29,7 @@ import {
   laneCount,
   laneKeys,
   pressInBoard,
+  waitingKeys,
 } from "./taskBoard";
 import { focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -64,7 +66,7 @@ const OLDER = 52;
  * Two projects and a busy week, written through the one writer: older done
  * work Find reaches, 300 done this week, 3 dropped, 60 in the backlog - its
  * 20th a parent whose two parts land at the top of the second page - 7
- * queued and held, 4 working and 4 waiting on the captain.
+ * queued and held, 4 whose crewmates stand idle and 4 waiting on the captain.
  */
 function seedBusyBoard(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -203,8 +205,8 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
     await test.step("the Board draws a page of each lane, and every count is the whole lane's", async () => {
       await pressWindowKey(app, "b", ["meta"]);
       await expect(boardEntry(page)).toBeVisible();
-      // Three of Waiting on you, the first five of the backlog, five queued, four working.
-      await expect(boardEntry(page).locator("[data-board-tile]")).toHaveCount(3 + 5 + 5 + 4);
+      // The first five of the backlog, of Queue next, of Idle and of Done; nothing works.
+      await expect(boardEntry(page).locator("[data-board-tile]")).toHaveCount(5 + 5 + 5 + 0 + 5);
       await test.step("the prepared card is told where focus is before the board's first key", async () => {
         // INF-1152, as INF-1125 in task-board-moves.spec: a waiting card is
         // prepared in a new process behind the board. Born after the board
@@ -214,21 +216,23 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
         // nothing. Which comes first rests on how fast the board's page
         // draws, so focus comes into the board from the window's own page,
         // which tells every page, and then onto the tiles' stop, the first
-        // of Waiting on you, where the board put it; never retry the press.
-        const [stop] = await laneKeys(page, "waiting");
-        if (!stop) throw new Error("Waiting on you drew no tile");
+        // that waits on the captain, where the board put it; never retry the press.
+        const [stop] = await waitingKeys(page);
+        if (!stop) throw new Error("No drawn tile waits on the captain");
         await expect.poll(() => focusedTileKey(page)).toBe(stop);
         await focusFrameAfterStage(page, boardFrameElement(page));
         await focusOn(boardTile(page, stop));
         await expect.poll(() => focusedTileKey(page)).toBe(stop);
       });
-      expect(await laneCount(page, "waiting")).toBe(4);
+      await expect(boardViewCount(page, "waiting")).toHaveText("4");
+      expect(await laneCount(page, "idle")).toBe(8);
+      expect((await laneKeys(page, "idle")).slice(0, 4)).toEqual(await waitingKeys(page));
+      expect(await laneCount(page, "landed")).toBe(DONE);
       expect(await laneCount(page, "backlog")).toBe(BACKLOG);
       expect(await laneCount(page, "queued")).toBe(7);
       await expect(boardViewCount(page, "backlog")).toHaveText(String(BACKLOG));
       await expect(boardViewCount(page, "landed")).toHaveText(String(DONE));
-      await expect(boardPager(page, "waiting").browse).toBeVisible();
-      // Backlog pages five at a time as Queued and Working do (the captain's
+      // Backlog pages five at a time as the other columns do (the captain's
       // ask: "the backlog column in our kanban board should have pagination
       // just like the other columns"), and the arrows walk on past its page.
       const backlogFrom = (from: number) =>
@@ -243,7 +247,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
       expect(await laneKeys(page, "backlog")).toEqual(await backlogFrom(5));
       await press("End", last);
       expect(await laneKeys(page, "backlog")).toContain(last);
-      // Queued turns to its second page; the Backlog view opens the backlog
+      // Queue next turns to its second page; the Backlog view opens the backlog
       // as a list on its own first page, twenty a page.
       await pressInBoard(boardPager(page, "queued").next);
       expect(await laneKeys(page, "queued")).toHaveLength(2);
@@ -260,7 +264,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
       await pressInBoard(boardPager(page, "landed").next);
       await expect.poll(() => laneKeys(page, "landed")).not.toEqual(firstPage);
       expect(await laneKeys(page, "landed")).toHaveLength(20);
-      await pressInBoard(boardPager(page, "waiting").browse);
+      await pressInBoard(boardViewTab(page, "waiting"));
       expect(await laneKeys(page, "waiting")).toHaveLength(4);
     });
 
@@ -387,20 +391,43 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
     await test.step("at the narrowest window the arrows still reach every column, each brought into view", async () => {
       await resizeWindow(app, page, await minimumWindowSize(app));
       await pressInBoard(boardViewTab(page, "board"));
-      // The two tasks queued above have started, so the lanes hold still under the arrows.
-      for (const id of ["b-1", "web-2"]) {
-        await expect(boardTile(page, await keyOf(page, id))).toHaveAttribute(
-          "data-board-lane",
-          "working",
-        );
-      }
+      // The two tasks queued above have started, so the lanes hold still under
+      // the arrows: they join the eight in Idle once their turns end.
+      await expect
+        .poll(async () => (await laneCount(page, "idle")) + (await laneCount(page, "working")), {
+          timeout: 30_000,
+        })
+        .toBe(8 + 2);
+      await expect(boardEntry(page).locator("[data-board-pending]")).toHaveCount(0);
       const backlog = (await laneKeys(page, "backlog"))[0] as string;
       const queued = (await laneKeys(page, "queued"))[0] as string;
-      const working = (await laneKeys(page, "working"))[0] as string;
+      const idle = (await laneKeys(page, "idle"))[0] as string;
       await focusOn(boardTile(page, backlog));
       await press("ArrowRight", queued);
-      await press("ArrowRight", working);
-      await expect(boardTile(page, working)).toBeInViewport();
+      await press("ArrowRight", idle);
+      await expect(boardTile(page, idle)).toBeInViewport();
+    });
+
+    await test.step("beside a chat's width the five lanes stack in the same order, nothing cut off sideways, and ↓ walks from lane to lane", async () => {
+      await page.evaluate(async () => {
+        const { appearance } = await window.infinitary.settings.getPreferences();
+        await window.infinitary.settings.setAppearance({ ...appearance, size: 150 });
+      });
+      await expect.poll(() => boardStacked(page), { timeout: 20_000 }).toBe(true);
+      const lanes = await boardEntry(page)
+        .locator("[data-board-stacked] [data-board-lane]:not([data-board-tile])")
+        .evaluateAll((columns) => columns.map((column) => column.getAttribute("data-board-lane")));
+      expect(lanes).toEqual(["backlog", "queued", "idle", "working", "landed"]);
+      const body = boardEntry(page).locator("[data-board-body]");
+      expect(await body.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+      // Three of each lane; the waiting ones still lead Idle, marked.
+      expect(await laneKeys(page, "idle")).toHaveLength(3);
+      expect(await waitingKeys(page)).toEqual(await laneKeys(page, "idle"));
+      const last = (await laneKeys(page, "backlog")).at(-1) as string;
+      await focusOn(boardTile(page, last));
+      await press("End", await keyOf(page, "web-1"));
+      await press("ArrowDown", (await laneKeys(page, "queued"))[0] as string);
+      await press("ArrowUp", await keyOf(page, "web-1"));
     });
   } finally {
     await launched.close();

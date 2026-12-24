@@ -3109,6 +3109,7 @@
 "nowPanelBoardEmptyBacklog" = "لا شيء في المهام المؤجلة";
 "nowPanelBoardEmptyDropped" = "لم يُسقط شيء هذا الأسبوع";
 "nowPanelBoardEmptyEarlier" = "لا توجد مهام أقدم مطابقة";
+"nowPanelBoardEmptyIdle" = "لا شيء خامل";
 "nowPanelBoardEmptyLanded" = "لم يكتمل شيء هذا الأسبوع";
 "nowPanelBoardEmptyQueued" = "لا شيء في قائمة الانتظار";
 "nowPanelBoardEmptyWaiting" = "لا شيء بانتظارك";
@@ -3144,7 +3145,10 @@
 "nowPanelBoardMoveClosed" = "يبقى العمل المغلق في مكانه. افتح سجل مهمته بدلًا من ذلك.";
 "nowPanelBoardMoveHeld" = "إنها معلّقة، لذا لا يمكن للسحب أن يبدأها. يمكن ذلك بزر «بدء» في سجلها.";
 "nowPanelBoardMoveNoMergeCard" = "لا توجد بطاقة دمج معروضة لها، لذا لا يمكن إنهاؤها من هنا.";
+"nowPanelBoardMoveNotIdle" = "ينتقل العمل إلى «خاملة» تلقائيًا حين ينتظر أو يتوقف. لإيقافه، انقله إلى المهام المؤجلة.";
+"nowPanelBoardMoveNotIdleByHand" = "ينتقل العمل إلى «خاملة» تلقائيًا حين ينتظر أو يتوقف. لا يوضع فيها شيء يدويًا.";
 "nowPanelBoardMoveNotWaiting" = "وحده قرار جاهز يضع مهمة في «بانتظارك».";
+"nowPanelBoardMoveNotWorking" = "تعود إلى «قيد العمل» تلقائيًا حين يواصل فرد طاقمها.";
 "nowPanelBoardMoveParentStart" = "أجزاؤها مخطط لها بالفعل. ابدأ جزءًا، لا المهمة الحاوية.";
 "nowPanelBoardMoveParentToBacklog" = "أجزاؤها هي العمل. انقل جزءًا، لا المهمة الحاوية.";
 "nowPanelBoardMoveParentToQueue" = "أجزاؤها هي العمل. أضف جزءًا إلى قائمة الانتظار، لا المهمة الحاوية.";
@@ -3155,6 +3159,8 @@
 "nowPanelBoardMoveStarting" = "إنها تبدأ.";
 "nowPanelBoardMoveToBacklog" = "إنها الآن بانتظار كلمتك. يبقى ما يعيقها وما يعلّقها.";
 "nowPanelBoardMoveWaitsForYou" = "إنها بانتظارك. افتح سجلها؛ نقلها لا يجيب عن هذا الانتظار.";
+"nowPanelBoardMovedNextBlocked" = "نُقلت %1$@ إلى «التالية في الانتظار». ستبدأ تلقائيًا بعد انتهاء %2$@.";
+"nowPanelBoardMovedNextHeld" = "نُقلت %1$@ إلى «التالية في الانتظار». ستبدأ تلقائيًا بعد رفع تعليقها.";
 "nowPanelBoardMovedQueuedBlocked" = "نُقلت %1$@ إلى قائمة الانتظار. ستبدأ تلقائيًا بعد انتهاء %2$@.";
 "nowPanelBoardMovedQueuedHeld" = "نُقلت %1$@ إلى قائمة الانتظار. ستبدأ تلقائيًا بعد رفع تعليقها.";
 "nowPanelBoardMovedStartedToBacklog" = "نُقلت %1$@ إلى المهام المؤجلة. عملها محفوظ؛ ويستأنفه «بدء».";
@@ -3185,7 +3191,6 @@
 "nowPanelBoardViewLanded" = "تمّت · 7 أيام";
 "nowPanelBoardViews" = "طرق عرض لوح المهام";
 "nowPanelBoardWaitRecorded" = "سُجّل الانتظار %1$@";
-"nowPanelBoardWaitingNote" = "بطاقات بانتظارك";
 "nowPanelCloseSearch" = "إغلاق البحث";
 "nowPanelFilterLabel" = "تصفية المهام";
 "nowPanelFilterPlaceholder" = "المعرّف أو العنوان";
@@ -8108,6 +8113,8 @@
 "shellVoiceNotNow" = "ليس الآن";
 "shellVoiceOpenSettings" = "فتح إعدادات النظام";
 "shellVoiceOpenWindowsSettings" = "فتح إعدادات Windows";
+"sourceRunReleaseText" = "يفتح Infinitary عند تشغيله من الشيفرة المصدرية المجلد %1$@. لا يزال عملك في %2$@ في مكانه، ولم يتغيّر فيه شيء. لفتح ذلك العمل من الشيفرة المصدرية، أنهِ Infinitary في كل مكان على هذا الكمبيوتر، ثم شغّله من الشيفرة المصدرية مع ضبط %3$@.";
+"sourceRunReleaseTitle" = "عملك لا يزال في مجلد التطبيق المثبَّت";
 "starAskButton" = "ضع نجمة على GitHub";
 "starAskLabel" = "مفتوح المصدر";
 "starAskWords" = "Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.";
@@ -8117,6 +8124,11 @@
 "taskBacklogStartedOnReasonHeld" = "بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة: %1$@. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.";
 "taskBacklogStartedOnWords" = "بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$@». يواصل فرد الطاقم في المحادثة نفسها.";
 "taskBacklogStartedOnWordsHeld" = "بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$@». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.";
+"taskBoardIdle" = "خاملة";
+"taskBoardLanded" = "منجزة";
+"taskBoardNotStarted" = "لم تبدأ بعد";
+"taskBoardPutAside" = "بطاقة وضعتها جانبًا";
+"taskBoardQueued" = "التالية في الانتظار";
 "taskBrowserDriverCaptain" = "التحكم بيدك";
 "taskBrowserDriverCrewmate" = "فرد الطاقم يتحكم فيه";
 "taskBrowserDriverNobody" = "لا أحد يتحكم فيه";

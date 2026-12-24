@@ -3826,6 +3826,7 @@
     <string name="nowPanelBoardEmptyBacklog">V backlogu nic není</string>
     <string name="nowPanelBoardEmptyDropped">Tento týden nebylo nic vzdáno</string>
     <string name="nowPanelBoardEmptyEarlier">Žádné odpovídající starší úkoly</string>
+    <string name="nowPanelBoardEmptyIdle">Nic není nečinné</string>
     <string name="nowPanelBoardEmptyLanded">Tento týden nebylo nic dokončeno</string>
     <string name="nowPanelBoardEmptyQueued">Ve frontě nic není</string>
     <string name="nowPanelBoardEmptyWaiting">Nic na vás nečeká</string>
@@ -3867,7 +3868,10 @@
     <string name="nowPanelBoardMoveClosed">Uzavřená práce zůstává, kde je. Otevřete raději záznam úkolu.</string>
     <string name="nowPanelBoardMoveHeld">Je zadržen, takže ho přetažení nespustí. „Spustit“ v jeho záznamu ano.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Nemá zobrazenou kartu ke sloučení, takže ho odsud nic nedokončí.</string>
+    <string name="nowPanelBoardMoveNotIdle">Práce přejde do sloupce „Nečinné“ sama, když čeká nebo se zastaví. Chcete-li ji zastavit, přesuňte ji do backlogu.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Práce přejde do sloupce „Nečinné“ sama, když čeká nebo se zastaví. Ručně se tam nic nedává.</string>
     <string name="nowPanelBoardMoveNotWaiting">Do sloupce „Čeká na vás“ dá úkol jen připravené rozhodnutí.</string>
+    <string name="nowPanelBoardMoveNotWorking">Do sloupce „Probíhá“ se vrátí sám, jakmile jeho člen posádky naváže.</string>
     <string name="nowPanelBoardMoveParentStart">Jeho části už jsou naplánované. Spusťte některou část, ne nadřazený úkol.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Práci tvoří jeho části. Přesuňte některou část, ne nadřazený úkol.</string>
     <string name="nowPanelBoardMoveParentToQueue">Práci tvoří jeho části. Zařaďte do fronty některou část, ne nadřazený úkol.</string>
@@ -3878,6 +3882,8 @@
     <string name="nowPanelBoardMoveStarting">Právě se spouští.</string>
     <string name="nowPanelBoardMoveToBacklog">Teď čeká na váš pokyn. Jeho blokace a zadržení zůstávají.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Čeká na vás. Otevřete jeho záznam; přesunutím toto čekání nevyřešíte.</string>
+    <string name="nowPanelBoardMovedNextBlocked">Úkol %1$s přesunut do sloupce „Další ve frontě“. Spustí se sám, jakmile skončí %2$s.</string>
+    <string name="nowPanelBoardMovedNextHeld">Úkol %1$s přesunut do sloupce „Další ve frontě“. Spustí se sám, jakmile už nebude zadržen.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">Úkol %1$s přesunut do fronty. Spustí se sám, jakmile skončí %2$s.</string>
     <string name="nowPanelBoardMovedQueuedHeld">Úkol %1$s přesunut do fronty. Spustí se sám, jakmile už nebude zadržen.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">Úkol %1$s přesunut do backlogu. Jeho práce zůstává; „Spustit“ na ni naváže.</string>
@@ -3904,12 +3910,6 @@
     <string name="nowPanelBoardQueueLabel">Zařadit do fronty</string>
     <string name="nowPanelBoardRange">%1$s–%2$s z %3$s</string>
     <string name="nowPanelBoardReadOnly">Jen ke čtení</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Zobrazit %1$s</item>
-        <item quantity="few">Zobrazit všechny %1$s</item>
-        <item quantity="many">Zobrazit všech %1$s</item>
-        <item quantity="other">Zobrazit všech %1$s</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Spustit</string>
     <string name="nowPanelBoardStartNowLabel">Spustit hned</string>
     <string name="nowPanelBoardStartedBacklogText">Jeho kolo skončí a práce zůstane. Čeká, až ho spustíte.</string>
@@ -3926,7 +3926,6 @@
     <string name="nowPanelBoardViewLanded">Hotovo · 7 d</string>
     <string name="nowPanelBoardViews">Zobrazení nástěnky úkolů</string>
     <string name="nowPanelBoardWaitRecorded">Čekání zaznamenáno %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karty, které na vás čekají</string>
     <string name="nowPanelCloseSearch">Zavřít hledání</string>
     <string name="nowPanelFilterLabel">Filtrovat úkoly</string>
     <string name="nowPanelFilterPlaceholder">zkratka nebo název</string>
@@ -9803,6 +9802,8 @@
     <string name="shellVoiceNotNow">Teď ne</string>
     <string name="shellVoiceOpenSettings">Otevřít Nastavení systému</string>
     <string name="shellVoiceOpenWindowsSettings">Otevřít Nastavení Windows</string>
+    <string name="sourceRunReleaseText">Infinitary spuštěné ze zdrojového kódu otevírá %1$s. Vaše práce v %2$s tam stále je a nic se v ní nezměnilo. Chcete-li ji otevřít ze zdrojového kódu, ukončete Infinitary všude na tomto počítači a pak ho spusťte ze zdrojového kódu s nastavením %3$s.</string>
+    <string name="sourceRunReleaseTitle">Vaše práce je stále ve složce nainstalované aplikace</string>
     <string name="starAskButton">Dát hvězdičku na GitHubu</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Aplikace Infinitary je open source. Pokud je pro vás užitečná, hvězdička na GitHubu pomůže, aby ji objevilo víc lidí.</string>
@@ -9812,6 +9813,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Váš první důstojník tento úkol znovu spustil z backlogu: %1$s. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš první důstojník nenasměruje, nespustí znovu nebo nepřesune.</string>
     <string name="taskBacklogStartedOnWords">Váš první důstojník tento úkol na základě vašich slov znovu spustil z backlogu: „%1$s“. Jeho člen posádky pokračuje ve stejné konverzaci.</string>
     <string name="taskBacklogStartedOnWordsHeld">Váš první důstojník tento úkol na základě vašich slov znovu spustil z backlogu: „%1$s“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš první důstojník nenasměruje, nespustí znovu nebo nepřesune.</string>
+    <string name="taskBoardIdle">nečinné</string>
+    <string name="taskBoardLanded">hotovo</string>
+    <string name="taskBoardNotStarted">Zatím nespuštěno</string>
+    <string name="taskBoardPutAside">Karta, kterou jste dali stranou</string>
+    <string name="taskBoardQueued">další ve frontě</string>
     <string name="taskBrowserDriverCaptain">ovládáte ho vy</string>
     <string name="taskBrowserDriverCrewmate">ovládá ho člen posádky</string>
     <string name="taskBrowserDriverNobody">nikdo ho neovládá</string>

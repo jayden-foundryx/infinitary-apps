@@ -3469,6 +3469,7 @@
     <string name="nowPanelBoardEmptyBacklog">バックログは空です</string>
     <string name="nowPanelBoardEmptyDropped">今週取りやめたものはありません</string>
     <string name="nowPanelBoardEmptyEarlier">一致する以前のタスクはありません</string>
+    <string name="nowPanelBoardEmptyIdle">アイドルのものはありません</string>
     <string name="nowPanelBoardEmptyLanded">今週完了したものはありません</string>
     <string name="nowPanelBoardEmptyQueued">待機中のものはありません</string>
     <string name="nowPanelBoardEmptyWaiting">あなたを待っているものはありません</string>
@@ -3507,7 +3508,10 @@
     <string name="nowPanelBoardMoveClosed">終了した作業はその場に残ります。代わりに記録を開いてください。</string>
     <string name="nowPanelBoardMoveHeld">保留中のため、ドラッグでは開始できません。記録の「開始」なら開始できます。</string>
     <string name="nowPanelBoardMoveNoMergeCard">マージカードが表示されていないため、ここから完了させることはできません。</string>
+    <string name="nowPanelBoardMoveNotIdle">作業は待つか止まると自動で「アイドル」に移ります。止めるには「バックログ」に移動してください。</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">作業は待つか止まると自動で「アイドル」に移ります。手動では入れられません。</string>
     <string name="nowPanelBoardMoveNotWaiting">タスクが「あなた待ち」に入るのは、判断の準備ができたときだけです。</string>
+    <string name="nowPanelBoardMoveNotWorking">担当の乗組員が再開すると、自動で「作業中」に戻ります。</string>
     <string name="nowPanelBoardMoveParentStart">パートはすでに計画されています。親タスクではなく、パートを開始してください。</string>
     <string name="nowPanelBoardMoveParentToBacklog">作業の実体はパートです。親タスクではなく、パートを移動してください。</string>
     <string name="nowPanelBoardMoveParentToQueue">作業の実体はパートです。親タスクではなく、パートを待機させてください。</string>
@@ -3518,6 +3522,8 @@
     <string name="nowPanelBoardMoveStarting">開始しています。</string>
     <string name="nowPanelBoardMoveToBacklog">これであなたの指示を待ちます。依存関係と保留はそのまま残ります。</string>
     <string name="nowPanelBoardMoveWaitsForYou">あなたを待っています。記録を開いてください。移動しても、その待ちには答えられません。</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s を「次に開始」に移動しました。%2$s が終わると自動で開始します。</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s を「次に開始」に移動しました。保留が解けると自動で開始します。</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s を「待機中」に移動しました。%2$s が終わると自動で開始します。</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s を「待機中」に移動しました。保留が解けると自動で開始します。</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s をバックログに移動しました。作業は保持され、「開始」で再開します。</string>
@@ -3538,9 +3544,6 @@
     <string name="nowPanelBoardQueueLabel">待機させる</string>
     <string name="nowPanelBoardRange">%3$s件中%1$s–%2$s</string>
     <string name="nowPanelBoardReadOnly">読み取り専用</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="other">%1$s件すべて表示</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">開始</string>
     <string name="nowPanelBoardStartNowLabel">今すぐ開始</string>
     <string name="nowPanelBoardStartedBacklogText">現在のターンは止まり、作業は残ります。あなたの「開始」を待ちます。</string>
@@ -3557,7 +3560,6 @@
     <string name="nowPanelBoardViewLanded">完了 · 7日</string>
     <string name="nowPanelBoardViews">タスクボードの表示</string>
     <string name="nowPanelBoardWaitRecorded">%1$s に待ちを記録</string>
-    <string name="nowPanelBoardWaitingNote">あなたを待っているカード</string>
     <string name="nowPanelCloseSearch">検索を閉じる</string>
     <string name="nowPanelFilterLabel">タスクを絞り込む</string>
     <string name="nowPanelFilterPlaceholder">キーまたはタイトル</string>
@@ -8957,6 +8959,8 @@
     <string name="shellVoiceNotNow">今はしない</string>
     <string name="shellVoiceOpenSettings">システム設定を開く</string>
     <string name="shellVoiceOpenWindowsSettings">Windows の設定を開く</string>
+    <string name="sourceRunReleaseText">ソースから起動した Infinitary は %1$s を開きます。%2$s にある作業内容はそのまま残っており、何も変更されていません。ソースからその作業を開くには、このコンピューターの Infinitary をすべて終了してから、%3$s を設定してソースから起動してください。</string>
+    <string name="sourceRunReleaseTitle">作業内容はインストール済みアプリのフォルダに残っています</string>
     <string name="starAskButton">GitHub でスターを付ける</string>
     <string name="starAskLabel">オープンソース</string>
     <string name="starAskWords">Infinitary はオープンソースです。役に立つと感じたら、GitHub でスターを付けていただくと、より多くの人に見つけてもらえます。</string>
@@ -8966,6 +8970,11 @@
     <string name="taskBacklogStartedOnReasonHeld">一等航海士がこのタスクをバックログから再開しました: %1$s。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskBacklogStartedOnWords">一等航海士があなたの言葉を受けてこのタスクをバックログから再開しました:「%1$s」。担当の乗組員が同じ会話で続けます。</string>
     <string name="taskBacklogStartedOnWordsHeld">一等航海士があなたの言葉を受けてこのタスクをバックログから再開しました:「%1$s」。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
+    <string name="taskBoardIdle">アイドル</string>
+    <string name="taskBoardLanded">完了</string>
+    <string name="taskBoardNotStarted">まだ開始していません</string>
+    <string name="taskBoardPutAside">あなたが脇に置いたカード</string>
+    <string name="taskBoardQueued">次に開始</string>
     <string name="taskBrowserDriverCaptain">あなたが操作中</string>
     <string name="taskBrowserDriverCrewmate">乗組員が操作中</string>
     <string name="taskBrowserDriverNobody">誰も操作していません</string>

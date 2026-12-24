@@ -7,10 +7,10 @@ import type { Spelling } from "./codeNames";
  *
  * The release keeps the folder Electron gives it - the package.json `name` -
  * so an installed app's data stays where it is from one version to the next.
- * `pnpm dev` opens the same folder, the person's own saved data, one app at a
- * time (src/main/userDataDir.ts `runFlavor`). The local dev bundle from
- * `electron-builder.dev.yml`, and a run from source that a test isolated,
- * keep the development folder, so neither opens the installed app's data.
+ * The local dev bundle from `electron-builder.dev.yml` and a run from source
+ * (`pnpm dev`) share the development folder, one app at a time, so neither
+ * opens the installed app's data. A run from source opens the release's only
+ * when the person asks (`RELEASE_DATA_SETTING`; src/main/userDataDir.ts `runFlavor`).
  */
 
 export type BuildFlavor = "release" | "dev";
@@ -22,6 +22,13 @@ export type BuildFlavor = "release" | "dev";
  */
 export const RELEASE_USER_DATA_FOLDER = "infinitary";
 export const DEV_USER_DATA_FOLDER = "infinitary-dev";
+
+/**
+ * The setting that asks a run from source for the installed app's own data,
+ * `INFINITARY_RELEASE_DATA=1`, as `settingFrom` takes it. A packaged app
+ * ignores it, and a program the app starts never inherits it (`hostEnv`).
+ */
+export const RELEASE_DATA_SETTING = "RELEASE_DATA";
 
 /**
  * Each spelling's folders (`@shared/codeNames`): Firstmate 3000's, and

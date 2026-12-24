@@ -18,6 +18,14 @@ export {
   automationRuleTitle,
   automationWhenWords,
 } from "@shared/automationWords";
+export {
+  BOARD_STATUS_TITLES,
+  BOARD_STATUSES,
+  type BoardStatus,
+  boardReadingOf,
+  boardStatusOf,
+  waitsOnYou,
+} from "@shared/boardStatus";
 // What a panel that draws tasks draws them with (FI3-1014 piece 6), so its
 // rows read as the app's own: the task status mark and its words, the
 // shared grouping the Tasks panel and the task board name their lanes by,

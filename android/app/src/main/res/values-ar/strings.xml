@@ -4064,6 +4064,7 @@
     <string name="nowPanelBoardEmptyBacklog">لا شيء في المهام المؤجلة</string>
     <string name="nowPanelBoardEmptyDropped">لم يُسقط شيء هذا الأسبوع</string>
     <string name="nowPanelBoardEmptyEarlier">لا توجد مهام أقدم مطابقة</string>
+    <string name="nowPanelBoardEmptyIdle">لا شيء خامل</string>
     <string name="nowPanelBoardEmptyLanded">لم يكتمل شيء هذا الأسبوع</string>
     <string name="nowPanelBoardEmptyQueued">لا شيء في قائمة الانتظار</string>
     <string name="nowPanelBoardEmptyWaiting">لا شيء بانتظارك</string>
@@ -4107,7 +4108,10 @@
     <string name="nowPanelBoardMoveClosed">يبقى العمل المغلق في مكانه. افتح سجل مهمته بدلًا من ذلك.</string>
     <string name="nowPanelBoardMoveHeld">إنها معلّقة، لذا لا يمكن للسحب أن يبدأها. يمكن ذلك بزر «بدء» في سجلها.</string>
     <string name="nowPanelBoardMoveNoMergeCard">لا توجد بطاقة دمج معروضة لها، لذا لا يمكن إنهاؤها من هنا.</string>
+    <string name="nowPanelBoardMoveNotIdle">ينتقل العمل إلى «خاملة» تلقائيًا حين ينتظر أو يتوقف. لإيقافه، انقله إلى المهام المؤجلة.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">ينتقل العمل إلى «خاملة» تلقائيًا حين ينتظر أو يتوقف. لا يوضع فيها شيء يدويًا.</string>
     <string name="nowPanelBoardMoveNotWaiting">وحده قرار جاهز يضع مهمة في «بانتظارك».</string>
+    <string name="nowPanelBoardMoveNotWorking">تعود إلى «قيد العمل» تلقائيًا حين يواصل فرد طاقمها.</string>
     <string name="nowPanelBoardMoveParentStart">أجزاؤها مخطط لها بالفعل. ابدأ جزءًا، لا المهمة الحاوية.</string>
     <string name="nowPanelBoardMoveParentToBacklog">أجزاؤها هي العمل. انقل جزءًا، لا المهمة الحاوية.</string>
     <string name="nowPanelBoardMoveParentToQueue">أجزاؤها هي العمل. أضف جزءًا إلى قائمة الانتظار، لا المهمة الحاوية.</string>
@@ -4118,6 +4122,8 @@
     <string name="nowPanelBoardMoveStarting">إنها تبدأ.</string>
     <string name="nowPanelBoardMoveToBacklog">إنها الآن بانتظار كلمتك. يبقى ما يعيقها وما يعلّقها.</string>
     <string name="nowPanelBoardMoveWaitsForYou">إنها بانتظارك. افتح سجلها؛ نقلها لا يجيب عن هذا الانتظار.</string>
+    <string name="nowPanelBoardMovedNextBlocked">نُقلت %1$s إلى «التالية في الانتظار». ستبدأ تلقائيًا بعد انتهاء %2$s.</string>
+    <string name="nowPanelBoardMovedNextHeld">نُقلت %1$s إلى «التالية في الانتظار». ستبدأ تلقائيًا بعد رفع تعليقها.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">نُقلت %1$s إلى قائمة الانتظار. ستبدأ تلقائيًا بعد انتهاء %2$s.</string>
     <string name="nowPanelBoardMovedQueuedHeld">نُقلت %1$s إلى قائمة الانتظار. ستبدأ تلقائيًا بعد رفع تعليقها.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">نُقلت %1$s إلى المهام المؤجلة. عملها محفوظ؛ ويستأنفه «بدء».</string>
@@ -4148,14 +4154,6 @@
     <string name="nowPanelBoardQueueLabel">إضافة إلى قائمة الانتظار</string>
     <string name="nowPanelBoardRange">%1$s–%2$s من %3$s</string>
     <string name="nowPanelBoardReadOnly">للقراءة فقط</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="zero">عرض الكل (%1$s)</item>
-        <item quantity="one">عرض الكل (%1$s)</item>
-        <item quantity="two">عرض الكل (%1$s)</item>
-        <item quantity="few">عرض الكل (%1$s)</item>
-        <item quantity="many">عرض الكل (%1$s)</item>
-        <item quantity="other">عرض الكل (%1$s)</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">بدء</string>
     <string name="nowPanelBoardStartNowLabel">البدء الآن</string>
     <string name="nowPanelBoardStartedBacklogText">يتوقف دورها ويبقى عملها. إنها بانتظار أن تضغط «بدء».</string>
@@ -4172,7 +4170,6 @@
     <string name="nowPanelBoardViewLanded">تمّت · 7 أيام</string>
     <string name="nowPanelBoardViews">طرق عرض لوح المهام</string>
     <string name="nowPanelBoardWaitRecorded">سُجّل الانتظار %1$s</string>
-    <string name="nowPanelBoardWaitingNote">بطاقات بانتظارك</string>
     <string name="nowPanelCloseSearch">إغلاق البحث</string>
     <string name="nowPanelFilterLabel">تصفية المهام</string>
     <string name="nowPanelFilterPlaceholder">المعرّف أو العنوان</string>
@@ -10367,6 +10364,8 @@
     <string name="shellVoiceNotNow">ليس الآن</string>
     <string name="shellVoiceOpenSettings">فتح إعدادات النظام</string>
     <string name="shellVoiceOpenWindowsSettings">فتح إعدادات Windows</string>
+    <string name="sourceRunReleaseText">يفتح Infinitary عند تشغيله من الشيفرة المصدرية المجلد %1$s. لا يزال عملك في %2$s في مكانه، ولم يتغيّر فيه شيء. لفتح ذلك العمل من الشيفرة المصدرية، أنهِ Infinitary في كل مكان على هذا الكمبيوتر، ثم شغّله من الشيفرة المصدرية مع ضبط %3$s.</string>
+    <string name="sourceRunReleaseTitle">عملك لا يزال في مجلد التطبيق المثبَّت</string>
     <string name="starAskButton">ضع نجمة على GitHub</string>
     <string name="starAskLabel">مفتوح المصدر</string>
     <string name="starAskWords">Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.</string>
@@ -10376,6 +10375,11 @@
     <string name="taskBacklogStartedOnReasonHeld">بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة: %1$s. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
     <string name="taskBacklogStartedOnWords">بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$s». يواصل فرد الطاقم في المحادثة نفسها.</string>
     <string name="taskBacklogStartedOnWordsHeld">بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$s». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
+    <string name="taskBoardIdle">خاملة</string>
+    <string name="taskBoardLanded">منجزة</string>
+    <string name="taskBoardNotStarted">لم تبدأ بعد</string>
+    <string name="taskBoardPutAside">بطاقة وضعتها جانبًا</string>
+    <string name="taskBoardQueued">التالية في الانتظار</string>
     <string name="taskBrowserDriverCaptain">التحكم بيدك</string>
     <string name="taskBrowserDriverCrewmate">فرد الطاقم يتحكم فيه</string>
     <string name="taskBrowserDriverNobody">لا أحد يتحكم فيه</string>

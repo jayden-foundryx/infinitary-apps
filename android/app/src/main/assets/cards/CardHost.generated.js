@@ -274396,6 +274396,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open Windows Settings`;
   }
+  function sourceRunReleaseText(input2) {
+    const own2 = input2.own;
+    const release = input2.release;
+    const setting = input2.setting;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح Infinitary عند تشغيله من الشيفرة المصدرية المجلد ${own2}. لا يزال عملك في ${release} في مكانه، ولم يتغيّر فيه شيء. لفتح ذلك العمل من الشيفرة المصدرية، أنهِ Infinitary في كل مكان على هذا الكمبيوتر، ثم شغّله من الشيفرة المصدرية مع ضبط ${setting}.`;
+      case "cs":
+        return `Infinitary spuštěné ze zdrojového kódu otevírá ${own2}. Vaše práce v ${release} tam stále je a nic se v ní nezměnilo. Chcete-li ji otevřít ze zdrojového kódu, ukončete Infinitary všude na tomto počítači a pak ho spusťte ze zdrojového kódu s nastavením ${setting}.`;
+      case "de":
+        return `Aus dem Quellcode gestartet öffnet Infinitary ${own2}. Deine Arbeit in ${release} ist noch da, und nichts darin wurde geändert. Um sie aus dem Quellcode zu öffnen, beende Infinitary überall auf diesem Computer und starte es dann aus dem Quellcode mit gesetztem ${setting}.`;
+      case "es":
+        return `Infinitary iniciado desde el código fuente abre ${own2}. Tu trabajo en ${release} sigue ahí y no se cambió nada. Para abrirlo desde el código fuente, cierra Infinitary en todas partes en esta computadora y luego inícialo desde el código fuente con ${setting}.`;
+      case "fr":
+        return `Lancé depuis le code source, Infinitary ouvre ${own2}. Votre travail dans ${release} est toujours là, et rien n’y a été modifié. Pour l’ouvrir depuis le code source, quittez Infinitary partout sur cet ordinateur, puis lancez-le depuis le code source avec ${setting}.`;
+      case "ja":
+        return `ソースから起動した Infinitary は ${own2} を開きます。${release} にある作業内容はそのまま残っており、何も変更されていません。ソースからその作業を開くには、このコンピューターの Infinitary をすべて終了してから、${setting} を設定してソースから起動してください。`;
+      case "ko":
+        return `소스에서 시작한 Infinitary는 ${own2} 폴더를 열어요. ${release}에 있는 작업은 그대로 있고 아무것도 바뀌지 않았어요. 소스에서 그 작업을 열려면 이 컴퓨터에서 Infinitary를 모두 종료한 다음 ${setting} 설정으로 소스에서 시작하세요.`;
+      case "pl":
+        return `Infinitary uruchomione ze źródeł otwiera ${own2}. Twoja praca w ${release} nadal tam jest i nic się w niej nie zmieniło. Aby otworzyć ją ze źródeł, zakończ Infinitary wszędzie na tym komputerze, a potem uruchom je ze źródeł z ustawieniem ${setting}.`;
+      case "pt-BR":
+        return `O Infinitary iniciado a partir do código-fonte abre ${own2}. Seu trabalho em ${release} continua lá, e nada nele foi alterado. Para abri-lo a partir do código-fonte, encerre o Infinitary em todo este computador e depois inicie-o a partir do código-fonte com ${setting}.`;
+      case "ru":
+        return `Infinitary, запущенное из исходного кода, открывает ${own2}. Ваша работа в ${release} по-прежнему на месте, и в ней ничего не изменилось. Чтобы открыть её из исходного кода, завершите Infinitary везде на этом компьютере, затем запустите его из исходного кода с параметром ${setting}.`;
+      case "vi":
+        return `Infinitary khởi động từ mã nguồn sẽ mở ${own2}. Công việc của bạn trong ${release} vẫn còn đó và không có gì bị thay đổi. Để mở công việc đó từ mã nguồn, hãy thoát Infinitary ở mọi nơi trên máy tính này, rồi khởi động từ mã nguồn với ${setting}.`;
+      case "zh-Hans":
+        return `从源代码启动的 Infinitary 会打开 ${own2}。你在 ${release} 中的工作仍在原处，没有任何更改。要从源代码打开这些工作，请先退出这台电脑上所有的 Infinitary，然后设置 ${setting} 并从源代码启动。`;
+      case "zh-Hant":
+        return `從原始碼啟動的 Infinitary 會打開 ${own2}。你在 ${release} 中的工作仍在原處，沒有任何更動。若要從原始碼打開這些工作，請先結束這台電腦上所有的 Infinitary，然後設定 ${setting} 並從原始碼啟動。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţéð ƒŕöɱ šöûŕçé öþéñš ${own2}. Ýöûŕ ŵöŕķ îñ ${release} îš šţîļļ ţĥéŕé, áñð ñöţĥîñĝ îñ îţ ŵáš çĥáñĝéð. Ţö öþéñ ţĥáţ ŵöŕķ ƒŕöɱ šöûŕçé, ǫûîţ Îñƒîñîţáŕý éṽéŕýŵĥéŕé öñ ţĥîš çöɱþûţéŕ, ţĥéñ šţáŕţ îţ ƒŕöɱ šöûŕçé ŵîţĥ ${setting} šéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary started from source opens ‬${own2}‮. Your work in ‬${release}‮ is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with ‬${setting}‮ set.‬`;
+    }
+    return `Infinitary started from source opens ${own2}. Your work in ${release} is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with ${setting} set.`;
+  }
+  function sourceRunReleaseTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملك لا يزال في مجلد التطبيق المثبَّت`;
+      case "cs":
+        return `Vaše práce je stále ve složce nainstalované aplikace`;
+      case "de":
+        return `Deine Arbeit ist noch im Ordner der installierten App`;
+      case "es":
+        return `Tu trabajo sigue en la carpeta de la app instalada`;
+      case "fr":
+        return `Votre travail est toujours dans le dossier de l’app installée`;
+      case "ja":
+        return `作業内容はインストール済みアプリのフォルダに残っています`;
+      case "ko":
+        return `작업은 설치된 앱의 폴더에 그대로 있어요`;
+      case "pl":
+        return `Twoja praca nadal jest w folderze zainstalowanej aplikacji`;
+      case "pt-BR":
+        return `Seu trabalho continua na pasta do app instalado`;
+      case "ru":
+        return `Ваша работа по-прежнему в папке установленного приложения`;
+      case "vi":
+        return `Công việc của bạn vẫn ở trong thư mục của ứng dụng đã cài đặt`;
+      case "zh-Hans":
+        return `你的工作仍在已安装应用的文件夹中`;
+      case "zh-Hant":
+        return `你的工作仍在已安裝 App 的資料夾中`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ îš šţîļļ îñ ţĥé îñšţáļļéð áþþ'š ƒöļðéŕ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your work is still in the installed app's folder‬`;
+    }
+    return `Your work is still in the installed app's folder`;
+  }
   function starAskButton() {
     switch (currentLanguage()) {
       case "ar":
@@ -274719,6 +274792,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate started this task again from the backlog on your words: “‬${words2}‮”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.‬`;
     }
     return `Your first mate started this task again from the backlog on your words: “${words2}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
+  }
+  function taskBoardIdle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خاملة`;
+      case "cs":
+        return `nečinné`;
+      case "de":
+        return `im Leerlauf`;
+      case "es":
+        return `en reposo`;
+      case "fr":
+        return `au repos`;
+      case "ja":
+        return `アイドル`;
+      case "ko":
+        return `유휴`;
+      case "pl":
+        return `bezczynne`;
+      case "pt-BR":
+        return `ociosas`;
+      case "ru":
+        return `простаивает`;
+      case "vi":
+        return `đang nghỉ`;
+      case "zh-Hans":
+        return `空闲`;
+      case "zh-Hant":
+        return `閒置`;
+      case "en-XA":
+        return `[îðļé ~~]`;
+      case "ar-XB":
+        return `‮idle‬`;
+    }
+    return `idle`;
+  }
+  function taskBoardLanded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منجزة`;
+      case "cs":
+        return `hotovo`;
+      case "de":
+        return `erledigt`;
+      case "es":
+        return `terminadas`;
+      case "fr":
+        return `terminées`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `gotowe`;
+      case "pt-BR":
+        return `concluídas`;
+      case "ru":
+        return `готово`;
+      case "vi":
+        return `xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[ðöñé ~~]`;
+      case "ar-XB":
+        return `‮done‬`;
+    }
+    return `done`;
+  }
+  function taskBoardNotStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تبدأ بعد`;
+      case "cs":
+        return `Zatím nespuštěno`;
+      case "de":
+        return `Noch nicht begonnen`;
+      case "es":
+        return `Aún sin iniciar`;
+      case "fr":
+        return `Pas encore démarrée`;
+      case "ja":
+        return `まだ開始していません`;
+      case "ko":
+        return `아직 시작 전`;
+      case "pl":
+        return `Jeszcze nieuruchomione`;
+      case "pt-BR":
+        return `Ainda não iniciada`;
+      case "ru":
+        return `Ещё не запущена`;
+      case "vi":
+        return `Chưa bắt đầu`;
+      case "zh-Hans":
+        return `尚未开始`;
+      case "zh-Hant":
+        return `尚未開始`;
+      case "en-XA":
+        return `[Ñöţ šţáŕţéð ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Not started yet‬`;
+    }
+    return `Not started yet`;
+  }
+  function taskBoardPutAside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة وضعتها جانبًا`;
+      case "cs":
+        return `Karta, kterou jste dali stranou`;
+      case "de":
+        return `Eine Karte, die du beiseitegelegt hast`;
+      case "es":
+        return `Una tarjeta que apartaste`;
+      case "fr":
+        return `Une carte que vous avez mise de côté`;
+      case "ja":
+        return `あなたが脇に置いたカード`;
+      case "ko":
+        return `선장님이 치워 둔 카드`;
+      case "pl":
+        return `Karta odłożona przez ciebie na bok`;
+      case "pt-BR":
+        return `Um cartão que você deixou de lado`;
+      case "ru":
+        return `Карточка, которую вы убрали в сторону`;
+      case "vi":
+        return `Một thẻ bạn đã đặt sang một bên`;
+      case "zh-Hans":
+        return `你放到一边的卡片`;
+      case "zh-Hant":
+        return `你放到一旁的卡片`;
+      case "en-XA":
+        return `[Å çáŕð ýöû þûţ ášîðé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card you put aside‬`;
+    }
+    return `A card you put aside`;
+  }
+  function taskBoardQueued() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالية في الانتظار`;
+      case "cs":
+        return `další ve frontě`;
+      case "de":
+        return `als Nächstes`;
+      case "es":
+        return `siguientes en cola`;
+      case "fr":
+        return `à suivre`;
+      case "ja":
+        return `次に開始`;
+      case "ko":
+        return `다음 차례`;
+      case "pl":
+        return `następne w kolejce`;
+      case "pt-BR":
+        return `próximas na fila`;
+      case "ru":
+        return `следующие`;
+      case "vi":
+        return `làm tiếp theo`;
+      case "zh-Hans":
+        return `接下来`;
+      case "zh-Hant":
+        return `接下來`;
+      case "en-XA":
+        return `[ǫûéûé ñéẋţ ~~~~]`;
+      case "ar-XB":
+        return `‮queue next‬`;
+    }
+    return `queue next`;
   }
   function taskBrowserDriverCaptain() {
     switch (currentLanguage()) {
@@ -304697,6 +304945,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellVoiceNotNow,
     shellVoiceOpenSettings,
     shellVoiceOpenWindowsSettings,
+    sourceRunReleaseText,
+    sourceRunReleaseTitle,
     starAskButton,
     starAskLabel,
     starAskWords,
@@ -304706,6 +304956,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBacklogStartedOnReasonHeld,
     taskBacklogStartedOnWords,
     taskBacklogStartedOnWordsHeld,
+    taskBoardIdle,
+    taskBoardLanded,
+    taskBoardNotStarted,
+    taskBoardPutAside,
+    taskBoardQueued,
     taskBrowserDriverCaptain,
     taskBrowserDriverCrewmate,
     taskBrowserDriverNobody,
@@ -312278,6 +312533,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellVoiceNotNow": [],
     "shellVoiceOpenSettings": [],
     "shellVoiceOpenWindowsSettings": [],
+    "sourceRunReleaseText": ["own", "release", "setting"],
+    "sourceRunReleaseTitle": [],
     "starAskButton": [],
     "starAskLabel": [],
     "starAskWords": [],
@@ -312287,6 +312544,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBacklogStartedOnReasonHeld": ["reason"],
     "taskBacklogStartedOnWords": ["words"],
     "taskBacklogStartedOnWordsHeld": ["words"],
+    "taskBoardIdle": [],
+    "taskBoardLanded": [],
+    "taskBoardNotStarted": [],
+    "taskBoardPutAside": [],
+    "taskBoardQueued": [],
     "taskBrowserDriverCaptain": [],
     "taskBrowserDriverCrewmate": [],
     "taskBrowserDriverNobody": [],
@@ -325949,7 +326211,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   function tagOf$1(node2) {
     return node2.name?.toLowerCase() ?? "";
   }
-  function words$4(node2) {
+  function words$3(node2) {
     const collect = (each) => {
       if (each.type === Text$1) return each.data ?? "";
       if (!isElement(each) || NON_COPY.has(tagOf$1(each))) return "";
@@ -326007,7 +326269,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   }
   function readTable(table, root2, html) {
     const [header, ...body] = rowsOf(table);
-    const headings = header ? cellsOf(header).slice(1).map(words$4) : [];
+    const headings = header ? cellsOf(header).slice(1).map(words$3) : [];
     if (headings.length < 2) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
@@ -326031,7 +326293,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     for (const row of body) {
       const cells = cellsOf(row);
       const option = hookValue(row.attribs, "option");
-      const shown = words$4(cells[0] ?? row);
+      const shown = words$3(cells[0] ?? row);
       const name = shown || "a row";
       if (!option) {
         return {
@@ -327640,7 +327902,7 @@ ${CARD_MAXIMIZED_STYLE}`;
       eye(1)
     ].join("");
   }
-  const words$3 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
+  const words$2 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
   const PICTURE = { width: 520, height: 212 };
   const FIRSTMATE = { x: 263, y: 88, size: 176 };
   const CREWMATE = { x: 374, y: 20, size: 30 };
@@ -327654,15 +327916,15 @@ ${CARD_MAXIMIZED_STYLE}`;
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
 <g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 50)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
-${words$3(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
-<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$3(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
+${words$2(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
+<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$2(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
-${words$3(12, 88, 112, 98, said.activity)}
+${words$2(12, 88, 112, 98, said.activity)}
 <path data-look="crew" data-inf-stage-still d="M374 12l9 16h-18zM374 12v16" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
-${words$3(402, 88, 112, 98, said.tasks)}</g>
+${words$2(402, 88, 112, 98, said.tasks)}</g>
 </svg>
 <div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
 <div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
@@ -334877,7 +335139,7 @@ ${startersHtml()}`;
   HOLD_KINDS.filter(
     (kind) => HOLDS[kind].level === "soft" && !("way" in HOLDS[kind])
   );
-  const words$2 = string().trim().min(1).max(4e3);
+  const words$1 = string().trim().min(1).max(4e3);
   const ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
   const id = string().regex(ID_RE);
   const head = string().regex(/^[a-f0-9]{40,64}$/);
@@ -334885,40 +335147,40 @@ ${startersHtml()}`;
   const validationVerdictSchema = _enum(["go", "no-go", "inconclusive", "no-surface"]);
   const validationScenarioSchema = object({
     id,
-    source: words$2,
+    source: words$1,
     importance: _enum(["required", "supplementary"]),
-    action: words$2,
-    expected: words$2,
-    adverse: words$2,
-    environment: words$2,
-    signal: words$2,
+    action: words$1,
+    expected: words$1,
+    adverse: words$1,
+    environment: words$1,
+    signal: words$1,
     /** The actual product, service or device the claim requires. */
-    boundary: words$2,
+    boundary: words$1,
     /**
      * INF-1824: what a run uses or reaches that needs the captain's consent, in
      * the check's own words. Declared, a run of this check needs its approval.
      */
-    resources: words$2.optional(),
+    resources: words$1.optional(),
     /** What one run of this check costs; an approval covers runs that fit it. */
-    cost: words$2.optional(),
+    cost: words$1.optional(),
     /**
      * The test, journey or manual step that observes this scenario, named at
      * plan time. Absent when no check the task can run reaches it: its gap
      * goes to the captain with the plan, before code (a planned gap).
      */
-    observedBy: words$2.optional()
+    observedBy: words$1.optional()
   });
   const validationObservationSchema = object({
     scenario: id,
     result: _enum(["pass", "fail", "untested"]),
     live: boolean(),
-    actual: words$2,
+    actual: words$1,
     evidence: array(id).max(32),
-    standIns: array(words$2).max(20),
-    unproven: array(words$2).max(20),
-    attempted: array(words$2).max(20),
-    missingCapability: words$2.optional(),
-    reason: words$2.optional()
+    standIns: array(words$1).max(20),
+    unproven: array(words$1).max(20),
+    attempted: array(words$1).max(20),
+    missingCapability: words$1.optional(),
+    reason: words$1.optional()
   });
   const carriedObservationSchema = object({ scenario: id, carriedFrom: revision.min(1) }).strict();
   const keptObservationSchema = validationObservationSchema.extend({
@@ -334926,14 +335188,14 @@ ${startersHtml()}`;
   });
   const validationEvidenceSourceSchema = object({
     id,
-    path: words$2,
-    description: words$2,
+    path: words$1,
+    description: words$1,
     /** A recording's still frame, checked by the existing card-media owner. */
-    poster: words$2.optional()
+    poster: words$1.optional()
   });
   const validationEvidenceSchema = object({
     id,
-    description: words$2,
+    description: words$1,
     digest: string().regex(/^[a-f0-9]{64}$/),
     bytes: number().int().positive().max(16 * 1024 * 1024),
     file: string().regex(/^[a-zA-Z0-9_-]+\.(png|jpg|webp|mp4|gif|txt|json|log)$/),
@@ -334952,7 +335214,7 @@ ${startersHtml()}`;
     scenarioRevision: revision,
     completion: _enum(["complete", "interrupted", "unknown"]),
     verdict: validationVerdictSchema,
-    reason: words$2,
+    reason: words$1,
     observations: array(union([validationObservationSchema, carriedObservationSchema])).max(100)
   };
   const validationRunInputSchema = object({
@@ -334981,13 +335243,13 @@ ${startersHtml()}`;
     /** The findings the code judgment rests on (INF-1875): the verdict is this record, never a line of the report. */
     findings: array(reviewFindingSchema).max(100).optional(),
     /** The reviewer's risk of merging the change as it stands, recorded beside the checks and never a hold. */
-    risk: object({ level: reviewRiskSchema, why: words$2 }).optional(),
+    risk: object({ level: reviewRiskSchema, why: words$1 }).optional(),
     coverage: _enum(["complete", "missing"]),
-    coverageReason: words$2,
+    coverageReason: words$1,
     effects: array(id).max(100),
-    omitted: array(words$2).max(100),
+    omitted: array(words$1).max(100),
     verdict: validationVerdictSchema,
-    reason: words$2
+    reason: words$1
   });
   const validationForgeWriteSchema = object({
     host: string().min(1).max(255),
@@ -335001,20 +335263,20 @@ ${startersHtml()}`;
     id,
     head,
     scenario: id,
-    action: words$2,
-    destination: words$2,
-    audience: words$2,
+    action: words$1,
+    destination: words$1,
+    audience: words$1,
     visibility: _enum(["captain-only", "others", "uncertain"]),
     persistent: boolean(),
-    purpose: words$2,
-    lastingEffects: words$2,
-    cleanup: words$2,
-    access: words$2,
+    purpose: words$1,
+    lastingEffects: words$1,
+    cleanup: words$1,
+    access: words$1,
     /** A reproduction before the first edit has no changed code to clear. */
     preChange: boolean(),
     /** Only a task's own PR needed to obtain proof; never permits merge or marks proof accepted. */
     prerequisitePublication: boolean(),
-    publication: object({ repoId: id, branch: words$2 }).optional(),
+    publication: object({ repoId: id, branch: words$1 }).optional(),
     /** A declared forge write is bound to the exact call sent, not merely a permission id. */
     forgeWrite: validationForgeWriteSchema.optional(),
     /** Current consent to use after exact independent review: direction id, standing, or a kept yes card. */
@@ -335032,10 +335294,10 @@ ${startersHtml()}`;
     id,
     head,
     scenario: id,
-    missingCapability: words$2,
-    reason: words$2,
-    alternatives: array(object({ attempted: words$2, result: words$2 })).min(1).max(20),
-    remedies: array(words$2).min(1).max(20),
+    missingCapability: words$1,
+    reason: words$1,
+    alternatives: array(object({ attempted: words$1, result: words$1 })).min(1).max(20),
+    remedies: array(words$1).min(1).max(20),
     /**
      * INF-11899 part F: asked with the plan, before any run, for a required
      * scenario that names no `observedBy`. Not bound to a run or a version.
@@ -335064,7 +335326,7 @@ ${startersHtml()}`;
     kind: literal("plan"),
     /** Compare-and-set, including zero for a task's first scenario set. */
     previousRevision: revision,
-    reason: words$2,
+    reason: words$1,
     scenarios: array(validationScenarioSchema).max(100)
   });
   const validationDecisionSchema = object({
@@ -335078,7 +335340,7 @@ ${startersHtml()}`;
     kind: literal("effect-state"),
     request: id,
     state: _enum(["started", "succeeded", "failed", "unknown"]),
-    evidence: words$2
+    evidence: words$1
   });
   discriminatedUnion("kind", [
     validationPlanSchema,
@@ -335116,7 +335378,7 @@ ${startersHtml()}`;
       lifecycle: string().optional()
     }).optional(),
     answer: object({ at: number(), action: string(), label: string() }).optional(),
-    outcome: words$2.optional(),
+    outcome: words$1.optional(),
     /**
      * INF-16179: the version a validation write started at when it is not the
      * one it was asked at, since its yes carries to later versions; the one
@@ -335136,7 +335398,7 @@ ${startersHtml()}`;
     plans: array(
       object({
         revision,
-        reason: words$2,
+        reason: words$1,
         scenarios: array(validationScenarioSchema),
         at: number()
       })
@@ -336878,7 +337140,7 @@ ${startersHtml()}`;
     lanes: array(taskTimeLaneSchema)
   });
   const STARTED_BACKLOG_REASON = "Started · its work waits for your Start";
-  const words$1 = {
+  const TASK_STATUS_WORDS = {
     backlog: "Backlog",
     queued: "Queued",
     starting: "Starting",
@@ -336892,8 +337154,8 @@ ${startersHtml()}`;
   function taskStatusOf(task, now = Date.now()) {
     const reading = (mark, reason2) => ({
       mark,
-      word: words$1[mark],
-      reason: reason2 === words$1[mark] ? "" : reason2
+      word: TASK_STATUS_WORDS[mark],
+      reason: reason2 === TASK_STATUS_WORDS[mark] ? "" : reason2
     });
     const connecting = task.place?.reach === "connecting";
     const updating = task.place?.reach !== void 0 && task.place.updating === true;

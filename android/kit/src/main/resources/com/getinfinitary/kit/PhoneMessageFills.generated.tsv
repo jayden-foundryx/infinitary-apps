@@ -3227,6 +3227,7 @@ nowPanelBoardEarlierUnavailable
 nowPanelBoardEmptyBacklog		
 nowPanelBoardEmptyDropped		
 nowPanelBoardEmptyEarlier		
+nowPanelBoardEmptyIdle		
 nowPanelBoardEmptyLanded		
 nowPanelBoardEmptyQueued		
 nowPanelBoardEmptyWaiting		
@@ -3263,7 +3264,10 @@ nowPanelBoardMoveChanged	key
 nowPanelBoardMoveClosed		
 nowPanelBoardMoveHeld		
 nowPanelBoardMoveNoMergeCard		
+nowPanelBoardMoveNotIdle		
+nowPanelBoardMoveNotIdleByHand		
 nowPanelBoardMoveNotWaiting		
+nowPanelBoardMoveNotWorking		
 nowPanelBoardMoveParentStart		
 nowPanelBoardMoveParentToBacklog		
 nowPanelBoardMoveParentToQueue		
@@ -3274,6 +3278,8 @@ nowPanelBoardMoveStartedInBacklog
 nowPanelBoardMoveStarting		
 nowPanelBoardMoveToBacklog		
 nowPanelBoardMoveWaitsForYou		
+nowPanelBoardMovedNextBlocked	key,waitsOn	
+nowPanelBoardMovedNextHeld	key	
 nowPanelBoardMovedQueuedBlocked	key,waitsOn	
 nowPanelBoardMovedQueuedHeld	key	
 nowPanelBoardMovedStartedToBacklog	key	
@@ -3290,7 +3296,6 @@ nowPanelBoardPreviousPage	lane
 nowPanelBoardQueueLabel		
 nowPanelBoardRange	first,last,total	
 nowPanelBoardReadOnly		
-nowPanelBoardShowAll	count	count
 nowPanelBoardStartLabel		
 nowPanelBoardStartNowLabel		
 nowPanelBoardStartedBacklogText		
@@ -3307,7 +3312,6 @@ nowPanelBoardViewEarlier
 nowPanelBoardViewLanded		
 nowPanelBoardViews		
 nowPanelBoardWaitRecorded	when	
-nowPanelBoardWaitingNote		
 nowPanelCloseSearch		
 nowPanelFilterLabel		
 nowPanelFilterPlaceholder		
@@ -8389,6 +8393,8 @@ shellVoiceModelSize
 shellVoiceNotNow		
 shellVoiceOpenSettings		
 shellVoiceOpenWindowsSettings		
+sourceRunReleaseText	own,release,setting	
+sourceRunReleaseTitle		
 starAskButton		
 starAskLabel		
 starAskWords		
@@ -8398,6 +8404,11 @@ taskBacklogStartedOnReason	reason
 taskBacklogStartedOnReasonHeld	reason	
 taskBacklogStartedOnWords	words	
 taskBacklogStartedOnWordsHeld	words	
+taskBoardIdle		
+taskBoardLanded		
+taskBoardNotStarted		
+taskBoardPutAside		
+taskBoardQueued		
 taskBrowserDriverCaptain		
 taskBrowserDriverCrewmate		
 taskBrowserDriverNobody		

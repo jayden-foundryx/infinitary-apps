@@ -17,7 +17,7 @@ import { hostEnv } from "@core/hostEnv";
 import { hostPlatform } from "@core/platform";
 import { findOnPath } from "@core/userBin";
 import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
-import type { BuildFlavor } from "@shared/userDataFolders";
+import { type BuildFlavor, RELEASE_DATA_SETTING } from "@shared/userDataFolders";
 import { app } from "electron";
 import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } from "./userDataDir";
 
@@ -38,6 +38,7 @@ import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } fr
 const DEVELOPMENT_STAND_INS = [
   "HELPER_DATA_DIR",
   "FOLDER_SPELLING",
+  RELEASE_DATA_SETTING,
   "DEVICE_NAME",
   "LAUNCHCTL",
   "SYSTEMCTL",
@@ -75,13 +76,14 @@ export type WorkContext = {
 /**
  * The flavor of this run's folders and every name derived from them - its
  * background and run labels, its standby lock, the folder it looks for on
- * another computer. A run from source opens the person's own folders, as the
- * window does (./userDataDir.ts `runFlavor`), unless its data or its work is
- * isolated: then it keeps the development flavor's folders and names.
+ * another computer. A run from source keeps the development flavor's folders
+ * and names, unless the person asked for the release's and nothing isolates
+ * its data or its work (./userDataDir.ts `runFlavor`).
  */
 export function ownRunFlavor(isolatedUserData?: string): BuildFlavor {
   return runFlavor({
     packaged: app.isPackaged,
+    env: process.env,
     readAppPackageJson: readPackageJsonAt(app.getAppPath()),
     isolated: sourceRunIsolated({
       env: process.env,

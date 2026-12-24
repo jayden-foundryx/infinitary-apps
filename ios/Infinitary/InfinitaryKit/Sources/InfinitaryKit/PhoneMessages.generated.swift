@@ -3233,6 +3233,7 @@ public enum PhoneMessages {
     public static func `nowPanelBoardEmptyBacklog`() -> String { PhoneWords.format("nowPanelBoardEmptyBacklog", []) }
     public static func `nowPanelBoardEmptyDropped`() -> String { PhoneWords.format("nowPanelBoardEmptyDropped", []) }
     public static func `nowPanelBoardEmptyEarlier`() -> String { PhoneWords.format("nowPanelBoardEmptyEarlier", []) }
+    public static func `nowPanelBoardEmptyIdle`() -> String { PhoneWords.format("nowPanelBoardEmptyIdle", []) }
     public static func `nowPanelBoardEmptyLanded`() -> String { PhoneWords.format("nowPanelBoardEmptyLanded", []) }
     public static func `nowPanelBoardEmptyQueued`() -> String { PhoneWords.format("nowPanelBoardEmptyQueued", []) }
     public static func `nowPanelBoardEmptyWaiting`() -> String { PhoneWords.format("nowPanelBoardEmptyWaiting", []) }
@@ -3269,7 +3270,10 @@ public enum PhoneMessages {
     public static func `nowPanelBoardMoveClosed`() -> String { PhoneWords.format("nowPanelBoardMoveClosed", []) }
     public static func `nowPanelBoardMoveHeld`() -> String { PhoneWords.format("nowPanelBoardMoveHeld", []) }
     public static func `nowPanelBoardMoveNoMergeCard`() -> String { PhoneWords.format("nowPanelBoardMoveNoMergeCard", []) }
+    public static func `nowPanelBoardMoveNotIdle`() -> String { PhoneWords.format("nowPanelBoardMoveNotIdle", []) }
+    public static func `nowPanelBoardMoveNotIdleByHand`() -> String { PhoneWords.format("nowPanelBoardMoveNotIdleByHand", []) }
     public static func `nowPanelBoardMoveNotWaiting`() -> String { PhoneWords.format("nowPanelBoardMoveNotWaiting", []) }
+    public static func `nowPanelBoardMoveNotWorking`() -> String { PhoneWords.format("nowPanelBoardMoveNotWorking", []) }
     public static func `nowPanelBoardMoveParentStart`() -> String { PhoneWords.format("nowPanelBoardMoveParentStart", []) }
     public static func `nowPanelBoardMoveParentToBacklog`() -> String { PhoneWords.format("nowPanelBoardMoveParentToBacklog", []) }
     public static func `nowPanelBoardMoveParentToQueue`() -> String { PhoneWords.format("nowPanelBoardMoveParentToQueue", []) }
@@ -3280,6 +3284,8 @@ public enum PhoneMessages {
     public static func `nowPanelBoardMoveStarting`() -> String { PhoneWords.format("nowPanelBoardMoveStarting", []) }
     public static func `nowPanelBoardMoveToBacklog`() -> String { PhoneWords.format("nowPanelBoardMoveToBacklog", []) }
     public static func `nowPanelBoardMoveWaitsForYou`() -> String { PhoneWords.format("nowPanelBoardMoveWaitsForYou", []) }
+    public static func `nowPanelBoardMovedNextBlocked`(`key`: String, `waitsOn`: String) -> String { PhoneWords.format("nowPanelBoardMovedNextBlocked", [`key`, `waitsOn`]) }
+    public static func `nowPanelBoardMovedNextHeld`(`key`: String) -> String { PhoneWords.format("nowPanelBoardMovedNextHeld", [`key`]) }
     public static func `nowPanelBoardMovedQueuedBlocked`(`key`: String, `waitsOn`: String) -> String { PhoneWords.format("nowPanelBoardMovedQueuedBlocked", [`key`, `waitsOn`]) }
     public static func `nowPanelBoardMovedQueuedHeld`(`key`: String) -> String { PhoneWords.format("nowPanelBoardMovedQueuedHeld", [`key`]) }
     public static func `nowPanelBoardMovedStartedToBacklog`(`key`: String) -> String { PhoneWords.format("nowPanelBoardMovedStartedToBacklog", [`key`]) }
@@ -3296,7 +3302,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardQueueLabel`() -> String { PhoneWords.format("nowPanelBoardQueueLabel", []) }
     public static func `nowPanelBoardRange`(`first`: String, `last`: String, `total`: String) -> String { PhoneWords.format("nowPanelBoardRange", [`first`, `last`, `total`]) }
     public static func `nowPanelBoardReadOnly`() -> String { PhoneWords.format("nowPanelBoardReadOnly", []) }
-    public static func `nowPanelBoardShowAll`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardShowAll", [`count`]) }
     public static func `nowPanelBoardStartLabel`() -> String { PhoneWords.format("nowPanelBoardStartLabel", []) }
     public static func `nowPanelBoardStartNowLabel`() -> String { PhoneWords.format("nowPanelBoardStartNowLabel", []) }
     public static func `nowPanelBoardStartedBacklogText`() -> String { PhoneWords.format("nowPanelBoardStartedBacklogText", []) }
@@ -3313,7 +3318,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardViewLanded`() -> String { PhoneWords.format("nowPanelBoardViewLanded", []) }
     public static func `nowPanelBoardViews`() -> String { PhoneWords.format("nowPanelBoardViews", []) }
     public static func `nowPanelBoardWaitRecorded`(`when`: String) -> String { PhoneWords.format("nowPanelBoardWaitRecorded", [`when`]) }
-    public static func `nowPanelBoardWaitingNote`() -> String { PhoneWords.format("nowPanelBoardWaitingNote", []) }
     public static func `nowPanelCloseSearch`() -> String { PhoneWords.format("nowPanelCloseSearch", []) }
     public static func `nowPanelFilterLabel`() -> String { PhoneWords.format("nowPanelFilterLabel", []) }
     public static func `nowPanelFilterPlaceholder`() -> String { PhoneWords.format("nowPanelFilterPlaceholder", []) }
@@ -8395,6 +8399,8 @@ public enum PhoneMessages {
     public static func `shellVoiceNotNow`() -> String { PhoneWords.format("shellVoiceNotNow", []) }
     public static func `shellVoiceOpenSettings`() -> String { PhoneWords.format("shellVoiceOpenSettings", []) }
     public static func `shellVoiceOpenWindowsSettings`() -> String { PhoneWords.format("shellVoiceOpenWindowsSettings", []) }
+    public static func `sourceRunReleaseText`(`own`: String, `release`: String, `setting`: String) -> String { PhoneWords.format("sourceRunReleaseText", [`own`, `release`, `setting`]) }
+    public static func `sourceRunReleaseTitle`() -> String { PhoneWords.format("sourceRunReleaseTitle", []) }
     public static func `starAskButton`() -> String { PhoneWords.format("starAskButton", []) }
     public static func `starAskLabel`() -> String { PhoneWords.format("starAskLabel", []) }
     public static func `starAskWords`() -> String { PhoneWords.format("starAskWords", []) }
@@ -8404,6 +8410,11 @@ public enum PhoneMessages {
     public static func `taskBacklogStartedOnReasonHeld`(`reason`: String) -> String { PhoneWords.format("taskBacklogStartedOnReasonHeld", [`reason`]) }
     public static func `taskBacklogStartedOnWords`(`words`: String) -> String { PhoneWords.format("taskBacklogStartedOnWords", [`words`]) }
     public static func `taskBacklogStartedOnWordsHeld`(`words`: String) -> String { PhoneWords.format("taskBacklogStartedOnWordsHeld", [`words`]) }
+    public static func `taskBoardIdle`() -> String { PhoneWords.format("taskBoardIdle", []) }
+    public static func `taskBoardLanded`() -> String { PhoneWords.format("taskBoardLanded", []) }
+    public static func `taskBoardNotStarted`() -> String { PhoneWords.format("taskBoardNotStarted", []) }
+    public static func `taskBoardPutAside`() -> String { PhoneWords.format("taskBoardPutAside", []) }
+    public static func `taskBoardQueued`() -> String { PhoneWords.format("taskBoardQueued", []) }
     public static func `taskBrowserDriverCaptain`() -> String { PhoneWords.format("taskBrowserDriverCaptain", []) }
     public static func `taskBrowserDriverCrewmate`() -> String { PhoneWords.format("taskBrowserDriverCrewmate", []) }
     public static func `taskBrowserDriverNobody`() -> String { PhoneWords.format("taskBrowserDriverNobody", []) }
@@ -12207,6 +12218,7 @@ extension PhoneWords {
         "nowPanelBoardEmptyBacklog": [],
         "nowPanelBoardEmptyDropped": [],
         "nowPanelBoardEmptyEarlier": [],
+        "nowPanelBoardEmptyIdle": [],
         "nowPanelBoardEmptyLanded": [],
         "nowPanelBoardEmptyQueued": [],
         "nowPanelBoardEmptyWaiting": [],
@@ -12243,7 +12255,10 @@ extension PhoneWords {
         "nowPanelBoardMoveClosed": [],
         "nowPanelBoardMoveHeld": [],
         "nowPanelBoardMoveNoMergeCard": [],
+        "nowPanelBoardMoveNotIdle": [],
+        "nowPanelBoardMoveNotIdleByHand": [],
         "nowPanelBoardMoveNotWaiting": [],
+        "nowPanelBoardMoveNotWorking": [],
         "nowPanelBoardMoveParentStart": [],
         "nowPanelBoardMoveParentToBacklog": [],
         "nowPanelBoardMoveParentToQueue": [],
@@ -12254,6 +12269,8 @@ extension PhoneWords {
         "nowPanelBoardMoveStarting": [],
         "nowPanelBoardMoveToBacklog": [],
         "nowPanelBoardMoveWaitsForYou": [],
+        "nowPanelBoardMovedNextBlocked": ["key", "waitsOn"],
+        "nowPanelBoardMovedNextHeld": ["key"],
         "nowPanelBoardMovedQueuedBlocked": ["key", "waitsOn"],
         "nowPanelBoardMovedQueuedHeld": ["key"],
         "nowPanelBoardMovedStartedToBacklog": ["key"],
@@ -12270,7 +12287,6 @@ extension PhoneWords {
         "nowPanelBoardQueueLabel": [],
         "nowPanelBoardRange": ["first", "last", "total"],
         "nowPanelBoardReadOnly": [],
-        "nowPanelBoardShowAll": ["count"],
         "nowPanelBoardStartLabel": [],
         "nowPanelBoardStartNowLabel": [],
         "nowPanelBoardStartedBacklogText": [],
@@ -12287,7 +12303,6 @@ extension PhoneWords {
         "nowPanelBoardViewLanded": [],
         "nowPanelBoardViews": [],
         "nowPanelBoardWaitRecorded": ["when"],
-        "nowPanelBoardWaitingNote": [],
         "nowPanelCloseSearch": [],
         "nowPanelFilterLabel": [],
         "nowPanelFilterPlaceholder": [],
@@ -17369,6 +17384,8 @@ extension PhoneWords {
         "shellVoiceNotNow": [],
         "shellVoiceOpenSettings": [],
         "shellVoiceOpenWindowsSettings": [],
+        "sourceRunReleaseText": ["own", "release", "setting"],
+        "sourceRunReleaseTitle": [],
         "starAskButton": [],
         "starAskLabel": [],
         "starAskWords": [],
@@ -17378,6 +17395,11 @@ extension PhoneWords {
         "taskBacklogStartedOnReasonHeld": ["reason"],
         "taskBacklogStartedOnWords": ["words"],
         "taskBacklogStartedOnWordsHeld": ["words"],
+        "taskBoardIdle": [],
+        "taskBoardLanded": [],
+        "taskBoardNotStarted": [],
+        "taskBoardPutAside": [],
+        "taskBoardQueued": [],
         "taskBrowserDriverCaptain": [],
         "taskBrowserDriverCrewmate": [],
         "taskBrowserDriverNobody": [],
@@ -18073,7 +18095,6 @@ extension PhoneWords {
         "nowPanelBoardListLabel": "count",
         "nowPanelBoardNewCount": "count",
         "nowPanelBoardPartsFinished": "count",
-        "nowPanelBoardShowAll": "count",
         "nowPanelRowFailedCount": "count",
         "nowPanelRowNewCount": "count",
         "nowPanelSummaryFailed": "count",

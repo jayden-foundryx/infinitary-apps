@@ -1711,20 +1711,6 @@
       <string>パート%2$ld件中%1$@件が完了</string>
     </dict>
   </dict>
-  <key>nowPanelBoardShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld件すべて表示</string>
-    </dict>
-  </dict>
   <key>nowPanelRowFailedCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -313,8 +313,14 @@ PATH='${bin}':"$PATH"`,
 
   // INF-5635's approved plan, piece 2: only the app pnpm dev's starter started
   // asks that starter to update the copy; an app a crewmate's test starts never does.
-  it("does not hand a child the starter folder of the app pnpm dev started", () => {
-    const names = ["INFINITARY_DEV_STARTER", "FM3000_DEV_STARTER"];
+  // Nor does a child open the installed app's data because this app was asked to.
+  it("does not hand a child the starter folder or the ask for the installed app's data", () => {
+    const names = [
+      "INFINITARY_DEV_STARTER",
+      "FM3000_DEV_STARTER",
+      "INFINITARY_RELEASE_DATA",
+      "FM3000_RELEASE_DATA",
+    ];
     const saved = names.map((name) => process.env[name]);
     for (const name of names) process.env[name] = "/tmp/infinitary-dev-starter";
     try {

@@ -3469,6 +3469,7 @@
     <string name="nowPanelBoardEmptyBacklog">待辦清單是空的</string>
     <string name="nowPanelBoardEmptyDropped">本週沒有放棄的任務</string>
     <string name="nowPanelBoardEmptyEarlier">沒有相符的較早任務</string>
+    <string name="nowPanelBoardEmptyIdle">沒有閒置的任務</string>
     <string name="nowPanelBoardEmptyLanded">本週沒有完成的任務</string>
     <string name="nowPanelBoardEmptyQueued">沒有排入佇列的任務</string>
     <string name="nowPanelBoardEmptyWaiting">沒有等你處理的事</string>
@@ -3507,7 +3508,10 @@
     <string name="nowPanelBoardMoveClosed">已關閉的工作會留在原處。請改為開啟它的紀錄。</string>
     <string name="nowPanelBoardMoveHeld">它處於暫緩狀態，所以拖曳無法開始它。它紀錄裡的「開始」可以。</string>
     <string name="nowPanelBoardMoveNoMergeCard">它沒有顯示合併卡片，所以無法從這裡完成它。</string>
+    <string name="nowPanelBoardMoveNotIdle">工作在等待或停下時會自動進入「閒置」。要讓它停下，請移到待辦清單。</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">工作在等待或停下時會自動進入「閒置」，不能手動放入。</string>
     <string name="nowPanelBoardMoveNotWaiting">只有準備好的決定才會讓任務進入「等你處理」。</string>
+    <string name="nowPanelBoardMoveNotWorking">它的船員繼續工作時，它會自動回到「進行中」。</string>
     <string name="nowPanelBoardMoveParentStart">它的各個部分已經計畫好了。請開始某個部分，而不是上層任務。</string>
     <string name="nowPanelBoardMoveParentToBacklog">真正的工作在各個部分裡。請移動某個部分，而不是上層任務。</string>
     <string name="nowPanelBoardMoveParentToQueue">真正的工作在各個部分裡。請把某個部分排入佇列，而不是上層任務。</string>
@@ -3518,6 +3522,8 @@
     <string name="nowPanelBoardMoveStarting">它正在開始。</string>
     <string name="nowPanelBoardMoveToBacklog">現在它會等你的指示。它的前置任務和暫緩維持不變。</string>
     <string name="nowPanelBoardMoveWaitsForYou">它在等你。請開啟它的紀錄；移動它無法回應這個等待。</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s 已移到「接下來」。%2$s 完成後它會自動開始。</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s 已移到「接下來」。暫緩結束後它會自動開始。</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s 已移到「排入佇列」。%2$s 完成後它會自動開始。</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s 已移到「排入佇列」。暫緩結束後它會自動開始。</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s 已移到待辦清單。它的工作會保留；「開始」會接著做。</string>
@@ -3538,9 +3544,6 @@
     <string name="nowPanelBoardQueueLabel">排入佇列</string>
     <string name="nowPanelBoardRange">第 %1$s–%2$s 項，共 %3$s 項</string>
     <string name="nowPanelBoardReadOnly">唯讀</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="other">顯示全部 %1$s 項</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">開始</string>
     <string name="nowPanelBoardStartNowLabel">立即開始</string>
     <string name="nowPanelBoardStartedBacklogText">它這一輪會停止，工作會保留。它會等你按「開始」。</string>
@@ -3557,7 +3560,6 @@
     <string name="nowPanelBoardViewLanded">已完成 · 7 天</string>
     <string name="nowPanelBoardViews">任務看板檢視</string>
     <string name="nowPanelBoardWaitRecorded">等待紀錄於 %1$s</string>
-    <string name="nowPanelBoardWaitingNote">等你處理的卡片</string>
     <string name="nowPanelCloseSearch">關閉搜尋</string>
     <string name="nowPanelFilterLabel">篩選任務</string>
     <string name="nowPanelFilterPlaceholder">編號或標題</string>
@@ -8957,6 +8959,8 @@
     <string name="shellVoiceNotNow">暫時不要</string>
     <string name="shellVoiceOpenSettings">開啟系統設定</string>
     <string name="shellVoiceOpenWindowsSettings">開啟 Windows 設定</string>
+    <string name="sourceRunReleaseText">從原始碼啟動的 Infinitary 會打開 %1$s。你在 %2$s 中的工作仍在原處，沒有任何更動。若要從原始碼打開這些工作，請先結束這台電腦上所有的 Infinitary，然後設定 %3$s 並從原始碼啟動。</string>
+    <string name="sourceRunReleaseTitle">你的工作仍在已安裝 App 的資料夾中</string>
     <string name="starAskButton">在 GitHub 上點星</string>
     <string name="starAskLabel">開源</string>
     <string name="starAskWords">Infinitary 是開源的。如果你覺得它有用，在 GitHub 上點一顆星能幫助更多人發現它。</string>
@@ -8966,6 +8970,11 @@
     <string name="taskBacklogStartedOnReasonHeld">你的大副從待辦清單重新開始了這個任務：%1$s。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。</string>
     <string name="taskBacklogStartedOnWords">你的大副依照你的話從待辦清單重新開始了這個任務：「%1$s」。它的船員會在同一段對話中繼續。</string>
     <string name="taskBacklogStartedOnWordsHeld">你的大副依照你的話從待辦清單重新開始了這個任務：「%1$s」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。</string>
+    <string name="taskBoardIdle">閒置</string>
+    <string name="taskBoardLanded">完成</string>
+    <string name="taskBoardNotStarted">尚未開始</string>
+    <string name="taskBoardPutAside">你放到一旁的卡片</string>
+    <string name="taskBoardQueued">接下來</string>
     <string name="taskBrowserDriverCaptain">你正在操作</string>
     <string name="taskBrowserDriverCrewmate">船員正在操作</string>
     <string name="taskBrowserDriverNobody">沒有人在操作</string>

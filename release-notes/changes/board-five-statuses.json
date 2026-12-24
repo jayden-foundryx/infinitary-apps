@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "board-five-statuses",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "The task board shows five fixed statuses",
+      "body": "The task board now shows every task in one of five columns, always in the same order: Backlog, Queue next, Idle, Working and Done. Idle holds work that started and is not moving, with the reason on each tile, and everything waiting on you comes first there with a colored edge. Waiting on you also has its own button with a count above every view. When the board is narrow, the columns stand one above the other instead of scrolling sideways. Dropping a tile on Idle or Done changes nothing and says why.",
+      "picture": {
+        "dark": "board-five-statuses-dark.webp",
+        "light": "board-five-statuses-light.webp",
+        "alt": "The task board with five columns, Backlog, Queue next, Idle, Working and Done, and two tasks waiting on you first in Idle."
+      },
+      "docsSite": ["glossary", "tasks-and-crewmates"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

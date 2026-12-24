@@ -3707,6 +3707,7 @@
     <string name="nowPanelBoardEmptyBacklog">Rien dans la réserve</string>
     <string name="nowPanelBoardEmptyDropped">Rien d’écarté cette semaine</string>
     <string name="nowPanelBoardEmptyEarlier">Aucune tâche plus ancienne ne correspond</string>
+    <string name="nowPanelBoardEmptyIdle">Rien au repos</string>
     <string name="nowPanelBoardEmptyLanded">Rien de terminé cette semaine</string>
     <string name="nowPanelBoardEmptyQueued">Rien en attente</string>
     <string name="nowPanelBoardEmptyWaiting">Rien ne vous attend</string>
@@ -3747,7 +3748,10 @@
     <string name="nowPanelBoardMoveClosed">Le travail clos reste où il est. Ouvrez plutôt sa fiche.</string>
     <string name="nowPanelBoardMoveHeld">Elle est retenue, donc un glissement ne peut pas la démarrer. Démarrer dans sa fiche le peut.</string>
     <string name="nowPanelBoardMoveNoMergeCard">Aucune carte de fusion n’est affichée pour elle, donc rien ne peut la terminer d’ici.</string>
+    <string name="nowPanelBoardMoveNotIdle">Le travail passe de lui-même dans Au repos quand il attend ou s’arrête. Pour l’arrêter, déplacez-le dans Réserve.</string>
+    <string name="nowPanelBoardMoveNotIdleByHand">Le travail passe de lui-même dans Au repos quand il attend ou s’arrête. Rien n’y est placé à la main.</string>
     <string name="nowPanelBoardMoveNotWaiting">Seule une décision prête place une tâche dans En attente de vous.</string>
+    <string name="nowPanelBoardMoveNotWorking">Elle revient d’elle-même dans En cours quand son équipier reprend.</string>
     <string name="nowPanelBoardMoveParentStart">Ses parties sont déjà planifiées. Démarrez une partie, pas le conteneur.</string>
     <string name="nowPanelBoardMoveParentToBacklog">Ses parties sont le travail. Déplacez une partie, pas le conteneur.</string>
     <string name="nowPanelBoardMoveParentToQueue">Ses parties sont le travail. Mettez en file une partie, pas le conteneur.</string>
@@ -3758,6 +3762,8 @@
     <string name="nowPanelBoardMoveStarting">Elle démarre.</string>
     <string name="nowPanelBoardMoveToBacklog">Elle attend maintenant votre feu vert. Ses blocages et retenues restent.</string>
     <string name="nowPanelBoardMoveWaitsForYou">Elle vous attend. Ouvrez sa fiche ; la déplacer ne peut pas répondre à cette attente.</string>
+    <string name="nowPanelBoardMovedNextBlocked">%1$s déplacée dans À suivre. Elle démarre d’elle-même une fois %2$s terminé.</string>
+    <string name="nowPanelBoardMovedNextHeld">%1$s déplacée dans À suivre. Elle démarre d’elle-même à la fin de sa retenue.</string>
     <string name="nowPanelBoardMovedQueuedBlocked">%1$s déplacée dans En attente. Elle démarre d’elle-même une fois %2$s terminé.</string>
     <string name="nowPanelBoardMovedQueuedHeld">%1$s déplacée dans En attente. Elle démarre d’elle-même à la fin de sa retenue.</string>
     <string name="nowPanelBoardMovedStartedToBacklog">%1$s déplacée dans Réserve. Son travail est conservé ; Démarrer le reprend.</string>
@@ -3782,11 +3788,6 @@
     <string name="nowPanelBoardQueueLabel">Mettre en file</string>
     <string name="nowPanelBoardRange">%1$s–%2$s sur %3$s</string>
     <string name="nowPanelBoardReadOnly">Lecture seule</string>
-    <plurals name="nowPanelBoardShowAll">
-        <item quantity="one">Tout afficher (%1$s)</item>
-        <item quantity="many">Tout afficher (%1$s)</item>
-        <item quantity="other">Tout afficher (%1$s)</item>
-    </plurals>
     <string name="nowPanelBoardStartLabel">Démarrer</string>
     <string name="nowPanelBoardStartNowLabel">Démarrer maintenant</string>
     <string name="nowPanelBoardStartedBacklogText">Son tour s’arrête et son travail reste. Elle attend votre Démarrer.</string>
@@ -3803,7 +3804,6 @@
     <string name="nowPanelBoardViewLanded">Terminées · 7 j</string>
     <string name="nowPanelBoardViews">Vues du tableau des tâches</string>
     <string name="nowPanelBoardWaitRecorded">Attente enregistrée %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cartes qui vous attendent</string>
     <string name="nowPanelCloseSearch">Fermer la recherche</string>
     <string name="nowPanelFilterLabel">Filtrer les tâches</string>
     <string name="nowPanelFilterPlaceholder">clé ou titre</string>
@@ -9521,6 +9521,8 @@
     <string name="shellVoiceNotNow">Pas maintenant</string>
     <string name="shellVoiceOpenSettings">Ouvrir Réglages Système</string>
     <string name="shellVoiceOpenWindowsSettings">Ouvrir les Paramètres Windows</string>
+    <string name="sourceRunReleaseText">Lancé depuis le code source, Infinitary ouvre %1$s. Votre travail dans %2$s est toujours là, et rien n’y a été modifié. Pour l’ouvrir depuis le code source, quittez Infinitary partout sur cet ordinateur, puis lancez-le depuis le code source avec %3$s.</string>
+    <string name="sourceRunReleaseTitle">Votre travail est toujours dans le dossier de l’app installée</string>
     <string name="starAskButton">Ajouter une étoile sur GitHub</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Infinitary est open source. Si vous le trouvez utile, une étoile sur GitHub aide davantage de personnes à le découvrir.</string>
@@ -9530,6 +9532,11 @@
     <string name="taskBacklogStartedOnReasonHeld">Votre second a redémarré cette tâche depuis Réserve : %1$s. L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc le tour reste retenu jusqu\'à ce que votre second l\'oriente, le relance ou le déplace.</string>
     <string name="taskBacklogStartedOnWords">Votre second a redémarré cette tâche depuis Réserve sur vos mots : « %1$s ». Son équipier continue dans la même conversation.</string>
     <string name="taskBacklogStartedOnWordsHeld">Votre second a redémarré cette tâche depuis Réserve sur vos mots : « %1$s ». L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc le tour reste retenu jusqu\'à ce que votre second l\'oriente, le relance ou le déplace.</string>
+    <string name="taskBoardIdle">au repos</string>
+    <string name="taskBoardLanded">terminées</string>
+    <string name="taskBoardNotStarted">Pas encore démarrée</string>
+    <string name="taskBoardPutAside">Une carte que vous avez mise de côté</string>
+    <string name="taskBoardQueued">à suivre</string>
     <string name="taskBrowserDriverCaptain">vous avez la main</string>
     <string name="taskBrowserDriverCrewmate">l’équipier pilote</string>
     <string name="taskBrowserDriverNobody">personne ne pilote</string>

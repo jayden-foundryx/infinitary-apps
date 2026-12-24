@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "41248ce08cde3cb6"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -113,10 +113,12 @@ Para ler em palavras o status de uma tarefa e o motivo dele, deixe o ponteiro so
 ## O quadro de tarefas {#the-task-board}
 
 Para uma visão mais completa, pressione **Abrir o quadro de tarefas** no topo de Tarefas.
-O quadro mostra Aguardando você no alto e depois três colunas: Backlog, Na fila e Trabalhando.
+O quadro mostra cinco colunas, sempre nesta ordem: Backlog, Próximas na fila, Ociosas, Trabalhando e Concluídas.
+Ociosas reúne o trabalho iniciado que não está avançando agora, com o motivo em cada bloco, e todas as tarefas aguardando você, primeiro e destacadas.
+Quando o quadro fica estreito, ao lado de outra coisa, as colunas ficam uma acima da outra.
 
-<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="O quadro de tarefas: uma fileira com as etiquetas do projeto, uma tarefa aguardando você no alto e depois as colunas Backlog, Na fila e Trabalhando." width="876" height="493" />
-<img class="picture-light" src="/pictures/task-board-light.webp" alt="O quadro de tarefas: uma fileira com as etiquetas do projeto, uma tarefa aguardando você no alto e depois as colunas Backlog, Na fila e Trabalhando." width="876" height="493" />
+<img class="picture-dark" src="/pictures/task-board-dark.webp" alt="O quadro de tarefas: uma fileira de botões de projeto e cinco colunas, Backlog, Próximas na fila, Ociosas, Trabalhando e Concluídas, com as tarefas aguardando você primeiro em Ociosas." width="876" height="493" />
+<img class="picture-light" src="/pictures/task-board-light.webp" alt="O quadro de tarefas: uma fileira de botões de projeto e cinco colunas, Backlog, Próximas na fila, Ociosas, Trabalhando e Concluídas, com as tarefas aguardando você primeiro em Ociosas." width="876" height="493" />
 
 As visualizações dele também listam o backlog inteiro, Concluídas · 7 d e o trabalho abandonado nesta semana.
 Digite uma chave ou um título em **Buscar uma tarefa** para filtrar todas as faixas, inclusive trabalhos concluídos mais antigos.
@@ -124,13 +126,14 @@ Quando seu projeto tem etiquetas, o quadro mostra uma fileira com elas, e pressi
 
 Para mover uma tarefa, arraste o bloco dela para outra coluna ou use o menu ⋯ dela:
 
-- Para **Na fila**, ela começa sozinha quando puder.
+- Para **Próximas na fila**, ela começa sozinha quando puder.
 - Para **Trabalhando**, ela começa agora.
 - De volta para **Backlog**, ela espera de novo a sua palavra.
   Uma tarefa que já começou mantém o trabalho dela.
 - Para a bandeja **Abandonar tarefa**, ela é abandonada.
 
 Um movimento que iniciaria ou abandonaria um trabalho pergunta uma vez antes.
+**Ociosas** e **Concluídas** não aceitam blocos: uma tarefa chega lá sozinha, e o quadro diz isso.
 O quadro nunca mescla nada: uma mesclagem só acontece no cartão de mesclagem da tarefa.
 
 Um tripulante pode parar a própria tarefa quando as instruções do projeto, uma verificação ou as suas palavras dizem para pausar antes que a revisão continue.

@@ -131,7 +131,7 @@ source:
   "#task":
     "bc882632075774be"
   "#task-board":
-    "b4b120a22e0f5ee7"
+    "adfabaa5a5a15d6a"
   "#thread":
     "8c87d9a34ac8bb94"
   "#w":
@@ -463,7 +463,7 @@ Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/).
 
 ### Bảng tác vụ {#task-board}
 
-Một cách xem đầy đủ hơn về các tác vụ của bạn: **Đang chờ bạn** ở trên cùng, rồi đến các cột Kho chờ, Đang xếp hàng và Đang làm.
+Một cách xem đầy đủ hơn về các tác vụ của bạn trong năm cột: Kho chờ, Làm tiếp theo, Đang nghỉ, Đang làm và Xong, với những gì đang chờ bạn ở đầu cột Đang nghỉ.
 Nhấn **Mở bảng tác vụ** trong phần đầu của Tác vụ.
 Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/#the-task-board).
 
