@@ -79,6 +79,9 @@ describe("migration 73 retires saved keep-open choices", () => {
       DROP TABLE task_delivery_evidence;
       DROP TABLE task_policies;
       DROP TABLE task_execution;
+      DROP TABLE deploy_recipes;
+      DROP TABLE deploy_host_keys;
+      DROP TABLE deploy_runs;
       DROP TABLE schedule_notes;
       DROP TABLE schedule_notes_carried;
       DELETE FROM schema_migrations WHERE version >= 73;

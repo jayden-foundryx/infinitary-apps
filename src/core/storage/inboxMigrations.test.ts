@@ -4,6 +4,7 @@ import {
   appliedVersions,
   columnNames,
   REVERSE_CLOSE_CONTROL_RESTORE,
+  REVERSE_DEPLOYS,
   REVERSE_MIGRATION_45_INBOX,
   REVERSE_MIGRATION_50,
   REVERSE_MIGRATION_57,
@@ -290,7 +291,8 @@ describe("migration 49 (a wake's durable once-identity, the primitives review P3
     // is the head: undoing it comes first.
     dropViews(reopened);
     reopened.exec(
-      REVERSE_SCHEDULE_NOTES +
+      REVERSE_DEPLOYS +
+        REVERSE_SCHEDULE_NOTES +
         REVERSE_CLOSE_CONTROL_RESTORE +
         REVERSE_RUNNING_WORK +
         REVERSE_TASK_REFERENCES +
