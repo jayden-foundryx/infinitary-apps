@@ -432,7 +432,7 @@ export function takeUpdate(options: Options): Outcome {
       `# Update from the original, ${day}\n`,
       `${count} commits, to the original's ${code(short)}. The two last met at ${code(met.slice(0, 9))}.\n`,
       conflicts.length > 0
-        ? `**${conflicts.length} files conflict, so nothing was merged, pushed or kept. ${code("docs/upstream-updates.md")} says how to take this update by hand.**\n`
+        ? `**${conflicts.length === 1 ? "1 file conflicts" : `${conflicts.length} files conflict`}, so nothing was merged, pushed or kept. ${code("docs/upstream-updates.md")} says how to take this update by hand.**\n`
         : "**Everything merged with no conflict. That is git's word on the text, not proof that the two sides work together: no install, check or test has run on it.**\n",
       `## Conflicts (${conflicts.length})\n\n${list(conflicts, "None.")}`,
       `## Merged cleanly\n\n${alone} files only the original changed, and ${sides.originalChanged.length - alone - conflicts.length} that both sides changed and git joined.\n`,
