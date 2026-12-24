@@ -80,6 +80,7 @@ Where it is missing or does not hold, no command runs and the refusal says why:
 - Windows has none that the app uses, and Windows Subsystem for Linux can start Windows programs from behind a Linux one.
   There the session reads, and writes in its own folders through `write` and `edit`.
 - Linux needs the `bubblewrap` package, and a system that lets a person's programs use it.
+  Ubuntu 24.04 as it comes refuses it through AppArmor (`kernel.apparmor_restrict_unprivileged_userns`), so with the package alone no command runs there until the person allows `bwrap`.
 
 A Claude Code policy that requires the client's own sandbox for every command also leaves the session without commands, since the app's shell runs outside that one.
 The Antigravity program's tools cannot be held to the rule, so it never runs a main session.
