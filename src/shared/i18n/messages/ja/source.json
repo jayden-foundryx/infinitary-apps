@@ -1,0 +1,4 @@
+{
+  "sourceRunReleaseText": "ソースから起動した Infinitary は {own} を開きます。{release} にある作業内容はそのまま残っており、何も変更されていません。ソースからその作業を開くには、このコンピューターの Infinitary をすべて終了してから、{setting} を設定してソースから起動してください。",
+  "sourceRunReleaseTitle": "作業内容はインストール済みアプリのフォルダに残っています"
+}

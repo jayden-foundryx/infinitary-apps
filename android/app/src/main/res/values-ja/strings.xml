@@ -8862,6 +8862,8 @@
     <string name="shellVoiceNotNow">今はしない</string>
     <string name="shellVoiceOpenSettings">システム設定を開く</string>
     <string name="shellVoiceOpenWindowsSettings">Windows の設定を開く</string>
+    <string name="sourceRunReleaseText">ソースから起動した Infinitary は %1$s を開きます。%2$s にある作業内容はそのまま残っており、何も変更されていません。ソースからその作業を開くには、このコンピューターの Infinitary をすべて終了してから、%3$s を設定してソースから起動してください。</string>
+    <string name="sourceRunReleaseTitle">作業内容はインストール済みアプリのフォルダに残っています</string>
     <string name="starAskButton">GitHub でスターを付ける</string>
     <string name="starAskLabel">オープンソース</string>
     <string name="starAskWords">Infinitary はオープンソースです。役に立つと感じたら、GitHub でスターを付けていただくと、より多くの人に見つけてもらえます。</string>

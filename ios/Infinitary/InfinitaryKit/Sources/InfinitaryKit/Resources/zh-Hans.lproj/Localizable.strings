@@ -8019,6 +8019,8 @@
 "shellVoiceNotNow" = "暂不";
 "shellVoiceOpenSettings" = "打开系统设置";
 "shellVoiceOpenWindowsSettings" = "打开 Windows 设置";
+"sourceRunReleaseText" = "从源代码启动的 Infinitary 会打开 %1$@。你在 %2$@ 中的工作仍在原处，没有任何更改。要从源代码打开这些工作，请先退出这台电脑上所有的 Infinitary，然后设置 %3$@ 并从源代码启动。";
+"sourceRunReleaseTitle" = "你的工作仍在已安装应用的文件夹中";
 "starAskButton" = "在 GitHub 上点星";
 "starAskLabel" = "开源";
 "starAskWords" = "Infinitary 是开源的。如果你觉得它有用，在 GitHub 上点一颗星能帮助更多人发现它。";

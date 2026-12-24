@@ -8862,6 +8862,8 @@
     <string name="shellVoiceNotNow">Để sau</string>
     <string name="shellVoiceOpenSettings">Mở Cài đặt hệ thống</string>
     <string name="shellVoiceOpenWindowsSettings">Mở Cài đặt Windows</string>
+    <string name="sourceRunReleaseText">Infinitary khởi động từ mã nguồn sẽ mở %1$s. Công việc của bạn trong %2$s vẫn còn đó và không có gì bị thay đổi. Để mở công việc đó từ mã nguồn, hãy thoát Infinitary ở mọi nơi trên máy tính này, rồi khởi động từ mã nguồn với %3$s.</string>
+    <string name="sourceRunReleaseTitle">Công việc của bạn vẫn ở trong thư mục của ứng dụng đã cài đặt</string>
     <string name="starAskButton">Tặng sao trên GitHub</string>
     <string name="starAskLabel">Mã nguồn mở</string>
     <string name="starAskWords">Infinitary là phần mềm mã nguồn mở. Nếu bạn thấy ứng dụng hữu ích, một ngôi sao trên GitHub sẽ giúp nhiều người biết đến hơn.</string>

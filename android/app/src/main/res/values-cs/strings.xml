@@ -9702,6 +9702,8 @@
     <string name="shellVoiceNotNow">Teď ne</string>
     <string name="shellVoiceOpenSettings">Otevřít Nastavení systému</string>
     <string name="shellVoiceOpenWindowsSettings">Otevřít Nastavení Windows</string>
+    <string name="sourceRunReleaseText">Infinitary spuštěné ze zdrojového kódu otevírá %1$s. Vaše práce v %2$s tam stále je a nic se v ní nezměnilo. Chcete-li ji otevřít ze zdrojového kódu, ukončete Infinitary všude na tomto počítači a pak ho spusťte ze zdrojového kódu s nastavením %3$s.</string>
+    <string name="sourceRunReleaseTitle">Vaše práce je stále ve složce nainstalované aplikace</string>
     <string name="starAskButton">Dát hvězdičku na GitHubu</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Aplikace Infinitary je open source. Pokud je pro vás užitečná, hvězdička na GitHubu pomůže, aby ji objevilo víc lidí.</string>

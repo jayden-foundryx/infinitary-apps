@@ -8021,6 +8021,8 @@
 "shellVoiceNotNow" = "나중에";
 "shellVoiceOpenSettings" = "시스템 설정 열기";
 "shellVoiceOpenWindowsSettings" = "Windows 설정 열기";
+"sourceRunReleaseText" = "소스에서 시작한 Infinitary는 %1$@ 폴더를 열어요. %2$@에 있는 작업은 그대로 있고 아무것도 바뀌지 않았어요. 소스에서 그 작업을 열려면 이 컴퓨터에서 Infinitary를 모두 종료한 다음 %3$@ 설정으로 소스에서 시작하세요.";
+"sourceRunReleaseTitle" = "작업은 설치된 앱의 폴더에 그대로 있어요";
 "starAskButton" = "GitHub에서 별 누르기";
 "starAskLabel" = "오픈 소스";
 "starAskWords" = "Infinitary는 오픈 소스예요. 유용하다고 느끼셨다면 GitHub에서 별을 눌러 주세요. 더 많은 사람이 찾는 데 도움이 돼요.";

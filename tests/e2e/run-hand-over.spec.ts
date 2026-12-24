@@ -87,7 +87,8 @@ test("a run takes over from an older copy's run, brings the saved work over, and
   // Electron's app data on Linux follows XDG_CONFIG_HOME, which runEnv points into its throwaway HOME.
   const appData = env.XDG_CONFIG_HOME;
   if (!appData) throw new Error("runEnv should name XDG_CONFIG_HOME inside its HOME.");
-  // A run from source with nothing isolating it opens the person's own folders, the release's.
+  // A run from source opens the release's folders only when asked.
+  env.INFINITARY_RELEASE_DATA = "1";
   const from = join(appData, userDataFolderOf("fm", "release"));
   const to = join(appData, userDataFolderOf("inf", "release"));
   const db = openDatabase(from);

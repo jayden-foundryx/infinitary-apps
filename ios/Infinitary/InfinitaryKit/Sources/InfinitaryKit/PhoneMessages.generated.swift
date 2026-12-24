@@ -8304,6 +8304,8 @@ public enum PhoneMessages {
     public static func `shellVoiceNotNow`() -> String { PhoneWords.format("shellVoiceNotNow", []) }
     public static func `shellVoiceOpenSettings`() -> String { PhoneWords.format("shellVoiceOpenSettings", []) }
     public static func `shellVoiceOpenWindowsSettings`() -> String { PhoneWords.format("shellVoiceOpenWindowsSettings", []) }
+    public static func `sourceRunReleaseText`(`own`: String, `release`: String, `setting`: String) -> String { PhoneWords.format("sourceRunReleaseText", [`own`, `release`, `setting`]) }
+    public static func `sourceRunReleaseTitle`() -> String { PhoneWords.format("sourceRunReleaseTitle", []) }
     public static func `starAskButton`() -> String { PhoneWords.format("starAskButton", []) }
     public static func `starAskLabel`() -> String { PhoneWords.format("starAskLabel", []) }
     public static func `starAskWords`() -> String { PhoneWords.format("starAskWords", []) }
@@ -17192,6 +17194,8 @@ extension PhoneWords {
         "shellVoiceNotNow": [],
         "shellVoiceOpenSettings": [],
         "shellVoiceOpenWindowsSettings": [],
+        "sourceRunReleaseText": ["own", "release", "setting"],
+        "sourceRunReleaseTitle": [],
         "starAskButton": [],
         "starAskLabel": [],
         "starAskWords": [],

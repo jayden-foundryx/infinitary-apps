@@ -7517,6 +7517,8 @@
   {"said":{"m":"shellVoiceNotNow"},"words":"Not now"},
   {"said":{"m":"shellVoiceOpenSettings"},"words":"Open System Settings"},
   {"said":{"m":"shellVoiceOpenWindowsSettings"},"words":"Open Windows Settings"},
+  {"said":{"m":"sourceRunReleaseText","a":{"own":"‹own›","release":"‹release›","setting":"‹setting›"}},"words":"Infinitary started from source opens ‹own›. Your work in ‹release› is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with ‹setting› set."},
+  {"said":{"m":"sourceRunReleaseTitle"},"words":"Your work is still in the installed app's folder"},
   {"said":{"m":"starAskButton"},"words":"Star on GitHub"},
   {"said":{"m":"starAskLabel"},"words":"Open source"},
   {"said":{"m":"starAskWords"},"words":"Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it."},

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "shared-project-branches-stay",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Two copies of Infinitary can keep the same project without removing each other's unfinished work",
+      "body": "If two copies of Infinitary on one computer had the same project folder, starting one could tidy away work the other still had going. Each copy now tidies up only after its own tasks.",
+      "noPicture": "Nothing on screen changes: work in the other copy stays where it is.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "source-run-development-data",
+      "reason": "How the project itself is developed: a run from source opens the development data folder, and the installed app's only when INFINITARY_RELEASE_DATA asks. An installed app behaves as before."
+    }
+  ]
+}

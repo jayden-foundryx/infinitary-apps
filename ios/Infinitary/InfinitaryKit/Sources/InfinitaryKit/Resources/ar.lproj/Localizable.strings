@@ -8019,6 +8019,8 @@
 "shellVoiceNotNow" = "ليس الآن";
 "shellVoiceOpenSettings" = "فتح إعدادات النظام";
 "shellVoiceOpenWindowsSettings" = "فتح إعدادات Windows";
+"sourceRunReleaseText" = "يفتح Infinitary عند تشغيله من الشيفرة المصدرية المجلد %1$@. لا يزال عملك في %2$@ في مكانه، ولم يتغيّر فيه شيء. لفتح ذلك العمل من الشيفرة المصدرية، أنهِ Infinitary في كل مكان على هذا الكمبيوتر، ثم شغّله من الشيفرة المصدرية مع ضبط %3$@.";
+"sourceRunReleaseTitle" = "عملك لا يزال في مجلد التطبيق المثبَّت";
 "starAskButton" = "ضع نجمة على GitHub";
 "starAskLabel" = "مفتوح المصدر";
 "starAskWords" = "Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.";

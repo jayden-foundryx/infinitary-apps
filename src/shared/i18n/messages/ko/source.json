@@ -1,0 +1,4 @@
+{
+  "sourceRunReleaseText": "소스에서 시작한 Infinitary는 {own} 폴더를 열어요. {release}에 있는 작업은 그대로 있고 아무것도 바뀌지 않았어요. 소스에서 그 작업을 열려면 이 컴퓨터에서 Infinitary를 모두 종료한 다음 {setting} 설정으로 소스에서 시작하세요.",
+  "sourceRunReleaseTitle": "작업은 설치된 앱의 폴더에 그대로 있어요"
+}

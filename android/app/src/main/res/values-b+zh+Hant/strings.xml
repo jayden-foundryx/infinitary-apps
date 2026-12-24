@@ -8862,6 +8862,8 @@
     <string name="shellVoiceNotNow">暫時不要</string>
     <string name="shellVoiceOpenSettings">開啟系統設定</string>
     <string name="shellVoiceOpenWindowsSettings">開啟 Windows 設定</string>
+    <string name="sourceRunReleaseText">從原始碼啟動的 Infinitary 會打開 %1$s。你在 %2$s 中的工作仍在原處，沒有任何更動。若要從原始碼打開這些工作，請先結束這台電腦上所有的 Infinitary，然後設定 %3$s 並從原始碼啟動。</string>
+    <string name="sourceRunReleaseTitle">你的工作仍在已安裝 App 的資料夾中</string>
     <string name="starAskButton">在 GitHub 上點星</string>
     <string name="starAskLabel">開源</string>
     <string name="starAskWords">Infinitary 是開源的。如果你覺得它有用，在 GitHub 上點一顆星能幫助更多人發現它。</string>

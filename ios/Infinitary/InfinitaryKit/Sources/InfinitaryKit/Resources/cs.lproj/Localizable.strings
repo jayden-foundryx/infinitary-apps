@@ -8019,6 +8019,8 @@
 "shellVoiceNotNow" = "Teď ne";
 "shellVoiceOpenSettings" = "Otevřít Nastavení systému";
 "shellVoiceOpenWindowsSettings" = "Otevřít Nastavení Windows";
+"sourceRunReleaseText" = "Infinitary spuštěné ze zdrojového kódu otevírá %1$@. Vaše práce v %2$@ tam stále je a nic se v ní nezměnilo. Chcete-li ji otevřít ze zdrojového kódu, ukončete Infinitary všude na tomto počítači a pak ho spusťte ze zdrojového kódu s nastavením %3$@.";
+"sourceRunReleaseTitle" = "Vaše práce je stále ve složce nainstalované aplikace";
 "starAskButton" = "Dát hvězdičku na GitHubu";
 "starAskLabel" = "Open source";
 "starAskWords" = "Aplikace Infinitary je open source. Pokud je pro vás užitečná, hvězdička na GitHubu pomůže, aby ji objevilo víc lidí.";

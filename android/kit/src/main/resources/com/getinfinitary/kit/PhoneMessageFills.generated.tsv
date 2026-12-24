@@ -8298,6 +8298,8 @@ shellVoiceModelSize
 shellVoiceNotNow		
 shellVoiceOpenSettings		
 shellVoiceOpenWindowsSettings		
+sourceRunReleaseText	own,release,setting	
+sourceRunReleaseTitle		
 starAskButton		
 starAskLabel		
 starAskWords		

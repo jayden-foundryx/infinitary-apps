@@ -8304,6 +8304,8 @@ object PhoneMessages {
     fun `shellVoiceNotNow`(): String = PhoneWords.format("shellVoiceNotNow", listOf())
     fun `shellVoiceOpenSettings`(): String = PhoneWords.format("shellVoiceOpenSettings", listOf())
     fun `shellVoiceOpenWindowsSettings`(): String = PhoneWords.format("shellVoiceOpenWindowsSettings", listOf())
+    fun `sourceRunReleaseText`(`own`: String, `release`: String, `setting`: String): String = PhoneWords.format("sourceRunReleaseText", listOf(`own`, `release`, `setting`))
+    fun `sourceRunReleaseTitle`(): String = PhoneWords.format("sourceRunReleaseTitle", listOf())
     fun `starAskButton`(): String = PhoneWords.format("starAskButton", listOf())
     fun `starAskLabel`(): String = PhoneWords.format("starAskLabel", listOf())
     fun `starAskWords`(): String = PhoneWords.format("starAskWords", listOf())

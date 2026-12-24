@@ -9142,6 +9142,8 @@
     <string name="shellVoiceNotNow">Not now</string>
     <string name="shellVoiceOpenSettings">Open System Settings</string>
     <string name="shellVoiceOpenWindowsSettings">Open Windows Settings</string>
+    <string name="sourceRunReleaseText">Infinitary started from source opens %1$s. Your work in %2$s is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with %3$s set.</string>
+    <string name="sourceRunReleaseTitle">Your work is still in the installed app\'s folder</string>
     <string name="starAskButton">Star on GitHub</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.</string>
