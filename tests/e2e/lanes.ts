@@ -5,13 +5,11 @@
  * shared. New suites default to the serial desktop lane until reviewed here.
  */
 export const RENDERER_SUITES = [
-  "crew-orbit.spec.ts",
   "activity-updates.spec.ts",
   "last-turn.spec.ts",
   "observe-windowing.spec.ts",
   "side-rails.spec.ts",
   "stack-visibility.spec.ts",
-  "still-character.spec.ts",
   "subscriptions-instruments.spec.ts",
   "task-record-height.spec.ts",
   "ui-kit-panel.spec.ts",

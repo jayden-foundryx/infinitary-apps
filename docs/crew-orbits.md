@@ -89,7 +89,6 @@ The scene's reach grows to the galaxy's rim, so the window fit and the clusters'
 Hover targets follow the drawn size, and the crew label rule is unchanged, since labels never show past twelve crew.
 Reduced motion paints one settled frame: the galaxy whole from 49 to 96, the orbits at 48 or fewer, with no glide, shimmer or twinkle; past 96 it paints the crew web's settled frame ("The massive fleet" below).
 An unreachable computer's cluster freezes its glide and dust along with its crew, dimmed until it returns.
-The large-fleet journey reads both so a half-finished glide cannot pass as a return to the original orbits.
 
 On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`): `scripts/generate-phone-scene.ts` carries `LARGE_FLEET` to the phone, and `PhoneLargeFleetTests` and `PhoneOrbitSeatsTests` read back the desktop's arm, dust, glyph sizes, switch and seats past 48, and that a waiter's circle shrinks with its arm's glyphs.
 
