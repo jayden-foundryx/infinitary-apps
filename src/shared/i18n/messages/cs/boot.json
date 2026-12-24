@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Dalším spuštěním tohoto příkazu ho zastavíte.",
   "bootOffStopRefusedLinux": "Aplikace Infinitary se už nespouští při startu počítače jako {user}, ale systemd nezastavil právě probíhající běh: {reason}",
-  "bootOffStopRefusedMac": "launchd nezastavil běh aplikace Infinitary, takže se stále spouští při startu počítače jako {user}: {reason}"
+  "bootOffStopRefusedMac": "launchd nezastavil běh aplikace Infinitary, takže se stále spouští při startu počítače jako {user}: {reason}",
+  "bootSavedHistoryUnknown": "Seznam změn provedených ve vaší uložené práci neodpovídá žádné verzi aplikace Infinitary, kterou tato verze zná, proto se práce neotevřela. Otevřete ji ve verzi, která ji naposledy použila, nebo vraťte dřívější kopii. Vaše uložená práce se nezměnila."
 }

@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
+import { ALL_VERSIONS, appliedVersions } from "../../../tests/helpers/migrations";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -36,14 +37,6 @@ function schemaOf(database: AppDatabase): unknown[] {
     .all();
 }
 
-function appliedVersions(database: AppDatabase): number[] {
-  return (
-    database.prepare("SELECT version FROM schema_migrations ORDER BY version").all() as {
-      version: number;
-    }[]
-  ).map((row) => row.version);
-}
-
 it("names each saved-version boundary by a distinct migration of the ledger", () => {
   // DATABASE_VERSION is the ledger's length, so it shares the newest migration's number.
   const named = namedVersions().filter(([name]) => name !== "DATABASE_VERSION");
@@ -65,7 +58,7 @@ it("names each saved-version boundary by a distinct migration of the ledger", ()
 it("upgrades a database one saved version at a time, and from the first, to the fresh database's schema", () => {
   const fresh = openDatabase(scratchDir("infinitary-db-fresh-"));
   const expected = schemaOf(fresh);
-  expect(appliedVersions(fresh)).toHaveLength(DATABASE_VERSION);
+  expect(appliedVersions(fresh)).toEqual(ALL_VERSIONS);
   fresh.close();
 
   // Every release the captain's computer may have run, opened in turn.
@@ -75,7 +68,7 @@ it("upgrades a database one saved version at a time, and from the first, to the 
   }
   const upgraded = openDatabase(stepped);
   expect(schemaOf(upgraded)).toEqual(expected);
-  expect(appliedVersions(upgraded)).toHaveLength(DATABASE_VERSION);
+  expect(appliedVersions(upgraded)).toEqual(ALL_VERSIONS);
   upgraded.close();
 
   const first = scratchDir("infinitary-db-first-");

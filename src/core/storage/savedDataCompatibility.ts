@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { bootSavedHistoryUnknown } from "@shared/i18n/messages.generated";
 
 /** Advance this boundary before any incompatible non-database format is written. */
 export const PERSISTED_FORMAT_REVISION = 1;
@@ -9,8 +10,11 @@ export const SAVED_DATA_REFUSAL_MESSAGE =
 
 export class UnsupportedSavedDataError extends Error {
   readonly code = "unsupported-saved-data";
-  constructor(readonly reason: "database" | "persisted-format") {
-    super(SAVED_DATA_REFUSAL_MESSAGE);
+  constructor(readonly reason: "database" | "database-history" | "persisted-format") {
+    // Two migration histories that contradict each other, or that no build this
+    // one knows left (forkLedger.ts), are not a newer version's doing, so
+    // installing one is not the way out.
+    super(reason === "database-history" ? bootSavedHistoryUnknown() : SAVED_DATA_REFUSAL_MESSAGE);
     this.name = "UnsupportedSavedDataError";
   }
 }

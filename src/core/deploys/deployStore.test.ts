@@ -1,10 +1,11 @@
+import { join } from "node:path";
 import { deployRecipeSchema } from "@shared/deploys";
+import Database from "better-sqlite3";
 import { beforeEach, expect, it } from "vitest";
+import { REVERSE_DEPLOYS } from "../../../tests/helpers/migrations";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openDatabase } from "../storage/db";
-import { MIGRATIONS } from "../storage/migrations";
 import { type DeployRun, DeployStore, recipeDigest } from "./deployStore";
-import { DEPLOY_TABLES } from "./deployTables";
 
 // Intent: which version is live on each server, from what a verify proved
 // (docs/deploys.md, "History").
@@ -94,7 +95,6 @@ it("gives the same digest whatever order a recipe's fields came in, and another 
 });
 
 it("adds its tables to a record that stops at the main sessions, and a fresh record gets both", () => {
-  const mine = MIGRATIONS.indexOf(DEPLOY_TABLES) + 1;
   const tables = (db: ReturnType<typeof openDatabase>) =>
     db
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
@@ -102,7 +102,11 @@ it("adds its tables to a record that stops at the main sessions, and a fresh rec
       .map((row) => (row as { name: string }).name);
   const added = ["deploy_recipes", "deploy_host_keys", "deploy_runs"];
   const dir = scratchDir("deploy-upgrade-");
-  const before = openDatabase(dir, mine - 1);
+  // The record a build with only the main sessions left: the deploys' tables and entry undone.
+  const both = openDatabase(dir);
+  both.exec(REVERSE_DEPLOYS);
+  both.close();
+  const before = new Database(join(dir, "firstmate.db"));
   expect(tables(before)).toContain("main_sessions");
   for (const name of added) expect(tables(before)).not.toContain(name);
   before.close();

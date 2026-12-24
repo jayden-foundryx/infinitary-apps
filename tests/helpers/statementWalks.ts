@@ -12,6 +12,7 @@
  */
 export const BOUNDED_TABLES: Record<string, string> = {
   schema_migrations: "one row per migration this build knows",
+  fork_migrations: "one row per migration the fork adds",
   activity_events: "ActivityStore.record keeps the newest RETAINED lines",
   quota_snapshots: "QuotaSnapshotStore.record keeps the newest QUOTA_SNAPSHOTS_KEPT",
   inbox: "InboxStore.ack deletes each delivered row; only waiting deliveries stay",
