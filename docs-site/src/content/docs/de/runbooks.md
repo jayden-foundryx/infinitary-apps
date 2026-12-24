@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "34bd4737bb0ed00b"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -81,6 +81,7 @@ Sechs sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, 
   Siehe [Projekte](/de/projects/#how-changes-reach-your-project).
 - **Pull-Request-Kommentare**: Ein Crewmitglied beantwortet Kommentare zu seinem Pull Request, bis er zusammengeführt ist.
   Eindeutige Korrekturen macht es selbst, unklare bringt es dir als Entscheidung.
+- **Deployments**: Ein Crewmitglied deployt ein Projekt mit den von dir genehmigten Schritten auf deinen Server, immer nur ein Deployment auf einmal. Die Produktion wartet immer auf deinen Klick am Computer des ersten Offiziers.
 - **Externe Arbeitselemente**: Wenn Arbeit ein Issue, Ticket oder eine Anfrage beantwortet, die außerhalb von Infinitary liegt, antwortet eine eigene Aufgabe auf dieses Element und schließt es, sobald die Arbeit ausgeliefert ist.
   Jede Antwort und jedes Schließen wartet auf deinen Klick, sofern du es nicht erlaubt hast.
   Er legt auch fest, was ein Crewmitglied, das ein Issue liest, vorschlagen darf und welche Optionen dir seine Karte gibt, etwa **Pull Request willkommen** bei einer Idee: Nichts wird abgelegt, und das Crewmitglied bittet darum, auf die Art des Projekts zu antworten, dass ein Pull Request willkommen ist.

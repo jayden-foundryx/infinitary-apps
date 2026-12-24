@@ -116,6 +116,12 @@ export type ProtectedSecretsOptions = {
    */
   standing?: () => boolean;
   /**
+   * Whether an approved production deploy recipe names one of these secrets
+   * (docs/secrets.md, "Deploy connections"): then no crew program receives
+   * them, whatever a saved decision, a task allowance or a card says.
+   */
+  deployHolds?: (refs: readonly string[]) => boolean;
+  /**
    * Create the root key when nothing was ever sealed here. Only the trusted
    * controller's first Add sets it; an ordinary start never creates custody.
    */
@@ -593,6 +599,7 @@ export class ProtectedSecrets implements SecretsBackend {
     inPlace?: () => Promise<PreparedRecipient | RecipientRefusal | undefined>,
   ): Promise<Prepared> {
     const refs = entries.map((entry) => entry.ref);
+    if (this.options.deployHolds?.(refs)) return recipient.dispose().then(() => undefined);
     const authority = ready.authority.authority;
     const saved = this.evaluate(ready, refs, recipient.operations);
     // Only a run that no saved decision covers can be allowed for its task:
@@ -688,6 +695,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const authorized = () =>
       !this.recovering &&
       !this.retired &&
+      this.options.deployHolds?.(refs) !== true &&
       this.ready === ready &&
       writes() === written &&
       canonical(this.evaluate(ready, refs, recipient.operations)) === decided &&
@@ -1336,6 +1344,7 @@ export class ProtectedSecrets implements SecretsBackend {
       return { problem: "variable" };
     const entries = await this.crewEntries(ready, input.env);
     if (!entries) return { problem: "secret" };
+    if (this.options.deployHolds?.(entries.map((entry) => entry.ref))) return { problem: "deploy" };
     const runDir = join(this.options.dir, "runs", `check-${randomUUID()}`);
     const place = asker ? this.options.workingCopy?.(asker.task) : undefined;
     try {
@@ -1424,6 +1433,7 @@ export class ProtectedSecrets implements SecretsBackend {
       if (!entry?.discoverable) return { problem: "secret" };
       entries.push(entry);
     }
+    if (this.options.deployHolds?.(refs)) return { problem: "unavailable" };
     const place = asker ? this.options.placedCopy?.(asker.task, computer.id) : undefined;
     const { operations } = elsewhereOperations(computer.id, facts, place, checkedAgain);
     const evaluated = this.evaluate(ready, refs, operations);

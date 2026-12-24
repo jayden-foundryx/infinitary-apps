@@ -1,0 +1,8 @@
+{
+  "id": "deploys",
+  "name": "Deploys",
+  "description": "A crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click.",
+  "firstmate": "guide.md",
+  "firstmateWhen": "an ask to deploy, release to a server, roll back, or say which version is live, and a wake or task about one.",
+  "skills": "skills"
+}

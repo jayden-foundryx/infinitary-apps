@@ -46,6 +46,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `project-files.md`: Automation rules a repository declares in its own `.infinitary` folder, read from its default branch and run only as text the captain approved.
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
+- `deploys.md`: deploy recipes, the app's SSH connection, the production lock and deploy history.
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.

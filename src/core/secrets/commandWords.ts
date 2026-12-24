@@ -82,6 +82,8 @@ export const SECRETS_CHECK_WORDS = {
       "Secrets cannot check this run now. Nothing was asked; when the work needs it, say so in your report.",
     // i18n-exempt: served to the asking agent, which reads English
     confirmation: `This run passed every check, but ${CANNOT_CONFIRM}, so it cannot be allowed and inject raises no card. Nothing was asked. ${REPORT_IT}`,
+    // i18n-exempt: served to the asking agent, which reads English
+    deploy: `This names a secret an approved production deploy recipe uses, so only a deploy the captain confirms receives it: no setting or saved decision gives it to another program. Run the work as a step of that recipe with \`${SECRETS_COMMAND} deploy-start\`, or propose a recipe that no longer names it. Nothing was asked.`,
   } satisfies Record<UseCheckProblem, string>,
   decision: {
     ask: "This run passed every check. Inject it with its reason to raise the captain's approval card; nothing has been asked yet.",
@@ -133,8 +135,8 @@ export const SECRETS_CHECK_WORDS = {
  */
 export function refusedWords(problem: UseCheckProblem): string {
   const words = SECRETS_CHECK_WORDS.problem[problem];
-  // These two already say nothing was asked, and a new --id changes neither.
-  if (problem === "unavailable" || problem === "confirmation") return words;
+  // These already say nothing was asked, and a new --id changes none of them.
+  if (problem === "unavailable" || problem === "confirmation" || problem === "deploy") return words;
   // i18n-exempt: served to the asking agent, which reads English
   return `Nothing was asked: this request did not pass its checks. ${words} Then inject again with a new --id.`;
 }

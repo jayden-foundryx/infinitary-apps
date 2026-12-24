@@ -58,6 +58,7 @@ Six start off until you turn them on: **Batched pull requests**, **Pull request 
   See [Projects](/projects/#how-changes-reach-your-project).
 - **Pull request comments**: a crewmate answers comments on its pull request until it merges.
   It makes clear fixes by itself, and brings unclear ones to you as a choice.
+- **Deploys**: a crewmate deploys a project to your server by steps you approved, one deploy at a time. Production always waits for your click on the first mate's computer.
 - **Outside work items**: when work answers an issue, ticket or request kept outside Infinitary, a task of its own replies to that item and closes it once the work ships.
   Each reply or close waits for your click unless you allowed it.
   It also sets what a crewmate reading an issue may propose and the choices its card gives you, such as **Welcome a pull request** on an idea: nothing is filed, and the crewmate asks to reply that a pull request is welcome, the project's own way.

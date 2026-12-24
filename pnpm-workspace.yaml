@@ -37,6 +37,9 @@ allowBuilds:
   dugite: false
   # The X text parser uses the bundled polyfills, not the core-js postinstall.
   core-js: false
+  # ssh2 (deploy connections, docs/deploys.md) runs on Node's own crypto; its
+  # install script only builds an optional native speed-up.
+  ssh2: false
 minimumReleaseAge: 0
 # The @electron/osx-sign, @electron/universal, @vitest/runner, vitest,
 # playwright, electron-updater, @earendil-works/pi-ai and
@@ -155,6 +158,11 @@ patchedDependencies:
 # - semver: app-builder-lib 26.15.3 and electron-updater 6.8.9 ask for ~7.7.3,
 #   and @earendil-works/pi-coding-agent 1.10.0 pins 7.8.5 exactly; 7.8.6 is
 #   the first 7.x release that fixes its alert.
+# ssh2's native extras are left out: nothing compiles on install, and a universal
+# Mac build carries no binary for them.
+ignoredOptionalDependencies:
+  - cpu-features
+  - nan
 overrides:
   app-builder-lib>tar: 8.1.7
   '@electron/rebuild>node-gyp': 13.2.0

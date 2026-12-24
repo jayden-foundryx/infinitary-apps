@@ -1,5 +1,6 @@
 import { addCardLinkInput } from "../cardLinks/cardLinkInputStore";
 import { addCardLinks } from "../cardLinks/cardLinkStore";
+import { DEPLOY_TABLES } from "../deploys/deployTables";
 import { addColumn } from "./addColumn";
 import {
   addCardAfterMerge,
@@ -1786,4 +1787,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
   // own comment says what and how to undo it.
   addTaskStays,
+  // Deploy recipes, trusted host keys and deploys; its own comment says what and how to undo it.
+  DEPLOY_TABLES,
 ];

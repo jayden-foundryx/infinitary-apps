@@ -162,6 +162,15 @@ export const HOLDS = {
     name: "the review-only merge hold",
     way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it",
   },
+  // i18n-exempt: the deploy refusal is served to agents in English
+  "production-deploy": {
+    appliesWhen: ["run"],
+    endedBy: ["captain"],
+    level: "soft",
+    restsOn: "consent",
+    name: "the production lock",
+    way: "the captain clicks the deploy's own card in the window on the first mate's computer; no words, override, Allow or setting passes it",
+  },
   "host-rules": {
     appliesWhen: ["merge"],
     endedBy: ["outside"],

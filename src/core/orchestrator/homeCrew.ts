@@ -16,6 +16,8 @@ import { selectorsAttachment } from "../computers/accountChoice";
 import { quotaGateWhere } from "../computers/quotaGateWhere";
 import type { DecisionModels } from "../decisions/decisionModel";
 import { cardReader } from "../decisions/homeDecisions";
+import { deployCommandsFor } from "../deploys/deployFacade";
+import type { Deploys } from "../deploys/deploys";
 import type { CaptainPlaces } from "../devices/captainPlaces";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
@@ -261,6 +263,7 @@ export function startHomeCrew({
     projectContributions: () => ProjectContributions;
     secrets: () => SecretsSettings;
     secretBrings: () => SecretBrings;
+    deploys: () => Deploys;
     fileRules: NonNullable<CrewSupervisorOptions["fileRules"]>;
     projectRunbooks?: CrewSupervisorOptions["projectRunbooks"];
     projectPanels?: CrewSupervisorOptions["projectPanels"];
@@ -606,6 +609,7 @@ export function startHomeCrew({
             forTask: (taskId: string) => ({
               ...later.secrets().commandFor({ task: taskId }),
               ...later.secretBrings().commandFor(taskId),
+              ...deployCommandsFor(later.deploys(), taskId),
             }),
             elsewhere: (taskId: string) => ({
               use: (computer, input) =>

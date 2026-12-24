@@ -30,6 +30,7 @@ export function startHomeSecrets({
   devices,
   broadcastEvent,
   alwaysOff,
+  deploys,
 }: {
   host: Pick<HostCapabilities, "secrets" | "app">;
   paths: Pick<AppPaths, "userData" | "worktreesDir">;
@@ -45,6 +46,7 @@ export function startHomeSecrets({
   broadcastEvent: (event: FmEvent) => void;
   /** The home's own policy turns Always allowed off (`SecretsSettingsOptions.alwaysOff`). */
   alwaysOff: () => boolean;
+  deploys?: SecretsOptions["deploys"];
 }) {
   const approvingComputer = (id: string) => {
     const device = deviceById(id);
@@ -59,6 +61,7 @@ export function startHomeSecrets({
     placedCopyFolder: (computer, task) => placed.copyFolder(computer, task),
     beforeUse: beforeAct,
     alwaysOff,
+    ...(deploys ? { deploys } : {}),
     supervisor,
     tasks,
     emit,

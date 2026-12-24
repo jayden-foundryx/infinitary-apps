@@ -387,6 +387,7 @@ export class CardActions {
     if (chosen.effect?.kind === "host")
       this.core.hostOps.checkFseventsdPress(card, chosen.effect, source);
     this.core.hostOps.checkTerminalStep(chosen, source, card.taskId);
+    this.core.hostOps.checkDeployPress(card, chosen, source);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;

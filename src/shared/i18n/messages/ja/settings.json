@@ -2199,6 +2199,8 @@
   "settingsRunbookComputerCleanupName": "コンピューターの片付け",
   "settingsRunbookDeliveryDescription": "乗組員がチェック、修復、マージの準備ができたかをどう判断するか。",
   "settingsRunbookDeliveryName": "届け方の判断",
+  "settingsRunbookDeploysDescription": "乗組員が、あなたの承認した手順でプロジェクトをサーバーにデプロイします。デプロイは一度に一つです。本番環境は必ずあなたのクリックを待ちます。",
+  "settingsRunbookDeploysName": "デプロイ",
   "settingsRunbookFeedbackDescription": "/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。",
   "settingsRunbookFeedbackName": "フィードバック",
   "settingsRunbookFormalVerificationDescription": "変更が定める、どの場合にも成り立つべき規則を、機械で多くの場合にわたって確かめます。試験的な機能です。",

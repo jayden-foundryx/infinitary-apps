@@ -2358,6 +2358,8 @@
   "settingsRunbookComputerCleanupName": "Porządkowanie komputera",
   "settingsRunbookDeliveryDescription": "Jak członkowie załogi oceniają kontrole, naprawy i gotowość do scalenia.",
   "settingsRunbookDeliveryName": "Ocena dostarczania",
+  "settingsRunbookDeploysDescription": "Członek załogi wdraża projekt na twój serwer według zatwierdzonych przez ciebie kroków, po jednym wdrożeniu naraz. Produkcja zawsze czeka na twoje kliknięcie.",
+  "settingsRunbookDeploysName": "Wdrożenia",
   "settingsRunbookFeedbackDescription": "Zamienia /feedback w zgłoszenie dla twórcy Infinitary, które przeglądasz przed publikacją.",
   "settingsRunbookFeedbackName": "Opinia",
   "settingsRunbookFormalVerificationDescription": "Maszynowe sprawdzenie, na wielu przypadkach, każdej wprowadzanej przez zmianę reguły, która musi obowiązywać zawsze. Funkcja eksperymentalna.",

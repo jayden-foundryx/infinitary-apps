@@ -35,6 +35,7 @@ const JOIN_HERE = "a first mate started beside its own computer's work service t
 export const LEDGER: Ledger = {
   branches: {
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
+    "src/core/deploys/deploys.ts": [stands("one record", "deploys run only at the home, whose own window alone confirms production, so a task on another computer is refused by where its record says it runs", 1)],
     "src/core/homeMove/joinHere.ts": [stands("link", JOIN_HERE, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/pi/session.ts": [stands("owns", OWN_SESSION, 1)],
@@ -513,6 +514,7 @@ export const LEDGER: Ledger = {
       },
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/deploys/deploys.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/observe/transcriptSource.ts": [stands("one record", FOLDER_RECORD, 1)],

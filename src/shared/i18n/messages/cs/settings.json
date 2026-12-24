@@ -2358,6 +2358,8 @@
   "settingsRunbookComputerCleanupName": "Úklid počítače",
   "settingsRunbookDeliveryDescription": "Jak členové posádky posuzují kontroly, opravy a připravenost ke sloučení.",
   "settingsRunbookDeliveryName": "Úsudek o doručení",
+  "settingsRunbookDeploysDescription": "Člen posádky nasadí projekt na váš server podle kroků, které jste schválili, vždy jen jedno nasazení najednou. Produkce vždy čeká na vaše kliknutí.",
+  "settingsRunbookDeploysName": "Nasazení",
   "settingsRunbookFeedbackDescription": "Udělá z /feedback issue pro tvůrce aplikace Infinitary, které před zveřejněním zkontrolujete.",
   "settingsRunbookFeedbackName": "Zpětná vazba",
   "settingsRunbookFormalVerificationDescription": "Strojově ověří na mnoha případech každé pravidlo, které změna zavádí a které musí platit vždy. Experimentální.",

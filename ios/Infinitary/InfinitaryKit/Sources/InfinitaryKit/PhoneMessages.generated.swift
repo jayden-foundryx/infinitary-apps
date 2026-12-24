@@ -1736,6 +1736,69 @@ public enum PhoneMessages {
     public static func `crewmateWaitsForModel`(`left`: String) -> String { PhoneWords.format("crewmateWaitsForModel", [`left`]) }
     public static func `crewmateWaitsForUpdate`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdate", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
+    public static func `deployApprove`() -> String { PhoneWords.format("deployApprove", []) }
+    public static func `deployApprovedNow`() -> String { PhoneWords.format("deployApprovedNow", []) }
+    public static func `deployAutomaticRollback`() -> String { PhoneWords.format("deployAutomaticRollback", []) }
+    public static func `deployCardChanged`() -> String { PhoneWords.format("deployCardChanged", []) }
+    public static func `deployChanges`() -> String { PhoneWords.format("deployChanges", []) }
+    public static func `deployChangesMore`(`count`: String) -> String { PhoneWords.format("deployChangesMore", [`count`]) }
+    public static func `deployChangesNone`() -> String { PhoneWords.format("deployChangesNone", []) }
+    public static func `deployChangesRemoved`(`count`: String) -> String { PhoneWords.format("deployChangesRemoved", [`count`]) }
+    public static func `deployChangesUnknown`() -> String { PhoneWords.format("deployChangesUnknown", []) }
+    public static func `deployConfirmButton`() -> String { PhoneWords.format("deployConfirmButton", []) }
+    public static func `deployConfirmTitle`(`project`: String, `server`: String, `version`: String) -> String { PhoneWords.format("deployConfirmTitle", [`project`, `server`, `version`]) }
+    public static func `deployConnection`() -> String { PhoneWords.format("deployConnection", []) }
+    public static func `deployDoNotApprove`() -> String { PhoneWords.format("deployDoNotApprove", []) }
+    public static func `deployDoNotDeploy`() -> String { PhoneWords.format("deployDoNotDeploy", []) }
+    public static func `deployDoNotTrust`() -> String { PhoneWords.format("deployDoNotTrust", []) }
+    public static func `deployEarlier`() -> String { PhoneWords.format("deployEarlier", []) }
+    public static func `deployHere`() -> String { PhoneWords.format("deployHere", []) }
+    public static func `deployHostKeyChanged`() -> String { PhoneWords.format("deployHostKeyChanged", []) }
+    public static func `deployHostKeyChangedTitle`(`server`: String) -> String { PhoneWords.format("deployHostKeyChangedTitle", [`server`]) }
+    public static func `deployHostKeyNew`() -> String { PhoneWords.format("deployHostKeyNew", []) }
+    public static func `deployHostKeyNewTitle`(`server`: String) -> String { PhoneWords.format("deployHostKeyNewTitle", [`server`]) }
+    public static func `deployHostKeyNow`() -> String { PhoneWords.format("deployHostKeyNow", []) }
+    public static func `deployHostKeyTrusted`() -> String { PhoneWords.format("deployHostKeyTrusted", []) }
+    public static func `deployKind`() -> String { PhoneWords.format("deployKind", []) }
+    public static func `deployLiveNow`() -> String { PhoneWords.format("deployLiveNow", []) }
+    public static func `deployLiveUnknown`() -> String { PhoneWords.format("deployLiveUnknown", []) }
+    public static func `deployLiveUnproven`(`version`: String) -> String { PhoneWords.format("deployLiveUnproven", [`version`]) }
+    public static func `deployMinutes`(`minutes`: String) -> String { PhoneWords.format("deployMinutes", [`minutes`]) }
+    public static func `deployNoConnection`() -> String { PhoneWords.format("deployNoConnection", []) }
+    public static func `deployNoSecrets`() -> String { PhoneWords.format("deployNoSecrets", []) }
+    public static func `deployNotProduction`() -> String { PhoneWords.format("deployNotProduction", []) }
+    public static func `deployOnce`() -> String { PhoneWords.format("deployOnce", []) }
+    public static func `deployOutcomeCancelled`() -> String { PhoneWords.format("deployOutcomeCancelled", []) }
+    public static func `deployOutcomeFailed`() -> String { PhoneWords.format("deployOutcomeFailed", []) }
+    public static func `deployOutcomeInterrupted`() -> String { PhoneWords.format("deployOutcomeInterrupted", []) }
+    public static func `deployOutcomeLive`() -> String { PhoneWords.format("deployOutcomeLive", []) }
+    public static func `deployOutcomeRolledBack`() -> String { PhoneWords.format("deployOutcomeRolledBack", []) }
+    public static func `deployPressHere`() -> String { PhoneWords.format("deployPressHere", []) }
+    public static func `deployProduction`() -> String { PhoneWords.format("deployProduction", []) }
+    public static func `deployProject`() -> String { PhoneWords.format("deployProject", []) }
+    public static func `deployRecipeIntro`() -> String { PhoneWords.format("deployRecipeIntro", []) }
+    public static func `deployRecipeTitle`(`project`: String, `server`: String) -> String { PhoneWords.format("deployRecipeTitle", [`project`, `server`]) }
+    public static func `deployRollbackAllowed`(`version`: String) -> String { PhoneWords.format("deployRollbackAllowed", [`version`]) }
+    public static func `deployRollbackAsks`() -> String { PhoneWords.format("deployRollbackAsks", []) }
+    public static func `deployRollbackButton`() -> String { PhoneWords.format("deployRollbackButton", []) }
+    public static func `deployRollbackNone`() -> String { PhoneWords.format("deployRollbackNone", []) }
+    public static func `deployRollbackTitle`(`project`: String, `server`: String, `version`: String) -> String { PhoneWords.format("deployRollbackTitle", [`project`, `server`, `version`]) }
+    public static func `deploySecrets`() -> String { PhoneWords.format("deploySecrets", []) }
+    public static func `deployServer`() -> String { PhoneWords.format("deployServer", []) }
+    public static func `deploySharesProduction`() -> String { PhoneWords.format("deploySharesProduction", []) }
+    public static func `deployStepBuild`() -> String { PhoneWords.format("deployStepBuild", []) }
+    public static func `deployStepCheck`() -> String { PhoneWords.format("deployStepCheck", []) }
+    public static func `deployStepDeploy`() -> String { PhoneWords.format("deployStepDeploy", []) }
+    public static func `deployStepRollback`() -> String { PhoneWords.format("deployStepRollback", []) }
+    public static func `deployStepVerify`() -> String { PhoneWords.format("deployStepVerify", []) }
+    public static func `deployStepWatch`() -> String { PhoneWords.format("deployStepWatch", []) }
+    public static func `deployStopsBeingProduction`() -> String { PhoneWords.format("deployStopsBeingProduction", []) }
+    public static func `deployThere`() -> String { PhoneWords.format("deployThere", []) }
+    public static func `deployTimeLimit`() -> String { PhoneWords.format("deployTimeLimit", []) }
+    public static func `deployTrust`() -> String { PhoneWords.format("deployTrust", []) }
+    public static func `deployUseLabel`() -> String { PhoneWords.format("deployUseLabel", []) }
+    public static func `deployUseResult`() -> String { PhoneWords.format("deployUseResult", []) }
+    public static func `deployVersion`() -> String { PhoneWords.format("deployVersion", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
     public static func `devicesAbilityCardControlOn`() -> String { PhoneWords.format("devicesAbilityCardControlOn", []) }
@@ -7163,6 +7226,8 @@ public enum PhoneMessages {
     public static func `settingsRunbookComputerCleanupName`() -> String { PhoneWords.format("settingsRunbookComputerCleanupName", []) }
     public static func `settingsRunbookDeliveryDescription`() -> String { PhoneWords.format("settingsRunbookDeliveryDescription", []) }
     public static func `settingsRunbookDeliveryName`() -> String { PhoneWords.format("settingsRunbookDeliveryName", []) }
+    public static func `settingsRunbookDeploysDescription`() -> String { PhoneWords.format("settingsRunbookDeploysDescription", []) }
+    public static func `settingsRunbookDeploysName`() -> String { PhoneWords.format("settingsRunbookDeploysName", []) }
     public static func `settingsRunbookFeedbackDescription`() -> String { PhoneWords.format("settingsRunbookFeedbackDescription", []) }
     public static func `settingsRunbookFeedbackName`() -> String { PhoneWords.format("settingsRunbookFeedbackName", []) }
     public static func `settingsRunbookFormalVerificationDescription`() -> String { PhoneWords.format("settingsRunbookFormalVerificationDescription", []) }
@@ -10615,6 +10680,69 @@ extension PhoneWords {
         "crewmateWaitsForModel": ["left"],
         "crewmateWaitsForUpdate": ["computer", "left"],
         "crewmateWorking": [],
+        "deployApprove": [],
+        "deployApprovedNow": [],
+        "deployAutomaticRollback": [],
+        "deployCardChanged": [],
+        "deployChanges": [],
+        "deployChangesMore": ["count"],
+        "deployChangesNone": [],
+        "deployChangesRemoved": ["count"],
+        "deployChangesUnknown": [],
+        "deployConfirmButton": [],
+        "deployConfirmTitle": ["project", "server", "version"],
+        "deployConnection": [],
+        "deployDoNotApprove": [],
+        "deployDoNotDeploy": [],
+        "deployDoNotTrust": [],
+        "deployEarlier": [],
+        "deployHere": [],
+        "deployHostKeyChanged": [],
+        "deployHostKeyChangedTitle": ["server"],
+        "deployHostKeyNew": [],
+        "deployHostKeyNewTitle": ["server"],
+        "deployHostKeyNow": [],
+        "deployHostKeyTrusted": [],
+        "deployKind": [],
+        "deployLiveNow": [],
+        "deployLiveUnknown": [],
+        "deployLiveUnproven": ["version"],
+        "deployMinutes": ["minutes"],
+        "deployNoConnection": [],
+        "deployNoSecrets": [],
+        "deployNotProduction": [],
+        "deployOnce": [],
+        "deployOutcomeCancelled": [],
+        "deployOutcomeFailed": [],
+        "deployOutcomeInterrupted": [],
+        "deployOutcomeLive": [],
+        "deployOutcomeRolledBack": [],
+        "deployPressHere": [],
+        "deployProduction": [],
+        "deployProject": [],
+        "deployRecipeIntro": [],
+        "deployRecipeTitle": ["project", "server"],
+        "deployRollbackAllowed": ["version"],
+        "deployRollbackAsks": [],
+        "deployRollbackButton": [],
+        "deployRollbackNone": [],
+        "deployRollbackTitle": ["project", "server", "version"],
+        "deploySecrets": [],
+        "deployServer": [],
+        "deploySharesProduction": [],
+        "deployStepBuild": [],
+        "deployStepCheck": [],
+        "deployStepDeploy": [],
+        "deployStepRollback": [],
+        "deployStepVerify": [],
+        "deployStepWatch": [],
+        "deployStopsBeingProduction": [],
+        "deployThere": [],
+        "deployTimeLimit": [],
+        "deployTrust": [],
+        "deployUseLabel": [],
+        "deployUseResult": [],
+        "deployVersion": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],
         "devicesAbilityCardControlOn": [],
@@ -16042,6 +16170,8 @@ extension PhoneWords {
         "settingsRunbookComputerCleanupName": [],
         "settingsRunbookDeliveryDescription": [],
         "settingsRunbookDeliveryName": [],
+        "settingsRunbookDeploysDescription": [],
+        "settingsRunbookDeploysName": [],
         "settingsRunbookFeedbackDescription": [],
         "settingsRunbookFeedbackName": [],
         "settingsRunbookFormalVerificationDescription": [],
