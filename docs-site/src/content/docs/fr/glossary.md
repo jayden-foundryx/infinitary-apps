@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics
 
 ### Second {#first-mate}
 
-Celui à qui vous parlez dans Infinitary, dessiné au milieu de la fenêtre.
+Celui à qui vous parlez dans Infinitary, au milieu de la fenêtre.
 Il vous répond, transforme le travail en tâches, démarre un équipier sur chacune et vous apporte des cartes, et il ne modifie jamais vos fichiers lui-même.
 Voir [Le second](/fr/the-first-mate/).
 

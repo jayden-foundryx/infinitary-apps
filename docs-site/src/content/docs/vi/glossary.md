@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-compu
 
 ### Thuyền phó {#first-mate}
 
-Người bạn trò chuyện trong Infinitary, được vẽ ở giữa cửa sổ.
+Người bạn trò chuyện trong Infinitary, ở giữa cửa sổ.
 Thuyền phó trả lời bạn, biến công việc thành tác vụ, giao mỗi tác vụ cho một thủy thủ và mang thẻ đến cho bạn, và không bao giờ tự sửa tệp của bạn.
 Xem [Thuyền phó](/vi/the-first-mate/).
 

@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9d7e569be61670c2"
+    "cddfcf045174be26"
   "#the-stack":
     "82d05670c5b68780"
   "#which-project-a-card-is-about":
@@ -50,7 +50,7 @@ description: Wie dein erster Offizier und deine Crew dir Antworten und Entscheid
 
 Eine Karte ist der Weg, auf dem dein erster Offizier oder ein Crewmitglied dir etwas bringt.
 Sie trägt eine Antwort, einen Befund oder eine Entscheidung, mit den Belegen dahinter.
-Karten erscheinen in der Mitte des Fensters, über deinem ersten Offizier.
+Karten erscheinen in der Mitte des Fensters, über deiner Unterhaltung.
 
 ## Der Stapel {#the-stack}
 

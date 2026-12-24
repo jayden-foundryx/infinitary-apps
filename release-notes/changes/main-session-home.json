@@ -11,7 +11,11 @@
         "light": "main-session-home-light.webp",
         "alt": "A project's conversation with a question, an answer, work handed to the crew and a decision card with its buttons, beside the board of every task"
       },
-      "noDocsSite": "The pages on the first mate, cards and first launch still describe the earlier home; they and their pictures are rewritten in every language once the board and deploy parts of the new home are in.",
+      "docsSite": [
+        "the-first-mate",
+        "cards-and-decisions",
+        "glossary"
+      ],
       "provenance": {
         "origin": "change"
       }

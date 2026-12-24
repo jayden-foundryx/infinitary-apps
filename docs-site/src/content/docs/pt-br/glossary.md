@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics
 
 ### Imediato {#first-mate}
 
-Com quem você fala no Infinitary, desenhado no meio da janela.
+Com quem você fala no Infinitary, no meio da janela.
 Ele responde a você, transforma o trabalho em tarefas, põe um tripulante em cada uma e traz cartões para você, e nunca edita seus arquivos ele mesmo.
 Veja [O imediato](/pt-br/the-first-mate/).
 

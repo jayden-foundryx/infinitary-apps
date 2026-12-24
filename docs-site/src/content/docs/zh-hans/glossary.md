@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 
 ### 大副（First mate） {#first-mate}
 
-你在 Infinitary 中与之交谈的那一位，显示在窗口中央。
+你在 Infinitary 的窗口中央与之交谈的那一位。
 它回答你的问题，把工作变成任务，为每个任务安排一名船员，并给你送来卡片，而它自己从不编辑你的文件。
 请参阅[大副](/zh-hans/the-first-mate/)。
 

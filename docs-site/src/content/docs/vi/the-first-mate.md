@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: Thuyền phó của bạn là ai, làm gì và không làm gì, cá
 ---
 
 Thuyền phó của bạn là người bạn trò chuyện cùng trong Infinitary.
-Thuyền phó được vẽ ở giữa cửa sổ, và điều hành thủy thủ đoàn của bạn.
+Bạn trò chuyện với thuyền phó ở giữa cửa sổ, và thuyền phó điều hành thủy thủ đoàn của bạn.
 
 ## Thuyền phó của bạn làm gì {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ Mọi việc cần đến tệp của dự án, một lần build hay việc xem
 Mỗi thủy thủ làm việc trong bản sao làm việc riêng của dự án, nên các tệp của chính bạn vẫn giữ nguyên.
 Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/).
 
+## Mỗi dự án một cuộc trò chuyện {#a-conversation-for-each-project}
+
+Trong cửa sổ trên máy tính của bạn, mỗi dự án có cuộc trò chuyện riêng, còn **Chung** dành cho mọi việc khác.
+Hãy bàn một ý tưởng ở đó, và những gì hai bên thống nhất sẽ được giao cho thủy thủ đoàn thành tác vụ.
+Các thẻ tab phía trên cuộc trò chuyện cho biết cuộc nào có tin mới hoặc đang làm việc.
+Bảng gồm mọi tác vụ của bạn nằm bên cạnh, trừ khi cửa sổ quá hẹp cho cả hai.
+Kết quả trở lại trong cuộc trò chuyện, và các thẻ cũng vậy, kèm theo các nút của chúng.
+
 ## Trò chuyện với thuyền phó của bạn {#talking-to-your-first-mate}
 
 Gõ vào ô tin nhắn ở cuối cửa sổ và gửi đi.
-Hai tin nhắn gần nhất của bạn và các câu trả lời ngắn của thuyền phó nằm ngay phía trên ô đó.
+Khi một thẻ đang mở, hai tin nhắn gần nhất của bạn và các câu trả lời ngắn của thuyền phó nằm ngay phía trên ô đó.
 Câu trả lời bạn đã đưa trên một thẻ cũng hiển thị ở đó, bên cạnh một dấu thẻ nhỏ và tiêu đề của thẻ.
 Tin nhắn cũ hơn trong hai tin sẽ mờ dần sau vài giây.
 Nhấn vào các dòng này để đọc [toàn bộ cuộc trò chuyện](#the-whole-conversation).

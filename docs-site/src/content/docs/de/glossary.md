@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "42462a107f51dc82"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -264,7 +264,7 @@ Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics
 
 ### Erster Offizier {#first-mate}
 
-Der, mit dem du in Infinitary sprichst, in der Mitte des Fensters dargestellt.
+Der, mit dem du in Infinitary sprichst, in der Mitte des Fensters.
 Er antwortet dir, macht aus Arbeit Aufgaben, startet für jede ein Crewmitglied und bringt dir Karten, und er bearbeitet nie selbst deine Dateien.
 Siehe [Der erste Offizier](/de/the-first-mate/).
 

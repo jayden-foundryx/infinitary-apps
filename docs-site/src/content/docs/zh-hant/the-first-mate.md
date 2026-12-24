@@ -1,13 +1,15 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "ecd44cd25a35e210"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
+  "#a-conversation-for-each-project":
+    "283f226cd290ebd8"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "d095246c755bdbfe"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -29,7 +31,7 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 ---
 
 你的大副就是你在 Infinitary 裡說話的對象。
-它畫在視窗正中央，負責帶領你的船員。
+你在視窗中央跟它說話，它負責帶領你的船員。
 
 ## 大副會做什麼 {#what-your-first-mate-does}
 
@@ -46,10 +48,18 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 每位船員都在你專案的專屬工作副本裡工作，所以你自己的檔案會維持原樣。
 請參閱[任務與船員](/zh-hant/tasks-and-crewmates/)。
 
+## 每個專案一個對話 {#a-conversation-for-each-project}
+
+在你電腦上的視窗裡，每個專案都有自己的對話，其他事情則放在**一般**裡。
+在那裡討論想法，你們談定的內容會變成任務交給船員。
+對話上方的分頁會顯示哪些對話有新內容或正在工作。
+所有任務的看板就在旁邊，除非視窗太窄，放不下兩者。
+結果會回到對話裡，卡片也會連同按鈕一起出現在對話裡。
+
 ## 跟大副說話 {#talking-to-your-first-mate}
 
 在視窗底部的訊息框輸入文字，然後送出。
-你最近的兩則訊息和大副的簡短回覆會留在訊息框正上方。
+有卡片開啟時，你最近的兩則訊息和大副的簡短回覆會留在訊息框正上方。
 你在卡片上給的回答也會顯示在那裡，旁邊有一個小卡片標記和卡片標題。
 兩則當中比較早的那一則，過幾秒就會淡出。
 點一下這幾行，就能閱讀[完整對話](#the-whole-conversation)。
