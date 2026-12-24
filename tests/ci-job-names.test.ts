@@ -391,12 +391,28 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   {
     file: "upstream-update.yml",
     trigger: "Weekly",
-    scenario: { github: { event_name: "schedule" } },
+    // Both jobs run: on a fork's main, with an update to offer.
+    scenario: {
+      github: {
+        event_name: "schedule",
+        ref: "refs/heads/main",
+        repository: "a-fork/infinitary-apps",
+      },
+      needs: { look: { result: "success", outputs: { result: "merged" } } },
+    },
   },
   {
     file: "upstream-update.yml",
     trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
+    // Both jobs run: on a fork's main, with an update to offer.
+    scenario: {
+      github: {
+        event_name: "workflow_dispatch",
+        ref: "refs/heads/main",
+        repository: "a-fork/infinitary-apps",
+      },
+      needs: { look: { result: "success", outputs: { result: "merged" } } },
+    },
   },
   {
     file: "republish-casks.yml",
