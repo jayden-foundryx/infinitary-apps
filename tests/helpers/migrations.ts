@@ -1,5 +1,6 @@
 import type { AppDatabase } from "@core/storage/db";
 import { DATABASE_VERSION } from "@core/storage/db";
+import { FORK_MARK } from "@core/storage/forkLedger";
 import { PERMISSION_COLUMNS } from "@core/storage/taskDeliveryFields";
 import { scratchDir } from "./scratchDirs";
 import { taskRecordRetirementReverseSql } from "./taskRecordRetirement";
@@ -151,16 +152,18 @@ export const REVERSE_CARD_DRAFTS =
   REVERSE_ASK_THREAD_CARRIES +
   "DROP TRIGGER IF EXISTS card_drafts_resolved;\nDROP TRIGGER IF EXISTS card_drafts_removed;\nDROP TABLE IF EXISTS card_drafts;\n";
 
-/** Undoes the migration that adds deploys (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"). */
+/** Undoes the fork migration that adds deploys (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"), its entry in the fork's record included. */
 export const REVERSE_DEPLOYS =
-  "DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs;";
+  "DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs; DELETE FROM fork_migrations WHERE name = 'deploys';";
 
-/** Undoes the main sessions' migration, once the deploys' is undone: its tables go, children first. */
+/** Undoes the fork's first migration, the main sessions', once the deploys' is undone: its tables go, children first, then the fork's record and its mark. */
 export const REVERSE_MAIN_SESSIONS = `
   DROP TABLE main_session_handover_tasks;
   DROP TABLE main_session_handovers;
   DROP TABLE main_session_entries;
   DROP TABLE main_sessions;
+  DROP TABLE fork_migrations;
+  DELETE FROM schema_migrations WHERE version = ${FORK_MARK};
 `;
 
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
@@ -326,12 +329,15 @@ export function tmpUserData(): string {
   return scratchDir("infinitary-mig-");
 }
 
+/** The original's migrations a database ran; the fork's mark beside them is forkLedger.test.ts's to check. */
 export function appliedVersions(db: AppDatabase): number[] {
   return (
     db.prepare("SELECT version FROM schema_migrations ORDER BY version").all() as {
       version: number;
     }[]
-  ).map((row) => row.version);
+  )
+    .map((row) => row.version)
+    .filter((version) => version !== FORK_MARK);
 }
 
 export function tableNames(db: AppDatabase): string[] {

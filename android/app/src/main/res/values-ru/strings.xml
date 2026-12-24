@@ -799,6 +799,7 @@
     <string name="bootOffRunAgain">Выполните это ещё раз, чтобы остановить его.</string>
     <string name="bootOffStopRefusedLinux">Infinitary больше не запускается при загрузке от имени %2$s, но systemd не остановил текущий запуск: %1$s</string>
     <string name="bootOffStopRefusedMac">launchd не остановил запуск Infinitary, поэтому он по-прежнему запускается при загрузке от имени %2$s: %1$s</string>
+    <string name="bootSavedHistoryUnknown">Список изменений, внесённых в вашу сохранённую работу, не соответствует ни одной версии Infinitary, известной этой версии, поэтому работа не открыта. Откройте её в версии, которая использовала её последней, или верните более раннюю копию. Ваша сохранённая работа не изменена.</string>
     <string name="cardAccountSwitchActiveMake">Сделать аккаунт %1$s активным</string>
     <string name="cardAccountSwitchActiveResumeRoom">У аккаунта %1$s теперь есть лимит. Ожидающая работа продолжится там.</string>
     <string name="cardAccountSwitchActiveRoom">У аккаунта %1$s теперь есть лимит. Перенесённые задачи начнут там новый разговор.</string>

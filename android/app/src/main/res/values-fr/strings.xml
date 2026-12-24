@@ -768,6 +768,7 @@
     <string name="bootOffRunAgain">Relancez cette commande pour l’arrêter.</string>
     <string name="bootOffStopRefusedLinux">Infinitary ne démarre plus au démarrage en tant que %2$s, mais systemd n’a pas arrêté l’exécution en cours : %1$s</string>
     <string name="bootOffStopRefusedMac">launchd n’a pas arrêté l’exécution d’Infinitary, il démarre donc toujours au démarrage en tant que %2$s : %1$s</string>
+    <string name="bootSavedHistoryUnknown">La liste des modifications apportées à votre travail enregistré ne correspond à aucune version d’Infinitary que celle-ci connaît, il n’a donc pas été ouvert. Ouvrez-le avec la version qui l’a utilisé en dernier, ou remettez une copie antérieure. Votre travail enregistré n’a pas été modifié.</string>
     <string name="cardAccountSwitchActiveMake">Activer %1$s</string>
     <string name="cardAccountSwitchActiveResumeRoom">%1$s dispose de quota maintenant. Le travail en attente y reprend.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s a de l\'allocation maintenant. Les tâches déplacées commencent une nouvelle conversation là-bas.</string>

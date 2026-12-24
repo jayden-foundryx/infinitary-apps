@@ -12,6 +12,12 @@ import {
   clearInterimAnswers,
 } from "./cardMigrations";
 import { addOriginalCaptainText } from "./correctionMigrations";
+import {
+  carryNumberedForkMigrations,
+  readSavedHistory,
+  runForkMigrations,
+  type SavedHistory,
+} from "./forkLedger";
 import { addCrewResponses } from "./inboxMigrations";
 import { migrateChanges } from "./migrateChanges";
 import {
@@ -54,7 +60,8 @@ import {
  * once, in order, inside a transaction. The ledger is migrations.ts; the
  * steps that need code live with their owners (taskRecordMigrations.ts,
  * inboxMigrations.ts, cardMigrations.ts), and the optional query indexes
- * in queryIndexes.ts. This file opens the database, refuses saved data it
+ * in queryIndexes.ts. The fork's own migrations keep a record of their own
+ * and run after these (forkMigrations.ts, forkLedger.ts). This file opens the database, refuses saved data it
  * does not know, and names the migrations upgrade fixtures stop at.
  */
 
@@ -69,7 +76,10 @@ export const CARD_CONTRIBUTIONS_VERSION = MIGRATIONS.indexOf(addCardContribution
 /** The migration that cleared the answers interim lines kept (INF-2730). */
 export const INTERIM_ANSWERS_VERSION = MIGRATIONS.indexOf(clearInterimAnswers) + 1;
 
-/** The current database format, derived from the embedded migration ledger. */
+/**
+ * How many of the original project's migrations this build knows. The fork's
+ * own are counted apart (forkLedger.ts).
+ */
 export const DATABASE_VERSION = MIGRATIONS.length;
 /** The entry an older build lacks, so it refuses saved write asks it would mishandle. */
 export const STABLE_WRITE_ASKS_VERSION = MIGRATIONS.indexOf(guardStableWriteAsks) + 1;
@@ -165,20 +175,40 @@ export function schemaHistoryKnown(db: AppDatabase, known: number): boolean {
   );
 }
 
+/**
+ * What the saved work's two migration records say to this build
+ * (forkLedger.ts), or null for a fresh file. Tables with no history are
+ * never guessed at.
+ */
+export function savedHistory(db: AppDatabase): SavedHistory | null {
+  const hasHistory = db
+    // i18n-exempt: SQL, never shown
+    .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'")
+    .get();
+  if (hasHistory) return readSavedHistory(db, DATABASE_VERSION);
+  return schemaHistoryKnown(db, DATABASE_VERSION) ? null : { kind: "mismatched" };
+}
+
 /** Inspect before the first writable connection, including WAL setup and derived views. */
 export function assertSavedDataCompatible(userDataDir: string): void {
   assertPersistedFormatsSupported(userDataDir);
   const path = join(userDataDir, "firstmate.db");
   if (!existsSync(path)) return;
   // Startup owns the app's single-instance lock; no normal service writer is running.
-  let known: boolean;
+  let history: SavedHistory | null;
   try {
-    known = readDatabaseSnapshot(path, (db) => schemaHistoryKnown(db, DATABASE_VERSION));
+    history = readDatabaseSnapshot(path, savedHistory);
   } catch {
     // Unreadable/corrupt or unrecognized history is not permission to migrate.
     throw new UnsupportedSavedDataError("database");
   }
-  if (!known) throw new UnsupportedSavedDataError("database");
+  refuseUnknownHistory(history);
+}
+
+function refuseUnknownHistory(history: SavedHistory | null): readonly string[] {
+  if (history?.kind === "newer") throw new UnsupportedSavedDataError("database");
+  if (history?.kind === "mismatched") throw new UnsupportedSavedDataError("database-history");
+  return history?.numbered ?? [];
 }
 
 export function openDatabase(userDataDir: string, throughVersion?: number): AppDatabase {
@@ -235,6 +265,7 @@ export function openInMemoryDatabase(throughVersion?: number): AppDatabase {
 
 function migrate(db: AppDatabase, throughVersion?: number, deferQueryIndexes = false): void {
   const through = throughVersion ?? DATABASE_VERSION;
+  carryNumberedForkMigrations(db, refuseUnknownHistory(savedHistory(db)));
   db.exec("CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY)");
   const applied = new Set(
     (db.prepare("SELECT version FROM schema_migrations").all() as { version: number }[]).map(
@@ -258,6 +289,7 @@ function migrate(db: AppDatabase, throughVersion?: number, deferQueryIndexes = f
     run();
   });
   if (through === DATABASE_VERSION) {
+    runForkMigrations(db, DATABASE_VERSION);
     if (deferQueryIndexes && !fresh) markDeferredQueryIndexes(db);
     else createQueryIndexes(db);
   }

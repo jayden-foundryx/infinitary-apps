@@ -22,7 +22,7 @@ The migration history guard refuses a build that predates the new column before 
 `createServices` opens through `openCheckedDatabase`, which skips that second guard: nothing writes the folder between its first check and the open, so a start reads the history once.
 
 The guard checks `saved-data-format.json` and the database migration history.
-Every recorded migration must be an integer in this build's embedded migration list.
+Every recorded migration must be an integer in this build's embedded migration list, or the fork's mark, and the fork's own record must agree with it ("The fork's own migrations" below).
 Unknown migrations, unreadable history, and databases with tables but no recognized history are refused.
 Fresh state and known older/current history remain supported; forward migrations still run normally after the guard.
 
@@ -33,6 +33,62 @@ A clone shares the file's blocks until either side changes, so a database of a g
 It does not register view functions, configure WAL, migrate, or rebuild views.
 This assumes startup owns the single-instance lock and no other process writes the app's state.
 The snapshot includes committed WAL state after an unclean shutdown; checking only the main database file would miss it.
+
+## The fork's own migrations
+
+This repository is a fork that takes updates from the original project.
+A saved database records each of the original's migrations by its place in one list (`MIGRATIONS`, `src/core/storage/migrations.ts`), so an entry of the fork's in that list would hold the number of the original's next one, and a record that ran it would skip the original's without a word.
+The original's list therefore stays exactly as the original has it.
+The fork's own migrations are `FORK_MIGRATIONS` (`src/core/storage/forkMigrations.ts`) and run after all of the original's.
+
+`src/core/storage/forkLedger.ts` keeps their record: `fork_migrations` holds each one's name, the order it ran in, and how many of the original's had run by then.
+The transaction that runs a fork migration also puts `FORK_MARK`, -1, in `schema_migrations`.
+The original's app accepts only the numbers of its own list there, so it refuses a database that ran a fork migration, however long that list grows; without the mark it would open one and leave the fork's tables behind.
+A database of the original's opens in this fork, which adds its own tables.
+
+A new fork migration:
+
+- goes at the end of `FORK_MIGRATIONS` with a name never used before, and is then never renamed, moved, changed or removed;
+- makes and changes only the fork's own tables and their indexes, and declares no foreign key, trigger or view over a table of the original's, which a later update may rebuild.
+  A column that names a task or a project holds its id alone;
+- picks a table name the original is unlikely to take.
+
+The guard refuses, before any write:
+
+| The record holds | What the refusal says |
+| --- | --- |
+| A number or a fork name this build does not have | A newer version opened it |
+| The mark without the fork's record, or the record without the mark | It matches no version this one knows |
+| Fork entries that are not the first of this build's list, in order | The same |
+| Fewer of the original's migrations than had run when a fork entry did | The same |
+| The fork's tables with neither, unless they are the two shapes below | The same |
+
+Development builds first ran the main sessions and then the deploys as numbers 188 and 189 (`NUMBERED_FORK_BASE`).
+A record of theirs is carried over when its numbers are exactly 1 to 188 with the main sessions' tables, or 1 to 189 with both, and those tables and their indexes are word for word what those builds made.
+One transaction moves the entries to the fork's record and frees the numbers, so the original's migrations of those numbers run next; every row stays.
+Anything else that holds the tables is refused, never guessed at.
+An original app whose own list already reaches 189 does not know such a record from its own and would open it, so open it in this fork first.
+
+The version number has no other reader: the copy a run from source keeps asks the same `savedHistory` as the guard (`formatChangeDue`), the one-time folder move calls the guard, a home move and a standby copy the file whole for the guard at the other end to read, and the exports read tables by name.
+To undo the fork's migrations by hand, with the app stopped, drop their tables and `fork_migrations` and delete the mark; the original's app then opens the record again.
+
+## Main sessions
+
+`main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
+Only `MainSessionStore` writes them, and no published view reads them.
+A profile from before starts with none: a session's row appears when the captain first writes to it.
+An older build refuses the profile ("The fork's own migrations"); with the migration undone, its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
+Dropping the four tables and the migration's entry reverses it, once the deploys' are gone.
+
+## Deploy recipes, host keys and deploys
+
+`deploy_recipes`, `deploy_host_keys` and `deploy_runs` hold what `docs/deploys.md` describes, and start empty.
+`DeployStore` is their only writer, and no published view reads them.
+They hold references to secrets and never a value, and no deploy's output.
+A production confirm is not among them: it lives in memory, so opening the record on another version or computer allows no deploy.
+A start ends every deploy still open as interrupted.
+A recipe a later version cannot read counts as not approved.
+The migration history guard refuses a build that predates the tables; dropping the three tables and the migration's entry reverses it ("The fork's own migrations").
 
 ## A run from source
 
@@ -48,7 +104,7 @@ Closing the box writes `release-data-told` in the development folder, and a run 
 It never moves, copies, changes or deletes the installed app's folder.
 
 On either folder, before a run from source first opens the record, and again before any run whose build would change how the record is saved, it keeps a copy to go back to in `before-source-run/` inside the folder (`keepRecordBeforeSourceRun`, `src/core/storage/sourceRunCopy.ts`): the database and its write-ahead log, the knowledge collection's, and the format marker, made while the run holds the single-instance lock and before services start.
-A build changes how the record is saved when it has a database migration the record or the knowledge collection has not had, or the record has no format marker yet (`formatChangeDue`); a database it cannot read is not one, since the guard refuses it and nothing migrates it, so it never replaces a good copy; a newer copy replaces the older one, so the copy is the record as it stood just before the newest such change.
+A build changes how the record is saved when it has a database migration the record or the knowledge collection has not had, the fork's own included, or the record has no format marker yet (`formatChangeDue`); a database it cannot read is not one, since the guard refuses it and nothing migrates it, so it never replaces a good copy; a newer copy replaces the older one, so the copy is the record as it stood just before the newest such change.
 A folder with no record yet keeps no copy.
 The copy is made beside its place and moved there whole, so a start that ends partway keeps the older copy and the next start copies again; while a build changes nothing in how the record is saved, no later run from source copies again.
 The run says in its terminal where the copy is and that going back means quitting Infinitary and copying those files back into the folder.
@@ -220,6 +276,7 @@ Saved work is protected from stable 0.1.25 onward (`docs/alpha.md`, "Activating 
 ## Verification
 
 - `savedDataCompatibility.test.ts`: fresh/current/older migration history, future history, invalid and incompatible format markers, refusal preserving all seeded files, and WAL-only future migrations.
+- `forkLedger.test.ts`: the fork's own record beside the original's - new migrations of the original's arriving on a fork record, one that rebuilds tables included, each contradiction refused with nothing written, the original's guard refusing a fork record, and a record that ran the fork's under numbers carried over or refused.
 - `core.boot.test.ts`: the real startup entry refuses before account/service state is initialized.
 - `saved-data-refusal.spec.ts`: isolated Electron journeys for future database and incompatible non-database format; each sees the explanation with no normal bridge and verifies protected files unchanged after quit.
   Screenshots go to the run's own results folder.
@@ -1444,21 +1501,3 @@ The home's place in a computer's events keeps its stay in a `stay` file in the t
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
 Dropping both columns reverses the migration.
-
-## Main sessions
-
-`main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
-Only `MainSessionStore` writes them, and no published view reads them.
-A profile from before starts with none: a session's row appears when the captain first writes to it.
-An older build ignores the tables and keeps them, and its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
-Dropping the four tables reverses the migration.
-
-## Deploy recipes, host keys and deploys
-
-`deploy_recipes`, `deploy_host_keys` and `deploy_runs` hold what `docs/deploys.md` describes, and start empty.
-`DeployStore` is their only writer, and no published view reads them.
-They hold references to secrets and never a value, and no deploy's output.
-A production confirm is not among them: it lives in memory, so opening the record on another version or computer allows no deploy.
-A start ends every deploy still open as interrupted.
-A recipe a later version cannot read counts as not approved.
-The migration history guard refuses a build that predates the tables; dropping the three tables reverses the migration.

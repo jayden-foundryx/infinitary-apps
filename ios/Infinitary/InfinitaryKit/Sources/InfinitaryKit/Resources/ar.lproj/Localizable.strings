@@ -610,6 +610,7 @@
 "bootOffRunAgain" = "شغّل هذا مرة أخرى لإيقافه.";
 "bootOffStopRefusedLinux" = "لم يعد Infinitary يبدأ عند تشغيل الكمبيوتر باسم %2$@، لكن systemd لم يوقف التشغيل الجاري الآن: %1$@";
 "bootOffStopRefusedMac" = "لم يوقف launchd تشغيل Infinitary، لذا ما زال يبدأ عند تشغيل الكمبيوتر باسم %2$@: %1$@";
+"bootSavedHistoryUnknown" = "قائمة التغييرات التي أُجريت على عملك المحفوظ لا تطابق أي إصدار من Infinitary يعرفه هذا الإصدار، لذلك لم يُفتح. افتحه بالإصدار الذي استخدمه آخر مرة، أو أعد نسخة سابقة منه. لم يتغير عملك المحفوظ.";
 "cardAccountSwitchActiveMake" = "جعل %1$@ نشطًا";
 "cardAccountSwitchActiveResumeRoom" = "لدى %1$@ رصيد متاح الآن. سيستمر العمل المنتظر عليه.";
 "cardAccountSwitchActiveRoom" = "لدى %1$@ حصة الآن. تبدأ المهام المنقولة محادثة جديدة هناك.";
