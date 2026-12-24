@@ -168,6 +168,7 @@ export class MainConversation {
     } catch (caught) {
       if (this.disposed) return;
       this.trouble = wordsOf(caught);
+      // i18n-exempt: a log line for developers
       this.host.log(`${this.lane} could not open: ${this.trouble}`);
       inbox.releaseAfterProviderFailure(this.due(TURN_ROWS).map((row) => row.id));
       return;

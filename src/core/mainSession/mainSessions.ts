@@ -27,9 +27,9 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import type { TaskChange } from "../tasks/taskWriter";
 import { MainConversation, type OpenedMainSession } from "./conversation";
+import { type HandOverInput, mainSessionTools } from "./mainSessionTools";
 import { scratchCopy } from "./scratch";
 import type { KeptHandover, KeptWith, MainSessionStore } from "./store";
-import { type HandOverInput, mainSessionTools } from "./tools";
 
 /** Each main session's inbox lane and the owner of its programs: this, then its id. */
 export const MAIN_SESSION_LANE = "main-session-";
@@ -204,6 +204,7 @@ export class MainSessions {
     store.together(() => {
       store.open(message.id, entry.at);
       store.add(message.id, entry, message.kept);
+      // i18n-exempt: served only to the main session's model
       inbox.enqueue(lane, `[captain message ${entry.id}]\n${message.served}`, entry.id, "captain");
       // The captain writing again is a try again: what waited out a failure goes with it, in order.
       inbox.endOutage(lane);
@@ -230,8 +231,10 @@ export class MainSessions {
     if (!end.ownerId.startsWith(MAIN_SESSION_LANE)) return undefined;
     const id = end.ownerId.slice(MAIN_SESSION_LANE.length);
     const how = end.interrupted
-      ? "was stopped with the app"
-      : `ended with exit code ${end.exitCode ?? "unknown"}`;
+      ? // i18n-exempt: served only to the main session's model
+        "was stopped with the app"
+      : // i18n-exempt: served only to the main session's model
+        `ended with exit code ${end.exitCode ?? "unknown"}`;
     this.options.inbox.enqueue(
       this.lane(id),
       // i18n-exempt: served only to the main session's model
@@ -307,6 +310,7 @@ export class MainSessions {
     try {
       return this.options.loadImages(kept);
     } catch (caught) {
+      // i18n-exempt: a log line for developers
       this.options.log(`a main session's picture could not be read: ${String(caught)}`);
       return [];
     }
@@ -355,8 +359,10 @@ export class MainSessions {
       .entries.filter((entry) => !waiting.has(entry.id))
       .flatMap((entry) => {
         if (entry.type === "captain")
+          // i18n-exempt: served only to the main session's model
           return `[captain message ${entry.id}]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
         if (entry.type === "reply") return `[you]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
+        // i18n-exempt: served only to the main session's model
         if (entry.type === "handover") return `[you handed over] ${entry.handover.title}`;
         if (entry.type === "result")
           return `[result] ${this.options.tasks.get(entry.taskId)?.title ?? entry.taskId}: ${entry.outcome}`;
@@ -549,9 +555,11 @@ export class MainSessions {
     const { store, tasks } = this.options;
     if (name) {
       const task = this.ownTask(id, name);
+      // i18n-exempt: served only to the main session's model
       return `${task.key} "${task.title}": ${this.standing(task)}\n\n${task.outcome ?? "It has not reported yet."}`;
     }
     const handovers = store.handoversOf(id, LISTED_HANDOVERS);
+    // i18n-exempt: served only to the main session's model
     if (handovers.length === 0) return "You have handed nothing over yet.";
     return handovers
       .map((kept) => {
@@ -560,7 +568,8 @@ export class MainSessions {
           `${kept.handover.title} (${kept.handover.kind}, ${new Date(kept.at).toISOString()})`,
           ...(made.length > 0
             ? made.map((task) => `- ${task.key} "${task.title}": ${this.standing(task)}`)
-            : ["- the first mate has made no task of it yet"]),
+            : // i18n-exempt: served only to the main session's model
+              ["- the first mate has made no task of it yet"]),
         ].join("\n");
       })
       .join("\n\n");
@@ -570,10 +579,14 @@ export class MainSessions {
     const cards = this.options.openCards().filter((card) => card.taskId === task.id);
     const state =
       task.status === "open"
-        ? "waiting to start"
+        ? // i18n-exempt: served only to the main session's model
+          "waiting to start"
         : task.status === "active"
-          ? `in progress${task.activity ? `, ${task.activity}` : ""}`
-          : `closed, ${task.closedReason ?? task.status}`;
+          ? // i18n-exempt: served only to the main session's model
+            `in progress${task.activity ? `, ${task.activity}` : ""}`
+          : // i18n-exempt: served only to the main session's model
+            `closed, ${task.closedReason ?? task.status}`;
+    // i18n-exempt: served only to the main session's model
     return cards.length > 0 ? `${state}, with a card waiting on the captain` : state;
   }
 
@@ -602,6 +615,7 @@ export class MainSessions {
       try {
         this.settleOne(kept, cards);
       } catch (caught) {
+        // i18n-exempt: a log line for developers
         this.options.log(`a handover could not be read: ${String(caught)}`);
       }
     }

@@ -4,7 +4,7 @@ A main session is where the captain discusses a product, weighs ideas and tries 
 Every project has one, a project being a product that may hold several repositories, and a general one serves ideas with no project.
 When something is ready the session hands it to the first mate, which files the tasks, orders them and runs the crew in the background; what comes of them returns to the same conversation.
 
-`src/core/mainSession/` owns it: `mainSessions.ts` is the service, `conversation.ts` one running conversation, `store.ts` the only writer of its tables, `preset.ts` its role on the session seam, and `tools.ts` what its model can do.
+`src/core/mainSession/` owns it: `mainSessions.ts` is the service, `conversation.ts` one running conversation, `store.ts` the only writer of its tables, `preset.ts` its role on the session seam, and `mainSessionTools.ts` what its model can do.
 Its shapes are `src/shared/mainSession.ts` and its requests `src/shared/channels/mainSessions.ts`.
 
 ## The conversation

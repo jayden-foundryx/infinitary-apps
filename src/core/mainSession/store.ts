@@ -51,6 +51,7 @@ export class MainSessionStore {
   }
 
   open(id: string, at: number): void {
+    // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT OR IGNORE INTO main_sessions (id, created_at) VALUES (?, ?)").run(
       id,
       at,
@@ -58,11 +59,13 @@ export class MainSessionStore {
   }
 
   ids(): string[] {
+    // i18n-exempt: SQL, never shown to a person
     const rows = prepared(this.db, "SELECT id FROM main_sessions ORDER BY created_at").all();
     return (rows as { id: string }[]).map((row) => row.id);
   }
 
   resume(id: string): SessionResume | undefined {
+    // i18n-exempt: SQL, never shown to a person
     const row = prepared(this.db, "SELECT resume_json FROM main_sessions WHERE id = ?").get(id) as
       | { resume_json: string | null }
       | undefined;
@@ -72,6 +75,7 @@ export class MainSessionStore {
   }
 
   setResume(id: string, resume: SessionResume | undefined): void {
+    // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "UPDATE main_sessions SET resume_json = ? WHERE id = ?").run(
       resume ? JSON.stringify(resume) : null,
       id,
@@ -97,6 +101,7 @@ export class MainSessionStore {
   }
 
   replace(entry: MainSessionEntry): void {
+    // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "UPDATE main_session_entries SET entry_json = ? WHERE id = ?").run(
       JSON.stringify(entry),
       entry.id,
@@ -106,6 +111,7 @@ export class MainSessionStore {
   entry(sessionId: string, id: string): MainSessionEntry | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "SELECT entry_json FROM main_session_entries WHERE id = ? AND session_id = ?",
     ).get(id, sessionId) as { entry_json: string } | undefined;
     return row ? parsed(row.entry_json) : undefined;
@@ -113,6 +119,7 @@ export class MainSessionStore {
 
   /** What one of the captain's messages brought with it. */
   keptWith(id: string): KeptWith {
+    // i18n-exempt: SQL, never shown to a person
     const row = prepared(this.db, "SELECT files_json FROM main_session_entries WHERE id = ?").get(
       id,
     ) as { files_json: string | null } | undefined;
@@ -138,6 +145,7 @@ export class MainSessionStore {
     const from = before
       ? (prepared(
           this.db,
+          // i18n-exempt: SQL, never shown to a person
           "SELECT seq FROM main_session_entries WHERE id = ? AND session_id = ?",
         ).get(before, sessionId) as { seq: number } | undefined)
       : { seq: Number.MAX_SAFE_INTEGER };
@@ -184,6 +192,7 @@ export class MainSessionStore {
     this.add(handover.sessionId, entry);
     prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "INSERT INTO main_session_handovers (id, session_id, ask_id, at) VALUES (?, ?, ?, ?)",
     ).run(handover.id, handover.sessionId, askId, at);
     return entry;
@@ -215,6 +224,7 @@ export class MainSessionStore {
   }
 
   handover(id: string): KeptHandover | undefined {
+    // i18n-exempt: SQL, never shown to a person
     const row = prepared(this.db, "SELECT * FROM main_session_handovers WHERE id = ?").get(id) as
       | HandoverRow
       | undefined;
@@ -235,6 +245,7 @@ export class MainSessionStore {
   openHandovers(): KeptHandover[] {
     const rows = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "SELECT * FROM main_session_handovers WHERE settled = 0 ORDER BY at",
     ).all() as HandoverRow[];
     return rows.flatMap((row) => this.kept(row) ?? []);
@@ -262,6 +273,7 @@ export class MainSessionStore {
     this.replace(entry);
     const link = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "INSERT OR IGNORE INTO main_session_handover_tasks (handover_id, task_id) VALUES (?, ?)",
     );
     for (const taskId of taskIds) link.run(kept.handover.id, taskId);
@@ -269,6 +281,7 @@ export class MainSessionStore {
   }
 
   setSettled(id: string, settled: boolean): void {
+    // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "UPDATE main_session_handovers SET settled = ? WHERE id = ?").run(
       settled ? 1 : 0,
       id,

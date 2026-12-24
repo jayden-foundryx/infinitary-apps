@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { CrewApproval } from "@shared/approvalMode";
@@ -27,6 +26,7 @@ import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { MainSessions } from "./mainSessions";
 import { mainSessionSpec } from "./preset";
+import { stands } from "./scratch";
 import { MainSessionStore } from "./store";
 
 /**
@@ -131,16 +131,18 @@ export function startMainSessions({
       const recordDir = join(paths.mainSessionsDir, id, binding.backend);
       const tempDir = join(paths.mainSessionScratchDir, id, "tmp");
       for (const dir of [scratchDir, recordDir, tempDir]) await mkdir(dir, { recursive: true });
-      const resume = resumeOn(binding.backend, store.resume(id));
+      const resume = await resumeOn(binding.backend, store.resume(id));
       const session = await factory.open(
         mainSessionSpec({
           owner: MainSessions.laneOf(id),
           place: {
             ...(project ? { project: project.name } : {}),
-            repositories: (project?.repositories ?? []).map((repo) => ({
-              ...repo,
-              path: repo.path !== null && existsSync(repo.path) ? repo.path : null,
-            })),
+            repositories: await Promise.all(
+              (project?.repositories ?? []).map(async (repo) => ({
+                ...repo,
+                path: repo.path !== null && (await stands(repo.path)) ? repo.path : null,
+              })),
+            ),
             scratchDir,
           },
           binding,
@@ -187,10 +189,10 @@ export function startMainSessions({
 }
 
 /** Where the conversation resumes on this backend: another backend's record does not carry across. */
-function resumeOn(
+async function resumeOn(
   backend: SessionBinding["backend"],
   kept: SessionResume | undefined,
-): SessionResume | undefined {
+): Promise<SessionResume | undefined> {
   if (kept?.backend !== backend) return undefined;
-  return kept.backend === "pi" && !existsSync(kept.sessionFile) ? undefined : kept;
+  return kept.backend === "pi" && !(await stands(kept.sessionFile)) ? undefined : kept;
 }

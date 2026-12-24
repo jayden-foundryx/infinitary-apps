@@ -11,6 +11,7 @@ import type { AppDatabase } from "./db";
  * tables reverses it.
  */
 export function addMainSessions(db: AppDatabase): void {
+  // i18n-exempt: SQL, never shown to a person
   db.exec(`
     CREATE TABLE main_sessions (
       id TEXT PRIMARY KEY,
