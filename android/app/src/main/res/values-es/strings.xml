@@ -768,6 +768,7 @@
     <string name="bootOffRunAgain">Vuelve a ejecutar esto para detenerla.</string>
     <string name="bootOffStopRefusedLinux">Infinitary ya no se inicia al arrancar como %2$s, pero systemd no detuvo la ejecución en curso: %1$s</string>
     <string name="bootOffStopRefusedMac">launchd no detuvo la ejecución de Infinitary, así que sigue iniciándose al arrancar como %2$s: %1$s</string>
+    <string name="bootSavedHistoryUnknown">La lista de cambios hechos en tu trabajo guardado no coincide con ninguna versión de Infinitary que esta conozca, así que no se ha abierto. Ábrelo con la versión que lo usó por última vez o vuelve a poner una copia anterior. Tu trabajo guardado no ha cambiado.</string>
     <string name="cardAccountSwitchActiveMake">Activar %1$s</string>
     <string name="cardAccountSwitchActiveResumeRoom">%1$s tiene saldo ahora. El trabajo en espera continúa allí.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s tiene asignación ahora. Las tareas movidas comienzan una nueva conversación allí.</string>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  REVERSE_DEPLOYS,
   REVERSE_MAIN_SESSIONS,
   REVERSE_PROJECT_CONTRIBUTIONS,
 } from "../../../tests/helpers/migrations";
@@ -65,6 +66,7 @@ describe("migration 73 retires saved keep-open choices", () => {
     const observations = cards.observations("open");
     dropViews(before);
     before.exec(taskRecordRetirementReverseSql());
+    before.exec(REVERSE_DEPLOYS);
     before.exec(REVERSE_MAIN_SESSIONS);
     before.exec(REVERSE_PROJECT_CONTRIBUTIONS);
     before.exec(`
@@ -83,9 +85,6 @@ describe("migration 73 retires saved keep-open choices", () => {
       DROP TABLE task_delivery_evidence;
       DROP TABLE task_policies;
       DROP TABLE task_execution;
-      DROP TABLE deploy_recipes;
-      DROP TABLE deploy_host_keys;
-      DROP TABLE deploy_runs;
       DROP TABLE schedule_notes;
       DROP TABLE schedule_notes_carried;
       DELETE FROM schema_migrations WHERE version >= 73;

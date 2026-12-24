@@ -861,6 +861,7 @@
     <string name="bootOffRunAgain">شغّل هذا مرة أخرى لإيقافه.</string>
     <string name="bootOffStopRefusedLinux">لم يعد Infinitary يبدأ عند تشغيل الكمبيوتر باسم %2$s، لكن systemd لم يوقف التشغيل الجاري الآن: %1$s</string>
     <string name="bootOffStopRefusedMac">لم يوقف launchd تشغيل Infinitary، لذا ما زال يبدأ عند تشغيل الكمبيوتر باسم %2$s: %1$s</string>
+    <string name="bootSavedHistoryUnknown">قائمة التغييرات التي أُجريت على عملك المحفوظ لا تطابق أي إصدار من Infinitary يعرفه هذا الإصدار، لذلك لم يُفتح. افتحه بالإصدار الذي استخدمه آخر مرة، أو أعد نسخة سابقة منه. لم يتغير عملك المحفوظ.</string>
     <string name="cardAccountSwitchActiveMake">جعل %1$s نشطًا</string>
     <string name="cardAccountSwitchActiveResumeRoom">لدى %1$s رصيد متاح الآن. سيستمر العمل المنتظر عليه.</string>
     <string name="cardAccountSwitchActiveRoom">لدى %1$s حصة الآن. تبدأ المهام المنقولة محادثة جديدة هناك.</string>

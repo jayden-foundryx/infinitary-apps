@@ -24546,6 +24546,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `launchd did not stop Infinitary's run, so it still starts at boot as ${user}: ${reason}`;
   }
+  function bootSavedHistoryUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة التغييرات التي أُجريت على عملك المحفوظ لا تطابق أي إصدار من Infinitary يعرفه هذا الإصدار، لذلك لم يُفتح. افتحه بالإصدار الذي استخدمه آخر مرة، أو أعد نسخة سابقة منه. لم يتغير عملك المحفوظ.`;
+      case "cs":
+        return `Seznam změn provedených ve vaší uložené práci neodpovídá žádné verzi aplikace Infinitary, kterou tato verze zná, proto se práce neotevřela. Otevřete ji ve verzi, která ji naposledy použila, nebo vraťte dřívější kopii. Vaše uložená práce se nezměnila.`;
+      case "de":
+        return `Die Liste der Änderungen an deiner gespeicherten Arbeit passt zu keiner Version von Infinitary, die diese hier kennt, deshalb wurde sie nicht geöffnet. Öffne sie mit der Version, die sie zuletzt verwendet hat, oder stell eine frühere Kopie wieder her. Deine gespeicherte Arbeit wurde nicht verändert.`;
+      case "es":
+        return `La lista de cambios hechos en tu trabajo guardado no coincide con ninguna versión de Infinitary que esta conozca, así que no se ha abierto. Ábrelo con la versión que lo usó por última vez o vuelve a poner una copia anterior. Tu trabajo guardado no ha cambiado.`;
+      case "fr":
+        return `La liste des modifications apportées à votre travail enregistré ne correspond à aucune version d’Infinitary que celle-ci connaît, il n’a donc pas été ouvert. Ouvrez-le avec la version qui l’a utilisé en dernier, ou remettez une copie antérieure. Votre travail enregistré n’a pas été modifié.`;
+      case "ja":
+        return `保存した作業に加えられた変更の一覧が、このバージョンが知っているどの Infinitary のバージョンとも一致しないため、開きませんでした。最後に使ったバージョンで開くか、以前のコピーに戻してください。保存した作業は変更されていません。`;
+      case "ko":
+        return `저장된 작업에 적용된 변경 목록이 이 버전이 아는 어떤 Infinitary 버전과도 맞지 않아 열지 않았어요. 마지막으로 사용한 버전으로 열거나 이전 사본으로 되돌리세요. 저장된 작업은 바뀌지 않았어요.`;
+      case "pl":
+        return `Lista zmian wprowadzonych w twojej zapisanej pracy nie pasuje do żadnej wersji aplikacji Infinitary, którą ta wersja zna, więc praca nie została otwarta. Otwórz ją w wersji, która używała jej ostatnio, albo przywróć wcześniejszą kopię. Twoja zapisana praca nie została zmieniona.`;
+      case "pt-BR":
+        return `A lista de alterações feitas no seu trabalho salvo não corresponde a nenhuma versão do Infinitary que esta conheça, por isso ele não foi aberto. Abra-o com a versão que o usou por último ou coloque de volta uma cópia anterior. Seu trabalho salvo não foi alterado.`;
+      case "ru":
+        return `Список изменений, внесённых в вашу сохранённую работу, не соответствует ни одной версии Infinitary, известной этой версии, поэтому работа не открыта. Откройте её в версии, которая использовала её последней, или верните более раннюю копию. Ваша сохранённая работа не изменена.`;
+      case "vi":
+        return `Danh sách thay đổi đã thực hiện với công việc đã lưu của bạn không khớp với phiên bản Infinitary nào mà phiên bản này biết, nên công việc đó không được mở. Hãy mở bằng phiên bản đã dùng nó lần cuối, hoặc đưa một bản sao trước đó trở lại. Công việc đã lưu của bạn không bị thay đổi.`;
+      case "zh-Hans":
+        return `对你保存的工作所做更改的列表与此版本所知的任何 Infinitary 版本都不匹配，因此没有打开。请用上次使用它的版本打开，或恢复之前的副本。你保存的工作没有被更改。`;
+      case "zh-Hant":
+        return `對你儲存的工作所做變更的清單與此版本所知的任何 Infinitary 版本都不相符，因此沒有開啟。請用上次使用它的版本開啟，或還原之前的副本。你儲存的工作沒有被變更。`;
+      case "en-XA":
+        return `[Ţĥé ļîšţ öƒ çĥáñĝéš ɱáðé ţö ýöûŕ šáṽéð ŵöŕķ ðöéš ñöţ ɱáţçĥ áñý ṽéŕšîöñ öƒ Îñƒîñîţáŕý ţĥîš öñé ķñöŵš, šö îţ ŵáš ñöţ öþéñéð. Öþéñ îţ ŵîţĥ ţĥé ṽéŕšîöñ ţĥáţ ļášţ ûšéð îţ, öŕ þûţ ƀáçķ á çöþý ƒŕöɱ ƀéƒöŕé. Ýöûŕ šáṽéð ŵöŕķ ĥáš ñöţ ƀééñ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed.‬`;
+    }
+    return `The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed.`;
+  }
   function cardAccountSwitchActiveMake(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
@@ -297740,6 +297775,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     bootOffRunAgain,
     bootOffStopRefusedLinux,
     bootOffStopRefusedMac,
+    bootSavedHistoryUnknown,
     cardAccountSwitchActiveMake,
     cardAccountSwitchActiveResumeRoom,
     cardAccountSwitchActiveRoom,
@@ -305304,6 +305340,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "bootOffRunAgain": [],
     "bootOffStopRefusedLinux": ["reason", "user"],
     "bootOffStopRefusedMac": ["reason", "user"],
+    "bootSavedHistoryUnknown": [],
     "cardAccountSwitchActiveMake": ["to"],
     "cardAccountSwitchActiveResumeRoom": ["to"],
     "cardAccountSwitchActiveRoom": ["to"],

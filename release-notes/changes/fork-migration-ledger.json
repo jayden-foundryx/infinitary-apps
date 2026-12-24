@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-migration-ledger",
+      "reason": "The saved record keeps this fork's own database steps apart from the original project's, so an update from the original runs every step it brings; nothing the captain sees or does changes."
+    }
+  ]
+}

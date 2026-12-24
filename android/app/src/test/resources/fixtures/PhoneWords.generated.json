@@ -504,6 +504,7 @@
   {"said":{"m":"bootOffRunAgain"},"words":"Run this again to stop it."},
   {"said":{"m":"bootOffStopRefusedLinux","a":{"reason":"‹reason›","user":"‹user›"}},"words":"Infinitary no longer starts at boot as ‹user›, but systemd did not stop the run going now: ‹reason›"},
   {"said":{"m":"bootOffStopRefusedMac","a":{"reason":"‹reason›","user":"‹user›"}},"words":"launchd did not stop Infinitary's run, so it still starts at boot as ‹user›: ‹reason›"},
+  {"said":{"m":"bootSavedHistoryUnknown"},"words":"The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed."},
   {"said":{"m":"cardAccountSwitchActiveMake","a":{"to":"‹to›"}},"words":"Make ‹to› active"},
   {"said":{"m":"cardAccountSwitchActiveResumeRoom","a":{"to":"‹to›"}},"words":"‹to› has allowance now. Waiting work carries on there."},
   {"said":{"m":"cardAccountSwitchActiveRoom","a":{"to":"‹to›"}},"words":"‹to› has allowance now. Moved tasks start a new conversation there."},

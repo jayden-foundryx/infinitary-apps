@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Run this again to stop it.",
   "bootOffStopRefusedLinux": "Infinitary no longer starts at boot as {user}, but systemd did not stop the run going now: {reason}",
-  "bootOffStopRefusedMac": "launchd did not stop Infinitary's run, so it still starts at boot as {user}: {reason}"
+  "bootOffStopRefusedMac": "launchd did not stop Infinitary's run, so it still starts at boot as {user}: {reason}",
+  "bootSavedHistoryUnknown": "The list of changes made to your saved work does not match any version of Infinitary this one knows, so it was not opened. Open it with the version that last used it, or put back a copy from before. Your saved work has not been changed."
 }

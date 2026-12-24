@@ -1,5 +1,6 @@
 {
   "bootOffRunAgain": "Führe dies erneut aus, um es zu beenden.",
   "bootOffStopRefusedLinux": "Infinitary startet nicht mehr beim Hochfahren als {user}, aber systemd hat den laufenden Durchlauf nicht beendet: {reason}",
-  "bootOffStopRefusedMac": "launchd hat den Durchlauf von Infinitary nicht beendet, daher startet es weiterhin beim Hochfahren als {user}: {reason}"
+  "bootOffStopRefusedMac": "launchd hat den Durchlauf von Infinitary nicht beendet, daher startet es weiterhin beim Hochfahren als {user}: {reason}",
+  "bootSavedHistoryUnknown": "Die Liste der Änderungen an deiner gespeicherten Arbeit passt zu keiner Version von Infinitary, die diese hier kennt, deshalb wurde sie nicht geöffnet. Öffne sie mit der Version, die sie zuletzt verwendet hat, oder stell eine frühere Kopie wieder her. Deine gespeicherte Arbeit wurde nicht verändert."
 }
