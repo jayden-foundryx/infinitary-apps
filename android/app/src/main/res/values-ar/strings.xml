@@ -10265,6 +10265,8 @@
     <string name="shellVoiceNotNow">ليس الآن</string>
     <string name="shellVoiceOpenSettings">فتح إعدادات النظام</string>
     <string name="shellVoiceOpenWindowsSettings">فتح إعدادات Windows</string>
+    <string name="sourceRunReleaseText">يفتح Infinitary عند تشغيله من الشيفرة المصدرية المجلد %1$s. لا يزال عملك في %2$s في مكانه، ولم يتغيّر فيه شيء. لفتح ذلك العمل من الشيفرة المصدرية، أنهِ Infinitary في كل مكان على هذا الكمبيوتر، ثم شغّله من الشيفرة المصدرية مع ضبط %3$s.</string>
+    <string name="sourceRunReleaseTitle">عملك لا يزال في مجلد التطبيق المثبَّت</string>
     <string name="starAskButton">ضع نجمة على GitHub</string>
     <string name="starAskLabel">مفتوح المصدر</string>
     <string name="starAskWords">Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.</string>

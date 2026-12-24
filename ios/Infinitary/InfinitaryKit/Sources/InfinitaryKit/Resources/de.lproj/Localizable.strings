@@ -8014,6 +8014,8 @@
 "shellVoiceNotNow" = "Nicht jetzt";
 "shellVoiceOpenSettings" = "Systemeinstellungen öffnen";
 "shellVoiceOpenWindowsSettings" = "Windows-Einstellungen öffnen";
+"sourceRunReleaseText" = "Aus dem Quellcode gestartet öffnet Infinitary %1$@. Deine Arbeit in %2$@ ist noch da, und nichts darin wurde geändert. Um sie aus dem Quellcode zu öffnen, beende Infinitary überall auf diesem Computer und starte es dann aus dem Quellcode mit gesetztem %3$@.";
+"sourceRunReleaseTitle" = "Deine Arbeit ist noch im Ordner der installierten App";
 "starAskButton" = "Auf GitHub mit einem Stern markieren";
 "starAskLabel" = "Open Source";
 "starAskWords" = "Infinitary ist Open Source. Wenn du es nützlich findest, hilft ein Stern auf GitHub mehr Menschen, es zu entdecken.";

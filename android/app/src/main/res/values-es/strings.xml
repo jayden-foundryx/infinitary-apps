@@ -9422,6 +9422,8 @@
     <string name="shellVoiceNotNow">Ahora no</string>
     <string name="shellVoiceOpenSettings">Abrir Configuración del Sistema</string>
     <string name="shellVoiceOpenWindowsSettings">Abrir Configuración de Windows</string>
+    <string name="sourceRunReleaseText">Infinitary iniciado desde el código fuente abre %1$s. Tu trabajo en %2$s sigue ahí y no se cambió nada. Para abrirlo desde el código fuente, cierra Infinitary en todas partes en esta computadora y luego inícialo desde el código fuente con %3$s.</string>
+    <string name="sourceRunReleaseTitle">Tu trabajo sigue en la carpeta de la app instalada</string>
     <string name="starAskButton">Dar una estrella en GitHub</string>
     <string name="starAskLabel">Código abierto</string>
     <string name="starAskWords">Infinitary es de código abierto. Si te resulta útil, una estrella en GitHub ayuda a que más personas lo descubran.</string>

@@ -8014,6 +8014,8 @@
 "shellVoiceNotNow" = "Not now";
 "shellVoiceOpenSettings" = "Open System Settings";
 "shellVoiceOpenWindowsSettings" = "Open Windows Settings";
+"sourceRunReleaseText" = "Infinitary started from source opens %1$@. Your work in %2$@ is still there, and nothing in it was changed. To open that work from source, quit Infinitary everywhere on this computer, then start it from source with %3$@ set.";
+"sourceRunReleaseTitle" = "Your work is still in the installed app's folder";
 "starAskButton" = "Star on GitHub";
 "starAskLabel" = "Open source";
 "starAskWords" = "Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.";

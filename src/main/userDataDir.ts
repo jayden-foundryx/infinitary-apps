@@ -6,6 +6,7 @@ import {
   BUILD_FLAVOR_KEY,
   type BuildFlavor,
   OLDER_BUILD_FLAVOR_KEY,
+  RELEASE_DATA_SETTING,
   userDataFolderOf,
 } from "@shared/userDataFolders";
 
@@ -50,8 +51,8 @@ export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
 /**
  * Whose data folders this run opens: this build's own identity's
  * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in Infinitary's with
- * `INFINITARY_FOLDER_SPELLING=inf`, so it opens `infinitary` and first moves
- * `firstmate-3000` into it: the one-time move, rehearsed on a throwaway
+ * `INFINITARY_FOLDER_SPELLING=inf`, so it opens its flavor's folder and first moves
+ * Firstmate 3000's of that flavor into it: the one-time move, rehearsed on a throwaway
  * home (docs/saved-data-compatibility.md, "The one-time move"). A packaged
  * app ignores it.
  */
@@ -68,19 +69,22 @@ export function folderSpellingFor(input: {
 /**
  * The flavor whose folders and background labels a run uses
  * (src/shared/userDataFolders.ts): a packaged build's own, from its stamp;
- * a run from source with nothing isolating it (`pnpm dev`) the release's,
- * so it opens the person's own saved data, as the installed app does; and a
- * run from source that a test or an experiment isolated - its data folder or
- * its work folder named - the development flavor's, so its background never
- * takes the installed app's label.
+ * and a run from source (`pnpm dev`, `pnpm start`) the development flavor's,
+ * which it shares with the local dev bundle, so newer source never migrates
+ * the installed app's record and never takes its background label. Only a
+ * person who asks with `INFINITARY_RELEASE_DATA=1` gets the release's from
+ * source, and never on a run a test or an experiment isolated - its data
+ * folder or its work folder named.
  */
 export function runFlavor(input: {
   packaged: boolean;
+  env: Record<string, string | undefined>;
   readAppPackageJson: () => string;
   isolated: boolean;
 }): BuildFlavor {
   if (input.packaged) return packagedFlavor(input.readAppPackageJson);
-  return input.isolated ? "dev" : "release";
+  const asked = settingFrom(input.env, RELEASE_DATA_SETTING)?.trim() === "1";
+  return asked && !input.isolated ? "release" : "dev";
 }
 
 /**

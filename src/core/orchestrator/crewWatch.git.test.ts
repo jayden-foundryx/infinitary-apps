@@ -481,6 +481,112 @@ describe("closed task worktrees always go, work saved first (real git)", {
   });
 });
 
+/**
+ * Two installs with one project folder, such as the released app beside a run
+ * from source: each has a database of its own, and each start's cleanup reads
+ * the other's task branches in the one repository.
+ */
+describe("two installs sharing one project folder (real git)", { timeout: 60_000 }, () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+  });
+
+  const kept = (taskId: string) => `refs/infinitary/kept/${taskId}`;
+  const COMMIT = ["-c", "user.name=Test", "-c", "user.email=test@localhost", "commit"];
+
+  /** An install with the shared folder as its project: its own folders and database. */
+  async function install(dir: string) {
+    const harness = setup(fakeCrewmate(), { realWorkspace: true });
+    await harness.repos.setup({ kind: "adopt", path: dir, name: "meter" });
+    const workspace = harness.realWorkspace as RealWorkspaceService;
+
+    /** A task branch with one commit that never landed, on no working copy; marked unless it is from before the mark. */
+    const branchOf = async (taskId: string, marked: boolean) => {
+      const made = await workspace.createTaskWorktree(taskId, dir);
+      writeFileSync(join(made.cwd, `${taskId}.txt`), `${taskId}'s work\n`);
+      await git(made.cwd, ["add", "-A"]);
+      await git(made.cwd, [...COMMIT, "-m", `work of ${taskId}`]);
+      await git(made.cwd, ["checkout", "--detach"]);
+      await git(dir, ["worktree", "remove", "--force", made.cwd]);
+      if (!marked) await git(dir, ["config", "--unset", `branch.${made.branch}.infinitaryTask`]);
+      return made.branch;
+    };
+
+    return {
+      ...harness,
+      /** A task this install closed, whose branch its close left behind. */
+      async closedTask(taskId: string, marked = true) {
+        const branch = await branchOf(taskId, marked);
+        seedTask(harness.tasks, {
+          id: taskId,
+          title: taskId,
+          status: "cancelled",
+          branch,
+          repoDir: dir,
+        });
+        return branch;
+      },
+      /** A live task of this install in a working copy of its own. */
+      async liveTask(taskId: string) {
+        const made = await workspace.createTaskWorktree(taskId, dir);
+        seedTask(harness.tasks, {
+          id: taskId,
+          title: taskId,
+          status: "idle",
+          worktreeDir: made.cwd,
+          branch: made.branch,
+          repoDir: dir,
+        });
+        return made;
+      },
+      /** The cleanup a start runs, over the record as the last run left it. */
+      async start() {
+        const next = reboot({ paths: harness.paths, db: harness.db, workspace }, async () =>
+          fakeCrewmate(),
+        );
+        await next.watch.reconcileFleetHygiene();
+        await workspace.deletionsSettled();
+      },
+    };
+  }
+
+  it.each([
+    { order: "the first install starts first", firstStarts: true },
+    { order: "the second install starts first", firstStarts: false },
+  ])(
+    "neither retires the other's branches, and each retires its own: $order",
+    async ({ firstStarts }) => {
+      const { dir } = gitRepo();
+      const first = await install(dir);
+      const second = await install(dir);
+      const firstMarked = await first.closedTask("aaaa0001");
+      const firstOlder = await first.closedTask("aaaa0002", false);
+      const firstLive = await first.liveTask("aaaa0003");
+      const secondMarked = await second.closedTask("bbbb0001");
+      const secondOlder = await second.closedTask("bbbb0002", false);
+      const secondLive = await second.liveTask("bbbb0003");
+      const branches = async () =>
+        (await git(dir, ["branch", "--list", "--format=%(refname:short)"])).split("\n").sort();
+      const live = ["main", firstLive.branch, secondLive.branch];
+      const [starts, other] = firstStarts ? [first, second] : [second, first];
+      const othersClosed = firstStarts ? [secondMarked, secondOlder] : [firstMarked, firstOlder];
+
+      // Twice: a restart leaves the other install's branches as the first start did.
+      for (let run = 0; run < 2; run += 1) {
+        await starts.start();
+        expect(await branches()).toEqual([...live, ...othersClosed].sort());
+      }
+      await other.start();
+      expect(await branches()).toEqual([...live].sort());
+
+      for (const taskId of ["aaaa0001", "aaaa0002", "bbbb0001", "bbbb0002"])
+        expect(await git(dir, ["show", `${kept(taskId)}:${taskId}.txt`])).toBe(`${taskId}'s work`);
+      expect(existsSync(firstLive.cwd)).toBe(true);
+      expect(existsSync(secondLive.cwd)).toBe(true);
+    },
+  );
+});
+
 describe('the host\'s check watch (docs/forge.md, "The check watch")', () => {
   // The host's one clock (P5): the case moves `hostNow`; nothing fakes a timer.
   let hostNow = 0;

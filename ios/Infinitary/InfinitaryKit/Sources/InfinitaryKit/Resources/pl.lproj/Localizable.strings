@@ -8014,6 +8014,8 @@
 "shellVoiceNotNow" = "Nie teraz";
 "shellVoiceOpenSettings" = "Otwórz Ustawienia systemowe";
 "shellVoiceOpenWindowsSettings" = "Otwórz Ustawienia systemu Windows";
+"sourceRunReleaseText" = "Infinitary uruchomione ze źródeł otwiera %1$@. Twoja praca w %2$@ nadal tam jest i nic się w niej nie zmieniło. Aby otworzyć ją ze źródeł, zakończ Infinitary wszędzie na tym komputerze, a potem uruchom je ze źródeł z ustawieniem %3$@.";
+"sourceRunReleaseTitle" = "Twoja praca nadal jest w folderze zainstalowanej aplikacji";
 "starAskButton" = "Dodaj gwiazdkę na GitHubie";
 "starAskLabel" = "Otwarte oprogramowanie";
 "starAskWords" = "Infinitary to otwarte oprogramowanie. Jeśli ci się przydaje, gwiazdka na GitHubie pomoże trafić na nie kolejnym osobom.";

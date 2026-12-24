@@ -8014,6 +8014,8 @@
 "shellVoiceNotNow" = "Để sau";
 "shellVoiceOpenSettings" = "Mở Cài đặt hệ thống";
 "shellVoiceOpenWindowsSettings" = "Mở Cài đặt Windows";
+"sourceRunReleaseText" = "Infinitary khởi động từ mã nguồn sẽ mở %1$@. Công việc của bạn trong %2$@ vẫn còn đó và không có gì bị thay đổi. Để mở công việc đó từ mã nguồn, hãy thoát Infinitary ở mọi nơi trên máy tính này, rồi khởi động từ mã nguồn với %3$@.";
+"sourceRunReleaseTitle" = "Công việc của bạn vẫn ở trong thư mục của ứng dụng đã cài đặt";
 "starAskButton" = "Tặng sao trên GitHub";
 "starAskLabel" = "Mã nguồn mở";
 "starAskWords" = "Infinitary là phần mềm mã nguồn mở. Nếu bạn thấy ứng dụng hữu ích, một ngôi sao trên GitHub sẽ giúp nhiều người biết đến hơn.";

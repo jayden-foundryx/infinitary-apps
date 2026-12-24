@@ -1,6 +1,8 @@
 import { execFile } from "node:child_process";
 import { dirname } from "node:path";
 import { hostEnv } from "@core/hostEnv";
+import { SETTING_PREFIXES } from "@shared/envSettings";
+import { RELEASE_DATA_SETTING } from "@shared/userDataFolders";
 
 /**
  * Clicking Infinitary while only its command runs (docs/run.md, "Opened
@@ -16,6 +18,19 @@ import { hostEnv } from "@core/hostEnv";
  * own open, which starts it as any launch does; that copy joins the command
  * as the window does at any launch.
  */
+
+/**
+ * The ask for the installed app's data as this environment holds it, for the
+ * one program that must keep it: this app's own window opened beside its run.
+ */
+export function releaseDataAsk(
+  env: Record<string, string | undefined>,
+): Record<string, string | undefined> {
+  const names = SETTING_PREFIXES.map((prefix) => `${prefix}${RELEASE_DATA_SETTING}`);
+  return Object.fromEntries(
+    names.flatMap((name) => (env[name] === undefined ? [] : [[name, env[name]]])),
+  );
+}
 
 /** What the command needs of Electron's app. */
 export type ReopenedApp = {
@@ -36,7 +51,7 @@ export function openNewCopy(bundle: string, args: readonly string[]): void {
   execFile(
     "/usr/bin/open",
     ["-n", bundle, ...(args.length ? ["--args", ...args] : [])],
-    { env: hostEnv() },
+    { env: hostEnv(releaseDataAsk(process.env)) },
     (error) => {
       if (error) console.warn(`[run] could not open the window: ${error.message}`);
     },

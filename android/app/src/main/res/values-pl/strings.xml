@@ -9703,6 +9703,8 @@
     <string name="shellVoiceNotNow">Nie teraz</string>
     <string name="shellVoiceOpenSettings">Otwórz Ustawienia systemowe</string>
     <string name="shellVoiceOpenWindowsSettings">Otwórz Ustawienia systemu Windows</string>
+    <string name="sourceRunReleaseText">Infinitary uruchomione ze źródeł otwiera %1$s. Twoja praca w %2$s nadal tam jest i nic się w niej nie zmieniło. Aby otworzyć ją ze źródeł, zakończ Infinitary wszędzie na tym komputerze, a potem uruchom je ze źródeł z ustawieniem %3$s.</string>
+    <string name="sourceRunReleaseTitle">Twoja praca nadal jest w folderze zainstalowanej aplikacji</string>
     <string name="starAskButton">Dodaj gwiazdkę na GitHubie</string>
     <string name="starAskLabel">Otwarte oprogramowanie</string>
     <string name="starAskWords">Infinitary to otwarte oprogramowanie. Jeśli ci się przydaje, gwiazdka na GitHubie pomoże trafić na nie kolejnym osobom.</string>
