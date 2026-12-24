@@ -35,6 +35,16 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 const FULL: CrewApproval = { mode: "full" };
 const NO_YES: ActionGateAsk = async ({ key = "act-1" }) => ({ run: false, step: "ask", key });
 const wall = await findBoundary(scratchDir("wall-probe-"));
+/** Where this computer has no wall, one that lets a call reach the captain's mode and runs nothing. */
+const ANY_WALL: Boundary = wall.holds
+  ? wall
+  : {
+      holds: true,
+      kind: "bubblewrap",
+      around: async () => {
+        throw new Error("no command runs here");
+      },
+    };
 
 const git = (dir: string, ...args: string[]) =>
   execFileSync(
@@ -369,7 +379,7 @@ it("asks the captain's mode for a command, and no mode lifts the wall", async ()
     key,
     text: "The captain is asked.",
   }));
-  const asks = await world({ approval: { mode: "ask" }, actionGate: asked });
+  const asks = await world({ boundary: ANY_WALL, approval: { mode: "ask" }, actionGate: asked });
   expect(await asks.bash(`touch ${asks.temp}/ran`)).toBe("The captain is asked.");
   expect(existsSync(join(asks.temp, "ran"))).toBe(false);
 
