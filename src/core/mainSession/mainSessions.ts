@@ -62,11 +62,13 @@ export type MainSessionMessage = {
 export type MainSessionsOptions = {
   store: MainSessionStore;
   inbox: InboxStore;
-  tasks: Pick<TaskService, "get" | "byKey" | "graph" | "capture" | "reportEntries">;
+  tasks: Pick<TaskService, "get" | "byKey" | "graph" | "capture" | "reportEntries" | "together">;
   now: () => number;
   /** The projects that have a main session, in the order they are listed. */
   projects: () => MainSessionProject[];
   scratchDir: (id: string) => string;
+  /** Removes every transcript and scratch copy, for the purge. */
+  removeFiles: () => Promise<void>;
   /** The first mate's door for a handover (`FirstmateAgent.handOver`, `pokeInbox`). */
   firstmate: {
     handOver(words: string, handover: HandoverFacts, attachments: AttachmentRef[]): string;
@@ -140,6 +142,26 @@ export class MainSessions {
   async dispose(): Promise<void> {
     this.disposed = true;
     await Promise.all([...this.conversations.values()].map((each) => each.dispose()));
+  }
+
+  /**
+   * Settings' purge: every conversation with its waiting messages, its
+   * transcripts and its scratch copies. Each session's last write lands
+   * before the folders go; the client's own copies stay, as the first mate's do.
+   */
+  async purge(): Promise<void> {
+    const { inbox, store } = this.options;
+    const ids = store.ids();
+    await Promise.all([...this.conversations.values()].map((each) => each.dispose()));
+    this.conversations.clear();
+    this.watched.clear();
+    store.together(() => {
+      for (const id of ids) inbox.deleteFor(MainSessions.laneOf(id));
+      store.purge();
+    });
+    this.told.clear();
+    await this.options.removeFiles();
+    for (const summary of this.list()) this.tell(summary.id, []);
   }
 
   list(): MainSessionSummary[] {
@@ -414,7 +436,7 @@ export class MainSessions {
       // i18n-exempt: a refusal served only to the main session's model
       throw new Error("A handover needs a title and a goal.");
     // The message and this session's own record of it stand or fall together.
-    const entry = store.together(() =>
+    const entry = this.options.tasks.together(() =>
       store.addHandover(
         handover,
         firstmate.handOver(

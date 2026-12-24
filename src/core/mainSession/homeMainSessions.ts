@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { CrewApproval } from "@shared/approvalMode";
 import { loadImages } from "../attachments";
@@ -110,6 +110,10 @@ export function startMainSessions({
           : [];
       }),
     scratchDir: scratchOf,
+    removeFiles: async () => {
+      for (const dir of [paths.mainSessionsDir, paths.mainSessionScratchDir])
+        await rm(dir, { recursive: true, force: true });
+    },
     firstmate,
     openCards: () => cards.listOpen(),
     open: async (id, project, tools) => {

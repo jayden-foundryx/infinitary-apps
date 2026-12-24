@@ -27,6 +27,8 @@ export function addMainSessions(db: AppDatabase): void {
       files_json TEXT
     );
     CREATE INDEX main_session_entries_session ON main_session_entries (session_id, seq);
+    CREATE INDEX main_session_entries_streaming ON main_session_entries (seq)
+      WHERE type = 'reply' AND json_extract(entry_json, '$.streaming') = 1;
     CREATE TABLE main_session_handovers (
       id TEXT PRIMARY KEY,
       session_id TEXT NOT NULL REFERENCES main_sessions (id),
@@ -34,7 +36,8 @@ export function addMainSessions(db: AppDatabase): void {
       at INTEGER NOT NULL,
       settled INTEGER NOT NULL DEFAULT 0
     );
-    CREATE INDEX main_session_handovers_open ON main_session_handovers (settled, session_id);
+    CREATE INDEX main_session_handovers_open ON main_session_handovers (settled, at);
+    CREATE INDEX main_session_handovers_session ON main_session_handovers (session_id, at);
     CREATE TABLE main_session_handover_tasks (
       handover_id TEXT NOT NULL REFERENCES main_session_handovers (id),
       task_id TEXT NOT NULL,

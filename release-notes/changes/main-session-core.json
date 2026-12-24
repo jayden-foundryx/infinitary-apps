@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "main-session-core",
+      "reason": "The conversation each project will have runs in the app's core with no window that opens it yet; the home screen that shows it carries the release note."
+    }
+  ]
+}

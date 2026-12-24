@@ -201,17 +201,23 @@ export class MainSessionStore {
     };
   }
 
+  /** Settings' purge: every conversation and what each handed over. */
+  purge(): void {
+    this.together(() => {
+      for (const table of [
+        "main_session_handover_tasks",
+        "main_session_handovers",
+        "main_session_entries",
+        "main_sessions",
+      ])
+        prepared(this.db, `DELETE FROM ${table}`).run();
+    });
+  }
+
   handover(id: string): KeptHandover | undefined {
     const row = prepared(this.db, "SELECT * FROM main_session_handovers WHERE id = ?").get(id) as
       | HandoverRow
       | undefined;
-    return row && this.kept(row);
-  }
-
-  handoverOfAsk(askId: string): KeptHandover | undefined {
-    const row = prepared(this.db, "SELECT * FROM main_session_handovers WHERE ask_id = ?").get(
-      askId,
-    ) as HandoverRow | undefined;
     return row && this.kept(row);
   }
 

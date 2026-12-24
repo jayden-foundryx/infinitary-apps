@@ -1017,8 +1017,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:purge": async () => {
       // D-13 + Q4: the purge clears every task, the Firstmate agent's rolling
       // session (its Pi files, its Claude copies and sidecars, and a retired
-      // supervision transcripts dir if one remains), the persisted activity
-      // feed, and the personal extensions' store and compiled cache alike
+      // supervision transcripts dir if one remains), the main
+      // sessions, the persisted activity feed, and the personal extensions' store and compiled cache alike
       // (the workspace's files stay, like a repo's). Where knowledge is on
       // it clears that collection too, after every crewmate that could write
       // to it has stopped; a stable build has none and leaves its folder
@@ -1029,6 +1029,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const { purged: purgedTasks, refusal } = await services.supervisor.purgeAllTasks();
       services.corrections?.cases.purge();
       await services.firstmate.reset();
+      await services.mainSessions.purge();
       services.activity.clear();
       services.knowledge?.purge();
       await services.personal.purge();
