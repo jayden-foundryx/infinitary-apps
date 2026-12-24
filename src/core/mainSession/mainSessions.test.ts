@@ -55,6 +55,7 @@ function world(
     now: () => Date.now(),
     projects: () => [{ id: PROJECT, name: "Harbor", repositories: REPOSITORIES }],
     scratchDir: (id) => `/scratch/${id}`,
+    stagingDir: (id) => `/staging/${id}`,
     removeFiles,
     firstmate: first.agent,
     openCards: () => cards,

@@ -42,6 +42,10 @@ export function createAntigravitySessionFactory(deps: AntigravitySessionDeps): S
       // The program's own tools cannot be fenced (`providerFencesReaders`), so
       // a reader's session is refused before the program starts.
       if (spec.fenced) throw new Error(ANTIGRAVITY_WORDS.noReader);
+      // Nor can they be held to a confined session's own rule (`SessionSpec.confined`).
+      if (spec.confined)
+        // i18n-exempt: no main session reaches it, since the steer check above refuses one first.
+        throw new Error("The Antigravity program's own tools cannot be confined.");
       // The program loads a working copy's own Antigravity skills itself and
       // offers no way to turn that off for a crewmate (docs/antigravity-client.md,
       // "Instructions"), so under the policy it starts no crewmate at all.

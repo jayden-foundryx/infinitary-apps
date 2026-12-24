@@ -5,6 +5,7 @@ Every project has one, a project being a product that may hold several repositor
 When something is ready the session hands it to the first mate, which files the tasks, orders them and runs the crew in the background; what comes of them returns to the same conversation.
 
 `src/core/mainSession/` owns it: `mainSessions.ts` is the service, `conversation.ts` one running conversation, `store.ts` the only writer of its tables, `preset.ts` its role on the session seam, and `mainSessionTools.ts` what its model can do.
+Its wall is `hands.ts`, which makes a session's folders ready over `places.ts` (what it may read and write), `boundary.ts` (the system's sandbox), `confinedEnv.ts` (what its programs are told) and `workTools.ts` (its shell and file tools).
 Its shapes are `src/shared/mainSession.ts` and its requests `src/shared/channels/mainSessions.ts`.
 
 ## The conversation
@@ -43,15 +44,74 @@ It is stamped with a contract version of its own, apart from the first mate's.
 
 It reads every repository of its project where it stands on this computer; one that stands only on another computer is named as unreadable.
 The general session names no repository.
-It has the backend's coding tools under the captain's approval mode, and three of its own:
+It has the backend's reads, a shell and file tools of the app's own, and three more:
 
 - `hand_over` gives work to the first mate.
 - `scratch_copy` makes a copy of a repository to try things in.
 - `handed_over` lists what it handed over with where each task stands, and reads a whole report.
 
 A scratch copy is a clone under `main-session-scratch/<id>/copies` in the app's data folder with no remote, so nothing in it can merge or be pushed by name.
+It shares no object file with the project: git's own local clone would name each one twice, and a write through one name changes both.
 Copies stay on the computer that made them when the home moves (`docs/devices.md`).
-That it writes only there is an instruction, not a fence: under Full access its shell can reach what the captain's can.
+
+## The boundary
+
+The app stops a main session from changing anything but its own scratch copies and temporary folder, under every approval mode, Full access included.
+No yes lifts it: the boundary is checked before the mode is asked.
+Each refusal says what passes, which is to work in a scratch copy or hand the work to the first mate.
+
+| What | How it is stopped |
+| --- | --- |
+| A command or anything it starts writing to the project, its `.git`, a crew working copy, the app's data or the rest of the computer | The system's sandbox: Seatbelt (`sandbox-exec`) on macOS, bubblewrap (`bwrap`) on Linux |
+| The `write` and `edit` tools writing there | The app checks where the path lands, links followed, and then writes from inside the same sandbox |
+| Another tool of the backend's that runs or changes something | The backend does not serve it (`SessionSpec.confined`), and Claude's client asks a hook before every call |
+| A command reading the app's data or a sign-in | The same sandbox |
+| The backend's reads of the same | The app checks the path, links followed, before each read or search |
+
+`places.ts` holds the one list all of them follow, and the deepest place that holds a path decides it.
+The session writes in `copies` and `tmp`.
+It reads the project's repositories, the captain's attachments and the rest of the computer, but not the app's data or the places in a home folder that hold sign-ins, keys, shell setups, histories and browser profiles (`PRIVATE_IN_HOME`).
+
+Each command goes into the sandbox whole, so what it may write never rests on reading its words: a link, a second name for a file, `git -C`, `GIT_DIR`, a script written in scratch and a program left running all meet the same wall.
+The sandbox is tried on the computer itself before a session's first command, with harmless files of the app's own (`boundaryFault`).
+Where it is missing or does not hold, no command runs and the refusal says why:
+
+- Windows has none that the app uses, and Windows Subsystem for Linux can start Windows programs from behind a Linux one.
+  There the session reads, and writes in its own folders through `write` and `edit`.
+- Linux needs the `bubblewrap` package, and a system that lets a person's programs use it.
+  Ubuntu 24.04 as it comes refuses it through AppArmor (`kernel.apparmor_restrict_unprivileged_userns`), so with the package alone no command runs there until the person allows `bwrap`.
+
+A Claude Code policy that requires the client's own sandbox for every command also leaves the session without commands, since the app's shell runs outside that one.
+The Antigravity program's tools cannot be held to the rule, so it never runs a main session.
+A computer that runs work never holds one.
+
+### No sign-in reaches it
+
+Its programs get a list of settings that pass (`confinedEnv.ts`), never the app's or the captain's whole environment.
+They get no code host's token, no git credential helper, no SSH agent and none of the app's own git route or keys, and their home folder is an empty one of their own.
+Unix sockets of other programs, such as Docker's or a sign-in agent's, are out of reach, but for the ones named under the limits.
+The session has no deploy tool, no secret and no integration.
+
+Git sends each push for a code host to a helper that only refuses, and `gh`, `glab`, `hub`, `tea` and `ssh` answer with the same refusal.
+A push into a folder on the computer meets the sandbox.
+
+### What it does not stop
+
+- **The network is open**, since installing packages and running tests need it.
+  The refusing helper and programs are words, not a wall: a program can step around them.
+  What stops a push then is that nothing it holds is signed in.
+  A host that takes a push with no sign-in, or a key that a project keeps in a file the session may read, such as an `.env` or a remote's address with a token in it, is outside what the app enforces.
+  The session is told never to use one.
+- **Services on the computer's own network address** answer it as they answer any program, such as a database that asks for no password.
+- **On Linux** a socket another program keeps in the home folder outside the listed places, or under a name with no file, can be reached, and no port is closed.
+  On macOS the ports of SSH and git's own protocol are closed.
+- **Files in the home folder outside the listed places** can be read.
+- **A proxy's address passes as it is**, a sign-in for that proxy written in it too, since without it no program reaches the network.
+- **The backend's reads are checked by path**, not by the sandbox, so a program that swaps a link in the moment between the check and the read could have the session read a closed file.
+  It could not change one.
+
+`boundary.integration.test.ts` tries each refusal on the real sandbox of the computer it runs on.
+On a Mac, and on GitHub's Linux machines, where the `linux-test-tools` action installs bubblewrap, a missing sandbox fails that file; on any other computer without one its sandbox tests are skipped.
 
 ## Handing over
 

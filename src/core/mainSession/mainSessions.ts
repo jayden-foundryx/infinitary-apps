@@ -67,6 +67,8 @@ export type MainSessionsOptions = {
   /** The projects that have a main session, in the order they are listed. */
   projects: () => MainSessionProject[];
   scratchDir: (id: string) => string;
+  /** Where a copy is made before it moves in, which the session cannot write. */
+  stagingDir: (id: string) => string;
   /** Removes every transcript and scratch copy, for the purge. */
   removeFiles: () => Promise<void>;
   /** The first mate's door for a handover (`FirstmateAgent.handOver`, `pokeInbox`). */
@@ -406,6 +408,7 @@ export class MainSessions {
     const { dir, made } = await scratchCopy(
       { ...repo, path: repo.path },
       this.options.scratchDir(id),
+      this.options.stagingDir(id),
     );
     // i18n-exempt: served only to the main session's model
     return made

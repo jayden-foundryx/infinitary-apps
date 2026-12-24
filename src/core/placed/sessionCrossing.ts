@@ -91,6 +91,9 @@ export const PLACED_SPEC_FIELDS = {
   instructions: { carries: ["instructions"] },
   builtins: { home: "the home refuses any but the coding set before it sends (`refuseUnheld`)" },
   fenced: { carries: ["fenced"] },
+  confined: {
+    home: "only a main session opens with it, which runs on the home alone, and the home refuses it before it sends (`refuseUnheld`)",
+  },
   providerSearch: { carries: ["providerSearch"] },
   clientSearch: {
     home: "only the app's one-shot search opens with it, and the home refuses a one-shot before it sends (`refuseUnheld`)",

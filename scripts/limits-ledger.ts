@@ -729,6 +729,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a model that does not hold the conversation is told each recent entry up to 1,500 characters; the record keeps every word, and the captain can say it again",
     ),
   },
+  // The system itself gives up on a path after 40 links (ELOOP).
+  "src/core/mainSession/places.ts": {
+    LINKS_MAX: outside(
+      "a path through more than 40 links is judged by where the 40th stands, and the system refuses to open it",
+    ),
+  },
   "src/core/mainSession/preset.ts": {
     MAIN_SESSION_MAX_MODEL_TURNS: physical(
       "the turn ends saying it stopped after 200 model requests; the captain writes again to go on",

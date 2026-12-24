@@ -38,7 +38,7 @@ Startup ends by confirming the model: the model the program said last, by a repl
 Each conversation confirms its own model: what the program said for a conversation it failed to reopen, or for any other, counts for nothing.
 A model selector's answer names its current model, so one that names an Orchestrator model is refused with the Orchestrator words, and one that names another model or none confirms nothing and is refused as unconfirmed; `session/set_model` answers nothing, and its success is the switch.
 When the program moves a conversation to another model on its own, the session serves that model when the app runs it; on an Orchestrator model it ends a running turn at once with the Orchestrator words and stops the program, so the next prompt starts it again and chooses a model it runs or refuses.
-An unsafe data reader never runs on Antigravity: its session must be fenced to reads (`docs/agents-reach.md`), which the program's own tools cannot be, so routing leaves Antigravity's models out for a reader (`providerFencesReaders`) and the factory refuses a fenced session before the program starts.
+An unsafe data reader never runs on Antigravity: its session must be fenced to reads (`docs/agents-reach.md`), which the program's own tools cannot be, so routing leaves Antigravity's models out for a reader (`providerFencesReaders`) and the factory refuses a fenced session, or a main session's confined one (`docs/main-sessions.md`), before the program starts.
 Tests use scripted stand-ins for the program (`tests/helpers/agyStandIn.ts` for `agy acp`, `tests/helpers/agyCommandStandIn.ts` for its sign-in and usage report), never a real Google sign-in.
 
 ## Finding and starting the program

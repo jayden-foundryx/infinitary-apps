@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import {
   fileSizeWords,
   PASTED_TEXT_NAME,
@@ -79,12 +79,12 @@ export function capWithOverflow(
  * live stdout/stderr) instead of once at the end. `id` should be unique per
  * source (a job id) so repeated calls target the same file.
  */
-export function overflowFilePath(tag: string, id: string): string {
-  return join(dirFor(), `${tag}-${id}.txt`);
+export function overflowFilePath(tag: string, id: string, dir = dirFor()): string {
+  return join(dir, `${tag}-${id}.txt`);
 }
 
 export function appendOverflow(file: string, chunk: string): void {
-  mkdirSync(dirFor(), { recursive: true });
+  mkdirSync(dirname(file), { recursive: true });
   appendFileSync(file, chunk, "utf8");
 }
 

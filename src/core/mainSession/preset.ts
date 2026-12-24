@@ -9,6 +9,7 @@ import {
 } from "../prompts/mainSession";
 import { summaryCompaction } from "../session/compaction";
 import {
+  type ConfinedReads,
   LOCAL_MACHINE_ID,
   type SessionBinding,
   type SessionResume,
@@ -27,14 +28,15 @@ export const MAIN_SESSION_MAX_MODEL_TURNS = 200;
 export const MAIN_SESSION_RETRIES = 2;
 
 /** The revision of the main session's contract its record is stamped with. */
-export const MAIN_SESSION_CONTRACT_VERSION = "1";
+export const MAIN_SESSION_CONTRACT_VERSION = "2";
 
 /**
  * The main session's role on the one session contract
  * (docs/architecture.md section 2): beside the first mate's seat and the
- * crewmate's session, a rolling conversation with the backend's coding
- * tools, in a folder of its own rather than a task's working copy. Its
- * reply is its closing prose, so it has no output cap of its own.
+ * crewmate's session, a rolling conversation confined to the backend's
+ * reads (`reads`), whose shell and file tools are the app's own, in a folder
+ * the host writes and the session does not. Its reply is its closing prose,
+ * so it has no output cap of its own.
  */
 export function mainSessionSpec(input: {
   owner: string;
@@ -42,8 +44,12 @@ export function mainSessionSpec(input: {
   binding: SessionBinding;
   model: { provider: string; id: string };
   tools: readonly BoundTool[];
+  reads: ConfinedReads;
   recordDir: string;
-  tempDir: string;
+  /** The session's own folder, where the backend's program starts: only the host writes it. */
+  ownDir: string;
+  /** That program's own temporary folder, which the session's commands cannot write. */
+  clientDir: string;
   resume?: SessionResume;
   approval: () => CrewApproval;
   summaryPoint: () => SummaryPoint;
@@ -52,13 +58,14 @@ export function mainSessionSpec(input: {
   return {
     machine: LOCAL_MACHINE_ID,
     owner: input.owner,
-    cwd: input.place.scratchDir,
-    scratch: input.tempDir,
+    cwd: input.ownDir,
+    scratch: input.clientDir,
     binding: input.binding,
     model: input.model,
     thinking: { level: MAIN_SESSION_THINKING },
     instructions: { base },
     builtins: "coding",
+    confined: input.reads,
     approval: input.approval,
     tools: input.tools,
     shape: {
