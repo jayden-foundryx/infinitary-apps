@@ -33,6 +33,16 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const FULL: CrewApproval = { mode: "full" };
 const wall = await findBoundary(scratchDir("wall-probe-"));
+/** Where this computer has no wall, one that lets a call reach the captain's mode and runs nothing. */
+const ANY_WALL: Boundary = wall.holds
+  ? wall
+  : {
+      holds: true,
+      kind: "bubblewrap",
+      around: async () => {
+        throw new Error("no command runs here");
+      },
+    };
 
 const git = (dir: string, ...args: string[]) =>
   execFileSync(
@@ -358,7 +368,7 @@ describe("the file tools and reads", () => {
 });
 
 it("asks the captain's mode for a command, and no mode lifts the wall", async () => {
-  const asks = await world({ approval: { mode: "ask" } });
+  const asks = await world({ boundary: ANY_WALL, approval: { mode: "ask" } });
   const said = await asks.bash(`touch ${asks.temp}/ran`);
   expect(said).toMatch(/^Refused: /);
   expect(said).toContain("hand the work to the first mate with hand_over");
