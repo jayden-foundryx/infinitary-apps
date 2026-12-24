@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "Infinitary bleibt dort, wie es ist, bis die Person an diesem Computer dieses Update zulässt.";
 "localYesWaitingOn" = "Wartet auf Zustimmung an %1$@.";
 "localYesWhy" = "Deine Organisation verlangt eine Zustimmung an diesem Computer, bevor ein anderes Gerät ihn steuert.";
+"mainSessionAskBody" = "Deine Freigabe-Einstellung hält diesen Aufruf an, bis du antwortest. Auch mit einem Ja kann er die eigenen Dateien deines Projekts nicht ändern, und er hat keine Anmeldung.";
+"mainSessionAskTitle" = "Darf die Unterhaltung zu %1$@ diesen Aufruf ausführen?";
+"mainSessionAskTitleGeneral" = "Darf diese Unterhaltung diesen Aufruf ausführen?";
 "mainSessionEmpty" = "Schreib zuerst eine Nachricht oder hänge etwas an.";
 "mainSessionGone" = "Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.";
 "mainSessionNoModel" = "Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.";

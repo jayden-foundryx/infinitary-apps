@@ -1363,6 +1363,8 @@ export async function createServices(
     jobs,
     approval: crewApproval,
     cards: cardStore,
+    supervisor,
+    decisions,
     recordUsage,
     ticker,
     emit,

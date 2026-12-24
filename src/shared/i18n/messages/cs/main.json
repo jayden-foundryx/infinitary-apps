@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Vaše nastavení schvalování drží toto volání, dokud neodpovíte. Ani se souhlasem nemůže měnit vlastní soubory projektu a nemá žádné přihlášení.",
+  "mainSessionAskTitle": "Povolit konverzaci projektu {project} toto volání?",
+  "mainSessionAskTitleGeneral": "Povolit této konverzaci toto volání?",
   "mainSessionEmpty": "Nejdřív napište zprávu nebo něco přiložte.",
   "mainSessionGone": "Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.",
   "mainSessionNoModel": "Zatím tu nemůže odpovědět žádný přihlášený model. Přihlaste se k poskytovateli v Nastavení."

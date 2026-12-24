@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Votre réglage d’approbation retient cet appel jusqu’à votre réponse. Même avec un oui, il ne peut pas modifier les fichiers de votre projet, et il ne porte aucune connexion.",
+  "mainSessionAskTitle": "Autoriser la conversation {project} à faire cet appel ?",
+  "mainSessionAskTitleGeneral": "Autoriser cette conversation à faire cet appel ?",
   "mainSessionEmpty": "Écrivez d’abord un message ou joignez quelque chose.",
   "mainSessionGone": "Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.",
   "mainSessionNoModel": "Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages."

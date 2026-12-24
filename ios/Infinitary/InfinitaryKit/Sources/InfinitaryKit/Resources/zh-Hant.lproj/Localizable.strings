@@ -2900,6 +2900,9 @@
 "localYesUpdateThere" = "在那台電腦前的人允許這次更新之前，那裡的 Infinitary 保持不變。";
 "localYesWaitingOn" = "正在等待 %1$@ 上的許可。";
 "localYesWhy" = "你的組織要求其他裝置操作這台電腦之前，先在這台電腦上取得許可。";
+"mainSessionAskBody" = "你的核准設定會保留這次呼叫，直到你回答。即使同意，它也不能更改專案本身的檔案，而且不帶任何登入資訊。";
+"mainSessionAskTitle" = "允許「%1$@」的對話進行這次呼叫嗎？";
+"mainSessionAskTitleGeneral" = "允許這個對話進行這次呼叫嗎？";
 "mainSessionEmpty" = "請先寫一則訊息或加入附件。";
 "mainSessionGone" = "這個專案已移除，因此它的對話不再接收訊息。";
 "mainSessionNoModel" = "目前沒有已登入的模型可以在此回答。請在設定中登入一個供應商。";

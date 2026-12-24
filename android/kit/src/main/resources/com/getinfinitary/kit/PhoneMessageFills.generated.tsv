@@ -3015,6 +3015,9 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionAskBody		
+mainSessionAskTitle	project	
+mainSessionAskTitleGeneral		
 mainSessionEmpty		
 mainSessionGone		
 mainSessionNoModel		

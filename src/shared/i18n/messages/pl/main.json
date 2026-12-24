@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Twoje ustawienie zatwierdzania wstrzymuje to wywołanie, dopóki nie odpowiesz. Nawet po zgodzie nie może zmienić własnych plików projektu i nie ma żadnego logowania.",
+  "mainSessionAskTitle": "Pozwolić rozmowie projektu {project} na to wywołanie?",
+  "mainSessionAskTitleGeneral": "Pozwolić tej rozmowie na to wywołanie?",
   "mainSessionEmpty": "Najpierw napisz wiadomość lub coś załącz.",
   "mainSessionGone": "Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.",
   "mainSessionNoModel": "Żaden zalogowany model nie może tu jeszcze odpowiedzieć. Zaloguj się do dostawcy w Ustawieniach."

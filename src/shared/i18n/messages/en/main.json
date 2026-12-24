@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.",
+  "mainSessionAskTitle": "Let the {project} conversation make this call?",
+  "mainSessionAskTitleGeneral": "Let this conversation make this call?",
   "mainSessionEmpty": "Write a message or attach something first.",
   "mainSessionGone": "This project was removed, so its conversation takes no more messages.",
   "mainSessionNoModel": "No signed-in model can answer here yet. Sign in to a provider in Settings."

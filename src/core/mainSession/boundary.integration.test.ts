@@ -16,6 +16,7 @@ import type { CrewApproval } from "@shared/approvalMode";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type JobExit, JobManager } from "../jobs/jobManager";
+import type { ActionGateAsk } from "../policy/gateCall";
 import type { Boundary } from "./boundary";
 import { findBoundary, NO_BOUNDARY } from "./boundary";
 import { sessionFolders, sessionHands } from "./hands";
@@ -32,6 +33,7 @@ import { scratchCopy } from "./scratch";
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const FULL: CrewApproval = { mode: "full" };
+const NO_YES: ActionGateAsk = async ({ key = "act-1" }) => ({ run: false, step: "ask", key });
 const wall = await findBoundary(scratchDir("wall-probe-"));
 
 const git = (dir: string, ...args: string[]) =>
@@ -50,7 +52,9 @@ function repository(prefix: string): string {
   return dir;
 }
 
-async function world(options: { boundary?: Boundary; approval?: CrewApproval } = {}) {
+async function world(
+  options: { boundary?: Boundary; approval?: CrewApproval; actionGate?: ActionGateAsk } = {},
+) {
   const project = repository("wall-project-");
   const userData = realpathSync(scratchDir("wall-app-"));
   const home = realpathSync(scratchDir("wall-home-"));
@@ -79,6 +83,7 @@ async function world(options: { boundary?: Boundary; approval?: CrewApproval } =
     boundary: options.boundary ?? wall,
     jobs,
     approval: () => options.approval ?? FULL,
+    actionGate: options.actionGate ?? NO_YES,
     home,
   };
   const hands = await sessionHands(input);
@@ -358,11 +363,37 @@ describe("the file tools and reads", () => {
 });
 
 it("asks the captain's mode for a command, and no mode lifts the wall", async () => {
-  const asks = await world({ approval: { mode: "ask" } });
-  const said = await asks.bash(`touch ${asks.temp}/ran`);
-  expect(said).toMatch(/^Refused: /);
-  expect(said).toContain("hand the work to the first mate with hand_over");
+  const asked = vi.fn<ActionGateAsk>(async ({ key = "act-1" }) => ({
+    run: false,
+    step: "ask",
+    key,
+    text: "The captain is asked.",
+  }));
+  const asks = await world({ approval: { mode: "ask" }, actionGate: asked });
+  expect(await asks.bash(`touch ${asks.temp}/ran`)).toBe("The captain is asked.");
   expect(existsSync(join(asks.temp, "ran"))).toBe(false);
+
+  // The captain's yes lets the command run, still inside the wall and still with no way to push.
+  asked.mockImplementation(async ({ key = "act-1" }) => ({ run: true, step: "consent", key }));
+  if (wall.holds) {
+    expect(await asks.bash(`touch ${asks.temp}/ran`)).toMatch(/^exit 0/);
+    expect(existsSync(join(asks.temp, "ran"))).toBe(true);
+    await asks.bash(`touch ${asks.project}/made; echo changed > ${asks.project}/page.txt`);
+    asks.untouched();
+    expect(await asks.bash(`git -C ${asks.copy} push https://github.com/a/b HEAD`)).toContain(
+      "hand_over",
+    );
+  }
+
+  // Where no wall holds, no yes is even asked for.
+  const none = await world({
+    boundary: { holds: false, why: NO_BOUNDARY.windows },
+    approval: { mode: "ask" },
+    actionGate: asked,
+  });
+  asked.mockClear();
+  expect(await none.bash(`touch ${none.temp}/ran`)).toContain(NO_BOUNDARY.windows);
+  expect(asked).not.toHaveBeenCalled();
 });
 
 it("runs no command where the wall is missing or does not hold", async () => {

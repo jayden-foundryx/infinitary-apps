@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Sua configuração de aprovação segura esta chamada até você responder. Mesmo com um sim, ela não pode mudar os arquivos do próprio projeto e não leva nenhum login.",
+  "mainSessionAskTitle": "Deixar a conversa de {project} fazer esta chamada?",
+  "mainSessionAskTitleGeneral": "Deixar esta conversa fazer esta chamada?",
   "mainSessionEmpty": "Escreva uma mensagem ou anexe algo primeiro.",
   "mainSessionGone": "Este projeto foi removido, então a conversa dele não recebe mais mensagens.",
   "mainSessionNoModel": "Ainda não há um modelo conectado que possa responder aqui. Entre em um provedor em Ajustes."

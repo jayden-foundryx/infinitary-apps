@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "main-session-approvals",
+      "reason": "A project's conversation asks for a stopped call on a card of its own, and no window opens that conversation yet; the home screen that shows it carries the release note."
+    }
+  ]
+}

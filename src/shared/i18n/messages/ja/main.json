@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "承認の設定により、回答するまでこの呼び出しは止まっています。許可してもプロジェクト自体のファイルは変更できず、サインイン情報も渡りません。",
+  "mainSessionAskTitle": "{project} の会話にこの呼び出しを許可しますか？",
+  "mainSessionAskTitleGeneral": "この会話にこの呼び出しを許可しますか？",
   "mainSessionEmpty": "先にメッセージを書くか、何かを添付してください。",
   "mainSessionGone": "このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。",
   "mainSessionNoModel": "ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。"

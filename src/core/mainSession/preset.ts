@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { CrewApproval } from "@shared/approvalMode";
 import type { SummaryPoint } from "@shared/summaryPoint";
 import { toolFingerprints, toolsFingerprint } from "../pi/piResources";
+import type { ActionGateAsk } from "../policy/gateCall";
 import {
   MAIN_SESSION_SUMMARY_INSTRUCTIONS,
   type MainSessionPlace,
@@ -28,7 +29,7 @@ export const MAIN_SESSION_MAX_MODEL_TURNS = 200;
 export const MAIN_SESSION_RETRIES = 2;
 
 /** The revision of the main session's contract its record is stamped with. */
-export const MAIN_SESSION_CONTRACT_VERSION = "2";
+export const MAIN_SESSION_CONTRACT_VERSION = "3";
 
 /**
  * The main session's role on the one session contract
@@ -52,6 +53,8 @@ export function mainSessionSpec(input: {
   clientDir: string;
   resume?: SessionResume;
   approval: () => CrewApproval;
+  /** Asked for the backend's own calls; the app's shell asks it itself. */
+  actionGate: ActionGateAsk;
   summaryPoint: () => SummaryPoint;
 }): SessionSpec {
   const base = mainSessionPrompt(input.place);
@@ -67,6 +70,7 @@ export function mainSessionSpec(input: {
     builtins: "coding",
     confined: input.reads,
     approval: input.approval,
+    actionGate: input.actionGate,
     tools: input.tools,
     shape: {
       turns: "rolling",

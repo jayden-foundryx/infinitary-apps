@@ -3483,6 +3483,9 @@
     <string name="localYesUpdateThere">Infinitary reste tel quel là-bas jusqu’à ce que la personne devant cet ordinateur autorise cette mise à jour.</string>
     <string name="localYesWaitingOn">En attente d’un accord sur %1$s.</string>
     <string name="localYesWhy">Votre organisation demande un accord sur cet ordinateur avant qu’un autre appareil le pilote.</string>
+    <string name="mainSessionAskBody">Votre réglage d’approbation retient cet appel jusqu’à votre réponse. Même avec un oui, il ne peut pas modifier les fichiers de votre projet, et il ne porte aucune connexion.</string>
+    <string name="mainSessionAskTitle">Autoriser la conversation %1$s à faire cet appel ?</string>
+    <string name="mainSessionAskTitleGeneral">Autoriser cette conversation à faire cet appel ?</string>
     <string name="mainSessionEmpty">Écrivez d’abord un message ou joignez quelque chose.</string>
     <string name="mainSessionGone">Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.</string>
     <string name="mainSessionNoModel">Aucun modèle connecté ne peut encore répondre ici. Connectez-vous à un fournisseur dans les Réglages.</string>

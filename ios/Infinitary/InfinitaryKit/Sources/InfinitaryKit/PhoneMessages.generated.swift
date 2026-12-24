@@ -3021,6 +3021,9 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionAskBody`() -> String { PhoneWords.format("mainSessionAskBody", []) }
+    public static func `mainSessionAskTitle`(`project`: String) -> String { PhoneWords.format("mainSessionAskTitle", [`project`]) }
+    public static func `mainSessionAskTitleGeneral`() -> String { PhoneWords.format("mainSessionAskTitleGeneral", []) }
     public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
     public static func `mainSessionGone`() -> String { PhoneWords.format("mainSessionGone", []) }
     public static func `mainSessionNoModel`() -> String { PhoneWords.format("mainSessionNoModel", []) }
@@ -11979,6 +11982,9 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionAskBody": [],
+        "mainSessionAskTitle": ["project"],
+        "mainSessionAskTitleGeneral": [],
         "mainSessionEmpty": [],
         "mainSessionGone": [],
         "mainSessionNoModel": [],

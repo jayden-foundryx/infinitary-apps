@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Tu ajuste de aprobación retiene esta llamada hasta que respondas. Ni con un sí puede cambiar los archivos propios de tu proyecto, y no lleva ningún inicio de sesión.",
+  "mainSessionAskTitle": "¿Permitir que la conversación de {project} haga esta llamada?",
+  "mainSessionAskTitleGeneral": "¿Permitir que esta conversación haga esta llamada?",
   "mainSessionEmpty": "Primero escribe un mensaje o adjunta algo.",
   "mainSessionGone": "Este proyecto se quitó, así que su conversación ya no recibe mensajes.",
   "mainSessionNoModel": "Todavía no hay ningún modelo con sesión iniciada que pueda responder aquí. Inicia sesión en un proveedor en Configuración."

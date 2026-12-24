@@ -59,7 +59,7 @@ export async function sessionHands(input: {
   boundary: Boundary;
   jobs: Pick<JobManager, "run">;
   approval: () => CrewApproval;
-  actionGate?: ActionGateAsk;
+  actionGate: ActionGateAsk;
   /** The captain's home folder (tests); absent reads it. */
   home?: string;
 }): Promise<{ reads: ConfinedReads; tools: BoundTool[] }> {
@@ -99,7 +99,7 @@ export async function sessionHands(input: {
       outputDir: output,
       jobs: input.jobs,
       approval: input.approval,
-      ...(input.actionGate ? { actionGate: input.actionGate } : {}),
+      actionGate: input.actionGate,
     }),
   };
 }

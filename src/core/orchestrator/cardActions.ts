@@ -18,6 +18,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { notAllowedAsks, unreadableRowAnswers } from "@shared/integrations";
 import type { InvokeRequest } from "@shared/ipc";
 import { VALIDATION_GAPS_FIELD } from "@shared/liveValidation";
+import { MAIN_SESSION_ASK } from "@shared/mainSessionAsks";
 import { heldMerges } from "@shared/mergeHeld";
 import { isTurnReferencedFile } from "@shared/pictureSets";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
@@ -931,7 +932,9 @@ export class CardActions {
         !effect.integration &&
         card.author === "crewmate" &&
         effect.standing !== undefined &&
-        captains);
+        captains) ||
+      // A main session hears what was written on its own approval card (`HostOps.setMainSessionAsk`).
+      (effect?.kind === "host" && effect.arg?.startsWith(MAIN_SESSION_ASK) === true);
     const tellFirstmate = () => {
       if (closedAnswer) return;
       if (asker && captains && (kept || written))

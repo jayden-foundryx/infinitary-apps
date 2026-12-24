@@ -24,8 +24,11 @@ import { stricterApproval } from "./sessionPolicy";
  * ran on and puts every deciding verdict on the task's timeline.
  */
 
-export type ActionGateOptions = {
-  task: (taskId: string) => TaskRecord | undefined;
+/** Whoever's calls the gate decides, as the reviewer reads it: a task, or a main session. */
+export type GateSubject = Pick<TaskRecord, "id" | "title" | "goal" | "intent">;
+
+export type ActionGateOptions<Subject extends GateSubject = TaskRecord> = {
+  task: (taskId: string) => Subject | undefined;
   /** The crew's mode and review rules on a computer, by its machine id. */
   approval: (machineId: string) => CrewApproval;
   /** The card of the captain's unused yes naming this call's key. */
@@ -33,9 +36,9 @@ export type ActionGateOptions = {
   /** Use that yes up; false when it went meanwhile. */
   spendGrant: (taskId: string, card: string, key: string) => boolean;
   /** The crewmate's newest transcript lines and the captain's lines sent to it. */
-  transcript: (task: TaskRecord) => readonly CrewLine[];
+  transcript: (task: Subject) => readonly CrewLine[];
   /** The project's remotes and their hosts. */
-  trusted: (task: TaskRecord) => Promise<readonly string[]>;
+  trusted: (task: Subject) => Promise<readonly string[]>;
   models: ActionReviewModels;
   record: (taskId: string, record: GateRecord, text: string) => void;
 };
@@ -60,7 +63,7 @@ function lineText(line: CrewLine): string | undefined {
 }
 
 /** The captain's own words: the task's ask and each line they sent it (`captainSentWords`). */
-export function captainWords(task: TaskRecord, sent: readonly string[]): string {
+export function captainWords(task: Pick<TaskRecord, "intent">, sent: readonly string[]): string {
   return [task.intent?.userWords ?? "", ...sent]
     .filter((words) => words.trim() !== "")
     .join("\n\n");
@@ -147,8 +150,8 @@ export function stoppedCall(
   return undefined;
 }
 
-export class ActionGate {
-  constructor(private readonly options: ActionGateOptions) {}
+export class ActionGate<Subject extends GateSubject = TaskRecord> {
+  constructor(private readonly options: ActionGateOptions<Subject>) {}
 
   /**
    * Decide one call of the task's crewmate, running on `machineId`, under
@@ -274,7 +277,7 @@ export class ActionGate {
   }
 
   private async review(
-    task: TaskRecord,
+    task: Subject,
     action: Pick<GateAction, "tool" | "input">,
     approval: CrewApproval,
     signal?: AbortSignal,

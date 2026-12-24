@@ -18,6 +18,7 @@ export type MainSessionToolHost = {
   handOver(input: HandOverInput): string;
   scratchCopy(repository: string): Promise<string>;
   handedOver(task?: string): string;
+  withdrawApproval(call: string): string;
 };
 
 /**
@@ -88,6 +89,16 @@ export function mainSessionTools(host: MainSessionToolHost): BoundTool[] {
         ),
       }),
       run: (input) => ({ text: host.handedOver(input.task) }),
+    }),
+    boundTool({
+      name: "withdraw_approval",
+      label: "Take back an approval question",
+      description:
+        "Take down the card that asks the captain about a stopped call of yours, when you no longer need that call.",
+      parameters: Type.Object({
+        call: Type.String({ description: "The stopped call's key, act- and what follows it." }),
+      }),
+      run: (input) => ({ text: host.withdrawApproval(input.call) }),
     }),
   ];
 }

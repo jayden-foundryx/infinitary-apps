@@ -3251,6 +3251,9 @@
     <string name="localYesUpdateThere">そのコンピュータの前にいる人がこの更新を許可するまで、そこの Infinitary はそのままです。</string>
     <string name="localYesWaitingOn">%1$s で許可待ち。</string>
     <string name="localYesWhy">組織の設定により、ほかのデバイスがこのコンピューターを操作する前に、このコンピューターでの許可が必要です。</string>
+    <string name="mainSessionAskBody">承認の設定により、回答するまでこの呼び出しは止まっています。許可してもプロジェクト自体のファイルは変更できず、サインイン情報も渡りません。</string>
+    <string name="mainSessionAskTitle">%1$s の会話にこの呼び出しを許可しますか？</string>
+    <string name="mainSessionAskTitleGeneral">この会話にこの呼び出しを許可しますか？</string>
     <string name="mainSessionEmpty">先にメッセージを書くか、何かを添付してください。</string>
     <string name="mainSessionGone">このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。</string>
     <string name="mainSessionNoModel">ここで答えられるサインイン済みのモデルがまだありません。設定でプロバイダーにサインインしてください。</string>
