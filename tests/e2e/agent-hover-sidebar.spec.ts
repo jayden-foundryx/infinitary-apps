@@ -68,7 +68,10 @@ async function placeTasks(page: Page, side: "left" | "right") {
 }
 
 test("a row's summary and a task key's clear both rails in both text directions", async () => {
-  const launched = await launchApp({ ...agentHoverFixture(TITLE), withMockProvider: true });
+  const launched = await launchApp({
+    ...agentHoverFixture(TITLE, { tall: true }),
+    withMockProvider: true,
+  });
   try {
     await prepare(launched);
     const { page } = launched;

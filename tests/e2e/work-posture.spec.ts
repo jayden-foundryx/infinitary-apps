@@ -5,7 +5,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock, expectTaskMark, nowRow, taskKey } from "./rails";
+import { dockSummaryParts, expandDock, expectTaskMark, nowRow, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   backgroundPosture,
@@ -13,20 +13,17 @@ import {
   WORK_POSTURE_QUIET_MARKER,
 } from "./scenarios/backgroundPosture";
 
-/** The project pill's own counts of the crew. */
-async function expectCounts(page: Page, working: number, idle: number): Promise<void> {
-  const count = (which: string) =>
-    page.locator(`[data-project-focus-pill] [data-pf-count="${which}"]`);
-  for (const [which, many] of [
-    ["working", working],
-    ["idle", idle],
-  ] as const) {
-    if (many === 0) await expect(count(which)).toHaveCount(0);
-    else await expect(count(which)).toHaveText(String(many));
-  }
+/** What the collapsed Tasks panel counts of the crew; it is left open again. */
+async function expectCounts(page: Page, counts: string[]): Promise<void> {
+  await page
+    .locator('[data-side-panel="now"]')
+    .getByRole("button", { name: "Collapse Tasks" })
+    .click();
+  await expect.poll(() => dockSummaryParts(page, "now")).toEqual(counts);
+  await expandDock(page, "now");
 }
 
-test("a background job keeps the Tasks row and the project pill active alongside a question; its exit and restart become captain-held idle", async () => {
+test("a background job keeps the Tasks row active alongside a question; its exit and restart become captain-held idle", async () => {
   let app = await launchApp({ scenarios: [backgroundPosture], withMockProvider: true });
   try {
     const { page } = app;
@@ -44,7 +41,6 @@ test("a background job keeps the Tasks row and the project pill active alongside
       .poll(async () => (await posture())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expectCounts(page, 1, 0);
     const task = await posture();
     if (!task) throw new Error("missing task");
     expect(task.flags.needsYou).toBe(true);
@@ -65,13 +61,11 @@ test("a background job keeps the Tasks row and the project pill active alongside
       .poll(async () => (await posture())?.workPosture)
       .toEqual({ state: "idle", reason: "captain" });
     await expectTaskMark(page, key);
-    await expectCounts(page, 0, 1);
     await page.screenshot({ path: test.info().outputPath("work-posture-captain.png") });
     const userDataDir = app.userDataDir;
     await app.close();
     app = await launchApp({ scenarios: [backgroundPosture], userDataDir, withMockProvider: true });
     await expectTaskMark(app.page, key);
-    await expectCounts(app.page, 0, 1);
     expect(
       (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
         (t) => t.key === key,
@@ -82,7 +76,7 @@ test("a background job keeps the Tasks row and the project pill active alongside
   }
 });
 
-test("the Tasks row and the project pill count a background job as working, and as idle when no work continues", async () => {
+test("the Tasks row and its panel count a background job as working, and as idle when no work continues", async () => {
   const app = await launchApp({ scenarios: [backgroundPosture], withMockProvider: true });
   try {
     const { page } = app;
@@ -100,14 +94,14 @@ test("the Tasks row and the project pill count a background job as working, and 
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expectCounts(page, 1, 0);
+    await expectCounts(page, ["0 waiting", "1 working"]);
     await expect(nowRow(page, key).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-wait",
       "job",
     );
     await expandDock(page, "activity");
     await waitForFirstmateIdle(page, 5_000);
-    await page.screenshot({ path: test.info().outputPath("work-posture-active-orbit.png") });
+    await page.screenshot({ path: test.info().outputPath("work-posture-active.png") });
     const row = await task();
     if (!row) throw new Error("missing task");
     const worktreeDir = readSavedData(
@@ -124,7 +118,7 @@ test("the Tasks row and the project pill count a background job as working, and 
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "idle", reason: "inactive" });
     await expectTaskMark(page, key);
-    await expectCounts(page, 0, 1);
+    await expectCounts(page, ["0 waiting", "0 working", "1 idle"]);
     await waitForFirstmateIdle(page, 5_000);
     // A collapsed dock's frame never paints, so the frame wait below needs Tasks shown.
     await expandDock(page, "now");
