@@ -18,6 +18,7 @@ import {
   parseInvokeRequest,
   type WorkInvokeChannel,
 } from "@shared/ipc";
+import { GENERAL_MAIN_SESSION } from "@shared/mainSession";
 import { refusalUnless, refuseUnless } from "@shared/managedPolicy";
 import { OWN_WINDOW_WORDS } from "@shared/ownWindow";
 import { panelSettingsNow } from "@shared/panelSettings";
@@ -391,6 +392,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:conversation:thread": (request) => services.tasks.capture.conversation(request),
     "inf:pictures:sent": (owner, number) => services.tasks.capture.sentPicture(owner, number),
     "inf:conversation:state": () => ({ busy: services.firstmate.isBusy() }),
+    "inf:main-sessions:list": () => [{ id: GENERAL_MAIN_SESSION, state: "idle", unread: 0 }],
+    "inf:main-sessions:read": () => ({ entries: [], hasMore: false }),
+    "inf:main-sessions:send": refuse("Main sessions are not ready yet."),
+    "inf:main-sessions:mark-read": () => ({ ok: true as const }),
+    "inf:main-sessions:stop": () => ({ ok: true as const }),
     "inf:task:abort": async (taskId) => {
       await services.supervisor.sessions.abort(taskId);
       return { ok: true as const };

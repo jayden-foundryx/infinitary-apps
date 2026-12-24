@@ -206,6 +206,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:models:changed",
   "inf:tasks",
   "inf:tasks:delta",
+  "inf:main-sessions",
   "inf:auth:prompt",
   "inf:auth:notice",
   "inf:forges",
