@@ -24,7 +24,7 @@ jobs:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Weekly' }} · Update from the original
     # Only the fork has an original to follow, and only main's own script is trusted.
     if: github.repository != 'infinitary-labs/infinitary-apps' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 20
     outputs:
       result: ${{ steps.update.outputs.result }}
@@ -53,7 +53,7 @@ jobs:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Weekly' }} · Open the update's pull request
     needs: look
     if: needs.look.outputs.result == 'merged'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 20
     # Its secret is kept for main alone, so no workflow on an update's branch reads it.
     environment: upstream-update

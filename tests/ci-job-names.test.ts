@@ -389,6 +389,16 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
   {
+    file: "upstream-update.yml",
+    trigger: "Weekly",
+    scenario: { github: { event_name: "schedule" } },
+  },
+  {
+    file: "upstream-update.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch" } },
+  },
+  {
     file: "republish-casks.yml",
     trigger: "Main push",
     scenario: {
