@@ -1,6 +1,7 @@
 import { GENERAL_MAIN_SESSION, type MainSessionEntry } from "@shared/mainSession";
 import { describe, expect, it } from "vitest";
-import { shownSession, withEntries, withNewestPage } from "./mainSessions";
+import { card } from "../app/storeTestKit";
+import { shownSession, withEntries, withNewestPage, withoutHome } from "./mainSessions";
 
 const said = (id: string, at: number, text = id): MainSessionEntry => ({
   id,
@@ -54,5 +55,42 @@ describe("the newest page read again", () => {
     const whole = withNewestPage(held, { entries: [said("c", 3)], hasMore: false });
     expect(ids(whole.entries)).toEqual(["c"]);
     expect(whole.hasMore).toBe(false);
+  });
+});
+
+describe("a first mate with no main sessions", () => {
+  const covered = {
+    homeStage: "home" as const,
+    cards: [card({ id: "first", status: "ready" }), card({ id: "second", status: "ready" })],
+    cardIndex: 0,
+    heldBackCardIds: [],
+    records: [],
+    conversation: null,
+    viewBand: 1 as const,
+    cardView: "stack" as const,
+    listOpen: true,
+    unreadCardIds: ["first", "second"],
+    bootCardId: null,
+  };
+
+  it("leaves the card on the stack as the one the window opened on, in sight and not new", () => {
+    expect(withoutHome(covered)).toEqual({
+      homeStage: null,
+      homeBoard: null,
+      bootCardId: "first",
+      unreadCardIds: ["second"],
+    });
+  });
+
+  it("changes neither once the stage is the stack's own", () => {
+    const own = { ...covered, homeStage: null, bootCardId: "second" };
+    expect(withoutHome(own)).toMatchObject({
+      bootCardId: "second",
+      unreadCardIds: ["first", "second"],
+    });
+  });
+
+  it("shows no card where the stack is empty", () => {
+    expect(withoutHome({ ...covered, cards: [], unreadCardIds: [] }).bootCardId).toBeNull();
   });
 });

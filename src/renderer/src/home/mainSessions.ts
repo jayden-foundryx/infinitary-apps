@@ -7,7 +7,8 @@ import {
 } from "@shared/mainSession";
 import { create } from "zustand";
 import { projectFocus } from "../app/projectFocus";
-import { useShellStore } from "../app/store";
+import { centerView, homeShown, shownEntry, withoutShown } from "../app/stack";
+import { type ShellState, useShellStore } from "../app/store";
 import { changesOff, isView, linkCameBack } from "../devices/viewWords";
 
 /**
@@ -225,6 +226,38 @@ async function whyRefused(): Promise<"refused" | "away" | "failed"> {
   }
 }
 
+/**
+ * The stage once its first mate turns out to have no main sessions. Until
+ * then the home stood over the stack, so nothing on it counted as shown: the
+ * card there now is the one the window opened on, in sight with no entrance
+ * and not news.
+ */
+export function withoutHome(
+  s: Pick<
+    ShellState,
+    | "homeStage"
+    | "cards"
+    | "cardIndex"
+    | "heldBackCardIds"
+    | "records"
+    | "conversation"
+    | "viewBand"
+    | "cardView"
+    | "listOpen"
+    | "unreadCardIds"
+    | "bootCardId"
+  >,
+): Pick<ShellState, "homeStage" | "homeBoard" | "bootCardId" | "unreadCardIds"> {
+  const bare = { homeStage: null, homeBoard: null };
+  if (!homeShown(s)) return { ...bare, bootCardId: s.bootCardId, unreadCardIds: s.unreadCardIds };
+  const after = { ...s, homeStage: null };
+  return {
+    ...bare,
+    bootCardId: shownEntry(after)?.id ?? null,
+    unreadCardIds: centerView(after) === "stack" ? withoutShown(s, s.cardIndex) : s.unreadCardIds,
+  };
+}
+
 /** Reads the list, then what is shown; also the retry after a failure and after a lost link. */
 export async function readSessions(): Promise<void> {
   const asked = reading;
@@ -243,7 +276,7 @@ export async function readSessions(): Promise<void> {
     // What was read stays on screen; the link coming back reads it again.
     if (get().status === "ready") return;
     set({ status: why });
-    if (why === "refused") useShellStore.setState({ homeStage: null, homeBoard: null });
+    if (why === "refused") useShellStore.setState(withoutHome);
   }
 }
 
