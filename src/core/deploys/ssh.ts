@@ -30,6 +30,18 @@ export function hostKeyFingerprint(key: Buffer): string {
   return `SHA256:${createHash("sha256").update(key).digest("base64").replace(/=+$/, "")}`;
 }
 
+// i18n-exempt: served to the crew in English
+const WHY = {
+  timeout: "it did not answer in time",
+  key: "it did not accept the key",
+  address: "its address was not found",
+  port: "nothing answered on its port",
+  lost: "the connection to it was lost",
+  other: "the SSH connection to it could not be made",
+  closed: "it closed the connection",
+  unreadable: "the key or its passphrase could not be read",
+};
+
 /**
  * Why a connection failed, in the app's own words. A server writes the text
  * of its own refusal, so that text never reaches a message the app sends.
@@ -40,17 +52,17 @@ function failure(error: Error & { level?: string; code?: string | number }): Ssh
   const words = (() => {
     switch (error.level) {
       case "client-timeout":
-        return "it did not answer in time";
+        return WHY.timeout;
       case "client-authentication":
-        return "it did not accept the key";
+        return WHY.key;
       case "client-socket":
         return error.code === "ENOTFOUND"
-          ? "its address was not found"
+          ? WHY.address
           : error.code === "ECONNREFUSED"
-            ? "nothing answered on its port"
-            : "the connection to it was lost";
+            ? WHY.port
+            : WHY.lost;
       default:
-        return "the SSH connection to it could not be made";
+        return WHY.other;
     }
   })();
   return new SshFailure(words, { cause: error });
@@ -84,7 +96,7 @@ export function readHostKey(address: SshAddress): Promise<string> {
     });
     client.on("close", () => {
       if (read) resolve(read);
-      else reject(new SshFailure("it closed the connection"));
+      else reject(new SshFailure(WHY.closed));
     });
     client.connect({
       ...connection(address),
@@ -112,7 +124,7 @@ export function openSsh(
     });
     client.on("close", () => {
       ended = true;
-      reject(new SshFailure("it closed the connection"));
+      reject(new SshFailure(WHY.closed));
     });
     client.on("ready", () =>
       resolve({
@@ -134,7 +146,7 @@ export function openSsh(
       });
     } catch (error) {
       // Thrown before anything is sent, when the key or its passphrase cannot be read.
-      reject(new SshFailure("the key or its passphrase could not be read", { cause: error }));
+      reject(new SshFailure(WHY.unreadable, { cause: error }));
     }
   });
 }

@@ -5,6 +5,7 @@
  * never a value, and `DeployStore` is their only writer; no published view
  * reads them. Dropping the three tables reverses them.
  */
+// i18n-exempt: SQL, never shown
 export const DEPLOY_TABLES = `
   CREATE TABLE deploy_recipes (
     repo_id TEXT NOT NULL,

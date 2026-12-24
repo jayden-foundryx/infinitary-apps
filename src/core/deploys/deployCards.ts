@@ -7,7 +7,7 @@ import {
   deployCommandText,
   recipeSecrets,
 } from "@shared/deploys";
-import { formatDateTime } from "@shared/i18n/format";
+import { formatDateTime, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { escapeCardText as text } from "../orchestrator/cardText";
 import type { DeployRun } from "./deployStore";
@@ -66,6 +66,7 @@ const STYLE = `<style>
 </style>`;
 
 function body(parts: string[]): string {
+  // i18n-exempt: markup around the catalog's words
   return `${STYLE}<div class="deploy">${parts.join("")}</div>`;
 }
 
@@ -132,7 +133,7 @@ export function recipeCard(input: {
       ? m.deploySharesProduction()
       : m.deployNotProduction();
   const facts = (one: DeployRecipe, production: string) =>
-    `<dl>${row(m.deployServer(), code(one.server))}${row(m.deployKind(), text(production))}${row(m.deployConnection(), connectionOf(one))}${row(m.deploySecrets(), secretsOf(one))}${row(m.deployTimeLimit(), text(m.deployMinutes({ minutes: String(one.minutes) })))}</dl>${commandList(one, DEPLOY_STEPS, (run) => run)}`;
+    `<dl>${row(m.deployServer(), code(one.server))}${row(m.deployKind(), text(production))}${row(m.deployConnection(), connectionOf(one))}${row(m.deploySecrets(), secretsOf(one))}${row(m.deployTimeLimit(), text(m.deployMinutes({ minutes: formatNumber(one.minutes) })))}</dl>${commandList(one, DEPLOY_STEPS, (run) => run)}`;
   return {
     id: recipeCardId(input.repoId, recipe.server),
     title: m.deployRecipeTitle({ project: input.project, server: recipe.server }),
@@ -196,9 +197,9 @@ function changesPart(changes: DeployChanges, previous: string | null): string {
     changes.subjects.length > 0
       ? `<ul>${changes.subjects.map(({ version, subject }) => `<li>${code(shortVersion(version))} <span dir="auto">${text(subject)}</span></li>`).join("")}</ul>`
       : "",
-    more > 0 ? paragraph(m.deployChangesMore({ count: String(more) })) : "",
+    more > 0 ? paragraph(m.deployChangesMore({ count: formatNumber(more) })) : "",
     changes.removed > 0
-      ? paragraph(m.deployChangesRemoved({ count: String(changes.removed) }), "deploy-alert")
+      ? paragraph(m.deployChangesRemoved({ count: formatNumber(changes.removed) }), "deploy-alert")
       : "",
   ].join("");
 }

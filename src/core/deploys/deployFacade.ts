@@ -15,6 +15,7 @@ export function deployCommandsFor(deploys: Deploys, taskId: string): DeployComma
     switch (input.do) {
       case "recipe": {
         const { state } = await deploys.propose(taskId, input.recipe);
+        // i18n-exempt: served to the crew in English
         return {
           recipe: state,
           help:

@@ -18,6 +18,7 @@ export const deployStepSchema = z.enum(DEPLOY_STEPS);
  * One line of printable text. A control, bidirectional or invisible
  * character could make a card read as something other than what runs.
  */
+// i18n-exempt: a refusal served to the crew in English
 const line = (longest: number) =>
   z
     .string()
@@ -45,6 +46,7 @@ const steersPrograms = (name: string) =>
 
 const commands = z.array(deployCommandSchema).max(20);
 
+// i18n-exempt: refusals served to the crew in English
 export const deployRecipeSchema = z
   .strictObject({
     /** The server's short name, which is also the recipe's own within its project. */
@@ -91,15 +93,17 @@ export const deployRecipeSchema = z
   })
   .superRefine((recipe, context) => {
     const every = Object.values(recipe.steps).flat();
+    // i18n-exempt: served to the crew in English
     if (!recipe.ssh && every.some((command) => command.on === "server"))
       context.addIssue({ code: "custom", path: ["ssh"], message: "a server command needs ssh" });
+    // i18n-exempt: served to the crew in English
     if (recipe.automaticRollback && recipe.steps.rollback.length === 0)
       context.addIssue({
         code: "custom",
         path: ["automaticRollback"],
         message: "an automatic rollback needs rollback commands",
       });
-    // The version before this one is known only to a rollback.
+    // The version before this one is known only to a rollback. i18n-exempt: served to the crew in English
     for (const step of DEPLOY_STEPS)
       if (step !== "rollback" && recipe.steps[step].some(({ run }) => run.includes("{previous}")))
         context.addIssue({

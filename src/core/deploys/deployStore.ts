@@ -121,11 +121,13 @@ export class DeployStore {
   constructor(private readonly db: AppDatabase) {}
 
   recipe(repoId: string, server: string): SavedRecipe | undefined {
+    // i18n-exempt: SQL
     return this.recipes("repo_id = ? AND server = ?", repoId, server)[0];
   }
 
   /** A project's recipes, by server name. */
   recipesOf(repoId: string): SavedRecipe[] {
+    // i18n-exempt: SQL
     return this.recipes("repo_id = ? ORDER BY server", repoId);
   }
 
@@ -140,6 +142,7 @@ export class DeployStore {
   }
 
   private recipes(where: string, ...values: string[]): SavedRecipe[] {
+    // i18n-exempt: SQL
     const rows = prepared(this.db, `SELECT * FROM deploy_recipes WHERE ${where}`).all(
       ...values,
     ) as RecipeRow[];
@@ -159,6 +162,7 @@ export class DeployStore {
   propose(repoId: string, recipe: DeployRecipe, taskId: string): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       `INSERT INTO deploy_recipes (repo_id, server, proposed_json, proposed_by) VALUES (?, ?, ?, ?)
        ON CONFLICT (repo_id, server) DO UPDATE SET
          proposed_json = excluded.proposed_json, proposed_by = excluded.proposed_by`,
@@ -169,6 +173,7 @@ export class DeployStore {
   approve(repoId: string, recipe: DeployRecipe, at: number): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       `UPDATE deploy_recipes SET approved_json = ?, approved_at = ?, production = ?, proposed_json = NULL, proposed_by = NULL
        WHERE repo_id = ? AND server = ?`,
     ).run(JSON.stringify(recipe), at, recipe.production ? 1 : 0, repoId, recipe.server);
@@ -177,6 +182,7 @@ export class DeployStore {
   dropProposal(repoId: string, server: string): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       "UPDATE deploy_recipes SET proposed_json = NULL, proposed_by = NULL WHERE repo_id = ? AND server = ?",
     ).run(repoId, server);
   }
@@ -184,6 +190,7 @@ export class DeployStore {
   hostKey(host: string, port: number): string | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL
       "SELECT fingerprint FROM deploy_host_keys WHERE host = ? AND port = ?",
     ).get(host.toLowerCase(), port) as { fingerprint: string } | undefined;
     return row?.fingerprint;
@@ -192,6 +199,7 @@ export class DeployStore {
   trustHostKey(host: string, port: number, fingerprint: string, at: number): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       `INSERT INTO deploy_host_keys (host, port, fingerprint, trusted_at) VALUES (?, ?, ?, ?)
        ON CONFLICT (host, port) DO UPDATE SET fingerprint = excluded.fingerprint, trusted_at = excluded.trusted_at`,
     ).run(host.toLowerCase(), port, fingerprint, at);
@@ -200,6 +208,7 @@ export class DeployStore {
   addRun(run: DeployRun): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       `INSERT INTO deploy_runs
          (id, task_id, repo_id, server, queue, kind, version, previous, recipe_json, state, steps_json, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -220,22 +229,26 @@ export class DeployStore {
   }
 
   run(id: string): DeployRun | undefined {
+    // i18n-exempt: SQL
     return this.runs("WHERE id = ?", id)[0];
   }
 
   /** A task's newest deploy, open or ended. */
   newestOf(taskId: string): DeployRun | undefined {
+    // i18n-exempt: SQL
     return this.runs("WHERE task_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1", taskId)[0];
   }
 
   /** Every deploy not ended, oldest first. */
   openRuns(): DeployRun[] {
+    // i18n-exempt: SQL
     return this.runs("WHERE open = 1 ORDER BY created_at, rowid");
   }
 
   /** A project's deploys to one server, newest first. */
   history(repoId: string, server: string, count = 20): DeployRun[] {
     return this.runs(
+      // i18n-exempt: SQL
       "WHERE repo_id = ? AND server = ? ORDER BY created_at DESC, rowid DESC LIMIT ?",
       repoId,
       server,
@@ -253,6 +266,7 @@ export class DeployStore {
   ): { version: string; at: number; unproven?: string } | undefined {
     let unproven: string | undefined;
     const ended = this.runs(
+      // i18n-exempt: SQL
       "WHERE repo_id = ? AND server = ? AND ended_at IS NOT NULL ORDER BY ended_at DESC, rowid DESC LIMIT 500",
       repoId,
       server,
@@ -284,6 +298,7 @@ export class DeployStore {
     if (!run || run.state === "ended") return;
     prepared(
       this.db,
+      // i18n-exempt: SQL
       "UPDATE deploy_runs SET state = ?, host_key = ?, previous = ?, steps_json = ?, confirmed_at = ? WHERE id = ?",
     ).run(
       to.state ?? run.state,
@@ -298,11 +313,13 @@ export class DeployStore {
   end(id: string, outcome: DeployOutcome, at: number): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL
       "UPDATE deploy_runs SET state = 'ended', open = 0, outcome = ?, ended_at = ? WHERE id = ? AND open = 1",
     ).run(outcome, at, id);
   }
 
   private runs(where: string, ...values: (string | number)[]): DeployRun[] {
+    // i18n-exempt: SQL
     return (prepared(this.db, `SELECT * FROM deploy_runs ${where}`).all(...values) as RunRow[])
       .map(runOf)
       .filter((run): run is DeployRun => run !== undefined);

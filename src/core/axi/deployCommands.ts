@@ -37,6 +37,7 @@ export function deployCommands<Connection>(
   call: Call<Connection>,
   invalid: () => never,
 ): Record<string, AxiCommand<Connection>> {
+  // i18n-exempt: served to the crew in English
   return {
     "deploy-recipe": {
       usage: "deploy-recipe --recipe '<JSON>'",
