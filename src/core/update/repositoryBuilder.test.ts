@@ -88,8 +88,10 @@ function mac() {
     `echo "$PWD $*" >> "${calls}"
 case "$1" in
   --version) echo ${PNPM} ;;
-  install) mkdir -p node_modules && touch node_modules/kept ;;
+  # As pnpm does, an install that finds its packages in place skips the setup step.
+  install) [ -d node_modules ] || { mkdir node_modules && touch set-up.generated; } ;;
   package:mac)
+    [ -f set-up.generated ] || exit 1
     app="dist/mac-universal/Infinitary Dev.app"
     mkdir -p "$app/Contents/Resources"
     printf '{"commit":"%s","repository":"${REPOSITORY}"}' "$(git rev-parse HEAD)" > "$app/Contents/Resources/self-map.json"
@@ -192,7 +194,7 @@ describe("building the next app", () => {
     expect(await rig.prepare()).toBe(rig.to);
     expect(rig.calls()).toHaveLength(3);
 
-    // A newer main is: what the last build left is cleared, and its packages are kept.
+    // A newer main is: what the last build left is cleared, and the repository is set up again.
     writeFileSync(join(source, "left-over.txt"), "left\n");
     writeFileSync(join(source, "package.json"), "edited\n");
     writeFileSync(join(rig.seed, "newer.txt"), "newer\n");
@@ -200,7 +202,15 @@ describe("building the next app", () => {
     git(rig.seed, "commit", "--quiet", "-m", "third");
     expect(await rig.prepare()).toBe(git(rig.seed, "rev-parse", "main"));
     expect(readdirSync(source).sort()).toEqual(
-      [".git", "dist", "new.txt", "newer.txt", "node_modules", "package.json"].sort(),
+      [
+        ".git",
+        "dist",
+        "new.txt",
+        "newer.txt",
+        "node_modules",
+        "package.json",
+        "set-up.generated",
+      ].sort(),
     );
   });
 

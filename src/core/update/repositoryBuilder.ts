@@ -394,8 +394,10 @@ export function createRepositoryBuilder(options: RepositoryBuilderOptions): Repo
         const tools = await doing("install", m.updateBuiltInstallFailed, async () => {
           const ready = await withTools(signal);
           const git = { env: ready, signal, limit: LIMITS.fetch, cwd: source };
-          // Nothing an earlier build left is packaged; the packages and the built helpers are kept.
-          await run("git", ["clean", "-ffdxq", "-e", "node_modules", "-e", "/vendor/"], git);
+          // Nothing an earlier build left is packaged. The packages go too, from pnpm's own store and
+          // back in seconds: an install that finds them in place skips the repository's setup step,
+          // whose files the clean has just removed. Only the built helpers are kept.
+          await run("git", ["clean", "-ffdxq", "-e", "/vendor/"], git);
           await run(
             "pnpm",
             ["install", "--frozen-lockfile", "--config.confirmModulesPurge=false"],
