@@ -986,6 +986,7 @@
   display: -webkit-box;
   font-size: 11px;
   -webkit-line-clamp: 1;
+  overflow: hidden;
 }
 .fm-board[data-board-beside]
   .fm-board-column

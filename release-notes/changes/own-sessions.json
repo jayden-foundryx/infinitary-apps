@@ -11,6 +11,11 @@
       ],
       "provenance": {
         "origin": "change"
+      },
+      "picture": {
+        "dark": "own-sessions-dark.webp",
+        "light": "own-sessions-light.webp",
+        "alt": "A session on three repos beside its board: the sessions on the left, a chat with work sent to the crew and a card that needs an answer, and that session's tasks"
       }
     }
   ],

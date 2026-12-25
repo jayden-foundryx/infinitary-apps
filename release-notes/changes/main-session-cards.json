@@ -12,6 +12,11 @@
       ],
       "provenance": {
         "origin": "change"
+      },
+      "picture": {
+        "dark": "main-session-cards-dark.webp",
+        "light": "main-session-cards-light.webp",
+        "alt": "A card in the conversation asks whether this is the right root cause, with its buttons, and a typed reply about it below"
       }
     }
   ],
