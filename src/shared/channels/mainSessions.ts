@@ -1,27 +1,83 @@
 import { z } from "zod";
 import {
+  mainSessionAutomationSchema,
   mainSessionCardReplyResultSchema,
   mainSessionCardReplySchema,
+  mainSessionCreateSchema,
+  mainSessionEditResultSchema,
+  mainSessionEditSchema,
   mainSessionIdSchema,
   mainSessionPageSchema,
   mainSessionReadRequestSchema,
   mainSessionSendResultSchema,
   mainSessionSendSchema,
   mainSessionSummarySchema,
+  mainSessionUsageSchema,
 } from "../mainSession";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 const named = z.object({ id: mainSessionIdSchema.max(64) });
 
-/** The captain's conversations, one per project and a general one (docs/main-sessions.md). */
+/** The captain's sessions (docs/main-sessions.md). */
 export const mainSessionChannels = {
-  // Every main session: the general one first, then one for each project.
+  // Every session: the general one first, then the captain's own, newest first,
+  // the archived ones among them.
   "inf:main-sessions:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(mainSessionSummarySchema),
+  },
+  // Makes a session over the repositories the captain chose, or over none.
+  "inf:main-sessions:create": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([mainSessionCreateSchema]),
+    response: mainSessionEditResultSchema,
+  },
+  // Renames a session, changes its repositories, archives it or brings it
+  // back. The conversation stays; the general session takes none of it.
+  "inf:main-sessions:edit": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([mainSessionEditSchema]),
+    response: mainSessionEditResultSchema,
+  },
+  // The tasks a session's handovers made, by id: what its board shows.
+  "inf:main-sessions:tasks": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([named]),
+    response: z.array(z.string()),
+  },
+  // A session's tokens on each of the last seven local days, added up from
+  // the usage ledger (docs/usage.md, "A session's tokens").
+  "inf:main-sessions:usage": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([named]),
+    response: mainSessionUsageSchema,
+  },
+  // Which session each automation rule's cards go to, where one was named.
+  "inf:main-sessions:automations": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(mainSessionAutomationSchema),
+  },
+  // Names the session a rule's new cards go to; null leaves them to General.
+  "inf:main-sessions:automation-session": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([mainSessionAutomationSchema]),
+    response: okSchema,
   },
   // One page of a conversation, oldest first: the newest entries, or those
   // just before the entry a view already holds.

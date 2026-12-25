@@ -8,9 +8,17 @@ import { fakeSessionFactory } from "./fakeSession";
 
 type Harness = Pick<ReturnType<typeof setup>, "db" | "supervisor" | "inbox" | "tasks">;
 
+/** A session the captain made, and the tasks its one handover made. */
+type SeededSession = { id: string; name: string; tasks?: string[] };
+
 /** The main sessions over a crew harness's real stack, crew and record; only their model is played. */
-export function mainSessionsOver(h: Harness, projects: { id: string; name: string }[]) {
+export function mainSessionsOver(h: Harness, seeded: SeededSession[]) {
   const store = new MainSessionStore(h.db);
+  for (const { id, name, tasks = [] } of seeded) {
+    if (store.has(id)) continue;
+    store.save({ id, name, createdAt: Date.now(), repositoryIds: [] });
+    if (tasks.length > 0) seedHandover(store, id, tasks);
+  }
   h.supervisor.overrides.setMainSessions(store);
   const factory = fakeSessionFactory("pi");
   const opened = new Map<string, BoundTool[]>();
@@ -19,14 +27,16 @@ export function mainSessionsOver(h: Harness, projects: { id: string; name: strin
     inbox: h.inbox,
     tasks: h.tasks,
     now: () => Date.now(),
-    projects: () => projects.map((project) => ({ ...project, repositories: [] })),
+    repositories: () => [],
+    tokens: () => ({ days: [] }),
+    endPrograms: vi.fn(),
     scratchDir: (id) => `/scratch/${id}`,
     stagingDir: (id) => `/staging/${id}`,
     removeFiles: async () => {},
     firstmate: { handOver: vi.fn(), pokeInbox: vi.fn() } as never,
     cards: mainSessionCardStack(h.supervisor, h.tasks),
     approvals: { resume: vi.fn(), withdraw: vi.fn(() => ""), withdrawGone: vi.fn() },
-    open: async (id, _project, tools) => {
+    open: async (id, _holding, tools) => {
       opened.set(id, tools);
       return {
         session: await factory.open({ owner: id } as Parameters<typeof factory.open>[0]),
@@ -70,4 +80,24 @@ export function mainSessionsOver(h: Harness, projects: { id: string; name: strin
       await tick();
     },
   };
+}
+
+/** A handover of the session's, told and settled, that these tasks were made for. */
+export function seedHandover(store: MainSessionStore, sessionId: string, taskIds: string[]): void {
+  const id = `handover-${sessionId}-${taskIds.join("-")}`;
+  const handover = {
+    id,
+    sessionId,
+    kind: "change" as const,
+    title: "Fix the meter",
+    goal: "The meter shows the unit.",
+    captainWords: "Fix the meter",
+    decisions: [],
+    repoIds: [],
+  };
+  store.addHandover(handover, `ask-${id}`, Date.now());
+  const kept = store.handover(id);
+  if (!kept) throw new Error("the handover was not kept");
+  store.setHandoverTasks(kept, taskIds);
+  store.setSettled(id, true);
 }

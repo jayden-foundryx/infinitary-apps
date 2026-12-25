@@ -681,6 +681,26 @@ export const folderOfferSchema = z.discriminatedUnion("kind", [
 ]);
 export type FolderOffer = z.infer<typeof folderOfferSchema>;
 
+/** One git repository found under a folder. */
+export const foundRepositorySchema = z.object({
+  path: z.string().min(1),
+  name: z.string().min(1),
+  /** The added repository it already is. */
+  repoId: z.string().optional(),
+});
+export type FoundRepository = z.infer<typeof foundRepositorySchema>;
+
+/** The git repositories under a folder (docs/fleet.md, "Adding several from a folder"). */
+export const foundRepositoriesSchema = z.object({
+  /** The folder that was searched, in full. */
+  folder: z.string(),
+  /** By path. */
+  found: z.array(foundRepositorySchema),
+  /** The search stopped at its bounds, so there may be more. */
+  more: z.literal(true).optional(),
+});
+export type FoundRepositories = z.infer<typeof foundRepositoriesSchema>;
+
 /**
  * What a setup would do, read without doing any of it (the setup card,
  * `./projectSetup.ts`): the project already on the list, or the name it

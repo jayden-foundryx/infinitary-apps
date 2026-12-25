@@ -20,7 +20,7 @@ export function mainSessionApproval(): Scenario {
   countResults.length = 0;
   return () =>
     ({ body, latestUserTail, hasToolResults }) => {
-      if (!body.includes("You are the main session of")) return undefined;
+      if (!body.includes("You are a main session in Infinitary")) return undefined;
       if (hasToolResults) {
         const result = sinceLastUser(body).results.join("\n");
         countResults.push(result);

@@ -42,7 +42,8 @@ export type PassOnWords = {
   notes?: AboutCard["notes"];
   answers?: AboutCard["answers"];
   kept: LoadedWith;
-  project?: string;
+  /** The session's name; absent for General. */
+  session?: string;
   note?: string;
 };
 
@@ -55,8 +56,8 @@ export type MainSessionCardStack = {
   isOpen(id: string): boolean;
   /** The rule's card that lists this one in its place. */
   holder(id: string): string | undefined;
-  /** The projects whose work the card is about. */
-  projects(card: Card): string[];
+  /** The automation rule the card came from: its own card, or one on work a run of it started. */
+  rule(card: Card): string | undefined;
   read(id: string): CardRead | undefined;
   messages(id: string): CardMessage[];
   /** When and how a closed card ended. */
@@ -72,7 +73,7 @@ export type MainSessionCardStack = {
    * without their press: its crewmate reads the words, which hold that merge
    * until it says what they change.
    */
-  holdMerge(card: Card, about: AboutCard, words: string, project: string | undefined): void;
+  holdMerge(card: Card, about: AboutCard, words: string, session: string | undefined): void;
 };
 
 export type MainSessionCardsOptions = {
@@ -83,7 +84,7 @@ export type MainSessionCardsOptions = {
   stack: MainSessionCardStack;
   lane: (session: string) => string;
   knows: (session: string) => boolean;
-  projectName: (session: string) => string | undefined;
+  nameOf: (session: string) => string | undefined;
   /** Entries were added or changed; `wake` when something waits on the session's lane. */
   changed: (session: string, entries: MainSessionEntry[], wake: boolean) => void;
   log: (line: string) => void;
@@ -187,15 +188,32 @@ export class MainSessionCards {
     return undefined;
   }
 
-  /** Work a session handed over stays with it; else the one project the card is about; else the general one. */
+  /**
+   * Work a session handed over stays with it; else the session its rule
+   * named; else General. Never guessed from a repository two may hold.
+   */
   private sessionFor(card: Card): string {
     const { store, stack, knows } = this.options;
     const by = card.taskId
       ? store.handoversOfTask(card.taskId).at(-1)?.handover.sessionId
       : undefined;
     if (by && knows(by)) return by;
-    const [project, ...others] = new Set(stack.projects(card));
-    return project && others.length === 0 && knows(project) ? project : GENERAL_MAIN_SESSION;
+    const rule = stack.rule(card);
+    const named = rule ? store.automationSession(rule) : undefined;
+    return named && knows(named) ? named : GENERAL_MAIN_SESSION;
+  }
+
+  /** How many cards wait for the captain's answer in each conversation. */
+  needing(): Map<string, number> {
+    const { stack } = this.options;
+    const counts = new Map<string, number>();
+    for (const card of stack.shown()) {
+      // A reply sent the card back: its author has the next move.
+      if (card.actions.length === 0 || card.sentBackAt !== undefined) continue;
+      const session = askOf(card.id)?.session ?? this.standing(card)?.session;
+      if (session) counts.set(session, (counts.get(session) ?? 0) + 1);
+    }
+    return counts;
   }
 
   /** What a reply on the card brings the session after the captain's own words. */
@@ -351,7 +369,7 @@ export class MainSessionCards {
     );
     const notes = about.flatMap((each) => each.notes ?? []);
     const answers = about.findLast((each) => each.answers?.length)?.answers;
-    const project = this.options.projectName(session);
+    const name = this.options.nameOf(session);
     const said = note?.trim();
     const to = stack.firstmateAnswers(card) ? ("firstmate" as const) : ("crewmate" as const);
     const ids = messages.map((message) => message.id);
@@ -366,7 +384,7 @@ export class MainSessionCards {
           ...(notes.length > 0 ? { notes } : {}),
           ...(answers ? { answers } : {}),
           kept,
-          ...(project ? { project } : {}),
+          ...(name ? { session: name } : {}),
           ...(said ? { note: said } : {}),
         },
         (why) => this.undelivered(session, card, ids, why),

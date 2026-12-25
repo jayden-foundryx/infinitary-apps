@@ -18,6 +18,7 @@ export type MainSessionToolHost = {
   handOver(input: HandOverInput): string;
   scratchCopy(repository: string): Promise<string>;
   handedOver(task?: string): string;
+  offerSession(input: { name: string; repositories: string[] }): string;
   withdrawApproval(call: string): string;
   readCard(card?: string): string;
   passOn(input: { card: string; messages: string[]; note?: string }): Promise<string>;
@@ -58,7 +59,7 @@ export function mainSessionTools(host: MainSessionToolHost) {
         repositories: Type.Optional(
           Type.Array(Type.String(), {
             description:
-              "The repositories it touches, by name or id; each becomes a task of its own. Leave it out when the project holds one.",
+              "The repositories it touches, by name or id; each becomes a task of its own. Leave it out when the session holds one.",
           }),
         ),
         validated_by: Type.Optional(
@@ -74,7 +75,7 @@ export function mainSessionTools(host: MainSessionToolHost) {
       name: "scratch_copy",
       label: "Copy a repository to try something",
       description:
-        "Answer the folder of your own copy of one of the project's repositories, made from its last commits when there is none yet. Change, build and run there as you like: it is a sketch that never merges.",
+        "Answer the folder of your own copy of one of this session's repositories, made from its last commits when there is none yet. Change, build and run there as you like: it is a sketch that never merges.",
       parameters: Type.Object({
         repository: Type.String({ description: "The repository, by name or id." }),
       }),
@@ -121,6 +122,20 @@ export function mainSessionTools(host: MainSessionToolHost) {
         ),
       }),
       run: async (input) => ({ text: await host.passOn(input) }),
+    }),
+    boundTool({
+      name: "offer_session",
+      label: "Suggest a session",
+      description:
+        "Suggest a new session over repositories the captain added, when the talk needs code this session does not hold. A button under your reply opens New session with your name and repositories filled in; only the captain makes it.",
+      parameters: Type.Object({
+        name: Type.String({ description: "A short name for the session, such as its topic." }),
+        repositories: Type.Array(Type.String(), {
+          description:
+            "The repositories it would hold, by name or id, from those you were told of.",
+        }),
+      }),
+      run: (input) => ({ text: host.offerSession(input) }),
     }),
     boundTool({
       name: "withdraw_approval",

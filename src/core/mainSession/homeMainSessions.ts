@@ -13,6 +13,7 @@ import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
 import type { ActionGateOptions } from "../policy/actionGateService";
 import { trustedPlaces } from "../policy/trustedPlaces";
+import { sessionPlaceWords } from "../prompts/mainSession";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { HomeRouting } from "../routing/homeRouting";
 import {
@@ -30,6 +31,7 @@ import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { MainSessionApprovals } from "./approvals";
 import { mainSessionCardStack } from "./cardStack";
+import { carryOver } from "./carryOver";
 import { boundaryFinder, sessionFolders, sessionHands } from "./hands";
 import { MainSessions } from "./mainSessions";
 import { mainSessionSpec } from "./preset";
@@ -38,7 +40,7 @@ import { MainSessionStore } from "./store";
 
 /**
  * Home wiring for the main sessions (docs/main-sessions.md): the captain's
- * projects, the first mate's own model and account, and its inbox door.
+ * repositories, the first mate's own model and account, and its inbox door.
  * Each session keeps its transcripts under `mainSessionsDir`, which moves
  * with the home, and its copies under `mainSessionScratchDir`, which stay.
  */
@@ -57,6 +59,7 @@ export function startMainSessions({
   sessionFactories,
   crew: { jobs, approval, cards, supervisor, decisions },
   recordUsage,
+  usage,
   ticker,
   emit,
 }: {
@@ -64,7 +67,7 @@ export function startMainSessions({
   paths: AppPaths;
   inbox: InboxStore;
   tasks: TaskService;
-  repos: Pick<RepoRegistry, "get">;
+  repos: Pick<RepoRegistry, "list">;
   settings: SettingsStore;
   flagship: Flagship;
   firstmate: Pick<FirstmateAgent, "handOver" | "pokeInbox">;
@@ -76,7 +79,7 @@ export function startMainSessions({
   /** What a session shares with the crew. */
   crew: {
     /** Runs each session's commands, inside its wall. */
-    jobs: Pick<JobManager, "run">;
+    jobs: Pick<JobManager, "run" | "killForOwner">;
     approval: (machineId: string) => CrewApproval;
     cards: CardStore;
     supervisor: Pick<CrewSupervisor, "cards" | "cardActions" | "hostOps" | "overrides">;
@@ -84,6 +87,7 @@ export function startMainSessions({
     decisions: ActionGateOptions["models"];
   };
   recordUsage: HomeUsage["recordUsage"];
+  usage: Pick<HomeUsage["usageStore"], "sessionDays">;
   ticker: Pick<Ticker, "now" | "register">;
   emit: CoreEventSink;
 }): MainSessions {
@@ -107,32 +111,27 @@ export function startMainSessions({
     const picked = localSeat() ? undefined : model();
     return picked && flagship.resolveAccountId(picked.provider);
   };
-  const projects = () =>
-    tasks.projects.list().flatMap((project) => {
-      if (project.kind !== "repo" || project.archivedAt !== null) return [];
-      const repositories = tasks.projects
-        .repositoriesOf(project.id)
-        // The personal workspace is the app's own, not one of the captain's projects.
-        .filter((repo) => repo.kind !== "personal")
-        .map(({ id, name }) => ({ id, name, path: repos.get(id)?.path ?? null }));
-      return repositories.length > 0 ? [{ id: project.id, name: project.name, repositories }] : [];
-    });
-  const projectOf = (id: string) => projects().find((project) => project.id === id);
+  carryOver(store, tasks.projects, ticker.now());
+  const repositories = () =>
+    repos
+      .list()
+      // The personal workspace is the app's own, not one of the captain's repositories.
+      .filter((repo) => repo.kind !== "personal")
+      .map(({ id, name, path }) => ({ id, name, path: path ?? null }));
   const approvals = new MainSessionApprovals({
     store,
     inbox,
     cards,
     hostCards: supervisor.cards.hostCards,
     lane: MainSessions.laneOf,
-    projectName: (id) => projectOf(id)?.name,
+    nameOf: (id) => store.session(id)?.name,
     approval,
     models: decisions,
-    trusted: async (id) =>
-      (
-        await Promise.all(
-          (projectOf(id)?.repositories ?? []).map((repo) => trustedPlaces(repo.path ?? "")),
-        )
-      ).flat(),
+    trusted: async (id) => {
+      const held = new Set(store.session(id)?.repositoryIds);
+      const places = repositories().filter((repo) => held.has(repo.id));
+      return (await Promise.all(places.map((repo) => trustedPlaces(repo.path ?? "")))).flat();
+    },
     now: ticker.now,
     changed: (id, entries) => sessions.approvalMoved(id, entries),
   });
@@ -143,7 +142,9 @@ export function startMainSessions({
     inbox,
     tasks,
     now: ticker.now,
-    projects,
+    repositories,
+    tokens: (chat, crew) => usage.sessionDays(chat, crew, ticker.now()),
+    endPrograms: (owner) => jobs.killForOwner(owner),
     scratchDir: (id) => foldersOf(id).copies,
     stagingDir: (id) => foldersOf(id).staging,
     removeFiles: async () => {
@@ -153,7 +154,7 @@ export function startMainSessions({
     firstmate,
     cards: mainSessionCardStack(supervisor, tasks),
     approvals,
-    open: async (id, project, tools) => {
+    open: async (id, holding, tools) => {
       const picked = model();
       // `MainSessions` reads `key` first, so a model that went meanwhile is only a retry.
       if (!picked) throw new Error("No signed-in model can answer now.");
@@ -167,34 +168,29 @@ export function startMainSessions({
       const folders = foldersOf(id);
       const recordDir = join(paths.mainSessionsDir, id, binding.backend);
       await mkdir(recordDir, { recursive: true });
-      const repositories = await Promise.all(
-        (project?.repositories ?? []).map(async (repo) => ({
+      const held = await Promise.all(
+        holding.repositories.map(async (repo) => ({
           ...repo,
           path: repo.path !== null && (await stands(repo.path)) ? repo.path : null,
         })),
       );
-      const held = () => approval(LOCAL_MACHINE_ID);
+      const mode = () => approval(LOCAL_MACHINE_ID);
       const hands = await sessionHands({
         id,
         owner: MainSessions.laneOf(id),
         paths,
-        repositories: repositories.flatMap((repo) => repo.path ?? []),
+        repositories: held.flatMap((repo) => repo.path ?? []),
         runtime: binding.backend,
         boundary: await boundary(),
         jobs,
-        approval: held,
+        approval: mode,
         actionGate: approvals.askFor(id),
       });
       const resume = await resumeOn(binding.backend, store.resume(id));
       const session = await factory.open(
         mainSessionSpec({
           owner: MainSessions.laneOf(id),
-          place: {
-            ...(project ? { project: project.name } : {}),
-            repositories,
-            scratchDir: folders.copies,
-            tempDir: folders.temp,
-          },
+          place: { scratchDir: folders.copies, tempDir: folders.temp },
           binding,
           model: picked,
           tools: [...tools, ...hands.tools],
@@ -203,13 +199,14 @@ export function startMainSessions({
           ownDir: folders.own,
           clientDir: folders.client,
           ...(resume ? { resume } : {}),
-          approval: held,
+          approval: mode,
           actionGate: approvals.askFor(id),
           summaryPoint: () => settings.getSummaryPoint(),
         }),
       );
       return {
         session,
+        place: sessionPlaceWords({ ...holding, repositories: held, added: repositories() }),
         model: picked,
         resumed: resume !== undefined && session.takeRenewal() === undefined,
         ...(binding.accountId ? { accountId: binding.accountId } : {}),

@@ -290,7 +290,7 @@ export class CardReplies {
   holdMergeFor(
     card: Card,
     said: { words: string; notes?: CardNote[]; answers?: CardAnswer[] },
-    project: string | undefined,
+    session: string | undefined,
   ): void {
     const task = card.taskId ? this.core.options.tasks.get(card.taskId) : undefined;
     if (!task || this.replyToFirstmate(card, said.words, false)) return;
@@ -310,7 +310,7 @@ export class CardReplies {
             words: said.words,
             ...(said.notes?.length ? { notes: said.notes } : {}),
             ...(said.answers?.length ? { answers: said.answers } : {}),
-            mergeHeld: project ? { project } : {},
+            mergeHeld: session ? { session } : {},
           },
         },
         "captain",

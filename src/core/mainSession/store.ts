@@ -62,6 +62,23 @@ const parsed = (json: string): MainSessionEntry => mainSessionEntrySchema.parse(
 /** One of the captain's own messages. */
 export type CaptainEntry = Extract<MainSessionEntry, { type: "captain" }>;
 
+/** One session as the record keeps it. */
+export type KeptSession = {
+  id: string;
+  /** Absent for General, and for a row `carryOver` has not named yet. */
+  name?: string;
+  createdAt: number;
+  archivedAt?: number;
+  repositoryIds: string[];
+};
+
+type SessionRow = {
+  id: string;
+  created_at: number;
+  name: string | null;
+  archived_at: number | null;
+};
+
 type HandoverRow = { id: string; session_id: string; ask_id: string; at: number; settled: number };
 
 /**
@@ -77,6 +94,7 @@ export class MainSessionStore {
     return this.db.transaction(write)();
   }
 
+  /** Makes sure a row stands for General, which exists before anything is said there. */
   open(id: string, at: number): void {
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT OR IGNORE INTO main_sessions (id, created_at) VALUES (?, ?)").run(
@@ -89,6 +107,116 @@ export class MainSessionStore {
     // i18n-exempt: SQL, never shown to a person
     const rows = prepared(this.db, "SELECT id FROM main_sessions ORDER BY created_at").all();
     return (rows as { id: string }[]).map((row) => row.id);
+  }
+
+  /** Whether a session the captain made, or General once it was used, stands. */
+  has(id: string): boolean {
+    // i18n-exempt: SQL, never shown to a person
+    return prepared(this.db, "SELECT 1 FROM main_sessions WHERE id = ?").get(id) !== undefined;
+  }
+
+  /** Every session on the record, archived ones included, newest first. */
+  sessions(): KeptSession[] {
+    // i18n-exempt: SQL, never shown to a person
+    const rows = prepared(
+      this.db,
+      "SELECT id, created_at, name, archived_at FROM main_sessions ORDER BY created_at DESC, rowid DESC",
+    ).all() as SessionRow[];
+    return rows.map((row) => this.keptSession(row));
+  }
+
+  session(id: string): KeptSession | undefined {
+    // i18n-exempt: SQL, never shown to a person
+    const row = prepared(
+      this.db,
+      "SELECT id, created_at, name, archived_at FROM main_sessions WHERE id = ?",
+    ).get(id) as SessionRow | undefined;
+    return row && this.keptSession(row);
+  }
+
+  private keptSession(row: SessionRow): KeptSession {
+    const held = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT repo_id FROM main_session_repositories WHERE session_id = ? ORDER BY position",
+    ).all(row.id) as { repo_id: string }[];
+    return {
+      id: row.id,
+      ...(row.name !== null ? { name: row.name } : {}),
+      createdAt: row.created_at,
+      ...(row.archived_at !== null ? { archivedAt: row.archived_at } : {}),
+      repositoryIds: held.map((each) => each.repo_id),
+    };
+  }
+
+  /** Makes a session, or gives a row `carryOver` found its name and repositories. */
+  save(session: KeptSession): void {
+    this.together(() => {
+      this.open(session.id, session.createdAt);
+      // i18n-exempt: SQL, never shown to a person
+      prepared(this.db, "UPDATE main_sessions SET name = ?, archived_at = ? WHERE id = ?").run(
+        session.name ?? null,
+        session.archivedAt ?? null,
+        session.id,
+      );
+      // i18n-exempt: SQL, never shown to a person
+      prepared(this.db, "DELETE FROM main_session_repositories WHERE session_id = ?").run(
+        session.id,
+      );
+      const add = prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        "INSERT INTO main_session_repositories (session_id, position, repo_id) VALUES (?, ?, ?)",
+      );
+      session.repositoryIds.forEach((repo, position) => {
+        add.run(session.id, position, repo);
+      });
+    });
+  }
+
+  /** Drops a row nothing was ever said in; one that holds anything stays. */
+  dropUnused(id: string): boolean {
+    return (
+      prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        `DELETE FROM main_sessions WHERE id = @id
+           AND NOT EXISTS (SELECT 1 FROM main_session_entries WHERE session_id = @id)
+           AND NOT EXISTS (SELECT 1 FROM main_session_handovers WHERE session_id = @id)`,
+      ).run({ id }).changes > 0
+    );
+  }
+
+  /** The session each automation rule named for its cards, by the rule's id. */
+  automations(): { ruleId: string; sessionId: string }[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT rule_id, session_id FROM main_session_automations",
+    ).all() as { rule_id: string; session_id: string }[];
+    return rows.map((row) => ({ ruleId: row.rule_id, sessionId: row.session_id }));
+  }
+
+  automationSession(ruleId: string): string | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT session_id FROM main_session_automations WHERE rule_id = ?",
+    ).get(ruleId) as { session_id: string } | undefined;
+    return row?.session_id;
+  }
+
+  setAutomationSession(ruleId: string, sessionId: string | null): void {
+    if (sessionId === null)
+      // i18n-exempt: SQL, never shown to a person
+      prepared(this.db, "DELETE FROM main_session_automations WHERE rule_id = ?").run(ruleId);
+    else
+      prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        `INSERT INTO main_session_automations (rule_id, session_id) VALUES (?, ?)
+         ON CONFLICT (rule_id) DO UPDATE SET session_id = excluded.session_id`,
+      ).run(ruleId, sessionId);
   }
 
   resume(id: string): SessionResume | undefined {
@@ -308,16 +436,21 @@ export class MainSessionStore {
     };
   }
 
-  /** Settings' purge: every conversation and what each handed over. */
+  /**
+   * Settings' purge: every conversation and what each handed over. The
+   * sessions themselves stay, as the projects do: names, repositories and
+   * the automations that name them are the captain's setup.
+   */
   purge(): void {
     this.together(() => {
       for (const table of [
         "main_session_handover_tasks",
         "main_session_handovers",
         "main_session_entries",
-        "main_sessions",
       ])
         prepared(this.db, `DELETE FROM ${table}`).run();
+      // i18n-exempt: SQL, never shown to a person
+      prepared(this.db, "UPDATE main_sessions SET read_seq = 0, resume_json = NULL").run();
     });
   }
 
@@ -337,6 +470,28 @@ export class MainSessionStore {
        JOIN main_session_handover_tasks t ON t.handover_id = h.id WHERE t.task_id = ? ORDER BY h.at`,
     ).all(taskId) as HandoverRow[];
     return rows.flatMap((row) => this.kept(row) ?? []);
+  }
+
+  /** The tasks a session's handovers made, in the order they were handed over. */
+  tasksOf(sessionId: string): string[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT t.task_id AS id FROM main_session_handovers h
+       JOIN main_session_handover_tasks t ON t.handover_id = h.id
+       WHERE h.session_id = ? ORDER BY h.at, t.rowid`,
+    ).all(sessionId) as { id: string }[];
+    return [...new Set(rows.map((row) => row.id))];
+  }
+
+  /**
+   * Of a session's tasks, those whose tokens are its own: a task two
+   * sessions handed over counts in the one whose handover came first.
+   */
+  countedTasksOf(sessionId: string): string[] {
+    return this.tasksOf(sessionId).filter(
+      (taskId) => this.handoversOfTask(taskId)[0]?.handover.sessionId === sessionId,
+    );
   }
 
   /** Handovers whose work still runs, or with none made of them yet. */

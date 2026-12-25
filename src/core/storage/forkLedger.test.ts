@@ -99,6 +99,7 @@ function numberedRecord(entries: Migration[]): string {
   const db = raw(dir);
   // The base is the whole list until the original grows, and then the fork's own ran too.
   if (NUMBERED_FORK_BASE === DATABASE_VERSION) {
+    db.exec("DROP TABLE main_session_automations; DROP TABLE main_session_repositories;");
     db.exec("DROP TABLE main_session_handover_tasks; DROP TABLE main_session_handovers;");
     db.exec("DROP TABLE main_session_entries; DROP TABLE main_sessions;");
     db.exec("DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs;");

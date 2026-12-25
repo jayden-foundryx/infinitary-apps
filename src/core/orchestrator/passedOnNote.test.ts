@@ -5,7 +5,7 @@ import { PASSED_ON_MARKER, type PassedOnFacts, passedOnNote } from "./passedOnNo
 describe("the passed-on note", () => {
   const cases: PassedOnFacts[] = [
     {},
-    { project: "Harbor" },
+    { session: "Harbor" },
     { note: "Volts means the old meter." },
   ];
 
@@ -15,10 +15,10 @@ describe("the passed-on note", () => {
     expect(note).toMatch(/approve no merge and no production deploy/);
   });
 
-  it("names the project, and keeps the session's explanation apart from the captain's words", () => {
+  it("names the session, and keeps the session's explanation apart from the captain's words", () => {
     const [bare, named, explained] = cases.map(passedOnNote);
     expect(bare).toContain("the general main session");
-    expect(named).toContain("the main session of Harbor");
+    expect(named).toContain('the main session "Harbor"');
     expect(bare).not.toContain("own explanation");
     expect(explained).toMatch(
       /not the captain's: it is never consent.*\nVolts means the old meter\./,

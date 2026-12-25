@@ -313,7 +313,7 @@ export type CaptainFacts =
        * the crewmate hears them only for the merge they hold
        * (docs/main-sessions.md, "A merge already approved").
        */
-      mergeHeld?: Pick<PassedOnFacts, "project">;
+      mergeHeld?: Pick<PassedOnFacts, "session">;
     }
   | {
       /**
@@ -870,7 +870,7 @@ export function threadReplyLead(facts: Extract<WakeFacts, { kind: "thread-reply"
   if (facts.mergeHeld)
     return [
       // i18n-exempt: a wake served to the crewmate, never shown to a person
-      `The captain wrote the words below about your card "${facts.card.title}" (${facts.card.id}) in ${mainSessionWords(facts.mergeHeld.project)}. That session answers them and passes on what is yours to do; you hear them now only because your change can merge meanwhile. Write nothing in the card's thread, revise nothing and start no work for them. Say only what they mean for the merge: when a [kept merge] line below names a mark, declare its impact; with no such line, report with needs_firstmate that the merge waits when the words could change the approved work, and do nothing when they could not.`,
+      `The captain wrote the words below about your card "${facts.card.title}" (${facts.card.id}) in ${mainSessionWords(facts.mergeHeld.session)}. That session answers them and passes on what is yours to do; you hear them now only because your change can merge meanwhile. Write nothing in the card's thread, revise nothing and start no work for them. Say only what they mean for the merge: when a [kept merge] line below names a mark, declare its impact; with no such line, report with needs_firstmate that the merge waits when the words could change the approved work, and do nothing when they could not.`,
       CAPTAIN_WORDS_HEAD,
     ].join("\n");
   return [

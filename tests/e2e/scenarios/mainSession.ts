@@ -20,7 +20,7 @@ const CAPTAIN_ID = /\[captain message ([^\]\s]+)\]/g;
 export function mainSession(ask: string): Scenario {
   return () =>
     ({ body, latestUserTail, hasToolResults }) => {
-      if (!body.includes("You are the main session of")) return undefined;
+      if (!body.includes("You are a main session in Infinitary")) return undefined;
       if (hasToolResults) return { text: HANDED_REPLY };
       if (latestUserTail.includes("[result]")) return { text: RESULT_REPLY };
       if (latestUserTail.includes(DISCUSS_PROMPT)) return { text: DISCUSS_REPLY };

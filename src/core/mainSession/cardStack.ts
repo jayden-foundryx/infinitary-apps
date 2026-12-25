@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { CARD_REPLY_MAX_CHARS, onStage } from "@shared/cards";
 import { loadImages } from "../attachments";
-import { firstmateCardProjects } from "../orchestrator/cardProjects";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import { ruleOfRunCard } from "../orchestrator/runCards";
 import type { MessageFile } from "../overflow";
 import type { TaskService } from "../tasks/taskService";
 import type { MainSessionCardStack } from "./cards";
@@ -16,7 +16,7 @@ import type { KeptFile } from "./store";
  */
 export function mainSessionCardStack(
   supervisor: Pick<CrewSupervisor, "cards" | "cardActions">,
-  tasks: Pick<TaskService, "get" | "resolve" | "capture">,
+  tasks: Pick<TaskService, "capture">,
 ): MainSessionCardStack {
   const { cards, cardActions } = supervisor;
   const shown = () =>
@@ -26,16 +26,9 @@ export function mainSessionCardStack(
     find: (id) => cards.shown(id) ?? cards.get(id) ?? cards.ended.get(id),
     isOpen: (id) => cards.get(id) !== undefined,
     holder: (id) => cards.runs.showing(id),
-    projects: (card) => {
-      const about = [card.id, ...cards.runs.listedIn(card.id)].flatMap((id) => cards.get(id) ?? []);
-      return about.flatMap((each) => {
-        const project = each.taskId ? tasks.get(each.taskId)?.projectId : undefined;
-        return [
-          ...(project ? [project] : []),
-          ...(firstmateCardProjects(tasks, each) ?? []).map((one) => one.projectId),
-        ];
-      });
-    },
+    rule: (card) =>
+      ruleOfRunCard(card.id) ??
+      (card.taskId ? tasks.capture.automationRun(card.taskId)?.ruleId : undefined),
     read: (id) => cards.threads.cardRead(id),
     messages: (id) => cards.messages(id),
     ending: (id) => cards.past(id)?.ending,
@@ -78,7 +71,7 @@ export function mainSessionCardStack(
         undefined,
         {
           facts: {
-            ...(words.project ? { project: words.project } : {}),
+            ...(words.session ? { session: words.session } : {}),
             ...(words.note ? { note: words.note } : {}),
           },
           files: words.kept.files,
@@ -90,7 +83,7 @@ export function mainSessionCardStack(
       if (!line) throw new Error("The reply left no line on the card.");
       return line.id;
     },
-    holdMerge: (card, about, words, project) =>
+    holdMerge: (card, about, words, session) =>
       cardActions.holdMergeFor(
         card,
         {
@@ -98,7 +91,7 @@ export function mainSessionCardStack(
           ...(about.notes ? { notes: about.notes } : {}),
           ...(about.answers ? { answers: about.answers } : {}),
         },
-        project,
+        session,
       ),
   };
 }

@@ -14,6 +14,7 @@ import { mainSessionsOver as mainSessions } from "../../../tests/helpers/mainSes
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PASSED_ON_MARKER } from "../orchestrator/passedOnNote";
 import { initOverflowDir } from "../overflow";
+import { RUN_NOTE_KEY } from "../tasks/taskOrigin";
 import { replyInMainSession } from "./message";
 
 /** Cards in the main sessions over the real stack, crew and record; only the models are played. */
@@ -22,15 +23,15 @@ fakeCrewTimersEachTest();
 const captains = (entries: MainSessionEntry[]) =>
   entries.filter((entry) => entry.type === "captain");
 
-/** A crewmate at work on a project's task, with its card up. */
-async function withCard(crewmate: FakeCrewmate = fakeCrewmate()) {
+/** A crewmate at work on a task a session handed over, with its card up. */
+async function withCard(crewmate: FakeCrewmate = fakeCrewmate(), options: { rule?: string } = {}) {
   initOverflowDir(scratchDir("main-session-cards-"));
   const h = setup(crewmate);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Fix the meter",
     intent: intentOf("fix the meter's unit"),
   });
-  const harbor = h.tasks.get(taskId)?.projectId ?? "";
+  const harbor = "session-harbor";
   await tick();
   await h.specs[0]?.onCard?.({
     title: "Which unit first?",
@@ -44,7 +45,17 @@ async function withCard(crewmate: FakeCrewmate = fakeCrewmate()) {
   await tick();
   const card = h.supervisor.cards.snapshot().find((each) => each.title === "Which unit first?");
   if (!card) throw new Error("no card is up");
-  const main = mainSessions(h, [{ id: harbor, name: "Harbor" }]);
+  const main = mainSessions(h, [
+    { id: harbor, name: "Harbor", tasks: options.rule ? [] : [taskId] },
+  ]);
+  if (options.rule) {
+    // An automation's run started the work, and the captain named this session for "nightly".
+    h.tasks.note(taskId, "Started by an automation", {
+      actor: "host",
+      data: { [RUN_NOTE_KEY]: { kind: "automation", ruleId: options.rule } },
+    });
+    main.sessions.setAutomationSession({ ruleId: "nightly", sessionId: harbor });
+  }
   main.sessions.start();
   await tick();
   const reply = async (text: string, cardId = card.id) => {
@@ -56,22 +67,22 @@ async function withCard(crewmate: FakeCrewmate = fakeCrewmate()) {
 }
 
 describe("cards in the main sessions", () => {
-  it("puts each card once in its project's conversation, and one with no project in the general one", async () => {
+  it("puts each card once in the session whose handover made its task, and any other in General", async () => {
     const h = await withCard();
     h.supervisor.cards.addFirstmateCard({ ...firstmateCard("fm-plain", "", "Plain", []) } as never);
     h.main.sessions.moved();
     h.main.sessions.moved();
     await tick();
-    expect(h.main.entries(h.harbor)).toEqual([
+    expect(h.main.entries(h.harbor).filter((entry) => entry.type !== "handover")).toEqual([
       expect.objectContaining({ type: "card", cardId: h.card.id }),
     ]);
     expect(h.main.entries(GENERAL_MAIN_SESSION).map((entry) => entry.type)).toEqual(["card"]);
     // A card alone opens no model turn.
     expect(h.main.factory.sessions).toHaveLength(0);
-    const again = mainSessions(h, [{ id: h.harbor, name: "Harbor" }]);
+    const again = mainSessions(h, [{ id: h.harbor, name: "Harbor", tasks: [h.taskId] }]);
     again.sessions.start();
     await tick();
-    expect(again.entries(h.harbor)).toHaveLength(1);
+    expect(again.entries(h.harbor).filter((entry) => entry.type === "card")).toHaveLength(1);
   });
 
   it("answers a reply itself, with the card fenced as data, and writes nothing on the card", async () => {
@@ -173,7 +184,7 @@ describe("cards in the main sessions", () => {
     await h.main.call(h.harbor, "pass_on", { card: h.card.id, messages: [said?.id] });
     h.supervisor.cardActions.act(h.card.id, "watts");
     await tick();
-    const again = mainSessions(h, [{ id: h.harbor, name: "Harbor" }]);
+    const again = mainSessions(h, [{ id: h.harbor, name: "Harbor", tasks: [h.taskId] }]);
     again.sessions.start();
     await tick();
     expect(captains(again.entries(h.harbor))[0]).toMatchObject({ passed: [{ state: "ended" }] });
@@ -235,5 +246,28 @@ describe("cards in the main sessions", () => {
     await h.main.call(h.harbor, "pass_on", { card: h.card.id, messages: [said?.id] });
     expect(h.supervisor.cards.messages(h.card.id)[0]).toMatchObject({ who: "captain" });
     expect(h.main.entries(h.harbor).at(-1)).toMatchObject({ type: "captain" });
+  });
+
+  it.each([
+    { rule: "nightly", session: "session-harbor" },
+    { rule: "weekly", session: GENERAL_MAIN_SESSION },
+  ])("gives a card of the $rule automation's work to $session", async ({ rule, session }) => {
+    const h = await withCard(fakeCrewmate(), { rule });
+    const cards = h.main.entries(session).filter((entry) => entry.type === "card");
+    expect(cards).toEqual([expect.objectContaining({ cardId: h.card.id })]);
+    expect(h.main.sessions.automations()).toEqual([{ ruleId: "nightly", sessionId: h.harbor }]);
+    h.main.sessions.setAutomationSession({ ruleId: "nightly", sessionId: null });
+    expect(h.main.sessions.automations()).toEqual([]);
+  });
+
+  it("counts a card that waits for the captain, also in an archived session, until they answer", async () => {
+    const h = await withCard();
+    const summary = () => h.main.sessions.list().find((each) => each.id === h.harbor);
+    expect(summary()).toMatchObject({ waiting: 1 });
+    await h.main.sessions.edit({ id: h.harbor, archived: true });
+    expect(summary()).toMatchObject({ waiting: 1, archivedAt: expect.any(Number) });
+    h.supervisor.cardActions.act(h.card.id, "watts");
+    await tick();
+    expect(summary()).not.toHaveProperty("waiting");
   });
 });

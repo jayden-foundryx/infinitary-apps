@@ -34,8 +34,8 @@ export type MainSessionApprovalsOptions = {
   hostCards: Pick<HostCardStack, "raiseHostCard" | "withdrawHostCard">;
   /** A conversation's inbox lane. */
   lane: (id: string) => string;
-  /** The project's name, or undefined for the general session. */
-  projectName: (id: string) => string | undefined;
+  /** The session's name, or undefined for the general session. */
+  nameOf: (id: string) => string | undefined;
   approval: ActionGateOptions["approval"];
   models: ActionGateOptions["models"];
   /** The places its repositories already send to, which the reviewer trusts. */
@@ -74,7 +74,7 @@ export class MainSessionApprovals {
       task: (session) => ({
         id: options.lane(session),
         session,
-        title: options.projectName(session) ?? "",
+        title: options.nameOf(session) ?? "",
         goal: null,
         intent: null,
       }),
@@ -190,7 +190,7 @@ export class MainSessionApprovals {
 
   private card(session: string, key: string, call: { tool: string; input: string }) {
     const id = `${CARD}${session}-${key}-${randomUUID().slice(0, 8)}`;
-    const project = this.options.projectName(session);
+    const name = this.options.nameOf(session);
     const allow = m.secretsAllowOnce();
     const press = (choice: string): Pick<Card["actions"][number], "id" | "effect"> => ({
       id: choice,
@@ -198,8 +198,8 @@ export class MainSessionApprovals {
     });
     return {
       id,
-      meta: project ?? "",
-      title: project ? m.mainSessionAskTitle({ project }) : m.mainSessionAskTitleGeneral(),
+      meta: name ?? "",
+      title: name ? m.mainSessionAskTitle({ project: name }) : m.mainSessionAskTitleGeneral(),
       body: `<p>${escapeHtml(m.mainSessionAskBody())}</p>${gateStrip(allow, call)}`,
       actions: [
         {

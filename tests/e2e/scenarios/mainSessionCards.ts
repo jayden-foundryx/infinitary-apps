@@ -33,7 +33,7 @@ export function mainSessionCards(ask: string, read: CardWords): Scenario {
     ({ body, hasToolResults, isFirstmate }) => {
       // Only the words served: the tail also carries the tools, whose descriptions name the same marks.
       const { user, tail } = sinceLastUser(body);
-      if (body.includes("You are the main session of")) {
+      if (body.includes("You are a main session in Infinitary")) {
         if (hasToolResults)
           return { text: calledTool(tail, "pass_on") ? PASSED_REPLY : HANDED_LANTERNS };
         if (user.includes("[card answer]")) return { text: ANSWER_REPLY };

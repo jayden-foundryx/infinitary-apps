@@ -1,6 +1,7 @@
 {
   "mainSessionAboutCard": "About {title}",
   "mainSessionAboutCardDrop": "Write without this card",
+  "mainSessionArchivedNoMessage": "This session is archived. Bring it back to write here.",
   "mainSessionAskBody": "Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.",
   "mainSessionAskTitle": "Let the {project} conversation make this call?",
   "mainSessionAskTitleGeneral": "Let this conversation make this call?",
@@ -11,9 +12,11 @@
     "one": "{count} card waiting",
     "other": "{count} cards waiting"
   },
+  "mainSessionEarlier": "Earlier conversation",
   "mainSessionEmpty": "Write a message or attach something first.",
   "mainSessionGeneral": "General",
-  "mainSessionGone": "This project was removed, so its conversation takes no more messages.",
+  "mainSessionGeneralStays": "General always stays as it is. Make a new session to choose its repos.",
+  "mainSessionGone": "This session is gone, so it takes no more messages.",
   "mainSessionHandedOver": "Handed to the crew",
   "mainSessionKindAnswer": "Answer a question",
   "mainSessionKindChange": "Make the change",
@@ -36,6 +39,7 @@
   "mainSessionReadFailed": "This conversation could not be read.",
   "mainSessionReading": "Reading the conversation…",
   "mainSessionReplyWent": "Your reply went to the main conversation of {name}, which answers it.",
+  "mainSessionRepositoryGone": "One of these repos is no longer in the app. Pick again.",
   "mainSessionStop": "Stop",
   "mainSessionSwitcher": "Conversations",
   "mainSessionToNewest": "Go to the newest",

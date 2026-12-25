@@ -194,6 +194,16 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     mainSessions: {
       list: () => invoke("inf:main-sessions:list"),
+      create: (session) =>
+        readableRequest("inf:main-sessions:create", () =>
+          invoke("inf:main-sessions:create", session),
+        ),
+      edit: (edit) =>
+        readableRequest("inf:main-sessions:edit", () => invoke("inf:main-sessions:edit", edit)),
+      tasks: (id) => invoke("inf:main-sessions:tasks", { id }),
+      usage: (id) => invoke("inf:main-sessions:usage", { id }),
+      automations: () => invoke("inf:main-sessions:automations"),
+      setAutomation: (named) => invoke("inf:main-sessions:automation-session", named),
       read: (request) => invoke("inf:main-sessions:read", request),
       send: (message) =>
         readableRequest("inf:main-sessions:send", () => invoke("inf:main-sessions:send", message)),
@@ -264,6 +274,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       forgetKept: (id) => invoke("inf:automation:kept-forget", id),
     },
     repos: {
+      find: (path) => readableRequest("inf:repos:find", () => invoke("inf:repos:find", path)),
       setup: (spec, accounts) =>
         readableRequest("inf:repos:setup", () =>
           accounts?.length

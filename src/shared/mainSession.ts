@@ -5,18 +5,19 @@ import { pastedFilesSchema } from "./composer";
 import { messageFilesSchema, messagePicturesSchema } from "./pictureSets";
 
 /**
- * The main session: the captain's own conversation about one project, where
- * ideas are discussed and tried before any of them becomes a task
- * (STRATEGY.md, "One main session per project"). The first mate stays behind
- * it: a handover becomes tasks there, and each result comes back to the
- * session that handed it over.
+ * The main session: a conversation the captain makes, over the repositories
+ * they choose, where ideas are discussed and tried before any of them
+ * becomes a task (docs/main-sessions.md). The first mate stays behind it: a
+ * handover becomes tasks there, and each result comes back to the session
+ * that handed it over.
  *
- * These are the shapes the core and every view share. A project holds one
- * main session; `GENERAL_MAIN_SESSION` is the one for work with no project.
+ * These are the shapes the core and every view share. The captain makes as
+ * many as they like; `GENERAL_MAIN_SESSION` always stands and holds no
+ * repository.
  */
 export const GENERAL_MAIN_SESSION = "general";
 
-/** A project's id, or `GENERAL_MAIN_SESSION`. */
+/** One session's own id, or `GENERAL_MAIN_SESSION`; it says nothing about what the session holds. */
 export const mainSessionIdSchema = z.string().min(1);
 
 /** What a handover asks the crew for. */
@@ -78,6 +79,17 @@ export const passedOnSchema = z.object({
 });
 export type PassedOn = z.infer<typeof passedOnSchema>;
 
+/** The most characters a session's name holds, and the most repositories a session. */
+export const MAIN_SESSION_NAME_MAX = 80;
+export const MAIN_SESSION_REPOSITORIES_MAX = 200;
+
+/** A session the model suggests: what New session opens filled in with. */
+export const sessionOfferSchema = z.object({
+  name: z.string(),
+  repositoryIds: z.array(z.string()),
+});
+export type SessionOffer = z.infer<typeof sessionOfferSchema>;
+
 /** One entry of a main session's conversation, oldest first. */
 export const mainSessionEntrySchema = z.discriminatedUnion("type", [
   z.object({
@@ -99,6 +111,8 @@ export const mainSessionEntrySchema = z.discriminatedUnion("type", [
     text: z.string(),
     /** Still being written. */
     streaming: z.boolean().optional(),
+    /** A session it suggests making, whose repositories the talk needs; only the captain makes it. */
+    offer: sessionOfferSchema.optional(),
   }),
   z.object({
     type: z.literal("handover"),
@@ -108,7 +122,7 @@ export const mainSessionEntrySchema = z.discriminatedUnion("type", [
     /** The tasks the first mate made of it, once it has. */
     taskIds: z.array(z.string()),
   }),
-  /** A card of this project's work; its actions go to the work itself. */
+  /** A card that stands here; its actions go to the work itself. */
   z.object({
     type: z.literal("card"),
     id: z.string(),
@@ -130,8 +144,17 @@ export type MainSessionEntry = z.infer<typeof mainSessionEntrySchema>;
 /** One main session as a list draws it. */
 export const mainSessionSummarySchema = z.object({
   id: mainSessionIdSchema,
-  /** The project's name; absent for the general one, whose name is the view's own word. */
+  /** The captain's name for it; absent for the general one, whose name is the view's own word. */
   name: z.string().optional(),
+  /** The repositories it holds, in the order they were chosen; absent for the general one. */
+  repositories: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  createdAt: z.number().optional(),
+  /** Set while it is archived: it keeps everything, and no turn runs until it is brought back. */
+  archivedAt: z.number().optional(),
+  /** The cards here that wait for the captain's answer; absent when none does. */
+  waiting: z.number().int().positive().optional(),
+  /** Its tasks not closed yet, which go on while it is archived; absent when none runs. */
+  running: z.number().int().positive().optional(),
   state: z.enum(["idle", "working", "paused"]),
   /** What arrived since the captain last read it; cards that came one after another count once. */
   unread: z.number().int().nonnegative(),
@@ -204,3 +227,55 @@ export const mainSessionChangeSchema = z.object({
   entries: z.array(mainSessionEntrySchema),
 });
 export type MainSessionChange = z.infer<typeof mainSessionChangeSchema>;
+
+const sessionName = z.string().trim().min(1).max(MAIN_SESSION_NAME_MAX);
+const repositoryIds = z.array(z.string().min(1).max(128)).max(MAIN_SESSION_REPOSITORIES_MAX);
+
+/** A session the captain makes; with no repository it is a talk about ideas alone. */
+export const mainSessionCreateSchema = z.object({ name: sessionName, repositoryIds });
+export type MainSessionCreate = z.infer<typeof mainSessionCreateSchema>;
+
+/** What to change on one of the captain's sessions; what is left out stays. */
+export const mainSessionEditSchema = z.object({
+  id: mainSessionIdSchema.max(64),
+  name: sessionName.optional(),
+  repositoryIds: repositoryIds.optional(),
+  archived: z.boolean().optional(),
+});
+export type MainSessionEdit = z.infer<typeof mainSessionEditSchema>;
+
+/** The session as it now stands, or why nothing changed, in words a view shows as they are. */
+export const mainSessionEditResultSchema = z.discriminatedUnion("ok", [
+  z.object({ ok: z.literal(true), session: mainSessionSummarySchema }),
+  z.object({ ok: z.literal(false), text: z.string().min(1) }),
+]);
+export type MainSessionEditResult = z.infer<typeof mainSessionEditResultSchema>;
+
+/** The days a session's tokens are read for. */
+export const MAIN_SESSION_USAGE_DAYS = 7;
+
+/** One local day of a session's tokens. */
+export const mainSessionUsageDaySchema = z.object({
+  /** The local day, `YYYY-MM-DD`. */
+  day: z.string(),
+  /** The conversation's own tokens, without what it read back from a cache. */
+  chat: z.number().nonnegative(),
+  /** Its crew's: the tasks its handovers made, each counted in one session alone. */
+  crew: z.number().nonnegative(),
+  /** Tokens both read back from a cache, outside the two above. */
+  cached: z.number().nonnegative(),
+  /** A provider left some counts out, so the day holds at least this. */
+  incomplete: z.literal(true).optional(),
+});
+export type MainSessionUsageDay = z.infer<typeof mainSessionUsageDaySchema>;
+
+/** Oldest first and ending today, every day there. */
+export const mainSessionUsageSchema = z.object({ days: z.array(mainSessionUsageDaySchema) });
+export type MainSessionUsage = z.infer<typeof mainSessionUsageSchema>;
+
+/** The session an automation rule named for its cards; a rule with none is left out. */
+export const mainSessionAutomationSchema = z.object({
+  ruleId: z.string().min(1).max(200),
+  sessionId: mainSessionIdSchema.max(64).nullable(),
+});
+export type MainSessionAutomation = z.infer<typeof mainSessionAutomationSchema>;

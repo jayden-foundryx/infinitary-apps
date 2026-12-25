@@ -132,14 +132,19 @@ import type { SchedulerAnswer } from "./loadScheduler";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
 import type {
+  MainSessionAutomation,
   MainSessionCardReply,
   MainSessionCardReplyResult,
   MainSessionChange,
+  MainSessionCreate,
+  MainSessionEdit,
+  MainSessionEditResult,
   MainSessionPage,
   MainSessionReadRequest,
   MainSessionSend,
   MainSessionSendResult,
   MainSessionSummary,
+  MainSessionUsage,
 } from "./mainSession";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
@@ -193,6 +198,7 @@ import type {
 } from "./remoteLogin";
 import type {
   FolderOffer,
+  FoundRepositories,
   ProjectAccountRef,
   ProjectsFolderView,
   RepoMoveResult,
@@ -389,10 +395,20 @@ export type FirstmateApi = {
     /** One picture the captain sent, by a view shape's `sent` owner and its number from 1. */
     sentPicture: (owner: SentPictureOwner, number: number) => Promise<SentPictureRead>;
   };
-  /** The captain's conversations, one per project and a general one (docs/main-sessions.md). */
+  /** The captain's sessions (docs/main-sessions.md). */
   mainSessions: {
-    /** The general one first, then one for each project. */
+    /** The general one first, then the captain's own, newest first, archived ones among them. */
     list: () => Promise<MainSessionSummary[]>;
+    create: (session: MainSessionCreate) => Promise<MainSessionEditResult>;
+    /** Renames it, changes its repositories, archives it or brings it back. */
+    edit: (edit: MainSessionEdit) => Promise<MainSessionEditResult>;
+    /** The tasks its handovers made, by id. */
+    tasks: (id: string) => Promise<string[]>;
+    /** Its tokens and its crew's on each of the last seven local days. */
+    usage: (id: string) => Promise<MainSessionUsage>;
+    /** Which session each automation rule's cards go to, where one was named. */
+    automations: () => Promise<MainSessionAutomation[]>;
+    setAutomation: (named: MainSessionAutomation) => Promise<{ ok: true }>;
     /** One page, oldest first: the newest entries, or those just before `before`. */
     read: (request: MainSessionReadRequest) => Promise<MainSessionPage>;
     send: (message: MainSessionSend) => Promise<MainSessionSendResult>;
@@ -514,6 +530,8 @@ export type FirstmateApi = {
     forgetKept: (id: string) => Promise<{ id: string }>;
   };
   repos: {
+    /** The git repositories under a folder on the first mate's computer; it only looks. */
+    find: (path: string) => Promise<FoundRepositories>;
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
     /** A folder dropped on the main message box: its setup card goes up, or the project it already is. */
     offerFolder: (path: string) => Promise<FolderOffer>;
