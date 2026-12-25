@@ -110,7 +110,9 @@ A reply under a card shown while your first mate is down waits until it is back,
 - Type in it and press **Chat** to send a reply without choosing.
 - Type in it and press a choice to send your words with that choice.
 
-A reply goes to whoever wrote the card.
+In the window on your computer, a reply goes to the conversation the card stands in, and the answer comes there.
+Your words go on to the card's author, unchanged, when the author has to act.
+From your phone, a reply goes straight to whoever wrote the card.
 On a card Infinitary puts up itself, a reply goes to the crewmate that asked for it, or otherwise to your first mate.
 The first reply opens a thread beside the card, and the author answers there.
 The field and the card's buttons move to the foot of the thread, with **Chat** still last after the main choice.

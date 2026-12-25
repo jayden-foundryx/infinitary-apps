@@ -6,8 +6,12 @@
       "area": "firstmate",
       "title": "Talk about any card in its project's conversation",
       "body": "Every card now shows up in its project's conversation, and your reply on it goes there instead of straight to the crewmate who wrote it. The conversation knows what you discussed before, so it can answer in context. When the crewmate has to act, it gets your exact words, and its answer comes back to the same place. Buttons work as before, and only your own press merges or deploys. Replies from your phone still go to the card's author.",
+      "picture": {
+        "dark": "main-session-cards-dark.webp",
+        "light": "main-session-cards-light.webp",
+        "alt": "A project's conversation where a reply about a decision card was answered, passed on to its crewmate and answered there too"
+      },
       "docsSite": [
-        "the-first-mate",
         "cards-and-decisions"
       ],
       "provenance": {

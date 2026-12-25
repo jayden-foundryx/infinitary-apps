@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "62a80ff7d6df6a5b"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -155,7 +155,9 @@ Câu trả lời dưới một thẻ được hiển thị khi thuyền phó c�
 - Gõ vào ô và nhấn **TrÃ² chuyá»n** để gửi câu trả lời mà không chọn.
 - Gõ vào ô và nhấn một lựa chọn để gửi lời của bạn kèm lựa chọn đó.
 
-Câu trả lời được gửi tới người đã viết thẻ.
+Trong cửa sổ trên máy tính của bạn, câu trả lời được gửi vào cuộc trò chuyện có thẻ đó, và bạn được đáp lại ngay tại đó.
+Lời của bạn được chuyển nguyên văn tới người viết thẻ khi người đó cần hành động.
+Từ điện thoại của bạn, câu trả lời được gửi thẳng tới người đã viết thẻ.
 Trên một thẻ do chính Infinitary đưa ra, câu trả lời được gửi tới thủy thủ đã yêu cầu thẻ đó, hoặc nếu không thì tới thuyền phó của bạn.
 Câu trả lời đầu tiên mở một chuỗi trao đổi bên cạnh thẻ, và người viết trả lời tại đó.
 Ô trả lời và các nút của thẻ chuyển xuống cuối chuỗi trao đổi, với **TrÃ² chuyá»n** vẫn ở cuối, sau lựa chọn chính.
