@@ -26,10 +26,6 @@ test("the home shows a session's conversation beside the board, sends to it, and
   expect(shownEntry()).toBeNull();
   await expect.element(page.getByRole("button", { name: /1 card waiting/ })).toBeVisible();
 
-  // Section: this home is from before the captain's own sessions, so nothing offers one.
-  for (const mark of ["[data-home-new]", "[data-home-archived]", "[data-home-tokens]"])
-    expect(document.querySelector(mark), mark).toBeNull();
-
   // Section: the waiting card opens over the home, and Escape gives the conversation back.
   await userEvent.click(page.getByRole("button", { name: /1 card waiting/ }));
   await expect.poll(() => shownEntry()?.textContent).toContain(TITLE);
