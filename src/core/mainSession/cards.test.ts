@@ -52,6 +52,7 @@ async function withCard(crewmate: FakeCrewmate = fakeCrewmate(), options: { rule
     // An automation's run started the work, and the captain named this session for "nightly".
     h.tasks.note(taskId, "Started by an automation", {
       actor: "host",
+      news: false,
       data: { [RUN_NOTE_KEY]: { kind: "automation", ruleId: options.rule } },
     });
     main.sessions.setAutomationSession({ ruleId: "nightly", sessionId: harbor });

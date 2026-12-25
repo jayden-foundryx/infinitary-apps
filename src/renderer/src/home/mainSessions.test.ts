@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../app/store";
 import { card, resetShell } from "../app/storeTestKit";
 import {
+  listedSessions,
   replyInMainSession,
   shownSession,
   useMainSessions,
@@ -26,15 +27,20 @@ describe("the shown conversation", () => {
   const web = { id: "web", name: "web", state: "idle", unread: 0 } as const;
   const sessions = [general, app, web];
 
-  it("is the chosen one, else the focused project's, else the general one", () => {
-    expect(shownSession({ sessions, chosen: "web", focus: "app" })).toBe(web);
-    expect(shownSession({ sessions, chosen: null, focus: "app" })).toBe(app);
-    expect(shownSession({ sessions, chosen: null, focus: null })).toBe(general);
+  it("is the chosen one, else the general one", () => {
+    expect(shownSession({ sessions, chosen: "web" })).toBe(web);
+    expect(shownSession({ sessions, chosen: null })).toBe(general);
   });
 
-  it("is still one when its project was removed, or before the list is read", () => {
-    expect(shownSession({ sessions, chosen: "gone", focus: "gone" })).toBe(general);
-    expect(shownSession({ sessions: [], chosen: "web", focus: null }).id).toBe(general.id);
+  it("is still one when the chosen one is gone, or before the list is read", () => {
+    expect(shownSession({ sessions, chosen: "gone" })).toBe(general);
+    expect(shownSession({ sessions: [], chosen: "web" }).id).toBe(general.id);
+  });
+
+  it("is listed with General last, and an archived one only among the archived", () => {
+    const away = { ...web, archivedAt: 5 };
+    expect(listedSessions([general, app, away], false)).toEqual([app, general]);
+    expect(listedSessions([general, app, away], true)).toEqual([away]);
   });
 });
 

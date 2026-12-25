@@ -102,6 +102,8 @@ export const BOARD_LIST_PAGE = 20;
 export const BOARD_STACKED_PAGE = 3;
 /** The narrowest board body, in CSS pixels, that sets the five lanes side by side. */
 export const BOARD_COLUMNS_MIN_WIDTH = 720;
+/** The same beside a conversation, whose tiles leave out what their column says (docs/task-board.md, "Beside a conversation"). */
+export const BOARD_BESIDE_COLUMNS_MIN_WIDTH = 500;
 /**
  * How many earlier tasks one search answers at most, as the panel contract
  * names it (`PanelTaskSearch`): an answer this long may have been cut, so
@@ -138,6 +140,31 @@ export const BOARD_EMPTY_WORDS: Readonly<Record<BoardLane, string>> = {
 
 /** How deep a child tile indents at most, as a Tasks row does. */
 export const MAX_TILE_DEPTH = 2;
+
+/** The board's tasks among `ids`, with the parts under each of them at any depth. */
+export function boardOf(board: PanelTaskBoard, ids: readonly string[]): PanelTaskBoard {
+  const own = new Set(ids);
+  const byId = new Map(board.tasks.map((task) => [task.id, task]));
+  const among = (task: PanelTaskRow): boolean => {
+    const seen = new Set<string>();
+    for (let at: PanelTaskRow | undefined = task; at && !seen.has(at.id); ) {
+      if (own.has(at.id)) return true;
+      seen.add(at.id);
+      if (at.parentId !== null && own.has(at.parentId)) return true;
+      at = at.parentId === null ? undefined : byId.get(at.parentId);
+    }
+    return false;
+  };
+  return { ...board, tasks: board.tasks.filter(among) };
+}
+
+/** The repository a task works in: its own, its project's only one, else its project by name. */
+export function repositoryOf(task: PanelTaskRow, board: PanelTaskBoard): string {
+  if (task.repo) return task.repo.name;
+  const project = board.projects.find((each) => each.id === task.projectId);
+  const only = project?.repos?.length === 1 ? project.repos[0] : undefined;
+  return only?.name ?? project?.name ?? "";
+}
 
 export type BoardTile = {
   task: PanelTaskRow;

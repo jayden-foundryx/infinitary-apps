@@ -69,7 +69,7 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
-  /** The main session the box writes to: its project's name, or null for the general one. */
+  /** The main session the box writes to: its name, or null for the general one. */
   mainSession?: { name: string | null } | undefined;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
@@ -78,6 +78,9 @@ export function inputPlaceholder(input: {
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
   if (input.onCall) return [m.shellPromptOnCall()];
+  // A main session's box says whose it is; the microphone beside it says it takes speech.
+  if (input.mainSession?.name && !input.returnToMessageKey)
+    return [m.mainSessionMessageAbout({ name: input.mainSession.name }), m.mainSessionMessage()];
   const typeOnly = input.mainSession
     ? input.mainSession.name === null
       ? [m.mainSessionMessage()]

@@ -62,12 +62,15 @@ export function Talk({
   talk,
   away,
   greeting,
+  aside,
 }: {
   session: MainSessionSummary;
   talk: TalkState | undefined;
   away: boolean;
   /** What an empty conversation shows in place of its one line. */
   greeting: ReactNode;
+  /** The way to the cards that stand in no conversation, at the foot. */
+  aside?: ReactNode;
 }) {
   const status = useMainSessions((s) => s.status);
   const thisMac = useShellStore((s) => s.thisMac);
@@ -237,12 +240,12 @@ export function Talk({
         ) : session.state === "paused" ? (
           <span role="status">{session.why ?? m.mainSessionPaused()}</span>
         ) : null}
+        <span className="home-foot-end">{aside}</span>
         {below && (
           <Button
             variant="ghost"
             size="sm"
             data-home-newest=""
-            style={{ marginInlineStart: "auto" }}
             onClick={() => {
               const element = body.current;
               if (element) element.scrollTop = element.scrollHeight;

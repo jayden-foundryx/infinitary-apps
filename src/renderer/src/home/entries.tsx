@@ -2,23 +2,25 @@ import { cardAnswerLines } from "@shared/cardAnswerLines";
 import { noteTexts } from "@shared/cardNotes";
 import { type Card, cardPresentation, onStage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import type { HandoverKind, MainSessionEntry, PassedOn } from "@shared/mainSession";
+import type { HandoverKind, MainSessionEntry, PassedOn, SessionOffer } from "@shared/mainSession";
 import { taskStatusOf } from "@shared/taskPresentation";
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { CardTile } from "../app/ConversationCard";
 import { MateMark } from "../app/LastTurn";
 import { StackedCard } from "../app/stage/StackedCard";
 import { useShellStore } from "../app/store";
+import { useCardTask } from "../cards/cardTask";
 import { LinkedText } from "../cards/LinkedText";
 import { usePastCard } from "../cards/PastCard";
 import type { CollectAnswers } from "../cards/PrototypeBody";
 import { TaskKeyLink } from "../cards/TaskKey";
 import { useSeenReport } from "../cards/useSeenReport";
 import { Badge, type BadgeTone } from "../design/core/Badge";
+import { Button } from "../design/core/Button";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useCardKind } from "../plugins/host";
 import { useHomeTask } from "./homeTasks";
-import { useMainSessions } from "./mainSessions";
+import { openSessionDialog, useMainSessions } from "./mainSessions";
 import { Prose } from "./Prose";
 
 /**
@@ -65,17 +67,17 @@ function CaptainWords({ entry }: { entry: EntryOf<"captain"> }) {
     : [];
   return (
     <div className="conversation-you home-you">
-      {about ? (
-        <button
-          type="button"
-          className="home-about"
-          data-home-about={about.cardId}
-          onClick={() => openCard(about.cardId)}
-        >
-          {m.mainSessionAboutCard({ title: about.title })}
-        </button>
-      ) : null}
       <div className="conversation-bubble" data-home-you="">
+        {about ? (
+          <button
+            type="button"
+            className="home-about"
+            data-home-about={about.cardId}
+            onClick={() => openCard(about.cardId)}
+          >
+            {m.mainSessionAboutCard({ title: about.title })}
+          </button>
+        ) : null}
         <LinkedText text={[entry.text, ...placed].filter(Boolean).join("\n")} />
         {entry.attached?.length ? (
           <ul className="home-attached">
@@ -94,11 +96,31 @@ function CaptainWords({ entry }: { entry: EntryOf<"captain"> }) {
   );
 }
 
+/** A session the reply suggests: New session opens filled in with it, and only the captain starts it. */
+function Offer({ offer }: { offer: SessionOffer }) {
+  const own = useMainSessions((s) => s.own);
+  if (!own) return null;
+  return (
+    <span data-home-offer="">
+      <Button
+        variant="secondary"
+        size="sm"
+        onClick={() => openSessionDialog({ kind: "new", ...offer })}
+      >
+        {m.mainSessionOfferPress({ name: offer.name })}
+      </Button>
+    </span>
+  );
+}
+
 function Reply({ entry }: { entry: EntryOf<"reply"> }) {
   return (
     <div className="conversation-mate" data-home-reply={entry.streaming ? "writing" : "written"}>
-      <MateMark working={entry.streaming === true} />
-      <Prose text={entry.text} />
+      {entry.streaming ? <MateMark working /> : <span className="home-mark" aria-hidden="true" />}
+      <div className="home-reply">
+        <Prose text={entry.text} />
+        {entry.offer && <Offer offer={entry.offer} />}
+      </div>
     </div>
   );
 }
@@ -110,20 +132,31 @@ const HANDOVER_WORDS: Record<HandoverKind, () => string> = {
   deploy: () => m.mainSessionKindDeploy(),
 };
 
-/** One task as a row: its mark, its key as a link, and its title, which opens its record. */
-function TaskRow({ taskId, lead }: { taskId: string; lead?: ReactNode }) {
+/**
+ * One task as a row: its mark, its key as a link, and its title, which opens
+ * its record. A title the entry `named` over the row already is not said
+ * twice; the key opens the task there.
+ */
+function TaskRow({ taskId, lead, named }: { taskId: string; lead?: ReactNode; named?: string }) {
   const task = useHomeTask(taskId);
   return (
     <div className="home-task" data-home-task={taskId}>
       {lead ?? (task ? <TaskStatusMark reading={taskStatusOf(task)} /> : null)}
       {task?.key ? <TaskKeyLink task={task}>{task.key}</TaskKeyLink> : null}
-      <button
-        type="button"
-        className="home-task-title"
-        onClick={() => useShellStore.getState().openRecord(taskId)}
-      >
-        {task?.title ?? m.shellCardTaskRecord()}
-      </button>
+      {task?.key && task.title === named ? null : (
+        <button
+          type="button"
+          className="home-task-title"
+          onClick={() => useShellStore.getState().openRecord(taskId)}
+        >
+          {task?.title ?? m.shellCardTaskRecord()}
+        </button>
+      )}
+      {task && !lead ? (
+        <span className="home-task-state">
+          {[task.repo?.name, taskStatusOf(task).word].filter(Boolean).join(" · ")}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -143,7 +176,7 @@ function HandedOver({ entry }: { entry: EntryOf<"handover"> }) {
       {taskIds.length > 0 ? (
         <div className="home-tasks">
           {taskIds.map((taskId) => (
-            <TaskRow key={taskId} taskId={taskId} />
+            <TaskRow key={taskId} taskId={taskId} named={handover.title} />
           ))}
         </div>
       ) : (
@@ -187,6 +220,8 @@ function chatAbout(card: Pick<Card, "id" | "title">): void {
 function LiveCard({ card }: { card: Card }) {
   const theme = useShellStore((s) => s.theme);
   const kind = useCardKind(cardPresentation(card));
+  const task = useCardTask(card);
+  const waits = card.actions.length > 0;
   const box = useRef<HTMLDivElement>(null);
   // Seen once its head is in sight, as the stage's card is once it is shown.
   const [inSight, setInSight] = useState(false);
@@ -211,7 +246,22 @@ function LiveCard({ card }: { card: Card }) {
   const loadThread = useShellStore((s) => s.loadThread);
   useEffect(() => loadThread(card.id), [loadThread, card.id]);
   return (
-    <div ref={box} className="home-card" data-home-card={card.id}>
+    <div
+      ref={box}
+      className="home-card"
+      data-home-card={card.id}
+      data-home-waits={waits ? "" : undefined}
+      // The head above says whose card it is, so the card's own stays out.
+      data-home-named={waits && task?.key ? "" : undefined}
+    >
+      {waits && (
+        <p className="home-card-head">
+          <span>
+            {task?.key ? m.mainSessionFromCrew({ key: task.key }) : m.crewmateFirstmate()}
+          </span>
+          <span>{m.mainSessionWaitsForYou()}</span>
+        </p>
+      )}
       <StackedCard
         card={card}
         chrome={kind.chrome}

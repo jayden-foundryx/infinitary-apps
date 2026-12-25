@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, GroupedChecks, IconButton, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { FileRulePending, FileRuleSource } from "./AutomationFileRule";
+import { AutomationSession } from "./AutomationSession";
 import { WatchPreview } from "./AutomationWatchPreview";
 import {
   Facts,
@@ -404,6 +405,7 @@ export function AutomationSetup({
           </div>
         </details>
       </fieldset>
+      {rule && <AutomationSession ruleId={rule.id} />}
       <SettingError error={error} />
       <div
         style={{

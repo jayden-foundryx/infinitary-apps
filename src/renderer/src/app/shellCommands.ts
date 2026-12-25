@@ -32,7 +32,15 @@ import {
 } from "../cards/taskTabs";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
-import { chooseSession, shownSession, stopSession, useMainSessions } from "../home/mainSessions";
+import {
+  chooseSession,
+  listedSessions,
+  openSessionDialog,
+  showArchived,
+  shownSession,
+  stopSession,
+  useMainSessions,
+} from "../home/mainSessions";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -56,6 +64,7 @@ import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals
 import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { toggleHomePanels } from "./homePanels";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
@@ -104,8 +113,9 @@ const USAGE_UNIT = '[data-settings-section="usage"] [data-usage-unit] input:chec
 /** The conversation beside the shown one, `dir` of it in the switcher, brought to the front; past either end it goes round. */
 function showSessionBeside(dir: 1 | -1): void {
   const view = useMainSessions.getState();
-  const at = view.sessions.findIndex((session) => session.id === shownSession(view).id);
-  const next = view.sessions[(at + dir + view.sessions.length) % view.sessions.length];
+  const listed = listedSessions(view.sessions, view.archivedShown);
+  const at = listed.findIndex((session) => session.id === shownSession(view).id);
+  const next = listed[(at + dir + listed.length) % listed.length];
   if (!next) return;
   useShellStore.getState().goHome();
   chooseSession(next.id);
@@ -492,6 +502,26 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "regions.right": (via) => {
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
+  },
+  "main-sessions.new": () => openSessionDialog({ kind: "new" }),
+  "main-sessions.archived": () => {
+    useShellStore.getState().goHome();
+    showArchived(true);
+    // The archived sessions' own list takes the keyboard, or the way back from none.
+    whenReady(
+      () => document.querySelector('[data-home-archived="shown"]') !== null,
+      () => {
+        const row = document.querySelector<HTMLElement>(
+          '.home-sessions [tabindex="0"], [data-home-archived]',
+        );
+        if (row) focusWithRing(row);
+      },
+      PANEL_CARD_DRAW_FRAMES,
+    );
+  },
+  "main-sessions.panels": () => {
+    useShellStore.getState().goHome();
+    toggleHomePanels();
   },
   "main-sessions.previous": () => showSessionBeside(-1),
   "main-sessions.next": () => showSessionBeside(1),
@@ -939,10 +969,11 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
     mainSessions: (() => {
-      const { status, sessions } = useMainSessions.getState();
+      const { status, sessions, archivedShown, own } = useMainSessions.getState();
       const served = status === "ready";
       return {
-        count: served ? sessions.length : 0,
+        count: served ? listedSessions(sessions, archivedShown).length : 0,
+        own: served && own,
         working: served && shownSession(useMainSessions.getState()).state === "working",
       };
     })(),

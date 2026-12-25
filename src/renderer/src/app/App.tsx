@@ -7,6 +7,7 @@ import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
 import { followMainSessions } from "../home/mainSessions";
+import { SessionDialog } from "../home/SessionDialog";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -26,6 +27,7 @@ import { guardLostFocus } from "./focusRecovery";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
+import { useHomePanels } from "./homePanels";
 import { KeyReminder } from "./KeyReminder";
 import { LocalYesSheet } from "./LocalYesSheet";
 import { NextKeysHint } from "./NextKeysHint";
@@ -257,6 +259,19 @@ export function App() {
   useEffect(() => {
     if (controlOff) closePanelFile();
   }, [controlOff]);
+  // The main sessions' home folds the side panels away until the captain asks
+  // for them there (./homePanels), as Settings does: their pages run on.
+  const onHome = useShellStore((s) => board && homeShown(s) && s.firstRun?.gateOpen !== true);
+  const panelsShown = useHomePanels((s) => s.shown);
+  const homeFolds = onHome && !panelsShown;
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute("data-sessions-home", onHome);
+    foldRails("home", homeFolds);
+    return () => {
+      document.documentElement.removeAttribute("data-sessions-home");
+      foldRails("home", false);
+    };
+  }, [onHome, homeFolds]);
   // Settings folds the rails away rather than ending them, so every panel's
   // page runs on behind it and comes back as it was (outside request #2080).
   // Before paint, so Settings never draws a frame with the rails beside it.
@@ -305,7 +320,9 @@ export function App() {
           pointerEvents: "none",
         }}
       >
-        {!controlOff && <Rail side="left" panels={rails.left} theme={theme} away={away} />}
+        {!controlOff && (
+          <Rail side="left" panels={rails.left} theme={theme} away={away || homeFolds} />
+        )}
         <div
           data-stage=""
           tabIndex={-1}
@@ -322,7 +339,9 @@ export function App() {
           {board && <HomeScreen />}
           {view === "settings" && <SettingsScreen />}
         </div>
-        {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
+        {!controlOff && (
+          <Rail side="right" panels={rails.right} theme={theme} away={away || homeFolds} />
+        )}
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}
@@ -342,6 +361,8 @@ export function App() {
         onBack={() => setView("home")}
         backButtonRef={backButtonRef}
       />
+      {/* A new session, or one session's repositories (docs/renderer.md, "The home screen"). */}
+      {board && <SessionDialog />}
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
       <KeyReminder />
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}

@@ -115,14 +115,19 @@ function FramePanel({
   );
   // A card's data is view state: a revised card is a new value here, so the
   // view hears it without a new document - one new value each time the card
-  // was put up again, and not at every push of the view beside it.
+  // was put up again or its data changed, and not at every push of the view
+  // beside it.
   const state = useSyncExternalStore(
     (onChange) => bridge.onState(onChange),
     () => bridge.state,
   );
   const revision = cardId === null ? 0 : cardRevision(state);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the data is read anew only when the card was put up again
-  const data = useMemo(() => (cardId === null ? null : cardData(state)), [cardId, revision]);
+  const dataKey = cardId === null ? "" : JSON.stringify(cardData(state));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the data is read anew only when the card was put up again or holds other data
+  const data = useMemo(
+    () => (cardId === null ? null : cardData(state)),
+    [cardId, revision, dataKey],
+  );
   // What the card kept, as this page was born: a later keep is for the next page.
   const [kept] = useState(() => (cardId === null ? null : cardKept(bridge.state)));
   const keep = useMemo(() => frameKeep(bridge), [bridge]);

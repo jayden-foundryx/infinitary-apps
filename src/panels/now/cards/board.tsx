@@ -59,6 +59,7 @@ import {
 } from "../boardMoves";
 import { BoardTagChips, BoardTagTable } from "../boardTags";
 import {
+  BOARD_BESIDE_COLUMNS_MIN_WIDTH,
   BOARD_COLUMN_PAGE,
   BOARD_COLUMNS,
   BOARD_COLUMNS_MIN_WIDTH,
@@ -76,12 +77,14 @@ import {
   boardCountOf,
   boardEarlierOf,
   boardNavMove,
+  boardOf,
   boardPageOf,
   boardTagChipsOf,
   boardTagRowsOf,
   boardTilesOf,
   failedInBacklog,
   newInBacklog,
+  repositoryOf,
   type TilePoint,
 } from "../boardTiles";
 import * as m from "../messages.generated";
@@ -146,6 +149,8 @@ type Place = {
   scroll: { top: number; left: number };
   /** The card's revision whose focus ask this board answered. */
   answered: number;
+  /** Beside a conversation: that session's tasks, or everyone's. */
+  scope: "session" | "all";
 };
 
 const VIEWS: readonly BoardView[] = [
@@ -176,6 +181,7 @@ const FRESH: Place = {
   selectedTaskId: null,
   scroll: { top: 0, left: 0 },
   answered: 0,
+  scope: "session",
 };
 
 /** The place a card kept, read back as this page was born; anything else is a fresh board. */
@@ -200,6 +206,7 @@ function placeOf(kept: StoreValue): Place {
       left: typeof scroll.left === "number" ? scroll.left : 0,
     },
     answered: typeof k.answered === "number" ? k.answered : 0,
+    scope: k.scope === "all" ? "all" : "session",
   };
 }
 
@@ -218,6 +225,26 @@ const ASK_VIEWS: Partial<Record<FocusAsk, BoardView>> = {
 function focusAskOf(data: StoreValue): FocusAsk | null {
   const focus = (data as { focus?: unknown } | null)?.focus;
   return ASKS.includes(focus as FocusAsk) ? (focus as FocusAsk) : null;
+}
+
+/**
+ * The session the board stands beside (docs/task-board.md, "Beside a
+ * conversation"), and the tasks its handovers made, null until they are
+ * read. Null for the board as a card of its own.
+ */
+type Beside = { session: string; tasks: readonly string[] | null };
+
+function besideOf(data: StoreValue): Beside | null {
+  const beside = (data as { beside?: unknown } | null)?.beside as
+    | { session?: unknown; tasks?: unknown }
+    | undefined;
+  if (typeof beside?.session !== "string") return null;
+  return {
+    session: beside.session,
+    tasks: Array.isArray(beside.tasks)
+      ? beside.tasks.filter((id): id is string => typeof id === "string")
+      : null,
+  };
 }
 
 /** What a message is handed in place of the `index`th part the board draws itself, such as a key cap. */
@@ -342,10 +369,16 @@ export default function TaskBoardCard({
   view: windowView,
   keys,
 }: PanelProps) {
-  const [board, setBoard] = useState<PanelTaskBoard | null>(null);
+  const [whole, setBoard] = useState<PanelTaskBoard | null>(null);
   // The place this page was born with, then the board's own as it moves.
   const born = useMemo(() => placeOf(card?.kept ?? null), [card?.kept]);
   const [place, setPlace] = useState<Place>(born);
+  const beside = useMemo(() => besideOf(card?.data ?? null), [card?.data]);
+  const ownTasks = beside && place.scope === "session" ? (beside.tasks ?? []) : null;
+  const board = useMemo(
+    () => (whole && ownTasks ? boardOf(whole, ownTasks) : whole),
+    [whole, ownTasks],
+  );
   const rootRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const findRef = useRef<HTMLInputElement>(null);
@@ -365,16 +398,18 @@ export default function TaskBoardCard({
 
   useEffect(() => reads.subscribe("tasks.board", setBoard), [reads]);
 
+  const isBeside = beside !== null;
   // The body's own width decides, not the window's: the card may share the stage with a chat.
   useLayoutEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
-    const measure = () => setStacked(body.offsetWidth < BOARD_COLUMNS_MIN_WIDTH);
+    const least = isBeside ? BOARD_BESIDE_COLUMNS_MIN_WIDTH : BOARD_COLUMNS_MIN_WIDTH;
+    const measure = () => setStacked(body.offsetWidth < least);
     measure();
     const seen = new ResizeObserver(measure);
     seen.observe(body);
     return () => seen.disconnect();
-  }, []);
+  }, [isBeside]);
 
   // The card keeps the board's place, so paging away and back finds it as it was.
   const keepPlace = useRef<() => void>(() => {});
@@ -431,7 +466,8 @@ export default function TaskBoardCard({
   const chips = useMemo(() => (board ? boardChipsOf(board) : []), [board]);
   // The window's project focus is the board's project (the top bar's pill,
   // docs/project-focus.md): a chip here picks it, All projects clears it.
-  const projectId = windowView.focusedProjectId;
+  // Beside a conversation the choice is whose tasks, and no project narrows it.
+  const projectId = beside ? null : windowView.focusedProjectId;
   // A new focus, from here or anywhere, turns every lane back to its first page.
   const focusSeen = useRef(projectId);
   useEffect(() => {
@@ -457,9 +493,13 @@ export default function TaskBoardCard({
   const earlier: BoardEarlier | null = useMemo(
     () =>
       board && found?.tasks && found.query === typed
-        ? boardEarlierOf(found.tasks, board, { query: typed, projectId, tag: heldTag })
+        ? boardEarlierOf(
+            ownTasks ? found.tasks.filter((task) => ownTasks.includes(task.id)) : found.tasks,
+            board,
+            { query: typed, projectId, tag: heldTag },
+          )
         : null,
-    [board, found, typed, projectId, heldTag],
+    [board, found, typed, projectId, heldTag, ownTasks],
   );
 
   // Earlier matches is a view only while Find has words, and By tag only while tags apply.
@@ -509,7 +549,7 @@ export default function TaskBoardCard({
     return moved;
   }, [listed, pending, columnsOfView]);
   const lane = (name: BoardLane) => tiles.get(name) ?? [];
-  const showProject = chips.length > 0 && projectId === null;
+  const showProject = !beside && chips.length > 0 && projectId === null;
   const projectName = (task: PanelTaskRow) =>
     board?.projects.find((project) => project.id === task.projectId)?.name ?? "";
 
@@ -1098,14 +1138,19 @@ export default function TaskBoardCard({
     const reading = boardReadingOf(task);
     const project = projectName(task);
     const row = shape === "row";
-    const wait = showsKanbanWait(task, shape);
+    const small = isBeside && shape === "tile";
+    // Its waits take one line there; the task's own page says them whole.
+    const wait = !small && showsKanbanWait(task, shape);
+    // Beside a conversation a tile leaves out the word its column already says.
+    const leavesWord = small && !waitsOnYou(task);
+    const plain = leavesWord && !wait && !reading.reason && !task.program;
     return (
       <>
         <span className="fm-board-tile-head">
-          <TaskStatusMark reading={reading} nativeTitle={false} />
+          {!small && <TaskStatusMark reading={reading} nativeTitle={false} />}
           <TaskPriorityMark task={task} />
           <span className="fm-board-tile-key">{task.key}</span>
-          {word && (
+          {word && !small && (
             <span className="fm-board-tile-word" data-board-word={word.split(" ")[0]}>
               {`· ${word}`}
             </span>
@@ -1116,11 +1161,17 @@ export default function TaskBoardCard({
             </span>
           )}
         </span>
+        {isBeside && board && (
+          <span className="fm-board-tile-repo" data-board-repo="">
+            {repositoryOf(task, board)}
+          </span>
+        )}
         <span className="fm-board-tile-title" data-board-title="">
           {task.title}
         </span>
         <span
           className="fm-board-tile-status"
+          hidden={plain}
           data-board-status=""
           data-board-structured-wait={wait ? "" : undefined}
           data-board-queue-wait={task.queueWait?.line === reading.reason ? "" : undefined}
@@ -1130,14 +1181,22 @@ export default function TaskBoardCard({
             <KanbanWait task={task} word={reading.word} />
           ) : (
             <>
-              <span className="fm-board-tile-word-status">{reading.word}</span>
-              {task.program &&
-                ` · ${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
-              {reading.reason && ` · ${reading.reason}`}
+              {!leavesWord && <span className="fm-board-tile-word-status">{reading.word}</span>}
+              {[
+                task.program &&
+                  m.nowPanelBoardPartsFinished({
+                    closed: String(task.children.closed),
+                    count: task.children.total,
+                  }),
+                small && !leavesWord ? null : reading.reason,
+              ]
+                .filter(Boolean)
+                .map((part, at) => (at > 0 || !leavesWord ? ` · ${part}` : part))}
             </>
           )}
         </span>
         {!wait &&
+          !small &&
           task.queueWait &&
           (reading.mark === "queued" || reading.mark === "backlog") &&
           reading.reason !== task.queueWait.line && (
@@ -1158,7 +1217,7 @@ export default function TaskBoardCard({
             {m.nowPanelBoardTileVerdict({ verdict: task.crewFiling.verdict })}
           </span>
         )}
-        {!wait && reading.since !== undefined && (
+        {!wait && !small && reading.since !== undefined && (
           // When the one wait was recorded, never when work stopped (INF-38).
           <span className="fm-board-tile-since" data-board-wait-since="">
             {m.nowPanelBoardWaitRecorded({ when: waitRecordedTime(reading.since, Date.now()) })}
@@ -1175,10 +1234,12 @@ export default function TaskBoardCard({
     shape: TileShape = "tile",
   ) => {
     const row = shape === "row";
-    const wait = showsKanbanWait(task, shape);
+    const small = isBeside && shape === "tile";
+    // Its waits take one line there; the task's own page says them whole.
+    const wait = !small && showsKanbanWait(task, shape);
     const reading = boardReadingOf(task);
     const label = taskStatusLabel(reading);
-    const project = projectName(task);
+    const project = isBeside && board ? repositoryOf(task, board) : projectName(task);
     const asking = pending?.taskId === task.id ? pending : null;
     // Only the Board's tiles are picked up; a list moves by its rows' menus.
     const movable = Boolean(task.key) && view === "board" && boardMovable(tileLane) && !asking;
@@ -1493,6 +1554,48 @@ export default function TaskBoardCard({
       </button>
     );
   };
+  const viewItems: RowMenuItem[] = [
+    { id: "board", label: m.nowPanelBoardViewBoard(), view: "board" as const },
+    {
+      id: "waiting",
+      label: `${laneName("waiting")} · ${lane("waiting").length}`,
+      view: "waiting" as const,
+    },
+    {
+      id: "backlog",
+      label: `${m.nowPanelBoardViewBacklog()} · ${lane("backlog").length}`,
+      view: "backlog" as const,
+    },
+    {
+      id: "landed",
+      label: `${m.nowPanelBoardViewLanded()} · ${lane("landed").length}`,
+      view: "landed" as const,
+    },
+    ...(tagRows.length > 0
+      ? [{ id: "tags", label: m.nowPanelGroupByTag(), view: "tags" as const }]
+      : []),
+    {
+      id: "dropped",
+      label: m.nowPanelBoardDroppedToggle({ count: lane("dropped").length }),
+      view: "dropped" as const,
+    },
+  ].map(({ view: target, ...item }) => ({ ...item, onSelect: () => showView(target) }));
+  /** Whose tasks the board beside a conversation shows. */
+  const scopeButton = (scope: Place["scope"], label: string) => (
+    <button
+      type="button"
+      className="fm-board-scope"
+      data-board-scope={scope}
+      aria-pressed={place.scope === scope}
+      onClick={() => {
+        focusedAt.current = null;
+        follow.current = null;
+        patch({ scope, pages: {} });
+      }}
+    >
+      {label}
+    </button>
+  );
   const findKey = keys["board-find"];
   const droppedKey = keys["board-dropped"];
   const earlierCount = earlier ? `${earlier.tiles.length}${earlier.capped ? "+" : ""}` : undefined;
@@ -1503,15 +1606,24 @@ export default function TaskBoardCard({
       className="fm-board"
       data-task-board=""
       data-board-view={view}
+      data-board-beside={beside ? "" : undefined}
       data-board-dragging={dragging ? "" : undefined}
       aria-label={m.nowPanelBoardLabel()}
     >
       <style>{styles}</style>
       <div className="fm-board-chrome" data-board-chrome="">
-        <span className="fm-board-n" data-board-total="">
-          {boardCountOf(tiles)}
-        </span>
-        {chips.length > 0 && (
+        {beside ? (
+          // biome-ignore lint/a11y/useSemanticElements: two pressed buttons are a named group, not form fields
+          <div role="group" className="fm-board-scopes" aria-label={m.nowPanelBoardScope()}>
+            {scopeButton("session", m.nowPanelBoardThisSession())}
+            {scopeButton("all", m.nowPanelBoardAllSessions())}
+          </div>
+        ) : (
+          <span className="fm-board-n" data-board-total="">
+            {boardCountOf(tiles)}
+          </span>
+        )}
+        {!beside && chips.length > 0 && (
           <div className="fm-board-chips" data-board-chips="">
             {chips.map((chip) => (
               <button
@@ -1548,13 +1660,24 @@ export default function TaskBoardCard({
           />
           {/* The key that brings the caret here, at the empty field's far end as
               the placeholder is; the stylesheet lets it go once Find has focus or words. */}
-          {findKey && <CommandKey target="find" drawn={findKey.keys} />}
+          {findKey && !beside && <CommandKey target="find" drawn={findKey.keys} />}
         </span>
+        {beside && (
+          <span data-board-views-menu="">
+            <RowMenu label={m.nowPanelBoardMoreViews()} items={viewItems} size={24} />
+          </span>
+        )}
       </div>
       {view !== "tags" && (
         <BoardTagChips chips={tagChips} held={heldTag} onPress={(tagId) => pressTag(tagId)} />
       )}
-      <nav className="fm-board-views" data-board-views="" aria-label={m.nowPanelBoardViews()}>
+      {/* Beside a conversation the views wait in the head's menu until one of them is shown. */}
+      <nav
+        className="fm-board-views"
+        data-board-views=""
+        aria-label={m.nowPanelBoardViews()}
+        hidden={isBeside && view === "board" && !typed}
+      >
         {viewTab("board", m.nowPanelBoardViewBoard())}
         {/* Always here, whatever the view and however far the board is scrolled. */}
         {viewTab("waiting", laneName("waiting"), String(lane("waiting").length))}

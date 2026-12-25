@@ -46,8 +46,12 @@ test("talking work through, handing it over, and hearing back, all on the home",
 
   // Section: it opens on the conversation with the board beside it, and no crew around a character.
   await expect(home).toHaveAttribute("data-main-home", "front");
-  await expect(board.getByText("Nothing working")).toBeVisible();
-  await expect(page.getByRole("tab", { name: "General" })).toHaveAttribute("aria-selected", "true");
+  await expect(board.locator('[data-board-scope="session"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(board.locator('[data-board-empty="working"]')).toBeAttached();
+  await expect(page.getByRole("tab", { name: /General/ })).toHaveAttribute("aria-selected", "true");
 
   // Section: a question is answered in the conversation, as prose.
   await promptInput(page).fill(DISCUSS_PROMPT);
@@ -68,8 +72,8 @@ test("talking work through, handing it over, and hearing back, all on the home",
   await expect(task).toHaveCount(1);
   await expect(board.getByText(HANDOVER_TITLE).first()).toBeVisible();
 
-  // Section: the task opens over the home by keyboard, and Escape gives the conversation back.
-  await pressKey(task.getByRole("button", { name: HANDOVER_TITLE }), "Enter");
+  // Section: the task opens over the home by its key, by keyboard, and Escape gives the conversation back.
+  await pressKey(task.getByRole("link").first(), "Enter");
   await expect(home).toHaveAttribute("data-main-home", "behind");
   await recordBar(page).locator("[data-record-close-done]").click();
   await recordBar(page).locator("[data-record-close-done-confirm]").click();
