@@ -6,15 +6,14 @@ import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import type { TaskBoard, TaskView } from "@shared/tasks";
 import { requestFirstmateFlicker, tokenIntensity, usageTotal } from "../flicker";
 import { prefersReducedMotion } from "../reducedMotion";
-import { stageNow } from "../stageClock";
 import { ComputerOrbits } from "./computers";
 import { programsOf } from "./constellation";
 import type { CrewOrbit, CrewStatus, CrewWait, LeaveMode } from "./orbit";
 
-// Side channel from the store's event stream to the crew orbit, as a module
-// ref rather than Zustand state (the emoteSignal pattern): positions are not
-// shell state. The shell feeds the one shared model the roster as commands
-// and the orbit component paints whatever it holds.
+// How the task stream moves the crew orbit's model (./orbit.ts), which the
+// phones' scene is generated from (docs/crew-orbits.md). The desktop home
+// draws no orbit, so nothing here runs in its window but `crewStatusOf`;
+// the model's tests drive it with these.
 //
 // Everything the ring needs reaches the renderer on the task stream: a
 // crewmate is a `work` task while it is `active`, working while its host-derived posture
@@ -23,20 +22,6 @@ import type { CrewOrbit, CrewStatus, CrewWait, LeaveMode } from "./orbit";
 // (dropped). Reports and what reaches it are packets on its line, a failed turn a
 // stutter, a completed request a flicker, and the slot it is served on
 // (`TaskView.tier`, and `task_changed`'s `tier`) its solid.
-
-let shared: ComputerOrbits | null = null;
-
-/** The one orbit the home view paints. */
-export function crewOrbit(): ComputerOrbits {
-  if (!shared) shared = new ComputerOrbits(stageNow());
-  return shared;
-}
-
-/** How many crewmates are working now, on every computer: the ambient music's crew level. */
-export function workingCrew(): number {
-  const orbit = crewOrbit();
-  return orbit.present().filter((id) => orbit.statusOf(id) === "working").length;
-}
 
 export function crewStatusOf(activity: TaskView["activity"]): CrewStatus {
   return activity === "starting" || activity === "running" ? "working" : "idle";
@@ -136,7 +121,7 @@ export function pinnedCrewOf(
 export function applyCrewDependencies(
   model: CrewOrbit,
   tasks: readonly TaskView[],
-  now: number = stageNow(),
+  now: number = performance.now(),
 ): void {
   const nodes = tasks.map(centerNode);
   model.setDependencies(centerCues(nodes));

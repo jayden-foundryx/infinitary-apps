@@ -8,11 +8,11 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { outsideWorkingCopy } from "../session/fencedReads";
 
-/** Throws the refusal when `path` leaves the working copy at `cwd`. */
-function fence(cwd: string, path: string): void {
-  const refused = outsideWorkingCopy(cwd, path);
-  if (refused) throw new Error(refused);
-}
+/** The refusal for one read, or for a search of everything under a path (`search`). */
+type ReadRule = (
+  path: string,
+  search?: boolean,
+) => string | undefined | Promise<string | undefined>;
 
 /**
  * A fenced session's whole file reach (`SessionSpec.fenced`): Pi's read and
@@ -23,20 +23,32 @@ function fence(cwd: string, path: string): void {
  * given, with nothing of ours asked first.
  */
 export function fencedPiReadTools(cwd: string): ToolDefinition[] {
+  return checkedPiReadTools(cwd, (path) => outsideWorkingCopy(cwd, path));
+}
+
+/**
+ * Those reads under any rule: a confined session's (`SessionSpec.confined`)
+ * asks its own, which also refuses a search over a closed folder.
+ */
+export function checkedPiReadTools(cwd: string, rule: ReadRule): ToolDefinition[] {
+  const fence = async (path: string, search?: boolean): Promise<void> => {
+    const refused = await rule(path, search);
+    if (refused) throw new Error(refused);
+  };
   // Pi's operations replace its defaults whole, so without detectImageMimeType
   // every file, a picture included, is read as UTF-8 text.
   const read = createReadToolDefinition(cwd, {
     operations: {
       readFile: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return readFile(path);
       },
       access: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         await access(path);
       },
       detectImageMimeType: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return detectSupportedImageMimeTypeFromFile(path);
       },
     },
@@ -46,11 +58,11 @@ export function fencedPiReadTools(cwd: string): ToolDefinition[] {
   const grep = createGrepToolDefinition(cwd, {
     operations: {
       isDirectory: async (path) => {
-        fence(cwd, path);
+        await fence(path, true);
         return (await stat(path)).isDirectory();
       },
       readFile: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return readFile(path, "utf8");
       },
     },
@@ -58,18 +70,18 @@ export function fencedPiReadTools(cwd: string): ToolDefinition[] {
   const ls = createLsToolDefinition(cwd, {
     operations: {
       exists: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return stat(path).then(
           () => true,
           () => false,
         );
       },
       stat: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return stat(path);
       },
       readdir: async (path) => {
-        fence(cwd, path);
+        await fence(path);
         return readdir(path);
       },
     },

@@ -4,7 +4,7 @@ description: Who your first mate is, what it does and does not do, how to talk t
 ---
 
 Your first mate is the one you talk to in Infinitary.
-It is drawn in the middle of the window, and it runs your crew.
+You talk to it in the middle of the window, and it runs your crew.
 
 ## What your first mate does
 
@@ -21,10 +21,18 @@ Anything that needs your project's files, a build or a look at what went wrong g
 Each crewmate works in its own working copy of your project, so your own files stay as they are.
 See [Tasks and crewmates](/tasks-and-crewmates/).
 
+## A conversation for each project
+
+In the window on your computer, each of your projects has its own conversation, and **General** is for everything else.
+Talk an idea through there, and what you agree on goes to the crew as tasks.
+The tabs above the conversation show which ones have something new or are working.
+The board of all your tasks stands beside it, unless the window is too narrow for both.
+Results come back into the conversation, and so do cards, with their buttons.
+
 ## Talking to your first mate
 
 Type in the message box at the bottom of the window and send it.
-Your last two messages and your first mate's short replies stay just above the box.
+While a card is up, your last two messages and your first mate's short replies stay just above the box.
 An answer you gave on a card shows there too, beside a small card mark and the card's title.
 The older of the two fades after a few seconds.
 Press these lines to read [the whole conversation](#the-whole-conversation).

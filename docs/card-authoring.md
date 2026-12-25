@@ -602,7 +602,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   A view or phone too old to know parts draws the part's markup with none of its code.
 - **The app's own stage.**
   One part, `stage`, is the app's own and only the app's own cards name it (`APP_ONLY_PARTS`): the card checks refuse it in any other card, and it is never offered to a runbook.
-  It draws the center's real first mate and crewmates, smaller, with the center's own painters (`src/renderer/src/character/firstmatePainter.ts`, `drawCrewmate`, `CrewOrbit`), so the welcome and the first crewmate's note show the same character as the window (`docs/first-launch.md`).
+  It draws the real first mate and crewmates, small, with the painters the phones' scene is generated from (`src/renderer/src/character/firstmatePainter.ts`, `drawCrewmate`, `CrewOrbit`), so the welcome and the first crewmate's note show the same character as the phones (`docs/first-launch.md`).
   `node scripts/generate-runbook-parts.ts` bundles it from `src/renderer/src/character/stage/` into the same generated parts file, so every reader fills it as any part.
   The part draws into each element marked `data-inf-stage` - `firstmate`, `crewmate` or `sendoff`, the first mate sending a crewmate off into its orbit - and hides each element marked `data-inf-stage-still`, the still drawing a reader without the part shows instead; its canvases are hidden from screen readers and from Tab.
   Its motion is calm: the first mate drifts and blinks and the crew orbit and spin, with no greeting, fidget or turn toward the pointer.

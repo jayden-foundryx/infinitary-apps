@@ -6,6 +6,7 @@ import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { followMainSessions } from "../home/mainSessions";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -22,7 +23,6 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
-import { HomeMate } from "./HomeMate";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
@@ -41,6 +41,8 @@ import { followShellCommands } from "./shellCommands";
 import { foldRails } from "./shellLayout";
 import {
   conversationShown,
+  hasHome,
+  homeShown,
   isHeldEntry,
   LIST_LEAST,
   listRests,
@@ -67,6 +69,7 @@ export function App() {
   useEffect(() => guardFrameActivation(), []);
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
+  useEffect(() => followMainSessions(), []);
   useEffect(() => followNotTypingKeys(), []);
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
@@ -156,6 +159,12 @@ export function App() {
           count: stackOf(store).length,
           conversation: store.conversation != null,
         };
+        // Over the home's conversation the list is the stack's own, so Escape goes home.
+        const covered = store.view === "home" && hasHome(store) && !homeShown(store);
+        if (covered && column === "list" && untaken) {
+          store.goHome();
+          return;
+        }
         if (column && column !== "stack" && untaken) {
           const back = columnEscape(facts, column, cameFrom(column));
           if (back.close) store.closeConversation();
@@ -200,6 +209,9 @@ export function App() {
           // Side by side the keyboard goes back to the column it came from.
           const back = column === "stack" ? columnEscape(facts, "stack", cameFrom("stack")) : null;
           if (back?.to) store.focusColumn(back.to);
+        } else if (covered && store.homeStage === "entry" && untaken) {
+          // A card opened over the main session's conversation goes back to it.
+          store.goHome();
         } else if (
           // A card opened in front of the list goes back to it (docs/renderer.md,
           // "The list view"); a field keeps its own Escape.
@@ -211,6 +223,8 @@ export function App() {
           untaken
         ) {
           store.showList();
+        } else if (covered && untaken) {
+          store.goHome();
         } else if (store.recording) {
           store.abandonRecording();
         } else if (store.view === "settings") {
@@ -281,7 +295,6 @@ export function App() {
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />
-      {home && <HomeMate />}
       <div
         data-rail-row=""
         style={{
@@ -301,8 +314,7 @@ export function App() {
             flex: 1,
             minWidth: 0,
             // Stage-relative sizes (cqw) for anything that must not assume
-            // the stage is the window. Clicks pass through to the mate
-            // behind; cards and Settings opt back in.
+            // the stage is the window. Cards and Settings opt in to clicks.
             containerType: "inline-size",
             pointerEvents: home ? "none" : "auto",
           }}

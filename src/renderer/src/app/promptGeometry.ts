@@ -11,7 +11,7 @@ export const PROMPT_FLOOR = 96;
 export const PROMPT_HEIGHT = 52;
 /** The Firstmate and the card are centred this far above the stage's middle. */
 export const STAGE_LIFT = 60;
-/** The Firstmate's frame (HomeMate's `size`). */
+/** The height the stage keeps clear above the message box, once the first mate's frame. */
 export const MATE_FRAME = 300;
 /**
  * One round of the last turn above the input (./LastTurn, docs/composer.md

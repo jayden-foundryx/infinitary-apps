@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -729,9 +729,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       jobs: unknown[];
       reports: Record<string, unknown>;
     };
+  // A journey removed since the recording is no name a request can give today.
   const hostedRequest = () =>
-    (JSON.parse(read("tests/fixtures/journey-timing/hosted-request.json")) as { files: string[] })
-      .files;
+    (
+      JSON.parse(read("tests/fixtures/journey-timing/hosted-request.json")) as { files: string[] }
+    ).files.filter((file) => existsSync(join(root, file)));
   const chooseHosted = async (
     vars: Record<string, string>,
     jobLists?: Record<number, unknown[] | Error>,

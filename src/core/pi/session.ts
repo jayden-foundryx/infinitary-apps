@@ -82,7 +82,7 @@ import {
   isFailedTurnEnd,
   rewriteTimedOutTurn,
 } from "./failedTurns";
-import { fencedPiReadTools } from "./fencedTools";
+import { checkedPiReadTools, fencedPiReadTools } from "./fencedTools";
 import { inputTokens, LOCAL_CONTEXT_RESERVE, localInputFits } from "./ollamaStream";
 import {
   type ObservedRequest,
@@ -1580,12 +1580,18 @@ async function openCoding(
   // its exit code, or the job it became and that job's end.
   const shellCalls = new ShellCalls({ workingCopy: spec.cwd });
   // A fenced session has only reads confined to its working copy: none of
-  // Pi's own set, and no shell.
+  // Pi's own set, and no shell. A confined one has them under its own rule,
+  // and the shell and file tools its role brings among the spec's.
+  const reads = spec.confined
+    ? checkedPiReadTools(spec.cwd, spec.confined.readRefusal)
+    : spec.fenced
+      ? fencedPiReadTools(spec.cwd)
+      : undefined;
   const customTools: ToolDefinition[] = [
     ...piToolsOf(spec.tools),
     ...ownTools,
-    ...(spec.fenced ? fencedPiReadTools(spec.cwd) : []),
-    ...(runBash && !spec.fenced
+    ...(reads ?? []),
+    ...(runBash && !reads
       ? [
           createEventBashTool(async (input, callId) => {
             const outcome = await runBash({
@@ -1619,7 +1625,7 @@ async function openCoding(
   // A custom tool sharing a builtin's name replaces it (R2: the event-driven
   // bash shadows Pi's blocking bash), so the builtin never competes.
   const customNames = new Set(customTools.map((tool) => tool.name));
-  const builtins = spec.fenced ? [] : PI_CODING_BUILTINS.filter((name) => !customNames.has(name));
+  const builtins = reads ? [] : PI_CODING_BUILTINS.filter((name) => !customNames.has(name));
   const summaryBudget: { maxTokens: number | undefined } = { maxTokens: undefined };
   const observed = observeRequests(runtime, () => summaryBudget.maxTokens);
   const summaries = guardSummaries(observed.runtime, deps.summaryTimeoutMs);

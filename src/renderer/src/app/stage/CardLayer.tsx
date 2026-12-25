@@ -277,8 +277,12 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // in columns of their own beside the card's. An empty stack shows the
   // first mate alone.
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
-  const band: ColumnBand =
+  // With main sessions served the conversation is the home under the stage,
+  // so no more than the list stands beside the card.
+  const homeStage = useShellStore((s) => s.homeStage);
+  const room: ColumnBand =
     sideBySideViews && shown.length > 0 ? columnBand(layout.windowWidth - layout.railsWidth) : 1;
+  const band: ColumnBand = homeStage !== null && room > 2 ? 2 : room;
   const focusedView = useColumnBand(band);
   const focusColumn = useShellStore((s) => s.focusColumn);
   const closeConversation = useShellStore((s) => s.closeConversation);
@@ -293,7 +297,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const dropping = band < useShellStore((s) => s.viewBand);
   const conversation = !dropping
     ? keptConversation
-    : keepsConversation(band, lastColumn())
+    : homeStage === null && keepsConversation(band, lastColumn())
       ? (keptConversation ?? LATEST_ROUNDS)
       : null;
   const conversationOn = conversationShown({ conversation, viewBand: band });
@@ -483,7 +487,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // The conversation prepares no successor, nor is one: it draws its rounds as it opens.
   const successor =
     card && !conversationOn
-      ? dismissalSuccessor(shown, index, unreadCardIds, conversation)
+      ? dismissalSuccessor(shown, index, unreadCardIds, conversation, homeStage)
       : undefined;
   const refused = successor ? unpreparable(successor, windowShown, resting) : null;
   const candidate =

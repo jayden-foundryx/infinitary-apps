@@ -2,7 +2,7 @@ import type { EventEmitter } from "node:events";
 import { afterEach, expect, it, vi } from "vitest";
 
 // The figures' loops stop while nobody can see the screen (docs/renderer.md,
-// "When the figures can be seen"), and a locked screen marks no window
+// "When a drawing can be seen"), and a locked screen marks no window
 // hidden, so an app started on one has to read the lock itself. On a Mac,
 // Electron's idle state reads a lock already in place as "idle", so the app
 // reads its own console session's flag; with fast user switching another

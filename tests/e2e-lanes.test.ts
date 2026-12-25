@@ -94,7 +94,6 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "task-tags.spec.ts",
     // INF-1258: the captain asked to move the reviewed recent journeys into parallel.
     "copilot-sign-in.spec.ts",
-    "crew-board-delta.spec.ts",
     "integrations-inbox.spec.ts",
     "macos-privacy.spec.ts",
     "move-task.spec.ts",

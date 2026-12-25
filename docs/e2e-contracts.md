@@ -396,6 +396,14 @@ A journey that runs another Mac's helper inside the Playwright worker imports `s
 The helper loads its sign-ins and conversations code with the first order that needs it, and Playwright compiles code first loaded during a test on the worker's own thread without keeping the compile for the next run.
 Loaded then, the compile froze the test's clock for seconds inside a timed wait on a busy runner (INF-615); `helperRun.ts` loads both as the spec file loads, before any test's clock starts.
 
+## Which home a journey runs on
+
+The window's home is a main session's conversation (`docs/renderer.md`, "The home screen").
+A journey about it asks for it with `launchApp({ mainSessions: true })`, and its model is a scenario such as `tests/e2e/scenarios/mainSession.ts`.
+Every other journey runs on a first mate from before main sessions (`tests/e2e/earlierHome.ts`), which the product also meets when a window controls an older computer: the first mate's own conversation stands above the message box, and cards come up on the stage.
+The shim is a file Electron runs before the app's entry, so the app has no hook for it.
+The browser layer does the same in `tests/browser/freshHome.ts`, and a test answers `inf:main-sessions:list` to get the new home.
+
 ## Notes moved from AGENTS.md
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.

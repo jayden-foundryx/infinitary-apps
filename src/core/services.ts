@@ -53,10 +53,10 @@ import { openHomeHooks } from "./hooks/openHomeHooks";
 import type { HostCapabilities } from "./host";
 import { captureLoginPath } from "./hostEnv";
 import { HomeImages } from "./image/homeImages";
-import type { IntegrationKeys } from "./integrations";
 import { directionYeses } from "./integrations/directionYeses";
 import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
+import { lateKeys } from "./integrations/lateKeys";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { startMainSessions } from "./mainSession/homeMainSessions";
@@ -114,9 +114,7 @@ import { PlacedWorkScores } from "./routing/placedWork";
 import { startHomeRunbooks } from "./runbooks/homeRunbooks";
 import { beginRunNote } from "./runNote";
 import { openHomeWebSearch } from "./search/openHomeWebSearch";
-import type { SecretBroker } from "./secrets/brokers";
 import { startHomeSecrets } from "./secrets/homeSecrets";
-import type { SecretsSettings } from "./secrets/settings";
 import { readSelfSource, readSelfSourceIdentity, resolveSelfSourceDir } from "./selfSource/resolve";
 import { SessionBinder } from "./session/binding";
 import { JobEnds, type Told } from "./session/conversationRules";
@@ -720,21 +718,8 @@ export async function createServices(
     : join(host.app.appDir, "resources", "axi-bin");
   // Secrets is built after the crew it raises cards through; a sign-in's key
   // and the reporting connection's headers reach it through these keys.
-  let integrationSecrets: SecretsSettings | undefined;
-  const integrationBrokers: SecretBroker[] = [];
-  const integrationKeys: IntegrationKeys = usageRoutes.keys({
-    shown: () => host.secrets !== undefined,
-    reference: async (label) => integrationSecrets?.reference(label),
-    keepHidden: async (input) => integrationSecrets?.keepHidden(input),
-    programKeys: async () => integrationSecrets?.programKeys(),
-    forgetHidden: async (ref) => (await integrationSecrets?.forgetHidden(ref)) ?? false,
-    registerBroker: (broker) => {
-      if (integrationSecrets) integrationSecrets.registerBroker(broker);
-      else integrationBrokers.push(broker);
-    },
-    use: async (input) =>
-      (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
-  });
+  const secretKeys = lateKeys(() => host.secrets !== undefined);
+  const integrationKeys = usageRoutes.keys(secretKeys.keys);
   // The home's action gate, built once the decision models exist below.
   let actionGate: ActionGate;
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
@@ -1090,10 +1075,9 @@ export async function createServices(
     alwaysOff: () => policy.current().effective.disableSecretsWithoutAsking === true,
     deploys,
   });
-  integrationSecrets = secrets;
   secrets.registerBroker(deploys.broker);
   deploys.resume();
-  for (const broker of integrationBrokers.splice(0)) secrets.registerBroker(broker);
+  secretKeys.open(secrets);
   // A Google sign-in an earlier version kept in its own file, the keys an
   // earlier version kept on an MCP server's line, and a decision model's key
   // an earlier version kept in its own file move into Secrets now.
@@ -1360,8 +1344,7 @@ export async function createServices(
     routing: homeRouting,
     homeQuota,
     sessionFactories,
-    approval: crewApproval,
-    cards: cardStore,
+    crew: { jobs, approval: crewApproval, cards: cardStore, supervisor, decisions },
     recordUsage,
     ticker,
     emit,

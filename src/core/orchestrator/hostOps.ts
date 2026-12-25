@@ -1,3 +1,4 @@
+import { anythingElseOf } from "@shared/cardAnswers";
 import type {
   CardAction,
   CardAnswer,
@@ -15,6 +16,7 @@ import {
 } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
+import { MAIN_SESSION_ASK } from "@shared/mainSessionAsks";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {
@@ -198,6 +200,13 @@ export class HostOps {
     });
   }
 
+  private mainSessionAsk: ((card: string, words: string | undefined) => void) | undefined;
+
+  /** A main session's approval card was pressed (docs/main-sessions.md, "Approvals in the conversation"). */
+  setMainSessionAsk(answered: NonNullable<HostOps["mainSessionAsk"]>): void {
+    this.mainSessionAsk = answered;
+  }
+
   /** Only an app-authored Secrets card can spend its private, one-use offer. */
   setSecretsDecision(
     decide: (offer: string, answers?: readonly CardAnswer[]) => Promise<void>,
@@ -316,6 +325,10 @@ export class HostOps {
         void this.fseventsdOff?.start(effect.arg);
         return {};
       case "secrets-decision":
+        if (effect.arg?.startsWith(MAIN_SESSION_ASK)) {
+          this.mainSessionAsk?.(effect.arg.slice(MAIN_SESSION_ASK.length), anythingElseOf(answers));
+          return {};
+        }
         // A use card's rows are read off the click's answers (docs/secrets.md, "Uses that wait together").
         if (effect.arg) void this.secretsDecision?.(effect.arg, answers);
         return {};

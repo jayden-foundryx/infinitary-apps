@@ -30,9 +30,9 @@ import {
   tabTargetOf,
   tabTaskOf,
 } from "../cards/taskTabs";
-import { crewOrbit } from "../character/crew/crewSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
+import { chooseSession, shownSession, stopSession, useMainSessions } from "../home/mainSessions";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -63,8 +63,10 @@ import { projectFocus } from "./projectFocus";
 import { enterCard, moveToRegion, moveToRegionToward } from "./regions";
 import {
   centerView,
+  homeShown,
   isHeldEntry,
   offeredViews,
+  panelCardEntryId,
   shownEntry,
   sideBySide,
   stackOf,
@@ -98,6 +100,23 @@ const PANELS_ROW = '[data-panels-settings] [data-panels-row][tabindex="0"]';
 
 /** Usage's unit switch, its first control, where Open Usage puts focus. */
 const USAGE_UNIT = '[data-settings-section="usage"] [data-usage-unit] input:checked';
+
+/** The conversation beside the shown one, `dir` of it in the switcher, brought to the front; past either end it goes round. */
+function showSessionBeside(dir: 1 | -1): void {
+  const view = useMainSessions.getState();
+  const at = view.sessions.findIndex((session) => session.id === shownSession(view).id);
+  const next = view.sessions[(at + dir + view.sessions.length) % view.sessions.length];
+  if (!next) return;
+  useShellStore.getState().goHome();
+  chooseSession(next.id);
+}
+
+/** Shows the stack over the main session's conversation, or `act`s on the stack already shown. */
+function overHome(act: () => void): void {
+  const s = useShellStore.getState();
+  if (homeShown(s)) s.openStack();
+  else act();
+}
 
 function onShownCard(
   act: (stage: NonNullable<ReturnType<typeof cardStage>>) => void,
@@ -474,17 +493,18 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "regions.right": (via) => {
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
   },
-  "computers.previous": () => crewOrbit().setPage(crewOrbit().page - 1),
-  "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
-  "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
+  "main-sessions.previous": () => showSessionBeside(-1),
+  "main-sessions.next": () => showSessionBeside(1),
+  "main-sessions.stop": () => stopSession(shownSession(useMainSessions.getState()).id),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
   "settings.find": () => openCommandSearch("settings"),
-  "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
-  "cards.next": () => onShownCard((stage) => stage.page(1), true),
-  "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
+  // From the main session's conversation the first press shows the stack over it.
+  "cards.previous": () => overHome(() => onShownCard((stage) => stage.page(-1), true)),
+  "cards.next": () => overHome(() => onShownCard((stage) => stage.page(1), true)),
+  "cards.next-new": () => overHome(() => onShownCard((stage) => stage.showNew(), true)),
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,
@@ -501,7 +521,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // INF-4002: every entry aside, or on an empty stage every card put aside back.
   "cards.minimize-all": () => {
     const shell = useShellStore.getState();
-    if (shownEntry(shell)) shell.putEveryCardAside();
+    if (shownEntry(shell) || (homeShown(shell) && stackOf(shell).length > 0))
+      shell.putEveryCardAside();
     else shell.bringBackEveryCard();
   },
   "cards.done": (via) =>
@@ -917,11 +938,14 @@ function windowFacts(s: ShellState): WindowFacts {
       };
     })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
-    computers: {
-      page: crewOrbit().page,
-      pages: crewOrbit().pages,
-      byProject: crewOrbit().byProject,
-    },
+    mainSessions: (() => {
+      const { status, sessions } = useMainSessions.getState();
+      const served = status === "ready";
+      return {
+        count: served ? sessions.length : 0,
+        working: served && shownSession(useMainSessions.getState()).state === "working",
+      };
+    })(),
     projectFocus: { shown: projectFocus.state().shown, focus: projectFocus.state().focus },
     panelCommand: (id, recording) => panelCommandRefusal(pluginHost, id, recording),
   };
@@ -953,6 +977,9 @@ const PANEL_CARD_DRAW_FRAMES = 120;
  * even if that card comes to the front again before it draws.
  */
 export function focusPanelCard(entryId: string): void {
+  const board = useShellStore.getState().homeBoard?.card;
+  // The board beside the conversation takes the keyboard itself (../home/HomeBoard.tsx).
+  if (board && panelCardEntryId(board.panel, board.id) === entryId) return;
   const root = () =>
     document.querySelector<HTMLElement>(
       `[data-card-layer] [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(entryId)}"]`,

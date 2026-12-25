@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { BashOutcome } from "../jobs/jobManager";
+import type { SessionSpec } from "../session/session";
 import { boundTool } from "../session/tools";
 import type { ModelRuntime } from "./types";
 
@@ -71,6 +72,7 @@ function openCodingSession(
     toolNames?: string[];
     runBash?: (input: { ownerId: string; command: string; cwd: string }) => Promise<BashOutcome>;
     fenced?: boolean;
+    confined?: SessionSpec["confined"];
   },
 ) {
   return createPiSessionFactory({
@@ -100,6 +102,7 @@ function openCodingSession(
       ),
     }),
     ...(input.fenced ? { fenced: true as const } : {}),
+    ...(input.confined ? { confined: input.confined } : {}),
   });
 }
 
@@ -447,6 +450,41 @@ describe("the Pi coding session's production contract", () => {
     session.dispose();
     await expect(session.closed()).rejects.toBe(failure);
     expect(piMocks.agentSession.dispose.mock.calls).toHaveLength(releases);
+  });
+
+  // docs/main-sessions.md, "The boundary": a main session's shell and file
+  // tools are its role's own, and Pi serves only reads its rule passed.
+  it("serves a confined session only reads under its own rule, beside its role's tools", async () => {
+    const cwd = scratchDir("fm-confined-");
+    const elsewhere = scratchDir("fm-confined-project-");
+    writeFileSync(join(elsewhere, "notes.md"), "the project");
+    writeFileSync(join(elsewhere, "closed.md"), "a sign-in");
+    const readRefusal = vi.fn(async (path: string, _search?: boolean) =>
+      path.endsWith("closed.md") ? "Refused: closed." : undefined,
+    );
+    await openCodingSession({
+      ...spec,
+      cwd,
+      toolNames: ["bash", "write", "edit"],
+      runBash: vi.fn(),
+      confined: { readRefusal },
+    });
+    const options = (piMocks.createAgentSession.mock.calls.at(-1) as unknown[])[0] as Record<
+      string,
+      unknown
+    >;
+    expect(options.tools).toEqual(["bash", "write", "edit", "read", "grep", "ls"]);
+    const run = (name: string, input: Record<string, unknown>) =>
+      (options.customTools as ToolDefinition[])
+        .find((tool) => tool.name === name)
+        ?.execute("call-1", input as never, undefined, undefined, undefined as never);
+    const read = await run("read", { path: join(elsewhere, "notes.md") });
+    expect(JSON.stringify(read?.content)).toContain("the project");
+    await expect(run("read", { path: join(elsewhere, "closed.md") })).rejects.toThrow(
+      "Refused: closed.",
+    );
+    await run("grep", { pattern: "project", path: elsewhere });
+    expect(readRefusal).toHaveBeenCalledWith(elsewhere, true);
   });
 
   // INF-6358's piece 4: an unsafe data reader's session reads its working copy

@@ -21,6 +21,7 @@ import {
   claudeWebSearchGate,
   claudeWebSearchResults,
 } from "./claudeClientTools";
+import { CLAUDE_CONFINED_TOOLS, claudeConfinedHook } from "./claudeConfined";
 import { CLAUDE_FENCED_TOOLS, claudeFenceHook } from "./claudeFence";
 import { type ClaudeRequestedMode, claudeAutoAskRefusal } from "./claudePermissionMode";
 import {
@@ -388,7 +389,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
   if (spec.shape.turns === "rolling") {
     if (!attachment) throw new Error("A rolling Claude session attaches with a session.");
     const coding = spec.builtins === "coding";
-    const fenced = coding && spec.fenced === true;
+    const confined = coding ? spec.confined : undefined;
+    // Either way the client serves its reads alone, each asked of a hook first.
+    const fenced = coding && (spec.fenced === true || confined !== undefined);
     const project = attachment.project;
     // A fenced session stages no skill: a plugin can bring hooks and servers
     // of its own.
@@ -465,7 +468,19 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // The rest of the coding set's client tools: the ones a crewmate never
       // gets are removed, and the tools plugin sends each one off the kept
       // list by name only (`claudeClientTools.ts`).
-      ...(fenced ? { tools: [...CLAUDE_FENCED_TOOLS] } : coding ? {} : { tools: [] }),
+      // A confined session's reads follow its own rule, and it keeps the web
+      // (`claudeConfinedHook`).
+      ...(confined
+        ? {
+            tools: CLAUDE_CONFINED_TOOLS.filter(
+              (tool) => tool !== CLAUDE_WEB_SEARCH_TOOL || spec.providerSearch !== false,
+            ),
+          }
+        : fenced
+          ? { tools: [...CLAUDE_FENCED_TOOLS] }
+          : coding
+            ? {}
+            : { tools: [] }),
       ...(coding && !fenced
         ? {
             // Off with Claude's row of the Web search list, or where the
@@ -540,10 +555,17 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       ...sessionHooks(
         spec.tools,
         attachment.toolGate,
-        fenced ? claudeFenceHook(spec.cwd) : undefined,
+        confined
+          ? claudeConfinedHook(confined, {
+              cwd: spec.cwd,
+              ...(input.configDir ? { configDir: input.configDir } : {}),
+            })
+          : fenced
+            ? claudeFenceHook(spec.cwd)
+            : undefined,
         attachment.shellFolder,
         staged && !hooksOff ? claudeSkillHooksGate(skillPlugins) : undefined,
-        coding && !fenced && typeof spec.providerSearch === "function"
+        coding && (!fenced || confined) && typeof spec.providerSearch === "function"
           ? claudeWebSearchGate(spec.providerSearch)
           : undefined,
         attachment.actionGate?.hook,

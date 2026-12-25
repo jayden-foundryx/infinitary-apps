@@ -310,8 +310,8 @@ describe("a Claude Code policy that turns permission bypass off and leaves auto 
     expect(run.result).toContain("has been denied");
   });
 
-  // The client's sandbox is the Mac's own Seatbelt; on Linux it needs
-  // bubblewrap, which the hosted runners do not have (MAC_UNIT_FILES).
+  // The client's sandbox is the Mac's own Seatbelt here; on Linux it is
+  // bubblewrap, which these cases are not written for (MAC_UNIT_FILES).
   it.runIf(process.platform === "darwin")(
     "keeps the policy's sandbox in auto mode and in bypass: a write outside the working copy is refused",
     async () => {

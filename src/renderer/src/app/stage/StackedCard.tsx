@@ -165,6 +165,11 @@ export type StackedCardProps = {
   pointAt?: boolean;
   /** Whether its head draws the size and leave buttons (ResponseCard's `corner`). */
   corner?: boolean;
+  /**
+   * Whether its choices carry their keys. Off for a card drawn among others in
+   * a conversation, since ⌘1 to ⌘4 press only the stage's card.
+   */
+  keyHints?: boolean;
   threadWorking?: boolean;
   /**
    * While its thread is open beside it, the place under the thread's field
@@ -204,6 +209,7 @@ export function StackedCard({
   inPlaceThread = false,
   pointAt = false,
   corner = true,
+  keyHints = true,
   threadWorking = false,
   choicesIn = null,
   onAction,
@@ -243,12 +249,13 @@ export function StackedCard({
   const thereWords = (action: CardAction) =>
     isView(thisMac) ? doneThereWords(thisMac, action) : null;
   const noticeCovers = useConnectionNoticeCovers(offWords);
-  const choiceKeys = [
+  const commandKeys = [
     useCommandKeys(CARD_CHOICE_COMMANDS[0]),
     useCommandKeys(CARD_CHOICE_COMMANDS[1]),
     useCommandKeys(CARD_CHOICE_COMMANDS[2]),
     useCommandKeys(CARD_CHOICE_COMMANDS[3]),
   ];
+  const choiceKeys = keyHints ? commandKeys : [];
   // ⌘1 is the default wherever it sits; the rest count leftward from the
   // right edge (docs/keyboard.md).
   const choiceIndex = useMemo(

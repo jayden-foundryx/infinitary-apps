@@ -20,7 +20,7 @@ import { band, clamp01, easeInOut, noise1, pulse, TAU } from "./face";
 //
 // No outline, ring or filled edge anywhere (the captain's supernova
 // feedback). The sky and the meteors are painted on the crew's far canvas
-// (./crew/CrewOrbit.tsx), so they reach the crew's orbits and pass behind
+// (the phones' painters), so they reach the crew's orbits and pass behind
 // every crewmate; the storm's nearest streaks go on the near canvas, in
 // front. The first mate's own part (the hush, its light, the storm's points,
 // the eyes and the wish) is drawn by firstmatePainter.ts from the helpers

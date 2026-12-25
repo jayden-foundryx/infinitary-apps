@@ -14,7 +14,7 @@ import { elsewhereWords } from "../../src/shared/projectFocus";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { emberCrew, waitForFirstmateIdle } from "./crew";
+import { waitForFirstmateIdle } from "./crew";
 import { askFirstmate, conversation, conversationView, yourBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -233,13 +233,6 @@ function listedKeys(page: Page): Promise<(string | null)[]> {
     .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-now-key")).sort());
 }
 
-/** How lit a crewmate's model name is on the stage: its anchor's opacity. */
-function crewLight(page: Page, taskId: string): Promise<number> {
-  return page
-    .locator(`[data-crew-model-anchor="${taskId}"]`)
-    .evaluate((anchor) => Number((anchor as HTMLElement).style.opacity || "1"));
-}
-
 const pill = (page: Page): Locator => page.locator("[data-project-focus-pill]");
 const row = (page: Page): Locator => page.locator("[data-project-focus-row]");
 const option = (page: Page, key: string): Locator =>
@@ -266,7 +259,6 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
     await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     await expect(pill(page)).toContainText("All projects");
     await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
-    for (const work of WORK) await expect.poll(() => crewLight(page, work.id)).toBeGreaterThan(0.6);
 
     await test.step("Focus on a project opens the row on the checked pill, and the arrows light the project they rest on", async () => {
       await pressWindowKey(app, "p", ["meta", "shift"]);
@@ -275,8 +267,6 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(option(page, "all")).toHaveAttribute("aria-checked", "true");
       await page.keyboard.press("ArrowRight");
       await expect(option(page, "INF")).toBeFocused();
-      await expect.poll(() => crewLight(page, "lab-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "inf-2")).toBeGreaterThan(0.6);
       await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     });
 
@@ -285,7 +275,6 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(row(page)).toHaveCount(0);
       await expect(pill(page)).toBeFocused();
       await expect(pill(page)).toContainText("All projects");
-      await expect.poll(() => crewLight(page, "lab-1")).toBeGreaterThan(0.6);
     });
 
     await test.step("Enter on a project picks it: the row folds, Tasks lists only its tasks and the others' crew dim", async () => {
@@ -300,9 +289,6 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(pill(page)).toHaveAttribute("data-pf-focused", "");
       await expect.poll(() => listedKeys(page)).toEqual(infKeys);
       await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
-      await expect.poll(() => crewLight(page, "lab-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "web-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "inf-1")).toBeGreaterThan(0.6);
     });
 
     await test.step("the focus survives a restart", async () => {
@@ -327,7 +313,6 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(pill(page)).toContainText("All projects");
       await expect(pill(page)).not.toHaveAttribute("data-pf-focused", "");
       await expect.poll(() => listedKeys(page)).toEqual(everyKey);
-      await expect.poll(() => crewLight(page, "lab-1")).toBeGreaterThan(0.6);
     });
 
     await test.step("a message with All projects picked says All projects", async () => {
@@ -581,7 +566,6 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
     // The app registered its own workspace, and the board says which it is.
     const workspace = (await board()).projects.find((p) => p.repo?.kind === "personal");
     expect(workspace?.repo?.name).toBe("personal");
-    await expect(page.locator("[data-crew-model-anchor]")).toHaveCount(2);
     await expect(pill(page)).toHaveCount(0);
 
     await test.step("a task in the workspace's backlog gives it a pill beside the project's", async () => {
@@ -733,18 +717,10 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await expect
       .poll(() => dockSummaryParts(page, "now"))
       .toEqual(["1 waiting", "1 working", "2 idle"]);
-    // The stage paints the job's crewmate ember, and only it; its spoken
-    // count keeps the checks wait among the working (INF-676). The stage
-    // is hidden while a card is shown, so the decision is put away first;
-    // it still waits on the captain.
+    // The decision put away still waits on the captain.
     await cardLeave(page).click();
     await stageAtRest(page);
     await expect(count(page, "waiting")).toHaveText("1");
-    await expect.poll(() => emberCrew(page)).toBe(1);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
-      "aria-label",
-      /2 working/,
-    );
     // Each project's pill splits the same way.
     await pressWindowKey(app, "p", ["meta", "shift"]);
     await expect(row(page)).toBeVisible();

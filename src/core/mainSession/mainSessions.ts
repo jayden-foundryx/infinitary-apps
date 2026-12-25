@@ -26,6 +26,7 @@ import type { InboxRow, InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import type { TaskChange } from "../tasks/taskWriter";
+import type { MainSessionApprovals } from "./approvals";
 import { MainConversation, type OpenedMainSession } from "./conversation";
 import { type HandOverInput, mainSessionTools } from "./mainSessionTools";
 import { scratchCopy } from "./scratch";
@@ -67,6 +68,8 @@ export type MainSessionsOptions = {
   /** The projects that have a main session, in the order they are listed. */
   projects: () => MainSessionProject[];
   scratchDir: (id: string) => string;
+  /** Where a copy is made before it moves in, which the session cannot write. */
+  stagingDir: (id: string) => string;
   /** Removes every transcript and scratch copy, for the purge. */
   removeFiles: () => Promise<void>;
   /** The first mate's door for a handover (`FirstmateAgent.handOver`, `pokeInbox`). */
@@ -75,6 +78,8 @@ export type MainSessionsOptions = {
     pokeInbox(): void;
   };
   openCards: () => Card[];
+  /** The captain's answers to the calls their approval mode stops. */
+  approvals: Pick<MainSessionApprovals, "resume" | "withdraw" | "withdrawGone">;
   open(
     id: string,
     project: MainSessionProject | undefined,
@@ -121,6 +126,7 @@ export class MainSessions {
   /** Boot: replies cut mid-word are closed, results missed are found, and waiting messages run. */
   start(): void {
     this.options.store.closeStreaming();
+    this.options.approvals.resume();
     this.settle();
     for (const id of this.options.store.ids()) this.conversation(id).poke();
   }
@@ -132,6 +138,7 @@ export class MainSessions {
       conversation.poke();
       conversation.rest(IDLE_MS);
     }
+    this.options.approvals.withdrawGone((id) => !this.knows(id));
     for (const summary of this.list()) {
       const before = this.told.get(summary.id);
       if (before !== undefined && before !== JSON.stringify(summary)) this.tell(summary.id, []);
@@ -155,6 +162,7 @@ export class MainSessions {
     await Promise.all([...this.conversations.values()].map((each) => each.dispose()));
     this.conversations.clear();
     this.watched.clear();
+    this.options.approvals.withdrawGone(() => true);
     store.together(() => {
       for (const id of ids) inbox.deleteFor(MainSessions.laneOf(id));
       store.purge();
@@ -254,6 +262,12 @@ export class MainSessions {
       change.events.some((event) => event.ref !== null && this.watched.has(event.ref))
     )
       this.moved();
+  }
+
+  /** An approval's card went up or was answered: the views see it, and the session reads the answer. */
+  approvalMoved(id: string, entries: MainSessionEntry[]): void {
+    this.tell(id, entries);
+    if (entries.length === 0 && !this.disposed) this.conversation(id).poke();
   }
 
   /** Something handed over moved: read each open handover again, once. */
@@ -378,6 +392,7 @@ export class MainSessions {
       handOver: (input) => this.handOver(id, input),
       scratchCopy: (name) => this.copy(id, name),
       handedOver: (task) => this.handedOver(id, task),
+      withdrawApproval: (call) => this.options.approvals.withdraw(id, call),
     });
   }
 
@@ -406,6 +421,7 @@ export class MainSessions {
     const { dir, made } = await scratchCopy(
       { ...repo, path: repo.path },
       this.options.scratchDir(id),
+      this.options.stagingDir(id),
     );
     // i18n-exempt: served only to the main session's model
     return made

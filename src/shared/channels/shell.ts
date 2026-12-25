@@ -69,8 +69,8 @@ export const shellChannels = {
     request: z.tuple([]),
     response: firstRunViewSchema,
   },
-  // A crewmate state word was shown in full (docs/first-launch.md "The
-  // crewmate's state words"): written once, never overwritten.
+  // A crewmate state word was shown in full (by an app whose home
+  // drew the crew): written once, never overwritten.
   "inf:app:first-run:crew-word": {
     effect: "change",
     surface: "core",

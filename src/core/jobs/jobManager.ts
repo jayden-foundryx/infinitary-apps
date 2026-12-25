@@ -109,6 +109,18 @@ export function withJobStop<Load extends object>(
   return { ...load, stopJob: (jobId: string) => jobs.stopOwned(taskId, jobId) };
 }
 
+/**
+ * A command run inside a wall of the system's (a main session's,
+ * docs/main-sessions.md, "The boundary"): the whole environment it gets in
+ * place of the host's, the wall itself, and the host's own folder that
+ * keeps the output past the shell's tail.
+ */
+export type Confined = {
+  env: Readonly<NodeJS.ProcessEnv>;
+  wrap: (file: string, args: readonly string[]) => { file: string; args: string[] };
+  outputDir: string;
+};
+
 export type BashOutcome =
   | { kind: "done"; exitCode: number | null; output: string }
   | { kind: "job"; jobId: string; tail: string };
@@ -264,6 +276,8 @@ export class JobManager {
     capMs?: number;
     /** What the session's shell carries beyond the host's environment (`SessionSpec.shell`). */
     shell?: TaskShell;
+    /** The wall it runs inside, whose environment replaces the host's whole. */
+    confined?: Confined;
     /**
      * The command became a job and that job exited, as `onExit` hears it,
      * its owner's stop by id included; a job its task's end or the app's
@@ -295,20 +309,22 @@ export class JobManager {
     // launch, the session's own shell over it, and the cap this command
     // answers within, counted from this start, which a task command keeps
     // to (docs/axi-commands.md). Pi's own timer below counts from the spawn.
-    const env = withTaskShell(
-      hostEnv({
-        [SHELL_CAP_ENV]: String(input.background ? 0 : (input.capMs ?? SYNC_CAP_MS)),
-        [SHELL_STARTED_ENV]: String(shellStartedAt),
-        [SHELL_ID_ENV]: shellId,
-      }),
-      input.shell,
-    );
+    const env = input.confined
+      ? { ...input.confined.env }
+      : withTaskShell(
+          hostEnv({
+            [SHELL_CAP_ENV]: String(input.background ? 0 : (input.capMs ?? SYNC_CAP_MS)),
+            [SHELL_STARTED_ENV]: String(shellStartedAt),
+            [SHELL_ID_ENV]: shellId,
+          }),
+          input.shell,
+        );
     const bash = gitBash ? "/usr/bin/bash" : (this.options.posixBash ?? posixBash)(env.PATH);
     if (!bash) return Promise.resolve({ kind: "done", exitCode: 127, output: NO_BASH });
     const sh = gitBash ?? "/bin/sh";
-    const shell = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", input.command];
-    const qos =
-      this.options.belowUi === false ? { file: sh, args: shell } : atUtilityQos(sh, shell);
+    const joined = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", input.command];
+    const shell = input.confined ? input.confined.wrap(sh, joined) : { file: sh, args: joined };
+    const qos = this.options.belowUi === false ? shell : atUtilityQos(shell.file, shell.args);
     // On Linux the system's out-of-memory killer picks it before the app, and it
     // runs in its task's group under the crew's ceiling (../taskPrograms.ts).
     const command = asTaskProgram(qos.file, qos.args, platform, {
@@ -367,7 +383,11 @@ export class JobManager {
         // it spills to a file so the full output is still one open away.
         const kept = cutTextEnd(job.output.text, OUTPUT_CAP);
         const evicted = job.output.text.length - kept.length;
-        job.output.overflowFile ??= overflowFilePath("job-output", job.id);
+        job.output.overflowFile ??= overflowFilePath(
+          "job-output",
+          job.id,
+          input.confined?.outputDir,
+        );
         appendOverflow(job.output.overflowFile, job.output.text.slice(0, evicted));
         job.output.text = kept;
         job.output.truncated = true;

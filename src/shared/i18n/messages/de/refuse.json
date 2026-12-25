@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "Es wird keine Seite angezeigt, auf die du zeigen kannst",
   "refuseNoPictureIsOpen": "Öffne zuerst ein Bild oder eine Datei in einer Karte",
   "refuseNoReleaseNotesYet": "Noch keine Versionshinweise",
+  "refuseNoReplyIsBeingWritten": "Es wird gerade keine Antwort geschrieben",
   "refuseNoUpdateIsAvailable": "Kein Update verfügbar",
   "refuseNoUpdateIsSavingWorkNow": "Gerade sichert kein Update Arbeit",
   "refuseNothingIsBeingFound": "In dieser Karte wird gerade nichts gesucht",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Diese Karte arbeitet gerade",
   "refuseThisCardTakesNoReply": "Diese Karte nimmt keine Antwort an",
   "refuseThisCardWasNeverShared": "Diese Karte wurde nie als Link geteilt",
-  "refuseThisIsTheOnlyCard": "Das ist die einzige Karte"
+  "refuseThisIsTheOnlyCard": "Das ist die einzige Karte",
+  "refuseThisIsTheOnlyConversation": "Das ist die einzige Unterhaltung"
 }

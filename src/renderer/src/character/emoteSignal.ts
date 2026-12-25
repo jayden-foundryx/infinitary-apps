@@ -8,9 +8,6 @@ import { characterRequested } from "./requests";
 
 const pending: FirstmateEmote[] = [];
 let noticePending = false;
-let sendoffPending: { dx: number; dy: number; strength: number } | null = null;
-let receivePending = false;
-let stageClearedPending = false;
 
 /** A moment the ambient music answers (../ambient/ambient.ts): a notice pulse, or a celebrate emote. */
 export type CharacterCue = "notice" | "celebrate";
@@ -59,57 +56,5 @@ export function requestCharacterNotice(): void {
 export function takeCharacterNotice(): boolean {
   const requested = noticePending;
   noticePending = false;
-  return requested;
-}
-
-/**
- * A crewmate is being sent out (or steered) in direction (dx, dy), screen
- * axes from the character's center: the eyes glance that way and the glow
- * lifts (./crew/cues.ts). Like the notice, an overlay and never a state.
- * Several before the next frame keep the latest direction and the
- * strongest pull.
- */
-export function requestCharacterSendoff(dx: number, dy: number, strength = 1): void {
-  const len = Math.hypot(dx, dy) || 1;
-  sendoffPending = {
-    dx: dx / len,
-    dy: dy / len,
-    strength: Math.max(strength, sendoffPending?.strength ?? 0),
-  };
-  characterRequested();
-}
-
-export function takeCharacterSendoff(): { dx: number; dy: number; strength: number } | null {
-  const requested = sendoffPending;
-  sendoffPending = null;
-  return requested;
-}
-
-/** A report (or a finished crewmate) came home: one quick lift of the glow. */
-export function requestCharacterReceive(): void {
-  receivePending = true;
-  characterRequested();
-}
-
-export function takeCharacterReceive(): boolean {
-  const requested = receivePending;
-  receivePending = false;
-  return requested;
-}
-
-/**
- * The captain's own press in this window took the last card off the stage
- * (../app/stageCleared.ts): the character plays one fidget
- * (FirstmateMachine.stageCleared). Several before the next frame are one.
- */
-export function requestStageClearedFidget(): void {
-  stageClearedPending = true;
-  characterRequested();
-}
-
-/** Whether a stage-cleared fidget was requested since the last take. */
-export function takeStageClearedFidget(): boolean {
-  const requested = stageClearedPending;
-  stageClearedPending = false;
   return requested;
 }

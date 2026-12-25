@@ -5,7 +5,7 @@ description: How your first mate and your crew bring you answers and decisions a
 
 A card is how your first mate or a crewmate brings you something.
 It carries one answer, one finding or one decision, with the evidence behind it.
-Cards come up in the middle of the window, over your first mate.
+Cards come up in the middle of the window, over your conversation.
 
 ## The stack
 

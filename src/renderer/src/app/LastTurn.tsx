@@ -19,6 +19,7 @@ import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
 import { SpokenMark } from "../design/voice/CallControls";
+import { shownSession, useMainSessions } from "../home/mainSessions";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,
@@ -31,11 +32,11 @@ import {
 } from "./lastTurnFade";
 import { conversationFocus, useProjectFocus } from "./projectFocus";
 import { LAST_TURN_GAP, lastTurnLane } from "./promptGeometry";
-import { type ConversationEntry, conversationShown, stackOf } from "./stack";
+import { type ConversationEntry, conversationShown, hasHome, homeShown, stackOf } from "./stack";
 import { useCardMaximized } from "./stage/cardMaximized";
 import { conversationOnScreen } from "./stage/viewColumns";
 import { useShellStore } from "./store";
-import { type ShownRound, shownStrip, stripRoundHeight } from "./strip";
+import { homeStrip, type ShownRound, shownStrip, stripRoundHeight } from "./strip";
 import { replyText, revertControlFor, revertibleFor } from "./takeBack";
 import "./lastTurn.css";
 
@@ -592,10 +593,11 @@ function windowAwake(): boolean {
 
 /**
  * Whether the stage is up: a card or another stack entry, or the
- * conversation, a view of the stage of its own. Then only the newest round shows.
+ * conversation, a view of the stage of its own, and the main session's
+ * conversation does not stand in front of it. Then only the newest round shows.
  */
 export function useCardUp(): boolean {
-  return useShellStore((s) => stackOf(s).length > 0 || conversationShown(s));
+  return useShellStore((s) => (stackOf(s).length > 0 && !homeShown(s)) || conversationShown(s));
 }
 
 /** Whether the conversation is on the stage or in its own column: it holds the strip's rounds whole. */
@@ -713,9 +715,14 @@ export function LastTurn() {
   /** The reply this mount read out, so a later render does not clear the live region. */
   const spoken = useRef<string | null>(null);
   // Behind a card the strip shows only the newest round, so the clock reads the whole strip.
+  const mainHome = useShellStore(hasHome);
+  const mainEntries = useMainSessions((s) => s.talks[shownSession(s).id]?.entries);
   const fullStrip = useMemo(
-    () => shownStrip({ lastTurn: turn, lastTurnSeq: seq, stripPage: page }, false, caption),
-    [turn, seq, page, caption],
+    () =>
+      mainHome
+        ? homeStrip(mainEntries ?? [], cardUp, caption)
+        : shownStrip({ lastTurn: turn, lastTurnSeq: seq, stripPage: page }, false, caption),
+    [mainHome, mainEntries, cardUp, turn, seq, page, caption],
   );
   const strip = useMemo(() => (cardUp ? fullStrip.slice(-1) : fullStrip), [fullStrip, cardUp]);
   const key = fadeKey(fullStrip);

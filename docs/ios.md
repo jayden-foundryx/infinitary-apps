@@ -705,7 +705,7 @@ It plays the desktop repertoire natively: greet, celebrate, ponder, confused and
 The first character a person sees after opening or joining greets once (`CharacterCues.greetOnNextSight`).
 A turn that starts mid-greeting lets the greeting play on as the ember eases in, then the character works, as on the Mac.
 A character that leaves mid-greeting, such as the empty stage a join shows before its cards arrive, hands the greeting on to the next one shown.
-The last-card fidget matches the desktop's (`docs/renderer.md`): when this phone's own choice, Done, Got it, Put aside or Keep takes the last card off Home, `PhoneCards` asks `CharacterCues.fidgetOnNextSight`, and the crew scene shown next plays one fidget from the pool, after any greeting (`CharacterMachine.stageCleared`).
+The last-card fidget (`docs/renderer.md`): when this phone's own choice, Done, Got it, Put aside or Keep takes the last card off Home, `PhoneCards` asks `CharacterCues.fidgetOnNextSight`, and the crew scene shown next plays one fidget from the pool, after any greeting (`CharacterMachine.stageCleared`).
 A card that leaves within 15 s of this phone's press on it counts (`CharacterCues.pressed` and `clearedByPress`); a withdrawal, a close on another computer and a reply leave the scene still, and a request not taken within 3 s is dropped, so a card coming up first leaves the next scene still.
 A live `firstmate_emote` reaches the characters on screen; reply reactions wait for the turn to finish, with the first request winning as on the desktop.
 A reaction replayed while reconnecting is not played, even when a caught-up welcome already says In reach, and a character off screen does not keep one for later.
@@ -744,7 +744,7 @@ Joining shows only the first mate until real board facts arrive, and the accessi
 `PhoneCrewScene` renders home's formation and every other computer's at the desktop's share of it in a continuous native scroller, with touch and arrow-key panning rather than paging, and no scroll bars.
 The scroller is the stage between the top bar and the message area, and it keeps the touch; the drawing is Home's bottom layer across the whole window (`PhoneSceneBackdrop`, INF-3462, the captain's "never clipped" and "it can sit underneath other elements").
 The stage hands its frame and the drawing's inputs up as a preference, and Home draws the scene from them under the top bar, the reach line, the last turn, the message box, the sidebar and the keyboard, so a short stage, as with the keyboard up or a phone on its side, cuts nothing flat.
-The first mate still sits in the middle of the stage, so it moves up with the keyboard; the desktop likewise fits and slides its scene into the room its open side panels leave (`docs/crew-orbits.md`, "The room the panels leave"), while the phone opens the scene at its own size.
+The first mate still sits in the middle of the stage, so it moves up with the keyboard, and the phone opens the scene at its own size.
 A pinch zooms at the fingers between stage fit and full size, and a drag pans without scroll bars.
 On Home the reach line has no band of its own, the message box's glass blurs the crew that pass behind it, and the captain's bubble in the last turn is solid in the colour it always showed, so the crew behind it are hidden.
 With a card up the stage leaves Home, and nothing is drawn.

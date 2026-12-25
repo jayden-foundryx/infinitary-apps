@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "Không có trang nào đang hiển thị để chỉ vào",
   "refuseNoPictureIsOpen": "Hãy mở một ảnh hoặc tệp trong thẻ trước",
   "refuseNoReleaseNotesYet": "Chưa có ghi chú phát hành",
+  "refuseNoReplyIsBeingWritten": "Không có câu trả lời nào đang được viết",
   "refuseNoUpdateIsAvailable": "Không có bản cập nhật nào",
   "refuseNoUpdateIsSavingWorkNow": "Hiện không có bản cập nhật nào đang lưu công việc",
   "refuseNothingIsBeingFound": "Không có nội dung nào đang được tìm trong thẻ này",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "Thẻ này đang xử lý",
   "refuseThisCardTakesNoReply": "Thẻ này không nhận phản hồi",
   "refuseThisCardWasNeverShared": "Thẻ này chưa từng được chia sẻ dưới dạng liên kết",
-  "refuseThisIsTheOnlyCard": "Đây là thẻ duy nhất"
+  "refuseThisIsTheOnlyCard": "Đây là thẻ duy nhất",
+  "refuseThisIsTheOnlyConversation": "Đây là cuộc trò chuyện duy nhất"
 }

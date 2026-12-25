@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9d7e569be61670c2"
+    "cddfcf045174be26"
   "#the-stack":
     "82d05670c5b68780"
   "#which-project-a-card-is-about":
@@ -50,7 +50,7 @@ description: Como o seu imediato e a sua tripulação trazem respostas e decisõ
 
 Um cartão é a forma como o seu imediato ou um tripulante traz algo para você.
 Ele traz uma resposta, uma constatação ou uma decisão, com as evidências por trás dela.
-Os cartões aparecem no meio da janela, por cima do seu imediato.
+Os cartões aparecem no meio da janela, por cima da sua conversa.
 
 ## A pilha {#the-stack}
 

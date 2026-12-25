@@ -224,6 +224,21 @@ export const sideBySide = (s: Partial<Pick<StackState, "viewBand">>): boolean =>
   (s.viewBand ?? 1) > 1;
 
 /**
+ * What stands on the desktop home (docs/renderer.md, "The home screen"): the
+ * main session's conversation (`home`), one entry opened over it (`entry`),
+ * whose leaving gives the conversation back, or the stack the captain pages
+ * through (`stack`), which keeps the stage until Esc or its last entry leaves.
+ */
+export type HomeStage = "home" | "entry" | "stack";
+
+/** Whether the main session's conversation is in front, over whatever waits on the stack. */
+export const homeShown = (s: Partial<Pick<StackState, "homeStage">>): boolean =>
+  s.homeStage === "home";
+
+/** Whether this window's home is the main sessions' own, with a card in front of it or not. */
+export const hasHome = (s: Partial<Pick<StackState, "homeStage">>): boolean => s.homeStage != null;
+
+/**
  * Whether the conversation is the view on the stage: open, no entry a tile
  * opened stands in front of it, and the views do not stand side by side,
  * where it has a column of its own.
@@ -333,8 +348,10 @@ export function stackOf(
  */
 export function shownEntry(
   s: Pick<StackState, "cards" | "cardIndex" | "heldBackCardIds" | "records"> &
-    Partial<Pick<StackState, "conversation" | "viewBand">>,
+    Partial<Pick<StackState, "conversation" | "viewBand" | "homeStage">>,
 ): StackEntry | undefined {
+  // Behind the main session's conversation nothing on the stack is shown.
+  if (homeShown(s)) return undefined;
   if (s.conversation && conversationShown(s)) return conversationStageEntry(s.conversation);
   return stackEntry(s);
 }
@@ -353,8 +370,9 @@ export function stackEntry(
  */
 export function centerView(
   s: Pick<StackState, "cards" | "heldBackCardIds" | "records"> &
-    Partial<Pick<StackState, "conversation" | "cardView" | "listOpen" | "viewBand">>,
+    Partial<Pick<StackState, "conversation" | "cardView" | "listOpen" | "viewBand" | "homeStage">>,
 ): CenterView {
+  if (homeShown(s)) return "conversation";
   if (conversationShown(s)) return "conversation";
   return listRests(s) && stackOf(s).length > 0 ? "list" : "stack";
 }
@@ -520,6 +538,11 @@ export type StackState = {
    * Window memory, written by the card layer from the stage's width.
    */
   viewBand?: 1 | 2 | 3;
+  /**
+   * What stands on the home while main sessions are served; null or absent
+   * where they are not, and the stage is the stack's alone. Window memory.
+   */
+  homeStage?: HomeStage | null;
 };
 
 /** The fewest entries the list draws: with one waiting, both views show that one, open. */
@@ -595,8 +618,11 @@ export function dismissalSuccessor(
   index: number,
   unread: readonly string[],
   conversation: ConversationEntry | null = null,
+  homeStage: HomeStage | null = null,
 ): StackEntry | undefined {
   const leaving = shown[index];
+  // An entry opened over the home gives the stage back to it.
+  if (homeStage === "entry") return undefined;
   // A card or past card a tile opened gives the stage back to the conversation.
   if (conversation && leaving && conversation.opened === leaving.id)
     return conversationStageEntry(conversation);
@@ -666,6 +692,21 @@ export function listOpenAfter(
   return false;
 }
 
+/**
+ * What stands on the home once an entry stays or leaves (`HomeStage`): one
+ * opened over the conversation gives it back as it leaves, and so does an
+ * emptied stack. Cards arriving never take the stage from the conversation.
+ */
+export function homeStageAfter(
+  prev: Partial<Pick<StackState, "homeStage">>,
+  stays: boolean,
+  count: number,
+): HomeStage | null {
+  const stage = prev.homeStage ?? null;
+  if (stage === null || stage === "home") return stage;
+  return count === 0 || (stage === "entry" && !stays) ? "home" : stage;
+}
+
 /** The lines of the list view: the stack's entries in its order, then the cards put aside. */
 export type ListLines = { entries: StackEntry[]; aside: Card[] };
 
@@ -699,7 +740,7 @@ export function reconcileStack(
     StackState,
     "cardIndex" | "unreadCardIds" | "heldBackCardIds" | "cardsSeeded" | "listOpen"
   > &
-    Partial<Pick<StackState, "records" | "conversation">>;
+    Partial<Pick<StackState, "records" | "conversation" | "homeStage">>;
   noticed: number;
   lostCard: boolean;
 } {
@@ -806,9 +847,12 @@ export function reconcileStack(
   // Side by side the conversation keeps its own column.
   const nextConversation =
     forwards && !sideBySide(prev) ? null : (returned?.conversation ?? conversation);
+  // The home comes back with the entry opened over it, or the stack's last one.
+  const homeStage = homeStageAfter(prev, stays >= 0, shown.length);
   // Neither a lit row of the resting list nor the stack's entry behind the
   // conversation is shown: it stays new (`listRests`).
   const resting =
+    homeStage === "home" ||
     listRests({ cardView: prev.cardView, listOpen, viewBand: prev.viewBand }) ||
     conversationShown({ conversation: nextConversation, viewBand: prev.viewBand });
   // A docked arrival is in view: news only once the owner says it was not seen.
@@ -830,6 +874,7 @@ export function reconcileStack(
       listOpen,
       ...(records ? { records } : {}),
       ...(nextConversation !== conversation ? { conversation: nextConversation } : {}),
+      ...(homeStage !== (prev.homeStage ?? null) ? { homeStage } : {}),
     },
     noticed: prev.cardsSeeded
       ? shown.filter(
@@ -844,7 +889,8 @@ export function reconcileStack(
       : 0,
     // Whether the shown entry really departed: a project hold is not a loss, and
     // a question can close behind its retained record.
-    lostCard: active !== undefined && !kept.has(active.id) && !conversationShown(prev),
+    lostCard:
+      active !== undefined && !kept.has(active.id) && !conversationShown(prev) && !homeShown(prev),
   };
 }
 

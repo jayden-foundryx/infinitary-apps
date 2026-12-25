@@ -27,23 +27,13 @@ const WORK = [
 /** The tasks that wait on the captain: one in infinitary, one in quota-lab. */
 const WAITS_ON = ["inf-1", "lab-1"];
 
-/** How lit a crewmate's model name is on the stage: its anchor's opacity, or null before it draws. */
-function crewLight(taskId: string): number | null {
-  const anchor = document.querySelector<HTMLElement>(`[data-crew-model-anchor="${taskId}"]`);
-  return anchor ? Number(anchor.style.opacity || "1") : null;
-}
-
 function part(selector: string) {
   const element = document.querySelector<HTMLElement>(selector);
   if (!element) throw new Error(`The window drew no ${selector}`);
   return page.elementLocator(element);
 }
 
-const option = (key: string) => part(`[data-project-focus-option="${key}"]`);
-
-const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-
-test("a still click opens the row without dimming any crew, moving onto a pill lights its project, and Esc folds it", async () => {
+test("a still click opens the row, reports the pill it slid under, and Esc folds it", async () => {
   const home = subscribed(await seededHome({ projects: PROJECTS, work: WORK, waitsOn: WAITS_ON }));
   const bridge = fakeBridge(home);
   await openSize();
@@ -54,7 +44,6 @@ test("a still click opens the row without dimming any crew, moving onto a pill l
   // The crew's work, and a task for each step that waits on the captain.
   expect(board.tasks).toHaveLength(WORK.length + WAITS_ON.length);
   bridge.push("inf:tasks", board);
-  for (const work of WORK) await expect.poll(() => crewLight(work.id)).toBeGreaterThan(0.6);
   const entered: string[] = [];
   const noteEntered = (event: PointerEvent) => {
     const pill = (event.target as Element).closest("[data-project-focus-option]");
@@ -62,24 +51,13 @@ test("a still click opens the row without dimming any crew, moving onto a pill l
   };
   window.addEventListener("pointerover", noteEntered, true);
   try {
-    // Section: a click with the pointer held still opens the row and every crewmate stays lit.
+    // Section: a click with the pointer held still opens the row.
     await userEvent.click(part("[data-project-focus-pill]"));
     await expect.poll(() => document.querySelector("[data-project-focus-row]")).not.toBeNull();
     await expect.element(part("[data-project-focus-row]")).toBeVisible();
     // The row's pills glide out under the still pointer, and the browser
     // reports a project's pill entered, as the reporter's did.
     await expect.poll(() => entered.some((key) => key !== "all")).toBe(true);
-    // The stage drew frames enough for the light's ease after that pill was
-    // entered, and no crewmate dimmed.
-    for (let left = 30; left > 0; left--) await nextFrame();
-    for (const work of WORK) expect(crewLight(work.id)).toBeGreaterThan(0.6);
-
-    // Section: moving onto a project's pill lights it, and onto All projects lights everyone.
-    await userEvent.hover(option("LAB"));
-    await expect.poll(() => crewLight("inf-1")).toBeLessThan(0.4);
-    await expect.poll(() => crewLight("lab-1")).toBeGreaterThan(0.6);
-    await userEvent.hover(option("all"));
-    for (const work of WORK) await expect.poll(() => crewLight(work.id)).toBeGreaterThan(0.6);
 
     // Section: Esc folds the row the pointer opened, from the message box that kept focus.
     expect(document.activeElement).toBe(messageBox());

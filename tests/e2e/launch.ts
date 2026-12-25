@@ -20,6 +20,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
 import { CLOSED_PROVIDERS_ENV, closedProvidersScript } from "./closedProviders";
+import { earlierHomeArgs } from "./earlierHome";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -306,6 +307,11 @@ export type LaunchOptions = {
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
+  /**
+   * Opens on the main sessions' home, as the app does. Without it the first
+   * mate reads as one from before them (./earlierHome.ts).
+   */
+  mainSessions?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -696,6 +702,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     // responsible process, so a runner needs microphone access
     // (docs/testing.md, "The runner's microphone access").
     args: [
+      ...(options.mainSessions ? [] : earlierHomeArgs()),
       options.entry ??
         (options.packaged ? packagedEntry(appDir, options.devFlavor, options.version) : appDir),
       // Chromium honors this before JavaScript. Playwright's electron loader

@@ -27,10 +27,7 @@ The arrows, Home and End move along the row; Enter or Space picks and folds it.
 Esc closes the menu first, then folds the row, wherever focus is: a row the pointer opened folds on an Esc from the message box too.
 A press outside, the window changing size or losing focus folds it too.
 Focus on a project (⇧⌘P) opens the row with focus on the checked pill, and folding returns focus to the pill.
-
-**Light.**
-A pointer or the keyboard resting on a pill in the row lights that project's crew on the stage before anything is picked: every other project's crewmates keep a quarter of their light (`components/mate/Crewmate`).
-The pointer lights a pill only once it moves onto it; a pill the row opens under a still pointer lights nothing, so the press that opens the row never dims the crew.
+A pill takes the pointer's rest only once the pointer moves onto it.
 
 **On the iPhone and iPad.**
 The phone keeps a focus of its own, chosen from the top bar's Filter button rather than a pill in the bar (`components/devices/PhoneView`).

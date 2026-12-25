@@ -1,5 +1,36 @@
 {
+  "mainSessionAskBody": "Ваша настройка одобрения удерживает этот вызов до вашего ответа. Даже с согласием он не может менять собственные файлы проекта и не получает никакого входа.",
+  "mainSessionAskTitle": "Разрешить разговору проекта {project} этот вызов?",
+  "mainSessionAskTitleGeneral": "Разрешить этому разговору этот вызов?",
+  "mainSessionCardUnread": "Карточка, которую больше нельзя прочитать",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "Ждёт {count} карточка",
+    "few": "Ждут {count} карточки",
+    "many": "Ждут {count} карточек",
+    "other": "Ждёт {count} карточки"
+  },
   "mainSessionEmpty": "Сначала напишите сообщение или прикрепите что-нибудь.",
+  "mainSessionGeneral": "Общий",
   "mainSessionGone": "Этот проект убран, поэтому его разговор больше не принимает сообщения.",
-  "mainSessionNoModel": "Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках."
+  "mainSessionHandedOver": "Передано экипажу",
+  "mainSessionKindAnswer": "Ответить на вопрос",
+  "mainSessionKindChange": "Внести изменение",
+  "mainSessionKindDeploy": "Развернуть",
+  "mainSessionKindValidate": "Найти причину",
+  "mainSessionMessage": "напишите сообщение",
+  "mainSessionMessageAbout": "сообщение о {name}",
+  "mainSessionNoModel": "Здесь пока не может ответить ни одна модель. Войдите в аккаунт провайдера в настройках.",
+  "mainSessionNoTasksYet": "Ваш старпом составляет из этого задачи.",
+  "mainSessionNothingYet": "Здесь пока ничего нет. Обсудите идею, и то, на чём вы остановитесь, уйдёт экипажу задачами.",
+  "mainSessionOutcomeDone": "Готово",
+  "mainSessionOutcomeDropped": "Снята",
+  "mainSessionOutcomeFailed": "Не удалась",
+  "mainSessionPaused": "На паузе",
+  "mainSessionReadFailed": "Не удалось загрузить этот разговор.",
+  "mainSessionReading": "Загрузка разговора…",
+  "mainSessionStop": "Остановить",
+  "mainSessionSwitcher": "Разговоры",
+  "mainSessionToNewest": "К самому новому",
+  "mainSessionWorking": "Работает"
 }

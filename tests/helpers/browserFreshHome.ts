@@ -4,19 +4,12 @@ import { join } from "node:path";
 import { ACTION_NAMES, ACTIONS } from "@shared/actions";
 import { CARD_PICTURE_HOST } from "@shared/cardPictures";
 import { APP_FRAME_SCHEME } from "@shared/csp";
-import {
-  type CoreInvokeChannel,
-  type InvokeResponse,
-  invokeContract,
-  type PushChannel,
-} from "@shared/ipc";
-import type { TaskBoard } from "@shared/tasks";
+import { type CoreInvokeChannel, type InvokeResponse, invokeContract } from "@shared/ipc";
 import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import type { TestProject } from "vitest/node";
 import { absentKeychain } from "../../src/core/host";
 import { type Core, startCore } from "../../src/core/index";
-import { seedTask } from "../../src/core/tasks/seedTask";
-import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
+import type { FreshHomeAnswers } from "./browserProvided";
 
 /**
  * The fresh home (docs/testing.md, "The browser layer"): once per run, before
@@ -242,60 +235,6 @@ async function picturesAsData(
 }
 
 export default async function setup(project: TestProject): Promise<void> {
-  const [answers, crew] = await inTurn(() => bootAndRead(undefined, ASKED, crewStory));
+  const [answers] = await inTurn(() => bootAndRead(undefined, ASKED));
   project.provide("freshHome", answers);
-  if (crew) project.provide("crewStory", crew);
-}
-
-/** The pushes that move the crew ring, as main forwards them to the window. */
-const CREW_PUSHES: readonly PushChannel[] = ["inf:event", "inf:tasks", "inf:tasks:delta"];
-
-/**
- * One crewmate sent out and then cancelled, played on the fresh home's core:
- * the board before it, every push the core sends the window as the crewmate
- * goes out and goes idle, the board then, every push as it is cancelled,
- * and the board after. Each part waits for the core's own board push,
- * so the next part's pushes start from the board the window holds.
- */
-async function crewStory(core: Core): Promise<CrewStory> {
-  const heard: StoryPush[] = [];
-  let onPush = () => {};
-  const detach = core.events.subscribe((channel, payload) => {
-    if (!(CREW_PUSHES as readonly string[]).includes(channel)) return;
-    heard.push({ channel, payload: structuredClone(payload) } as StoryPush);
-    onPush();
-  });
-  /** Settles once the core has pushed the board at `seq` or later. */
-  const pushedUpTo = (seq: number) =>
-    new Promise<void>((done) => {
-      onPush = () => {
-        if (heard.some((push) => push.channel !== "inf:event" && push.payload.seq >= seq)) done();
-      };
-      onPush();
-    });
-  /** The pushes `act` makes the core send, through its board push. */
-  const pushesOf = async (act: () => void): Promise<[StoryPush[], TaskBoard]> => {
-    heard.length = 0;
-    act();
-    const board: TaskBoard = await core.dispatch("inf:tasks:board", []);
-    await pushedUpTo(board.seq);
-    return [[...heard], board];
-  };
-  try {
-    const id = "crew-story";
-    const fresh: TaskBoard = await core.dispatch("inf:tasks:board", []);
-    const [arrive, crewed] = await pushesOf(() =>
-      seedTask(core.services.tasks, {
-        id,
-        title: "write a cancellation probe note",
-        status: "idle",
-      }),
-    );
-    const [cancel, dropped] = await pushesOf(() =>
-      core.services.tasks.close(id, { status: "dropped", reason: "cancelled", actor: "host" }),
-    );
-    return { fresh, arrive, crewed, cancel, dropped };
-  } finally {
-    detach();
-  }
 }

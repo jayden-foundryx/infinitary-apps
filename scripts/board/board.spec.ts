@@ -353,11 +353,11 @@ async function firstmateIdle(page: Page): Promise<void> {
     .poll(
       () =>
         page
-          .getByRole("img", { name: /^First mate - /, includeHidden: true })
-          .getAttribute("aria-label"),
+          .locator("[data-first-mate]")
+          .getAttribute("data-first-mate"),
       { timeout: 60_000 },
     )
-    .toBe("First mate - idle");
+    .toBe("idle");
 }
 
 /** The launch times, and the processes at rest with the window in front, behind a card and covered. */

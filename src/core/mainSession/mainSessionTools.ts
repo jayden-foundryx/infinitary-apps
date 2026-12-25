@@ -1,7 +1,7 @@
 import type { HandoverKind } from "@shared/mainSession";
 import { handoverKindSchema } from "@shared/mainSession";
 import { Type } from "typebox";
-import { type BoundTool, boundTool, stringEnum } from "../session/tools";
+import { boundTool, stringEnum } from "../session/tools";
 
 /** What the model names in a handover; the host fills in the captain's words from the messages. */
 export type HandOverInput = {
@@ -18,6 +18,7 @@ export type MainSessionToolHost = {
   handOver(input: HandOverInput): string;
   scratchCopy(repository: string): Promise<string>;
   handedOver(task?: string): string;
+  withdrawApproval(call: string): string;
 };
 
 /**
@@ -26,7 +27,7 @@ export type MainSessionToolHost = {
  * a refusal is thrown in words that say what passes.
  */
 // i18n-exempt: tool words served only to the main session's model
-export function mainSessionTools(host: MainSessionToolHost): BoundTool[] {
+export function mainSessionTools(host: MainSessionToolHost) {
   return [
     boundTool({
       name: "hand_over",
@@ -88,6 +89,16 @@ export function mainSessionTools(host: MainSessionToolHost): BoundTool[] {
         ),
       }),
       run: (input) => ({ text: host.handedOver(input.task) }),
+    }),
+    boundTool({
+      name: "withdraw_approval",
+      label: "Take back an approval question",
+      description:
+        "Take down the card that asks the captain about a stopped call of yours, when you no longer need that call.",
+      parameters: Type.Object({
+        call: Type.String({ description: "The stopped call's key, act- and what follows it." }),
+      }),
+      run: (input) => ({ text: host.withdrawApproval(input.call) }),
     }),
   ];
 }

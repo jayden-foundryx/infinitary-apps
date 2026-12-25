@@ -116,11 +116,11 @@ function landOn(node: HTMLElement): void {
   node.setAttribute("data-landed", "");
 }
 
-function sameDay(a: number, b: number): boolean {
+export function sameDay(a: number, b: number): boolean {
   return new Date(a).toDateString() === new Date(b).toDateString();
 }
 
-function dayWords(at: number, now: number): string {
+export function dayWords(at: number, now: number): string {
   if (sameDay(at, now)) return m.shellConversationToday();
   const yesterday = new Date(now);
   yesterday.setDate(yesterday.getDate() - 1);
@@ -157,7 +157,7 @@ function stepTiles(event: KeyboardEvent<HTMLButtonElement>): void {
 }
 
 /** A card the captain acted on, drawn small: its kind's chip, its title and its task's key. */
-function CardTile({
+export function CardTile({
   card,
   onOpen,
 }: {

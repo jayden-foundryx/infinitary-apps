@@ -487,7 +487,7 @@ export class ComputerOrbits extends CrewOrbit {
   /**
    * How far the scene reaches from the Firstmate's center, px, with the
    * clear air it keeps: the view fits the scene to the window's height from
-   * it; the width comes from the room the panels leave (./sceneFrame.ts).
+   * it.
    */
   private sceneNeed(clusters: readonly ComputerCluster[]): {
     halfWidth: number;

@@ -1,5 +1,34 @@
 {
+  "mainSessionAskBody": "Deine Freigabe-Einstellung hält diesen Aufruf an, bis du antwortest. Auch mit einem Ja kann er die eigenen Dateien deines Projekts nicht ändern, und er hat keine Anmeldung.",
+  "mainSessionAskTitle": "Darf die Unterhaltung zu {project} diesen Aufruf ausführen?",
+  "mainSessionAskTitleGeneral": "Darf diese Unterhaltung diesen Aufruf ausführen?",
+  "mainSessionCardUnread": "Eine Karte, die nicht mehr gelesen werden kann",
+  "mainSessionCardsWaiting": {
+    "plural": "count",
+    "one": "{count} Karte wartet",
+    "other": "{count} Karten warten"
+  },
   "mainSessionEmpty": "Schreib zuerst eine Nachricht oder hänge etwas an.",
+  "mainSessionGeneral": "Allgemein",
   "mainSessionGone": "Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.",
-  "mainSessionNoModel": "Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an."
+  "mainSessionHandedOver": "An die Crew übergeben",
+  "mainSessionKindAnswer": "Frage beantworten",
+  "mainSessionKindChange": "Änderung umsetzen",
+  "mainSessionKindDeploy": "Bereitstellen",
+  "mainSessionKindValidate": "Ursache finden",
+  "mainSessionMessage": "Nachricht schreiben",
+  "mainSessionMessageAbout": "Nachricht zu {name}",
+  "mainSessionNoModel": "Hier kann noch kein angemeldetes Modell antworten. Melde dich in den Einstellungen bei einem Anbieter an.",
+  "mainSessionNoTasksYet": "Dein erster Offizier macht Aufgaben daraus.",
+  "mainSessionNothingYet": "Noch nichts hier. Besprich eine Idee, und was du festlegst, geht als Aufgaben an die Crew.",
+  "mainSessionOutcomeDone": "Fertig",
+  "mainSessionOutcomeDropped": "Aufgegeben",
+  "mainSessionOutcomeFailed": "Fehlgeschlagen",
+  "mainSessionPaused": "Pausiert",
+  "mainSessionReadFailed": "Diese Unterhaltung konnte nicht gelesen werden.",
+  "mainSessionReading": "Unterhaltung wird gelesen …",
+  "mainSessionStop": "Stoppen",
+  "mainSessionSwitcher": "Unterhaltungen",
+  "mainSessionToNewest": "Zum Neuesten",
+  "mainSessionWorking": "Arbeitet"
 }

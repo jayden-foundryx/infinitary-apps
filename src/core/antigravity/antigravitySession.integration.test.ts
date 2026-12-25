@@ -878,6 +878,9 @@ describe("an Antigravity crewmate", () => {
     await expect(run.factory.open({ ...run.spec, fenced: true })).rejects.toThrow(
       ANTIGRAVITY_WORDS.noReader,
     );
+    // A main session's rule cannot reach the program's own tools either.
+    const confined = { readRefusal: async () => undefined };
+    await expect(run.factory.open({ ...run.spec, confined })).rejects.toThrow("cannot be confined");
     expect(run.launches).toEqual([]);
   });
 

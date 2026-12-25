@@ -8,7 +8,7 @@ import type * as SecretApprovalCard from "../../src/core/secrets/approvalCard";
 import type { HomeRead, HomeSeed, holdLine, readHome } from "./browserFreshHome";
 import type { LoadReading, ReducedMotion, SecretUseCard, WordGesture } from "./browserProvided";
 import { GRADES_BUDGETS } from "./budgets";
-import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
+import { layoutReadings } from "./journeyHelperPages";
 import { processorShare } from "./loadClock";
 import { pageGuardCopies } from "./pageGuardCopies";
 import { pageGuardHolds } from "./pageGuardHolds";
@@ -431,7 +431,6 @@ export const browserCommands = {
   collectGarbage,
   seededHome,
   layoutReadings,
-  firstmateIdleReadings,
   pageGuardCopies,
   pageGuardHolds,
   pageGuardMedia,

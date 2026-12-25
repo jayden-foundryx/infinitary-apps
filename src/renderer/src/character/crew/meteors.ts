@@ -5,7 +5,7 @@
 //
 // The character publishes which meteor fidget it plays, when it began, where
 // it last drew the storm's points and that it stopped; the orbit (./orbit.ts)
-// and the crew canvases (./CrewOrbit.tsx) read the frame each frame. Both
+// and the crew canvases (the phones' painters) read the frame each frame. Both
 // run on stage time (../stageClock.ts). DOM-free and time-injected; the
 // shared instance is a module ref like the warp's.
 

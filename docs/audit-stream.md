@@ -47,6 +47,8 @@ On Pi, `success` is `true` only for a call answered without error whose command 
 On Pi it also carries, for a command that became a background job (one the agent sent to the background, or still running when the tool stops waiting, `SYNC_CAP_MS` in `src/core/jobs/jobManager.ts`), the job as `infinitary.shell.job_id` and no exit code: the job's own `infinitary.shell.job_end` follows when it exits on its own, with its `exit_code`, `success` and `duration_ms`, a job its crewmate stopped by its id sends one too, and a job stopped by its task's end or the app's quit sends none.
 
 A Claude session sends none: Claude's own client sends each of its commands to the same managed setup as `claude_code.tool_result`, so the app never repeats one, and what that record holds is the client's own choice.
+A main session's commands run in the app's own shell tool (`docs/main-sessions.md`, "The boundary").
+On Pi each is reported as any `bash` call, without its exit code or background job; on Claude the client sees a call of the app's tool and not one of its own `Bash`, and the app sends no record of it.
 
 The stream records the commands the agent asked for, not every process they start: a script's own children, a command a program runs for itself and a process a background job starts are not on it.
 

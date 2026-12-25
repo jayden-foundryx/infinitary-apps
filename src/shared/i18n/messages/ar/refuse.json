@@ -23,6 +23,7 @@
   "refuseNoPageToPointAt": "لا توجد صفحة معروضة للإشارة إليها",
   "refuseNoPictureIsOpen": "افتح صورة أو ملفًا في بطاقة أولًا",
   "refuseNoReleaseNotesYet": "لا توجد ملاحظات إصدار بعد",
+  "refuseNoReplyIsBeingWritten": "لا يوجد رد قيد الكتابة",
   "refuseNoUpdateIsAvailable": "لا يوجد تحديث متاح",
   "refuseNoUpdateIsSavingWorkNow": "لا يوجد تحديث يحفظ العمل الآن",
   "refuseNothingIsBeingFound": "لا يجري البحث عن شيء في هذه البطاقة",
@@ -66,5 +67,6 @@
   "refuseThisCardIsWorking": "هذه البطاقة قيد العمل",
   "refuseThisCardTakesNoReply": "هذه البطاقة لا تقبل ردًا",
   "refuseThisCardWasNeverShared": "لم تُشارَك هذه البطاقة كرابط قط",
-  "refuseThisIsTheOnlyCard": "هذه البطاقة الوحيدة"
+  "refuseThisIsTheOnlyCard": "هذه البطاقة الوحيدة",
+  "refuseThisIsTheOnlyConversation": "هذه المحادثة الوحيدة"
 }

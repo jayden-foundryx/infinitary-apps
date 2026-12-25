@@ -1,5 +1,6 @@
 import type { SEAT_COMMAND_TOOL_NAME } from "@core/axi/seatCommands";
 import type { ClaudeCodingBuiltinCall } from "@core/claude/claudeTaskTools";
+import type { mainSessionTools } from "@core/mainSession/mainSessionTools";
 import type { buildFirstmateTools } from "@core/orchestrator/firstmateTools";
 import type { CREWMATE_TOOLS } from "@core/pi/crewmateTaskTools";
 import type { PiCodingBuiltinCall } from "@core/pi/session";
@@ -8,9 +9,9 @@ import type { ActionName, ActionValue } from "@shared/actions";
 
 /**
  * A tool call a stand-in model scripts, typed against the live tool set:
- * the Firstmate's tools as `buildFirstmateTools` builds them, every crewmate
- * tool in `CREWMATE_TOOLS`, and the coding builtins of Pi and of the
- * Claude client. Each call's
+ * the Firstmate's tools as `buildFirstmateTools` builds them, a main session's
+ * as `mainSessionTools` does, every crewmate tool in `CREWMATE_TOOLS`, and
+ * the coding builtins of Pi and of the Claude client. Each call's
  * arguments are the static type of that tool's own parameter schema, and
  * an `app_change` value is the one its action-catalog line accepts. A
  * script that names a retired tool, argument or action fails `pnpm
@@ -18,6 +19,7 @@ import type { ActionName, ActionValue } from "@shared/actions";
  */
 export type ScriptedCall =
   | FirstmateCall
+  | MainSessionCall
   | SeatCommandCall
   | CrewmateCall
   | PiCodingBuiltinCall
@@ -42,6 +44,8 @@ export type SeatCommandCall = {
   name: typeof SEAT_COMMAND_TOOL_NAME;
   args: { command: string };
 };
+/** A main session's own tools (docs/main-sessions.md, "What it can reach"). */
+export type MainSessionCall = ToolCallOf<ReturnType<typeof mainSessionTools>[number]>;
 export type CrewmateCall = ToolCallOf<CrewmateBoundTool>;
 
 export type ScriptedArgs<N extends ScriptedCall["name"]> = Extract<

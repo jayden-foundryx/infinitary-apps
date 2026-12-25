@@ -5,6 +5,7 @@ import {
   type InvokeRequest,
   type InvokeResponse,
   invokeContract,
+  PROTOCOL_VERSION,
   type PushChannel,
   type PushPayload,
   pushContract,
@@ -53,6 +54,15 @@ export type FakeBridge = {
   unanswered: string[];
 };
 
+/** The app itself, as every window's first mate says it is. */
+const HEALTH = {
+  ok: true,
+  version: "0.0.0",
+  platform: "linux",
+  protocolVersion: PROTOCOL_VERSION,
+  capabilities: [],
+};
+
 export function fakeBridge(answers: Answers = {}): FakeBridge {
   const table = new Map<string, unknown>(Object.entries(answers));
   const listeners = new Map<string, Set<Handler>>();
@@ -82,6 +92,14 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
+      // A first mate from before main sessions (docs/main-sessions.md), unless the
+      // test answers their list: the window keeps the first mate's own conversation.
+      if (!table.has("inf:main-sessions:list")) {
+        if (channel === "inf:main-sessions:list")
+          throw new Error("This first mate has no main sessions.");
+        if (channel === "inf:app:healthcheck" && !table.has(channel))
+          return { ...HEALTH, changes: [] };
+      }
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

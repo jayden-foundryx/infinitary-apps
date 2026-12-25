@@ -43,14 +43,6 @@ Arrivals, departures, packets and every other cue keep their pace; the pointer's
 During a live adversarial review the reviewer crewmate circles the builder on the waiting crewmate's circle, a base radius of 64 px scaled with its arm in the galaxy, at 24° per second; the builder's own solid is unchanged.
 This cue does not resize the crew's orbital planes or change the other shape states.
 
-Naming the colors (captain, FI3-436, 2026-10-01; docs/first-launch.md "The crewmate's state words"): for someone new, a crewmate on the home stage says what its color means once.
-"Working" sits 4px under the solid while it is ember and "Idle" once it is cyan: `--text-xs`, `--fg-2`, normal case, never the state's color (the color stays on the solid alone).
-Each word is taught once per profile, only on a profile that has never had a crewmate, and counts only when it has been seen in full: 6s at full strength (fade in `--dur-med`, out `--dur-slow`) with the home stage uncovered and the window not hidden.
-A showing needs a crewmate settled on its orbit (never spawning or leaving) that has held its state for 1s, hides while that crewmate's summary is open, and the earliest crewmate in the state carries it.
-Any interruption (the crewmate closes or leaves, its color changes, a card covers the stage, the summary opens on it, the window is hidden) cancels the showing and teaches nothing, so a crewmate idle for an instant before closing shows no word.
-No tour, legend, setting or dismiss control; colors, motion, the summary and the Tasks dots do not change.
-Under reduced motion the fade is opacity only.
-
 While the window is focused on one project, a rest lights a project's pill in the top bar's row, or a crewmate's summary is open (its project, on every computer, in place of the focus), every crewmate of another project keeps a quarter of its light, its name and state word with it (`components/core/ProjectFocus`).
 It keeps its slot, speed, colour and solid; nothing hides or moves for it, and the light eases over `--dur-med` each way, a cut under reduced motion.
 
