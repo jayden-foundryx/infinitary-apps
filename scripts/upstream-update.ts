@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -275,11 +275,18 @@ export function changeReport(sides: Sides): string {
       : [`### ${area} (${touched.length})\n\n${list(touched.map(code), "")}`];
   });
   const workflows = sides.originalChanged.filter((path) => path.startsWith(".github/"));
+  // GitHub starts a workflow it has not seen as turned on, whatever the others are set to.
+  const workflow = (path: string) =>
+    /^\.github\/workflows\/[^/]+\.ya?ml$/.test(path) &&
+    sides.read("fork", path) === null &&
+    sides.read("original", path) !== null
+      ? `${code(path)}: **new here, so it starts turned on, from the push of its branch if it runs on one**`
+      : code(path);
   return [
     `## New migrations\n\n${migrationReport(sides)}`,
     `## Contract version\n\n${contractReport(sides)}`,
     `## Dependencies\n\n${dependencyReport(sides)}`,
-    `## Workflows and repository settings\n\n${list(workflows.map(code), "None changed.")}`,
+    `## Workflows and repository settings\n\n${list(workflows.map(workflow), "None changed.")}`,
     `## Files both sides changed (${both.length})\n\n${list(written.map(code), "None written by hand.")}\n${both.length - written.length} more are generated or hold the app's words: make them again with their generators, never by joining the two texts.\n`,
     `## Edits in the areas this fork changed\n\n${areas.length > 0 ? areas.join("\n") : "None.\n"}`,
   ].join("\n");
@@ -459,16 +466,12 @@ export function offerUpdate(root: string, branch: string, report: string): strin
   if (!repository) throw new Refused("origin is not a GitHub repository, so no pull request can open.");
   if (repository === githubRepository(UPSTREAM_URL))
     throw new Refused("origin is the original project. Nothing is pushed there.");
-  // In Actions the token is in this step's environment alone, and gh hands it to git.
-  const signIn = process.env.GH_TOKEN
-    ? ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential"]
-    : [];
-  const pushed = tryGit(root, [...signIn, "push", "origin", `refs/heads/${branch}:refs/heads/${branch}`]);
+  const pushed = tryGit(root, ["push", "origin", `refs/heads/${branch}:refs/heads/${branch}`]);
   if (pushed.status !== 0) {
     const why = pushed.stderr.trim();
     throw new Refused(
       /workflow/i.test(why)
-        ? `GitHub refused the push, because the update changes workflow files and this token may not. docs/upstream-updates.md, "The token", says which one may.\n${why}`
+        ? `GitHub refused the push, because the update changes workflow files and this sign-in may not. docs/upstream-updates.md, "Signing in to GitHub", says what it needs.\n${why}`
         : `The push was refused.\n${why}`,
     );
   }
@@ -492,7 +495,7 @@ export function offerUpdate(root: string, branch: string, report: string): strin
   );
   if (opened.error || opened.status !== 0)
     throw new Refused(
-      `The branch ${branch} is pushed, but its pull request did not open. Open it by hand, or see docs/upstream-updates.md, "The token".\n${(opened.error?.message ?? opened.stderr).trim()}`,
+      `The branch ${branch} is pushed, but its pull request did not open. Open it by hand, or see docs/upstream-updates.md, "Signing in to GitHub".\n${(opened.error?.message ?? opened.stderr).trim()}`,
     );
   return opened.stdout.trim();
 }
@@ -529,8 +532,6 @@ function main(): number {
     const outcome = takeUpdate({ ...options, root, now: new Date(), say });
     if (options.report) writeFileSync(options.report, outcome.report);
     else console.log(outcome.report);
-    if (process.env.GITHUB_OUTPUT)
-      appendFileSync(process.env.GITHUB_OUTPUT, `result=${outcome.result}\n`);
     if (outcome.result === "conflicts") {
       say("The update conflicts with the fork. Nothing was pushed or kept.");
       return 3;

@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "upstream-update",
-      "reason": "A script, a workflow and a page for taking the original project's updates into this fork; nothing in the app changes."
+      "reason": "A script and a page for taking the original project's updates into this fork; nothing in the app changes."
     }
   ]
 }

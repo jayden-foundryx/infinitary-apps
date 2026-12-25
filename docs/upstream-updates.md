@@ -64,27 +64,20 @@ Once an app with the update opened it, an app from before refuses it when the up
 Put back the copy from before: `before-source-run/` in the data folder when the app ran from source (`docs/saved-data-compatibility.md`, "A run from source"), or a backup of your own of the whole data folder, taken with Infinitary quit.
 Work done since that copy is not in it.
 
-## The weekly look
+## Signing in to GitHub
 
-`.github/workflows/upstream-update.yml` runs the script every Sunday at 18:43 UTC and on request.
-It opens a pull request only when the original has something new, it merges with no conflict, and no branch for that version is on the fork yet.
-A conflict ends the run red with the report in its summary.
-It runs only while Actions is on for the repository, and then the original's other workflows run here too, several of them on a schedule; disable the ones this fork does not use.
-An update can bring a new workflow or change one, and it runs from the merge on: the report names each.
+Nothing runs by itself: the script runs only when you start it, and no workflow calls it.
+`--open-pull-request` pushes with git's own sign-in for `origin` and opens the pull request with `gh`, so both must be signed in to an account that may write to this fork.
 
-### The token
+The original changes a file in `.github/workflows` in most updates, and GitHub refuses that push from a sign-in without the right to change workflows.
+Where git signs in through `gh`, `gh auth refresh -s workflow` adds it; a fine-grained token needs Contents, Pull requests and Workflows set to read and write.
+An SSH key needs nothing more.
 
-The first job reads with a token that can write nothing.
-The second, which runs only for a new clean merge, uses the run's own token unless a secret named `UPSTREAM_UPDATE_TOKEN` is set.
-The run's own token has three limits:
+## Workflows an update brings
 
-- In Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests" must be on, or the branch is pushed and no pull request opens.
-- It may not push a change to a file in `.github/workflows`, and no permission in the workflow lifts that.
-  The original changes one in most updates, and GitHub then refuses the push.
-- A pull request it opens starts no checks.
-  Close and reopen it, or push to its branch, to start them.
-
-A fine-grained token of your own has none of them: give it this repository alone, with Contents, Pull requests and Workflows set to read and write, and an end date.
-Keep it in an environment named `upstream-update` (Settings, Environments) that allows only the `main` branch, never as a repository secret.
-Checks on an update's branch run the original's code, and a repository secret is in reach of every workflow there; the environment keeps this one from them.
-For the same reason, keep other repository secrets out of this fork while an update waits, or read its workflow changes before any check starts.
+A workflow turned off on this fork stays off when an update changes its file.
+A new file is different: it starts turned on.
+One that runs on a push or a pull request can start as soon as the update's branch is pushed, and one on a schedule once it is on main.
+The report marks each new one, so run the script without `--open-pull-request` first.
+When it marks one, remove that file on the local branch, commit, then push the branch and open its pull request by hand.
+To keep the file instead, turn the workflow off under Actions (choose it, then "Disable workflow") as soon as it appears there.

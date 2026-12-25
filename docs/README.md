@@ -137,7 +137,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `test-cohorts.md`: the vitest cohorts and probes.
 - `e2e-contracts.md`: how a journey reads frames, keys, saved data and words through their owners.
 - `replay-harness.md`: the replay harness and the interaction eval gate.
-- `upstream-updates.md`: taking an update from the original project into this fork, resolving clashes, going back, and the weekly look.
+- `upstream-updates.md`: taking an update from the original project into this fork, resolving conflicts and going back.
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.

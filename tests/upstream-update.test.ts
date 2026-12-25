@@ -14,7 +14,7 @@ import {
   takeUpdate,
 } from "../scripts/upstream-update.ts";
 import { MIGRATIONS } from "../src/core/storage/migrations";
-import { loadYamlFile, read } from "./helpers/releaseWorkflows";
+import { read } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Intent: the fork takes the original project's updates as a branch to
@@ -122,7 +122,7 @@ describe("taking an update", () => {
       "Last shared `1.0.0`, this fork `1.0.0`, the original `1.1.0`",
       "dependencies: `left` `1.0.0` to `2.0.0`",
       "scripts: `postinstall` added to `node x.js`",
-      "- `.github/workflows/ci.yml`",
+      "- `.github/workflows/ci.yml`: **new here, so it starts turned on",
       "### Deploys (1)",
     ])
       expect(report).toContain(said);
@@ -201,14 +201,12 @@ describe("offering an update", () => {
     return bin;
   }
   function withPath<T>(bin: string, run: () => T): T {
-    const { PATH, GH_TOKEN } = process.env;
+    const { PATH } = process.env;
     process.env.PATH = `${bin}:${PATH}`;
-    delete process.env.GH_TOKEN;
     try {
       return run();
     } finally {
       process.env.PATH = PATH;
-      if (GH_TOKEN !== undefined) process.env.GH_TOKEN = GH_TOKEN;
     }
   }
 
@@ -236,7 +234,7 @@ describe("offering an update", () => {
     expect(git(at.fork, "rev-parse", "main")).toBe(main);
   });
 
-  it("names the token's limit when GitHub refuses a workflow change, and opens nothing", () => {
+  it("names the sign-in's limit when GitHub refuses a workflow change, and opens nothing", () => {
     const at = world();
     commit(at.original, { "src/shared/new.ts": "new\n" });
     const { branch, report } = take(at);
@@ -249,7 +247,7 @@ describe("offering an update", () => {
     );
     chmodSync(hook, 0o755);
     expect(() => withPath(bin, () => offerUpdate(at.clone, branch as string, report))).toThrow(
-      /this token may not/,
+      /this sign-in may not/,
     );
     expect(existsSync(join(bin, "args"))).toBe(false);
   });
@@ -277,6 +275,19 @@ describe("the report", () => {
     forkChanged: [],
     originalChanged: [],
     added: (side) => (side === "fork" ? (added[0] as string) : (added[1] as string)),
+  });
+
+  it("marks a workflow only the original has, not one it changed", () => {
+    const changed = {
+      ...sides({}),
+      originalChanged: [".github/workflows/old.yml", ".github/workflows/new.yml"],
+    };
+    const read = changed.read;
+    changed.read = (side, path) =>
+      side === "fork" && path.endsWith("new.yml") ? null : read(side, path);
+    const report = changeReport(changed);
+    expect(report).toContain("- `.github/workflows/old.yml`\n");
+    expect(report).toContain("- `.github/workflows/new.yml`: **new here");
   });
 
   it("counts the real list as the app does", () => {
@@ -336,50 +347,5 @@ it("runs on plain Node with no install, and says how a refusal went", () => {
   expect({ status: ran.status, said: ran.stderr }).toEqual({
     status: 1,
     said: expect.stringContaining("Usage: node scripts/upstream-update.ts"),
-  });
-});
-
-describe("the weekly workflow", () => {
-  const workflow = loadYamlFile(".github/workflows/upstream-update.yml") as {
-    on: Record<string, unknown>;
-    permissions: unknown;
-    jobs: Record<
-      string,
-      {
-        if: string;
-        permissions?: unknown;
-        environment?: string;
-        needs?: string;
-        steps: Record<string, unknown>[];
-      }
-    >;
-  };
-
-  it("starts weekly or on request, never from a pull request or a push", () => {
-    expect(Object.keys(workflow.on).toSorted()).toEqual(["schedule", "workflow_dispatch"]);
-  });
-
-  it("looks with a token that writes nothing and no secret, on main's own script alone", () => {
-    const { look } = workflow.jobs;
-    expect(workflow.permissions).toEqual({ contents: "read" });
-    expect(look?.permissions).toBeUndefined();
-    expect(look?.if).toContain("github.ref == 'refs/heads/main'");
-    expect(JSON.stringify(look)).not.toMatch(/secrets\.|github\.token/);
-  });
-
-  it("may write only once a clean merge is new, and never installs or runs the merged tree", () => {
-    const { offer } = workflow.jobs;
-    expect(offer).toMatchObject({
-      needs: "look",
-      if: "needs.look.outputs.result == 'merged'",
-      environment: "upstream-update",
-      permissions: { contents: "write", "pull-requests": "write" },
-    });
-    for (const job of Object.values(workflow.jobs))
-      for (const step of job.steps) {
-        if (String(step.uses ?? "").startsWith("actions/checkout@"))
-          expect(step.with).toMatchObject({ "persist-credentials": false });
-        expect(String(step.run ?? "")).not.toMatch(/pnpm|npm |npx|git (merge|push)/);
-      }
   });
 });
