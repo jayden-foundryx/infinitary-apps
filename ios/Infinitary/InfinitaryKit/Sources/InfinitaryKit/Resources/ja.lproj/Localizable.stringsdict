@@ -1627,6 +1627,20 @@
       <string>%1$ld 件の許可を終了しました。</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>この会話のタスク %1$ld 件は続いています。</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1639,6 +1653,48 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 枚のカードが待機中</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 個のリポジトリを追加</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 件が回答を待っています</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 個選択中</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

@@ -64,7 +64,7 @@ test("Chat on a card writes to its main session about it, from the box and from 
   await expect.poll(() => mark()?.getAttribute("data-home-passed")).toBe("answered");
 
   // Section: its card's name opens the card, whose own field writes there too and brings the chat back.
-  await userEvent.click(page.getByRole("button", { name: `About ${TITLE}` }));
+  await userEvent.click(page.getByRole("button", { name: `Replying to: ${TITLE}` }));
   await expect.poll(() => shownEntry()?.textContent).toContain(TITLE);
   const field = shownEntry()?.querySelector<HTMLTextAreaElement>("[data-card-reply] textarea");
   field?.focus();

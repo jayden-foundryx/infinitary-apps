@@ -241,6 +241,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Secrets | 비밀 정보 | |
 | Secrets approvals (the phone's Settings row) | 비밀 정보 승인 | Under This phone. |
 | send back (a change out of a batch) | 돌려보내다 | 이유와 함께 돌려보내기 |
+| session (a chat on the home that holds the repositories the person picked) | 대화 | The home's list, dialog and board all use this word, the same as conversation. |
 | session, transcript | (not used) | 대화 instead |
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |

@@ -71,6 +71,7 @@ function Bars({ days }: { days: readonly MainSessionUsageDay[] }) {
  */
 export function SessionTokens({ session }: { session: MainSessionSummary }) {
   const [days, setDays] = useState<readonly MainSessionUsageDay[] | null>(null);
+  const [unread, setUnread] = useState(false);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -84,9 +85,13 @@ export function SessionTokens({ session }: { session: MainSessionSummary }) {
     const read = () =>
       window.infinitary.mainSessions.usage(session.id).then(
         (usage) => {
-          if (live) setDays(usage.days);
+          if (!live) return;
+          setDays(usage.days);
+          setUnread(false);
         },
-        () => undefined,
+        () => {
+          if (live) setUnread(true);
+        },
       );
     void read();
     const again = window.setInterval(() => void read(), AGAIN_MS);
@@ -119,7 +124,13 @@ export function SessionTokens({ session }: { session: MainSessionSummary }) {
     };
   }, [open]);
   const today = days?.at(-1);
-  if (!days || !today) return null;
+  if (!days || !today)
+    return unread ? (
+      <span className="home-tokens-today" data-home-tokens-unread="">
+        <span aria-hidden="true">{m.mainSessionToday({ tokens: "–" })}</span>
+        <span className="home-said">{m.mainSessionUsageUnread()}</span>
+      </span>
+    ) : null;
   const words = m.mainSessionToday({
     tokens: `${shortTokens(totalOf(today))}${today.incomplete ? "+" : ""}`,
   });

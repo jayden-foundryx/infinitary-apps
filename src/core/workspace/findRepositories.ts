@@ -10,6 +10,7 @@ const FOLDERS_MAX = 20_000;
 const FOUND_MAX = 200;
 const AT_ONCE = 16;
 /** Folders that hold other people's code, never a repository of the captain's own. */
+// i18n-exempt: folder names on disk
 const SKIPPED = new Set(["node_modules", "vendor", "Pods", "Library"]);
 
 /**

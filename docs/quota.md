@@ -80,6 +80,18 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A computer that runs work reads each of its Claude accounts' logins the same way, each from its own folder, but never lets macOS ask, holds no refusal and offers no Retry (`docs/helper.md`, "Claude's allowance, never asking").
   Pace vocabulary: "ahead" = burning faster than the reset clock = the WARN state ("behind" is calm) - an earlier UI had this inverted; don't bring that back.
 
+## The home's usage line
+
+The foot of the desktop home's sidebar says what is left of the captain's allowances on one line (`src/renderer/src/home/UsageLine.tsx`, over `usageLeft.ts`), from the same snapshot as every other meter.
+
+- Each provider stands once, with a small bar and the percentage left.
+- An account's number is its tightest window, and a provider's is its account with the most left.
+- With more than two providers the line holds the two with the least left, then `+1` for the rest.
+- The colors are the meters' own (`quotaMicroMeterLook`), and its words say "running low" where the color does.
+- What could not be read shows an en dash, never a guess.
+
+Hover or focus shows every account, window and reset, and a press opens Settings → Usage.
+
 ## Keeping the Claude reading current
 
 - Health, allowance, identity and login ownership use `readClaudeStore`: one `present`, `absent` or `unreadable` result carrying the access token, advisory expiry and current identity from Claude Code's config.

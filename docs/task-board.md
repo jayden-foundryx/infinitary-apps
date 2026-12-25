@@ -146,6 +146,20 @@ A start the first mate asked for - a spawn, a review or its `start_now` - keeps 
 A start a spent allowance stopped is the exception: its group's one `spent-start` wake tells the first mate instead, or nothing once that wake went, and after the captain chose Wait each later one is told on its own with `spent-start` and `left` (docs/routing.md, "A start a spent allowance stops").
 A start behind the first mate's answer queues a backlog task while it starts (`TaskStarts.queueForStart`), so a quit that stops it tells nobody it failed and the next launch's ready sweep starts it, and a wait it ends in starts it when that wait ends; a failure puts it back in Backlog, and once it starts it is back on request (`TaskStarts.keepOnRequest`), as a started backlog task always was.
 
+## Beside a conversation
+
+The home draws the board beside the shown main session (`docs/renderer.md`, "The home screen"), and its frame is told which session and which tasks are that session's (`card.data`, read by `boardOf` in `src/panels/now/boardTiles.ts`).
+
+- **This session** and **All sessions** stand first in place of the views row and the project chips.
+  This session shows the tasks the session's handovers made, over every view and count; All sessions shows the whole board.
+  The choice stays while the captain moves from one session to another.
+- The other views are in a More views menu, and Find stands beside it.
+- Each tile names its task's repository under its key (`repositoryOf`), since a session may hold repositories of several projects.
+- A tile leaves out what its column already says and keeps its reason to one line, whole on hover or focus; one waiting on the captain says only that.
+- The five columns stand side by side from 500 px of width, and stack below it.
+
+The board's data can change while its frame stays, so the frame takes new data whenever the data differs, a changed revision or not (`src/renderer/src/frameRealm/runtime.tsx`).
+
 ## A tile is a pointing gesture
 
 A click or Enter opens the tile's or row's task exactly as a Tasks row does (`point.openTask`): its put-aside cards return first, then its waiting decision, deferred required action or newest showable card comes forward, with its record as the fallback.

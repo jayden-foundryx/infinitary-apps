@@ -266,6 +266,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Secrets | Секреты | As GitHub's Russian docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Одобрение секретов | Under This phone. |
 | send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
+| session (a chat on the home that holds the repositories the person picked) | разговор | The home's list, dialog and board all use this word, the same as conversation. |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |

@@ -6,8 +6,8 @@ source:
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
-  "#a-conversation-for-each-project":
-    "283f226cd290ebd8"
+  "#your-sessions":
+    "74e2439a7c56c1ba"
   "#talking-to-your-first-mate":
     "d095246c755bdbfe"
   "#take-back-a-message":
@@ -48,13 +48,24 @@ Mọi việc cần đến tệp của dự án, một lần build hay việc xem
 Mỗi thủy thủ làm việc trong bản sao làm việc riêng của dự án, nên các tệp của chính bạn vẫn giữ nguyên.
 Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/).
 
-## Mỗi dự án một cuộc trò chuyện {#a-conversation-for-each-project}
+## Các cuộc trò chuyện của bạn {#your-sessions}
 
-Trong cửa sổ trên máy tính của bạn, mỗi dự án có cuộc trò chuyện riêng, còn **Chung** dành cho mọi việc khác.
-Hãy bàn một ý tưởng ở đó, và những gì hai bên thống nhất sẽ được giao cho thủy thủ đoàn thành tác vụ.
-Các thẻ tab phía trên cuộc trò chuyện cho biết cuộc nào có tin mới hoặc đang làm việc.
-Bảng gồm mọi tác vụ của bạn nằm bên cạnh, trừ khi cửa sổ quá hẹp cho cả hai.
-Kết quả trở lại trong cuộc trò chuyện, và các thẻ cũng vậy, kèm theo các nút của chúng.
+Trong cửa sổ trên máy tính, bạn nói chuyện trong các cuộc trò chuyện được liệt kê bên trái.
+Mỗi cuộc trò chuyện nói về các kho lưu trữ bạn chọn: nó đọc được tất cả, và điều hai bên thống nhất được chuyển cho thủy thủ đoàn thành tác vụ.
+**Chung** luôn ở đó cho mọi việc khác, không có kho lưu trữ nào.
+
+- **Bắt đầu một cuộc.**
+  Nhấn **Cuộc trò chuyện mới**, đặt tên và chọn các kho lưu trữ.
+  **Thêm kho lưu trữ từ một thư mục…** tìm các kho lưu trữ trong một thư mục và thêm những kho bạn chọn.
+- **Thay đổi nó.**
+  Menu cạnh tên cho phép đổi tên, đổi kho lưu trữ hoặc cất nó đi, và nội dung đã trao đổi vẫn còn.
+  Cất đi không làm mất gì: các tác vụ vẫn tiếp tục, và **Các cuộc trò chuyện đã cất** đưa nó trở lại.
+- **Xem công việc của nó.**
+  Bảng bên cạnh cuộc trò chuyện hiện tác vụ của nó hoặc mọi tác vụ, trừ khi cửa sổ quá hẹp cho cả hai.
+  Kết quả và thẻ quay lại cuộc trò chuyện, kèm các nút.
+- **Xem mức sử dụng.**
+  Số token hôm nay nằm ở trên cùng, và nhấn vào sẽ hiện bảy ngày qua.
+  Góc dưới bên trái cho biết mỗi gói đăng ký còn lại bao nhiêu.
 
 ## Trò chuyện với thuyền phó của bạn {#talking-to-your-first-mate}
 

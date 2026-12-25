@@ -277,6 +277,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Secrets | Tajné údaje | One of them is "tajný údaj", masculine. |
 | Secrets approvals (the phone's Settings row) | Schvalování tajných údajů | Under This phone. |
 | send back (a change out of a batch) | vrátit | "Vrátit s odůvodněním"; the change "se vrací" to its crewmate. |
+| session (a chat on the home that holds the repositories the person picked) | konverzace | The home's list, dialog and board all use this word, the same as conversation. |
 | Set by your organization (Settings → General) | Nastaveno vaší organizací | |
 | Settings | Nastavení | Neuter. |
 | sign-in / sign in | přihlášení / přihlásit se | "znovu se přihlásit". |

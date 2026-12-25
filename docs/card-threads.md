@@ -1,7 +1,7 @@
 # Cards as threads
 
 Every card is the head of a thread between the captain and the card's AUTHOR.
-The captain's words reach that author from the card itself or through the project's main session ("Where a reply goes" below), and the author always answers with one short message in the thread, whether or not the card changes.
+The captain's words reach that author from the card itself or through a main session ("Where a reply goes" below), and the author always answers with one short message in the thread, whether or not the card changes.
 When the card should change too, the author revises it and passes the answer as `emit_card`'s `reply`: the head re-renders and the thread shows the host's revision line, saying what changed ("A revision's line"), then the author's answer.
 
 Captain-approved on the Lavish board on 2026-09-20 ("cards-as-threads over a decision model - ship it"); the decided design is section R4 of `fm3000-card-close-decision-model-s1/report.md`, R1-R3 carry the review rounds in the captain's own words, and `board/thread-prototype.html` is the shell prototype the captain reviewed.

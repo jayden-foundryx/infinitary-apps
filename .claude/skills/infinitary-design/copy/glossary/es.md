@@ -236,6 +236,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Secrets approvals (the phone's Settings row) | Aprobaciones de Secretos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver con un motivo". |
 | server, address (a custom API's) | servidor, dirección | Said only where English names the person's own server and its address. |
+| session (a chat on the home that holds the repositories the person picked) | conversación | The home's list, dialog and board all use this word, the same as conversation. |
 | session, transcript (never said) | conversación, notas | |
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |

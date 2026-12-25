@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "own-sessions",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Make your own sessions, each with the repos you choose",
+      "body": "Start a session, tick the repos it is about, and chat with an agent that can read all of them. Make as many as you like; a repo can be in several. Your sessions are listed on the left, and the board beside the chat shows that session's tasks or everyone's. New session can also find the repos in a folder and add several at once. Each session shows how many tokens it used today, and the bottom left corner shows how much of each subscription is left. Your project conversations are kept as sessions, and you can archive one and bring it back at any time.",
+      "docsSite": [
+        "the-first-mate"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

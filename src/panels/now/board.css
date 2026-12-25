@@ -895,8 +895,8 @@
 /* Beside a conversation (docs/task-board.md, "Beside a conversation"): whose
    tasks in place of the count and the projects, five narrower columns, each
    tile's repository under its key, and no foot until a tile is carried. */
-.fm-board [hidden] {
-  display: none;
+.fm-board[data-board-beside] [hidden] {
+  display: none !important;
 }
 .fm-board-scopes {
   display: flex;
@@ -983,8 +983,15 @@
   -webkit-line-clamp: 3;
 }
 .fm-board[data-board-beside] .fm-board-column .fm-board-tile-status {
+  display: -webkit-box;
   font-size: 11px;
   -webkit-line-clamp: 1;
+}
+.fm-board[data-board-beside]
+  .fm-board-column
+  .fm-board-tile:is(:hover, :focus-visible)
+  .fm-board-tile-status {
+  -webkit-line-clamp: unset;
 }
 .fm-board[data-board-beside] .fm-board-tile[data-board-waits] {
   border-color: var(--hot);

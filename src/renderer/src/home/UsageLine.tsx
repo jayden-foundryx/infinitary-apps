@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { formatResetText } from "@shared/quota";
@@ -147,7 +148,9 @@ export function UsageLine() {
           <ProviderMeter key={provider.provider} provider={provider} />
         ))}
         {more > 0 && (
-          <span className="home-left-more">{m.mainSessionLeftMore({ count: String(more) })}</span>
+          <span className="home-left-more">
+            {m.mainSessionLeftMore({ count: formatNumber(more) })}
+          </span>
         )}
       </button>
       {open && <Details id={details} providers={providers} />}

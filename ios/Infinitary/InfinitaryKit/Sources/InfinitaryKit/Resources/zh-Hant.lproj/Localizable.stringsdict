@@ -1627,6 +1627,20 @@
       <string>已結束 %1$ld 個許可。</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>它有 %1$ld 個任務會繼續。</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1639,6 +1653,48 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 張卡片等待處理</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>加入 %1$ld 個存放庫</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 項需要你回答</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已選 %1$ld 個</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

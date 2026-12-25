@@ -29765,6 +29765,20 @@ ${events}` : prompt;
     object({ kind: literal("card"), cardId: string().min(1) }),
     object({ kind: literal("already"), name: string().min(1) })
   ]);
+  const foundRepositorySchema = object({
+    path: string().min(1),
+    name: string().min(1),
+    /** The added repository it already is. */
+    repoId: string().optional()
+  });
+  object({
+    /** The folder that was searched, in full. */
+    folder: string(),
+    /** By path. */
+    found: array(foundRepositorySchema),
+    /** The search stopped at its bounds, so there may be more. */
+    more: literal(true).optional()
+  });
   union([
     string().trim().min(1),
     strictObject({ own: literal(true), key: string().trim().min(1).optional() })

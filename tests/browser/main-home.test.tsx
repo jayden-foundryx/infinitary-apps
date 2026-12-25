@@ -7,14 +7,14 @@ import { shownEntry } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * The main sessions' home (docs/renderer.md, "The home screen"): one
- * conversation a project with a general one, the board beside it, and the
- * message box writing to the shown conversation. The core's answers are
+ * The main sessions' home (docs/renderer.md, "The home screen"): the
+ * captain's sessions with a general one, the board beside the shown one, and
+ * the message box writing to it. The core's answers are
  * stand-ins typed by the published contract, so what the window asks and
  * draws is checked and what a main session decides is not.
  */
 
-test("the home shows a project's conversation beside the board, sends to it, and keeps a card's press on its own task", async () => {
+test("the home shows a session's conversation beside the board, sends to it, and keeps a card's press on its own task", async () => {
   const { bridge, card } = await home();
   await page.viewport(1440, 860);
   await openWindow(bridge);
@@ -26,6 +26,10 @@ test("the home shows a project's conversation beside the board, sends to it, and
   expect(shownEntry()).toBeNull();
   await expect.element(page.getByRole("button", { name: /1 card waiting/ })).toBeVisible();
 
+  // Section: this home is from before the captain's own sessions, so nothing offers one.
+  for (const mark of ["[data-home-new]", "[data-home-archived]", "[data-home-tokens]"])
+    expect(document.querySelector(mark), mark).toBeNull();
+
   // Section: the waiting card opens over the home, and Escape gives the conversation back.
   await userEvent.click(page.getByRole("button", { name: /1 card waiting/ }));
   await expect.poll(() => shownEntry()?.textContent).toContain(TITLE);
@@ -34,10 +38,10 @@ test("the home shows a project's conversation beside the board, sends to it, and
   await expect.poll(homeAt).toBe("front");
   await expect.element(page.getByRole("button", { name: /1 card waiting/ })).toBeVisible();
 
-  // Section: the switcher says what is unread, and the arrows show the project's conversation.
+  // Section: the list says what is unread, and the arrows show the session above General.
   await expect.element(tab(/website.*2 new/)).toBeVisible();
   await userEvent.click(tab(/General/));
-  await userEvent.keyboard("{ArrowRight}");
+  await userEvent.keyboard("{ArrowUp}");
   await expect.element(tab(/website/)).toHaveAttribute("aria-selected", "true");
   await expect.poll(() => document.activeElement?.getAttribute("data-home-session")).toBe(PROJECT);
   await expect.poll(() => talk()?.querySelectorAll("li").length).toBe(2);

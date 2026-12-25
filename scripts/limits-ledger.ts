@@ -768,6 +768,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MAIN_SESSION_PAGE_MAX: physical(
       "a page holds at most that many entries and says more remain; the view reads on with before",
     ),
+    MAIN_SESSION_NAME_MAX: physical(
+      "the name field takes no more characters; the captain picks a shorter name",
+    ),
+    MAIN_SESSION_REPOSITORIES_MAX: physical(
+      "the request is refused; the captain ticks fewer repositories or starts a second session",
+    ),
+  },
+  "src/core/workspace/findRepositories.ts": {
+    FOLDERS_MAX: physical(
+      "the list says the folder holds more; the captain picks a smaller folder to see the rest",
+    ),
+    FOUND_MAX: physical(
+      "the list says the folder holds more; the captain picks a smaller folder to see the rest",
+    ),
   },
   // INF-6664's approved plan set 12 rows; the captain's review choice puts rows marked new first, then oldest first.
   "src/core/orchestrator/standingWork.ts": {

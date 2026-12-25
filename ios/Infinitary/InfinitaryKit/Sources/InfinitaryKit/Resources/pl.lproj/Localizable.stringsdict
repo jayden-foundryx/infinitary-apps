@@ -2323,6 +2323,26 @@
       <string>Wycofano %1$ld zgody.</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld z jej zadań trwa dalej.</string>
+      <key>few</key>
+      <string>%1$ld z jej zadań trwają dalej.</string>
+      <key>many</key>
+      <string>%1$ld z jej zadań trwa dalej.</string>
+      <key>other</key>
+      <string>%1$ld z jej zadań trwa dalej.</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2341,6 +2361,66 @@
       <string>Czeka %1$ld kart</string>
       <key>other</key>
       <string>Czeka %1$ld karty</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Dodaj %1$ld repozytorium</string>
+      <key>few</key>
+      <string>Dodaj %1$ld repozytoria</string>
+      <key>many</key>
+      <string>Dodaj %1$ld repozytoriów</string>
+      <key>other</key>
+      <string>Dodaj %1$ld repozytorium</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld czeka na twoją odpowiedź</string>
+      <key>few</key>
+      <string>%1$ld czekają na twoją odpowiedź</string>
+      <key>many</key>
+      <string>%1$ld czeka na twoją odpowiedź</string>
+      <key>other</key>
+      <string>%1$ld czeka na twoją odpowiedź</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Wybrano %1$ld</string>
+      <key>few</key>
+      <string>Wybrano %1$ld</string>
+      <key>many</key>
+      <string>Wybrano %1$ld</string>
+      <key>other</key>
+      <string>Wybrano %1$ld</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

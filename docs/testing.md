@@ -1903,7 +1903,7 @@ The fallback table beside the existing selector unions these files into its resu
 | Changed path | Additional files under `tests/e2e/` |
 | --- | --- |
 | `src/renderer/src/cards/`, `src/renderer/src/app/HomeScreen.tsx`, `HomePrompt.tsx` or `src/renderer/src/app/stage/` | `keyboard-routing.spec.ts`, `stage-reveals.spec.ts` |
-| `src/renderer/src/home/` or `src/core/mainSession/` | `main-session-home.spec.ts`, `main-session-approval.spec.ts`, `main-session-cards.spec.ts` |
+| `src/renderer/src/home/` or `src/core/mainSession/` | `own-sessions.spec.ts`, `main-session-home.spec.ts`, `main-session-approval.spec.ts`, `main-session-cards.spec.ts` |
 | `src/renderer/src/app/focusRecovery.ts` or `src/renderer/src/plugins/frames/frameFocus.ts` | `frame-focus.spec.ts`, `focus-recovery.spec.ts`, `card-task-keys.spec.ts` |
 | `src/core/devices/` | `devices.spec.ts`, `devices-links.spec.ts`, `devices-command.spec.ts`, `devices-address.spec.ts`, `devices-ssh.spec.ts` |
 | `src/core/routing/placementEngine.ts`, `src/main/host/resourceMemory.ts`, or `automaticPlacement.ts`, `placementFacts.ts`, `resourceSampler.ts`, `computerResources.ts` or `computerResourceFeed.ts` in `src/core/placed/` | `automatic-placement.spec.ts` |

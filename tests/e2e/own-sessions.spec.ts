@@ -22,6 +22,7 @@ import {
   SEND_IT,
   SENT_REPLY,
 } from "./scenarios/ownSessions";
+import { clickInBody } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -145,7 +146,7 @@ test("a session over three repositories talks, hands over, holds its card, and c
   await page.getByRole("tab", { name: /General/ }).click();
   await expect(card).toHaveCount(0);
   await expect(board.locator("[data-board-tile]")).toHaveCount(0);
-  await board.locator('[data-board-scope="all"]').click();
+  await clickInBody(board.locator('[data-board-scope="all"]'));
   await expect(board.locator("[data-board-tile]")).toHaveCount(1);
   await promptInput(page).fill(ASK_GENERAL);
   await promptInput(page).press("Enter");

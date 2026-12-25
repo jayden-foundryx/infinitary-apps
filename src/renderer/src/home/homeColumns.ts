@@ -24,7 +24,7 @@ const TALK_MARGIN = 22;
 const BOARD_EDGE = 18;
 const TALK_LEAST = 400;
 const TALK_MOST = 516;
-/** The board's narrowest: five columns a person can read (`BOARD_HOME_COLUMNS_MIN_WIDTH`). */
+/** The board's narrowest: five columns a person can read (`BOARD_BESIDE_COLUMNS_MIN_WIDTH`). */
 export const BOARD_LEAST = 520;
 /** A conversation alone keeps a line a person can read. */
 const TALK_ALONE_MOST = 720;
