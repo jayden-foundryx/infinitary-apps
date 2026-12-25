@@ -852,6 +852,7 @@
         "!tests/e2e-lanes.test.ts",
         "!tests/failure-annotations.test.ts",
         "!tests/batch-read.test.ts",
+        "!tests/upstream-update.test.ts",
         "!tests/language-seeds.test.ts",
         "!tests/batch-confirm-action.test.ts",
         "!tests/android-gradle-retries.test.ts",
