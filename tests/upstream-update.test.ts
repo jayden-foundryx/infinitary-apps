@@ -6,6 +6,7 @@ import {
   BRANCH_PREFIX,
   changeReport,
   code,
+  fullList,
   githubRepository,
   listEntries,
   offerUpdate,
@@ -291,7 +292,27 @@ describe("the report", () => {
   });
 
   it("counts the real list as the app does", () => {
-    expect(listEntries(read(LIST), "MIGRATIONS")).toHaveLength(MIGRATIONS.length);
+    expect(fullList(read, LIST, "MIGRATIONS")).toHaveLength(MIGRATIONS.length);
+  });
+
+  it("counts each entry of a list spread in from another file, and none when it cannot be read", () => {
+    const files: Record<string, string> = {
+      [LIST]:
+        'import type { X } from "./x";\nimport { STEPS } from "./order.generated";\nexport const MIGRATIONS: readonly X[] = ["one", "two", ...STEPS];',
+      "src/core/storage/order.generated.ts":
+        'import { migration as endsStep } from "./steps/ends";\nexport const STEPS: readonly X[] = [\n  endsStep,\n  linksStep,\n];',
+    };
+    const from = (path: string) => files[path] ?? null;
+    expect(fullList(from, LIST, "MIGRATIONS")).toEqual(['"one"', '"two"', "endsStep", "linksStep"]);
+    const shown = sides({});
+    const report = changeReport({
+      ...shown,
+      read: (side, path) => (side === "original" ? from(path) : shown.read(side, path)),
+    });
+    expect(report).toContain("2 new, numbers 3 to 4");
+    expect(report).toContain("- 4: `linksStep`");
+    delete files["src/core/storage/order.generated.ts"];
+    expect(fullList(from, LIST, "MIGRATIONS")).toBeNull();
   });
 
   it("reads entries past comments, quotes and nested code", () => {
@@ -308,7 +329,7 @@ describe("the report", () => {
   it("warns of a released migration that changed, a fork migration in the original's list, and one table made twice", () => {
     expect(changeReport(sides({}))).not.toContain("**");
     expect(changeReport(sides({ original: migrations('"one"', '"changed"') }))).toContain(
-      "changed, moved or removed a migration",
+      "wrote 1 of its released migrations differently: 2.",
     );
     expect(changeReport(sides({ fork: migrations('"one"', '"two"', '"ours"') }))).toContain(
       "is not the original's",

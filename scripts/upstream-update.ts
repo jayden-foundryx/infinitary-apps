@@ -1,7 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -130,16 +130,49 @@ export function listEntries(source: string, name: string): string[] | null {
   return null;
 }
 
+/**
+ * The entries of an exported list in the file at `path`, with each `...OTHER`
+ * replaced by that list's own entries from the file it is imported from. Null
+ * when any part cannot be read, since a wrong count is worse than none.
+ */
+export function fullList(
+  read: (path: string) => string | null,
+  path: string,
+  name: string,
+): string[] | null {
+  const source = read(path);
+  const entries = source === null ? null : listEntries(source, name);
+  if (source === null || entries === null) return null;
+  const all: string[] = [];
+  for (const entry of entries) {
+    if (!entry.startsWith("...")) {
+      all.push(entry);
+      continue;
+    }
+    const other = /^\.\.\.\s*(\w+)$/.exec(entry)?.[1];
+    if (!other || other === name) return null;
+    const from = [...source.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'](\.[^"']*)["']/g)].find(
+      (match) => (match[1] as string).split(",").some((each) => each.trim() === other),
+    )?.[2];
+    if (!from) return null;
+    const file = posix.join(posix.dirname(path), from.replace(/\.ts$/, ""));
+    const inner = fullList(read, `${file}.ts`, other);
+    if (!inner) return null;
+    all.push(...inner);
+  }
+  return all;
+}
+
 /** Text of the original's, safe in a report: one code span that mentions nobody and closes nothing. */
 export function code(text: string): string {
   const clean = text.replace(/[^\x20-\x7e]|`/g, "?");
   return `\`${clean.length > 160 ? `${clean.slice(0, 160)}...` : clean}\``;
 }
 
-function list(items: readonly string[], none: string): string {
+function list(items: readonly string[], none: string, most = LISTED_MAX): string {
   if (items.length === 0) return `${none}\n`;
-  const shown = items.slice(0, LISTED_MAX).map((item) => `- ${item}`);
-  if (items.length > LISTED_MAX) shown.push(`- and ${items.length - LISTED_MAX} more`);
+  const shown = items.slice(0, most).map((item) => `- ${item}`);
+  if (items.length > most) shown.push(`- and ${items.length - most} more`);
   return `${shown.join("\n")}\n`;
 }
 
@@ -154,10 +187,8 @@ export type Sides = {
 };
 
 function migrationReport(sides: Sides): string {
-  const entries = (side: "met" | "fork" | "original") => {
-    const source = sides.read(side, MIGRATIONS_FILE);
-    return source === null ? null : listEntries(source, "MIGRATIONS");
-  };
+  const entries = (side: "met" | "fork" | "original") =>
+    fullList((path) => sides.read(side, path), MIGRATIONS_FILE, "MIGRATIONS");
   const met = entries("met");
   const fork = entries("fork");
   const original = entries("original");
@@ -175,9 +206,10 @@ function migrationReport(sides: Sides): string {
         )}`
       : "No new migration.\n",
   );
-  if (met.some((entry, index) => original[index] !== entry))
+  const rewritten = met.flatMap((entry, index) => (original[index] === entry ? [] : [index + 1]));
+  if (rewritten.length > 0)
     lines.push(
-      "**The original changed, moved or removed a migration it had already released. A saved record that ran the earlier one will not run it again: read that change first.**\n",
+      `**The original wrote ${rewritten.length} of its released migrations differently: ${rewritten.join(", ")}.** Each may be the same step moved to another file, or a real change. Read them first: a saved record that ran the earlier one will not run it again.\n`,
     );
   if (fork.length !== met.length || fork.some((entry, index) => entry !== met[index]))
     lines.push(
@@ -441,7 +473,7 @@ export function takeUpdate(options: Options): Outcome {
       conflicts.length > 0
         ? `**${conflicts.length === 1 ? "1 file conflicts" : `${conflicts.length} files conflict`}, so nothing was merged, pushed or kept. ${code("docs/upstream-updates.md")} says how to take this update by hand.**\n`
         : "**Everything merged with no conflict. That is git's word on the text, not proof that the two sides work together: no install, check or test has run on it.**\n",
-      `## Conflicts (${conflicts.length})\n\n${list(conflicts, "None.")}`,
+      `## Conflicts (${conflicts.length})\n\n${list(conflicts, "None.", conflicts.length)}`,
       `## Merged cleanly\n\n${alone} files only the original changed, and ${sides.originalChanged.length - alone - conflicts.length} that both sides changed and git joined.\n`,
       changeReport(sides),
     ].join("\n");

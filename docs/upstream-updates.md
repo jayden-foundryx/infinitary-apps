@@ -46,6 +46,7 @@ These rules settle the common ones:
 
 - **`src/core/storage/migrations.ts`** is always the original's file, whole.
   A migration of the fork's goes in `forkMigrations.ts` (`docs/saved-data-compatibility.md`, "The fork's own migrations"), so a conflict here means one was put in the wrong list.
+  The same holds for the files the original keeps its newer steps in, `migration-steps/` and `migrationOrder.generated.ts` beside it.
   Once an app has opened a real record with it there, moving it is not enough: that record needs a carry of its own.
 - **A table both sides add**: the fork's gets another name through a new fork migration, before the update reaches a real record.
 - **The contract version** (`docs/contract.json`): when both sides raised it, set one above both and generate the contract again.
