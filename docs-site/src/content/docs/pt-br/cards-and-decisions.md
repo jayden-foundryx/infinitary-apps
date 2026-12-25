@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "62a80ff7d6df6a5b"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -155,7 +155,9 @@ Uma resposta em um cartão que aparece enquanto seu imediato está parado espera
 - Digite nele e pressione **Chat** para enviar uma resposta sem escolher.
 - Digite nele e pressione uma escolha para enviar suas palavras junto com essa escolha.
 
-Uma resposta vai para quem escreveu o cartão.
+Na janela do seu computador, uma resposta vai para a conversa em que o cartão está, e é ali que você recebe o retorno.
+Suas palavras seguem sem mudanças para o autor do cartão quando ele precisa agir.
+Do seu celular, uma resposta vai direto para quem escreveu o cartão.
 Em um cartão que o próprio Infinitary mostra, a resposta vai para o tripulante que o pediu, ou então para o seu imediato.
 A primeira resposta abre uma conversa ao lado do cartão, e o autor responde ali.
 O campo e os botões do cartão vão para o pé da conversa, com **Chat** ainda por último, depois da escolha principal.
