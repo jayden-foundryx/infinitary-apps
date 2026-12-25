@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "removed-orbit-journey-lists",
+      "reason": "Stop expecting a journey removed with the desktop's orbit in the test that places journeys on test machines; nothing a person sees or does changes."
+    }
+  ]
+}
