@@ -3705,6 +3705,7 @@
     <string name="mainSessionReadFailed">Tuto konverzaci se nepodařilo načíst.</string>
     <string name="mainSessionReading">Načítá se konverzace…</string>
     <string name="mainSessionRename">Přejmenovat</string>
+    <string name="mainSessionReply">Odpovědět</string>
     <string name="mainSessionReplyWent">Vaše odpověď šla do hlavní konverzace %1$s, která na ni odpoví.</string>
     <string name="mainSessionRepos">Repozitáře</string>
     <plurals name="mainSessionReposPicked">
@@ -3731,6 +3732,9 @@
     <string name="mainSessionUsageTitle">Využití tokenů</string>
     <string name="mainSessionUsageToday">Dnes</string>
     <string name="mainSessionUsageUnread">Tokeny této konverzace se nepodařilo načíst.</string>
+    <string name="mainSessionViewBoard">Nástěnka</string>
+    <string name="mainSessionViewChat">Chat</string>
+    <string name="mainSessionViews">Co zobrazit</string>
     <string name="mainSessionWaitsForYou">Čeká na vaši odpověď</string>
     <string name="mainSessionWorking">Pracuje</string>
     <string name="menuBrowserCopy">Kopírovat</string>

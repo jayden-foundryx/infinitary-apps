@@ -90,7 +90,7 @@ The foot of the desktop home's sidebar says what is left of the captain's allowa
 - The colors are the meters' own (`quotaMicroMeterLook`), and its words say "running low" where the color does.
 - What could not be read shows an en dash, never a guess.
 
-Hover or focus shows every account, window and reset, and a press opens Settings → Usage.
+Hover or focus shows every account, window and reset, each bar in its figure's color, and a press opens Settings → Usage.
 
 ## Keeping the Claude reading current
 

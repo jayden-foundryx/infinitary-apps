@@ -89,6 +89,7 @@
   "mainSessionReadFailed": "이 대화를 불러올 수 없었습니다.",
   "mainSessionReading": "대화를 불러오는 중…",
   "mainSessionRename": "이름 바꾸기",
+  "mainSessionReply": "답장",
   "mainSessionReplyWent": "답장은 {name}의 기본 대화로 갔고, 거기서 답해요.",
   "mainSessionRepos": "저장소",
   "mainSessionReposPicked": {
@@ -113,6 +114,9 @@
   "mainSessionUsageTitle": "토큰 사용량",
   "mainSessionUsageToday": "오늘",
   "mainSessionUsageUnread": "이 대화의 토큰을 읽을 수 없었어요.",
+  "mainSessionViewBoard": "보드",
+  "mainSessionViewChat": "채팅",
+  "mainSessionViews": "표시할 항목",
   "mainSessionWaitsForYou": "답변이 필요해요",
   "mainSessionWorking": "작업 중"
 }

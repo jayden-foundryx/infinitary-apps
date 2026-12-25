@@ -275,6 +275,7 @@ function LiveCard({ card }: { card: Card }) {
         collect={collect}
         // Chat writes about it in the message box, and the main session answers.
         chatOpens={() => chatAbout(card)}
+        chatLabel={m.mainSessionReply()}
         onAction={(actionId, source, value, asked, mounted, input) =>
           useShellStore
             .getState()

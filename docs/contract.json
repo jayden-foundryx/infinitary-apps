@@ -92638,6 +92638,9 @@
                     "line": {
                       "type": "string"
                     },
+                    "wait": {
+                      "type": "string"
+                    },
                     "since": {
                       "type": "number"
                     },
@@ -95131,6 +95134,9 @@
               "line": {
                 "type": "string"
               },
+              "wait": {
+                "type": "string"
+              },
               "since": {
                 "type": "number"
               },
@@ -97528,6 +97534,9 @@
                     "line": {
                       "type": "string"
                     },
+                    "wait": {
+                      "type": "string"
+                    },
                     "since": {
                       "type": "number"
                     },
@@ -99899,6 +99908,9 @@
                   "type": "object",
                   "properties": {
                     "line": {
+                      "type": "string"
+                    },
+                    "wait": {
                       "type": "string"
                     },
                     "since": {
@@ -108069,6 +108081,9 @@
                 "line": {
                   "type": "string"
                 },
+                "wait": {
+                  "type": "string"
+                },
                 "since": {
                   "type": "number"
                 },
@@ -110462,6 +110477,9 @@
               "type": "object",
               "properties": {
                 "line": {
+                  "type": "string"
+                },
+                "wait": {
                   "type": "string"
                 },
                 "since": {
@@ -187175,6 +187193,9 @@
                     "line": {
                       "type": "string"
                     },
+                    "wait": {
+                      "type": "string"
+                    },
                     "since": {
                       "type": "number"
                     },
@@ -189617,6 +189638,9 @@
                   "type": "object",
                   "properties": {
                     "line": {
+                      "type": "string"
+                    },
+                    "wait": {
                       "type": "string"
                     },
                     "since": {

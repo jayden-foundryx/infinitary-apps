@@ -60,14 +60,14 @@ test("a card is answered in the conversation, and the decision goes on and comes
   await page.screenshot({ path: test.info().outputPath("card.png") });
 
   // Section: Chat, by keyboard, aims the message box at the card, and Escape keeps the words.
-  await pressKey(card.getByRole("button", { name: m.cardChat() }), "Enter");
+  await pressKey(card.getByRole("button", { name: m.mainSessionReply() }), "Enter");
   await expect(about).toContainText(LANTERN_CARD);
   await expect(promptInput(page)).toBeFocused();
   await promptInput(page).fill(ASK_WHY);
   await page.keyboard.press("Escape");
   await expect(about).toHaveCount(0);
   await expect(promptInput(page)).toHaveValue(ASK_WHY);
-  await pressKey(card.getByRole("button", { name: m.cardChat() }), "Enter");
+  await pressKey(card.getByRole("button", { name: m.mainSessionReply() }), "Enter");
   await expect(about).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("about.png") });
 

@@ -101,6 +101,7 @@
   "mainSessionReadFailed": "Nie udało się odczytać tej rozmowy.",
   "mainSessionReading": "Odczytywanie rozmowy…",
   "mainSessionRename": "Zmień nazwę",
+  "mainSessionReply": "Odpowiedz",
   "mainSessionReplyWent": "Twoja odpowiedź trafiła do głównej rozmowy {name}, która na nią odpowie.",
   "mainSessionRepos": "Repozytoria",
   "mainSessionReposPicked": {
@@ -128,6 +129,9 @@
   "mainSessionUsageTitle": "Użycie tokenów",
   "mainSessionUsageToday": "Dziś",
   "mainSessionUsageUnread": "Nie udało się odczytać tokenów tej rozmowy.",
+  "mainSessionViewBoard": "Tablica",
+  "mainSessionViewChat": "Czat",
+  "mainSessionViews": "Co pokazać",
   "mainSessionWaitsForYou": "Czeka na twoją odpowiedź",
   "mainSessionWorking": "Pracuje"
 }

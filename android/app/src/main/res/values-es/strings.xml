@@ -3585,6 +3585,7 @@
     <string name="mainSessionReadFailed">No se pudo leer esta conversación.</string>
     <string name="mainSessionReading">Leyendo la conversación…</string>
     <string name="mainSessionRename">Cambiar el nombre</string>
+    <string name="mainSessionReply">Responder</string>
     <string name="mainSessionReplyWent">Tu respuesta fue a la conversación principal de %1$s, que la contestará.</string>
     <string name="mainSessionRepos">Repositorios</string>
     <plurals name="mainSessionReposPicked">
@@ -3610,6 +3611,9 @@
     <string name="mainSessionUsageTitle">Uso de tokens</string>
     <string name="mainSessionUsageToday">Hoy</string>
     <string name="mainSessionUsageUnread">No se pudieron leer los tokens de esta conversación.</string>
+    <string name="mainSessionViewBoard">Tablero</string>
+    <string name="mainSessionViewChat">Conversación</string>
+    <string name="mainSessionViews">Qué mostrar</string>
     <string name="mainSessionWaitsForYou">Necesita tu respuesta</string>
     <string name="mainSessionWorking">Trabajando</string>
     <string name="menuBrowserCopy">Copiar</string>

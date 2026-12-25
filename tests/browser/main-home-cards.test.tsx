@@ -10,18 +10,18 @@ import { openWindow } from "./window";
  * Writing about a card from the main sessions' home (docs/renderer.md, "The
  * home screen"): what the window sends, to whom, and what it draws of it.
  */
-test("Chat on a card writes to its main session about it, from the box and from the opened card, and says what was passed on", async () => {
+test("Reply on a card writes to its main session about it, from the box and from the opened card, and says what was passed on", async () => {
   const { bridge, card } = await home();
   bridge.answer("inf:main-sessions:card-reply", { ok: true, session: PROJECT });
   bridge.answer("inf:main-sessions:send", { ok: true });
   await page.viewport(1440, 860);
   await openWindow(bridge);
   await userEvent.click(tab(/website/));
-  const chat = page.getByRole("button", { name: /^Chat/ });
+  const chat = page.getByRole("button", { name: /^Reply/ });
   const about = () => document.querySelector("[data-voice-input-about]")?.textContent ?? null;
   const replies = () => bridge.requests("inf:main-sessions:card-reply").map(([asked]) => asked);
 
-  // Section: Chat aims the message box at the card, and Escape drops the card and keeps the words.
+  // Section: Reply aims the message box at the card, and Escape drops the card and keeps the words.
   await userEvent.click(chat);
   await expect.poll(about).toContain(TITLE);
   await expect.poll(() => document.activeElement === messageBox()).toBe(true);

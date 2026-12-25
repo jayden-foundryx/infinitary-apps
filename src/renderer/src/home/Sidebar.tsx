@@ -41,7 +41,7 @@ function repositoryWords(session: MainSessionSummary): string {
 }
 
 /** What waits for the captain's answer comes before what they have not read. */
-function Count({ waiting, unread }: { waiting: number; unread: number }) {
+export function Count({ waiting, unread }: { waiting: number; unread: number }) {
   if (waiting === 0 && unread === 0) return null;
   return (
     <span

@@ -93,6 +93,7 @@
   "mainSessionReadFailed": "This conversation could not be read.",
   "mainSessionReading": "Reading the conversation…",
   "mainSessionRename": "Rename",
+  "mainSessionReply": "Reply",
   "mainSessionReplyWent": "Your reply went to the main conversation of {name}, which answers it.",
   "mainSessionRepos": "Repos",
   "mainSessionReposPicked": {
@@ -118,6 +119,9 @@
   "mainSessionUsageTitle": "Token usage",
   "mainSessionUsageToday": "Today",
   "mainSessionUsageUnread": "This session's tokens could not be read.",
+  "mainSessionViewBoard": "Board",
+  "mainSessionViewChat": "Chat",
+  "mainSessionViews": "What to show",
   "mainSessionWaitsForYou": "Needs your answer",
   "mainSessionWorking": "Working"
 }

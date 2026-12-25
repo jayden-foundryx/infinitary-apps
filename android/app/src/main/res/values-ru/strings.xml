@@ -3705,6 +3705,7 @@
     <string name="mainSessionReadFailed">Не удалось загрузить этот разговор.</string>
     <string name="mainSessionReading">Загрузка разговора…</string>
     <string name="mainSessionRename">Переименовать</string>
+    <string name="mainSessionReply">Ответить</string>
     <string name="mainSessionReplyWent">Ваш ответ ушёл в основной разговор «%1$s», там на него ответят.</string>
     <string name="mainSessionRepos">Репозитории</string>
     <plurals name="mainSessionReposPicked">
@@ -3731,6 +3732,9 @@
     <string name="mainSessionUsageTitle">Использование токенов</string>
     <string name="mainSessionUsageToday">Сегодня</string>
     <string name="mainSessionUsageUnread">Не удалось прочитать токены этого разговора.</string>
+    <string name="mainSessionViewBoard">Доска</string>
+    <string name="mainSessionViewChat">Чат</string>
+    <string name="mainSessionViews">Что показать</string>
     <string name="mainSessionWaitsForYou">Ждёт вашего ответа</string>
     <string name="mainSessionWorking">Работает</string>
     <string name="menuBrowserCopy">Скопировать</string>

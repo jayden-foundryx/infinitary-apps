@@ -101,6 +101,7 @@
   "mainSessionReadFailed": "Tuto konverzaci se nepodařilo načíst.",
   "mainSessionReading": "Načítá se konverzace…",
   "mainSessionRename": "Přejmenovat",
+  "mainSessionReply": "Odpovědět",
   "mainSessionReplyWent": "Vaše odpověď šla do hlavní konverzace {name}, která na ni odpoví.",
   "mainSessionRepos": "Repozitáře",
   "mainSessionReposPicked": {
@@ -128,6 +129,9 @@
   "mainSessionUsageTitle": "Využití tokenů",
   "mainSessionUsageToday": "Dnes",
   "mainSessionUsageUnread": "Tokeny této konverzace se nepodařilo načíst.",
+  "mainSessionViewBoard": "Nástěnka",
+  "mainSessionViewChat": "Chat",
+  "mainSessionViews": "Co zobrazit",
   "mainSessionWaitsForYou": "Čeká na vaši odpověď",
   "mainSessionWorking": "Pracuje"
 }

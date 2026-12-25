@@ -156,6 +156,8 @@ export type StackedCardProps = {
    * place, opens its thread beside it instead (`EntryView.chatFirst`).
    */
   chatOpens?: () => void;
+  /** What that button says in place of Chat. */
+  chatLabel?: string;
   /** The in-place rung: the body becomes the thread behind a segmented control. */
   inPlaceThread?: boolean;
   /**
@@ -206,6 +208,7 @@ export function StackedCard({
   active = true,
   reply,
   chatOpens,
+  chatLabel,
   inPlaceThread = false,
   pointAt = false,
   corner = true,
@@ -445,7 +448,12 @@ export function StackedCard({
   // own field, or in the thread's slot under its field (INF-924, INF-9039).
   const chat =
     chatOpens !== undefined ? (
-      <ChatButton key="chat" cardId={card.id} onOpen={chatOpens} />
+      <ChatButton
+        key="chat"
+        cardId={card.id}
+        onOpen={chatOpens}
+        {...(chatLabel ? { opensLabel: chatLabel } : {})}
+      />
     ) : reply !== undefined || choicesIn ? (
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;

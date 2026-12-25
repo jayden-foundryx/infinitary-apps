@@ -274,10 +274,13 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   flex: none;
   font-family: var(--font-mono);
 }
+/* In the body, over the message box's layer. */
 .home-left-details {
-  position: absolute;
-  bottom: calc(100% + var(--space-2));
-  inset-inline-start: 0;
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: max-content 56px max-content minmax(0, 1fr);
+  column-gap: var(--space-2);
   box-sizing: border-box;
   width: 340px;
   max-height: min(60vh, 420px);
@@ -288,10 +291,18 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   background: var(--bg-2);
   box-shadow: var(--shadow-2);
   color: var(--fg-2);
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
   pointer-events: none;
 }
+.home-left-details :is(section, .home-left-account, .home-left-window) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
 .home-left-details :is(h3, p) {
+  grid-column: 1 / -1;
   margin: 0;
 }
 .home-left-details section + section {
@@ -305,19 +316,24 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   font-weight: var(--weight-medium);
 }
 .home-left-account {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  row-gap: 2px;
   margin-top: var(--space-1);
   overflow-wrap: anywhere;
 }
 .home-left-window {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
   color: var(--fg-3);
   font-size: var(--text-xs);
+}
+.home-left-window > :is(.home-left-figure, :last-child) {
+  text-align: end;
+}
+.home-left-window .home-left-bar {
+  width: 56px;
+}
+.home-left-label {
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 .home-left-none {
   color: var(--fg-3);
@@ -337,6 +353,38 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   align-items: center;
   gap: var(--space-3);
   min-height: 28px;
+}
+/* Chat or Board, in a window with room for one of them. */
+.home-views {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--line-1);
+  border-radius: 9px;
+}
+.home-views > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.home-views > button:hover {
+  color: var(--fg-1);
+}
+.home-views > button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--fg-1);
 }
 .home-title {
   flex: 1;
@@ -882,6 +930,9 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   background: var(--bg-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
+}
+.home-panel > .home-board {
+  margin-top: var(--space-3);
 }
 
 /* The first-run greeting inside the conversation, in its flow, never over it. */

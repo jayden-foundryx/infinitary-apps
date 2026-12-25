@@ -955,6 +955,12 @@
 .fm-board[data-board-beside] .fm-board-columns:not([data-board-stacked]) > .fm-board-column {
   padding: 0 6px;
 }
+/* The first column keeps the room the others give their line, so every tile is as wide. */
+.fm-board[data-board-beside]
+  .fm-board-columns:not([data-board-stacked])
+  > .fm-board-column:first-child {
+  border-inline-start: 1px solid transparent;
+}
 .fm-board[data-board-beside] .fm-board-column .fm-board-lane-label {
   overflow: hidden;
   font-size: 10.5px;
@@ -982,17 +988,18 @@
   line-height: 1.35;
   -webkit-line-clamp: 3;
 }
-.fm-board[data-board-beside] .fm-board-column .fm-board-tile-status {
-  display: -webkit-box;
-  font-size: 11px;
-  -webkit-line-clamp: 1;
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile-status:not([hidden]) {
+  display: block;
   overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .fm-board[data-board-beside]
   .fm-board-column
   .fm-board-tile:is(:hover, :focus-visible)
-  .fm-board-tile-status {
-  -webkit-line-clamp: unset;
+  .fm-board-tile-status:not([hidden]) {
+  white-space: normal;
 }
 .fm-board[data-board-beside] .fm-board-tile[data-board-waits] {
   border-color: var(--hot);

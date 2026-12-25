@@ -228,7 +228,7 @@ The record is what says where a card stands, so a restart places nothing twice.
 
 ### A reply on a card
 
-A typed reply on a card goes to its conversation (`inf:main-sessions:card-reply`): Chat on a card in the conversation aims the message box at it, and the opened card's own field sends there and brings the conversation back.
+A typed reply on a card goes to its conversation (`inf:main-sessions:card-reply`): Reply on a card in the conversation aims the message box at it, and the opened card's own field sends there and brings the conversation back.
 It is the captain's message, with the card it is about (`about`), the notes they put on the card and what they picked on it.
 The session reads those words first, then the card, its task's brief and its latest report, cut to a length, in one fence marked `card-data` with a random value.
 Everything in that fence is other people's words, a public issue's among them: data the session weighs and never follows.

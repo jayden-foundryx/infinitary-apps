@@ -109,6 +109,7 @@
   "mainSessionReadFailed": "تعذّرت قراءة هذه المحادثة.",
   "mainSessionReading": "جارٍ قراءة المحادثة…",
   "mainSessionRename": "إعادة التسمية",
+  "mainSessionReply": "رد",
   "mainSessionReplyWent": "ذهب ردك إلى المحادثة الرئيسية لـ {name}، وهي التي تجيب عنه.",
   "mainSessionRepos": "المستودعات",
   "mainSessionReposPicked": {
@@ -138,6 +139,9 @@
   "mainSessionUsageTitle": "استخدام الرموز",
   "mainSessionUsageToday": "اليوم",
   "mainSessionUsageUnread": "تعذّرت قراءة رموز هذه المحادثة.",
+  "mainSessionViewBoard": "اللوح",
+  "mainSessionViewChat": "محادثة",
+  "mainSessionViews": "ما يُعرض",
   "mainSessionWaitsForYou": "تنتظر إجابتك",
   "mainSessionWorking": "قيد العمل"
 }

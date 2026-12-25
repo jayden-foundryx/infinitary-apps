@@ -3585,6 +3585,7 @@
     <string name="mainSessionReadFailed">Cette conversation n’a pas pu être lue.</string>
     <string name="mainSessionReading">Lecture de la conversation…</string>
     <string name="mainSessionRename">Renommer</string>
+    <string name="mainSessionReply">Répondre</string>
     <string name="mainSessionReplyWent">Votre réponse est partie dans la conversation principale de %1$s, qui y répond.</string>
     <string name="mainSessionRepos">Dépôts</string>
     <plurals name="mainSessionReposPicked">
@@ -3610,6 +3611,9 @@
     <string name="mainSessionUsageTitle">Utilisation des jetons</string>
     <string name="mainSessionUsageToday">Aujourd’hui</string>
     <string name="mainSessionUsageUnread">Impossible de lire les jetons de cette conversation.</string>
+    <string name="mainSessionViewBoard">Tableau</string>
+    <string name="mainSessionViewChat">Discussion</string>
+    <string name="mainSessionViews">Ce qui s’affiche</string>
     <string name="mainSessionWaitsForYou">Attend votre réponse</string>
     <string name="mainSessionWorking">En cours</string>
     <string name="menuBrowserCopy">Copier</string>

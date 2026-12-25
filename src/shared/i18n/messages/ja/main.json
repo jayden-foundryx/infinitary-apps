@@ -89,6 +89,7 @@
   "mainSessionReadFailed": "この会話を読み込めませんでした。",
   "mainSessionReading": "会話を読み込み中…",
   "mainSessionRename": "名前を変更",
+  "mainSessionReply": "返信",
   "mainSessionReplyWent": "返信は {name} のメインの会話に送られ、そこで回答されます。",
   "mainSessionRepos": "リポジトリ",
   "mainSessionReposPicked": {
@@ -113,6 +114,9 @@
   "mainSessionUsageTitle": "トークン使用量",
   "mainSessionUsageToday": "今日",
   "mainSessionUsageUnread": "この会話のトークンを読み取れませんでした。",
+  "mainSessionViewBoard": "ボード",
+  "mainSessionViewChat": "チャット",
+  "mainSessionViews": "表示するもの",
   "mainSessionWaitsForYou": "回答が必要です",
   "mainSessionWorking": "作業中"
 }

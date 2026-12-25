@@ -1143,6 +1143,11 @@ export default function TaskBoardCard({
     const wait = !small && showsKanbanWait(task, shape);
     // Beside a conversation a tile leaves out the word its column already says.
     const leavesWord = small && !waitsOnYou(task);
+    // One line there has no room for the date a start wait carries.
+    const shortReason =
+      task.queueWait?.line === reading.reason
+        ? (task.queueWait?.wait ?? reading.reason)
+        : reading.reason;
     const plain = leavesWord && !wait && !reading.reason && !task.program;
     return (
       <>
@@ -1188,7 +1193,7 @@ export default function TaskBoardCard({
                     closed: String(task.children.closed),
                     count: task.children.total,
                   }),
-                small && !leavesWord ? null : reading.reason,
+                small ? leavesWord && shortReason : reading.reason,
               ]
                 .filter(Boolean)
                 .map((part, at) => (at > 0 || !leavesWord ? ` · ${part}` : part))}

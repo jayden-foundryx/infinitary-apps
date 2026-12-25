@@ -2982,6 +2982,7 @@
 "mainSessionReadFailed" = "تعذّرت قراءة هذه المحادثة.";
 "mainSessionReading" = "جارٍ قراءة المحادثة…";
 "mainSessionRename" = "إعادة التسمية";
+"mainSessionReply" = "رد";
 "mainSessionReplyWent" = "ذهب ردك إلى المحادثة الرئيسية لـ %1$@، وهي التي تجيب عنه.";
 "mainSessionRepos" = "المستودعات";
 "mainSessionReposUnread" = "تعذّرت قراءة مستودعاتك.";
@@ -3002,6 +3003,9 @@
 "mainSessionUsageTitle" = "استخدام الرموز";
 "mainSessionUsageToday" = "اليوم";
 "mainSessionUsageUnread" = "تعذّرت قراءة رموز هذه المحادثة.";
+"mainSessionViewBoard" = "اللوح";
+"mainSessionViewChat" = "محادثة";
+"mainSessionViews" = "ما يُعرض";
 "mainSessionWaitsForYou" = "تنتظر إجابتك";
 "mainSessionWorking" = "قيد العمل";
 "menuBrowserCopy" = "نسخ";

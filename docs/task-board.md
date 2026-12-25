@@ -155,7 +155,7 @@ The home draws the board beside the shown main session (`docs/renderer.md`, "The
   The choice stays while the captain moves from one session to another.
 - The other views are in a More views menu, and Find stands beside it.
 - Each tile names its task's repository under its key (`repositoryOf`), since a session may hold repositories of several projects.
-- A tile leaves out what its column already says and keeps its reason to one line, whole on hover or focus; one waiting on the captain says only that.
+- A tile leaves out what its column already says and keeps its reason to one line with no date (`queueWait.wait`), whole on hover or focus; one waiting on the captain says only that.
 - The five columns stand side by side from 500 px of width, and stack below it.
 
 The board's data can change while its frame stays, so the frame takes new data whenever the data differs, a changed revision or not (`src/renderer/src/frameRealm/runtime.tsx`).

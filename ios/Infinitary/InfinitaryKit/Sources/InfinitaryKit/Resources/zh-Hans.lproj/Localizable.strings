@@ -2982,6 +2982,7 @@
 "mainSessionReadFailed" = "无法读取此对话。";
 "mainSessionReading" = "正在读取对话…";
 "mainSessionRename" = "重命名";
+"mainSessionReply" = "回复";
 "mainSessionReplyWent" = "你的回复已进入 %1$@ 的主对话，由那里回答。";
 "mainSessionRepos" = "仓库";
 "mainSessionReposUnread" = "无法读取你的仓库。";
@@ -3002,6 +3003,9 @@
 "mainSessionUsageTitle" = "token 用量";
 "mainSessionUsageToday" = "今天";
 "mainSessionUsageUnread" = "无法读取这个对话的 token。";
+"mainSessionViewBoard" = "看板";
+"mainSessionViewChat" = "聊天";
+"mainSessionViews" = "显示内容";
 "mainSessionWaitsForYou" = "需要你回答";
 "mainSessionWorking" = "处理中";
 "menuBrowserCopy" = "拷贝";

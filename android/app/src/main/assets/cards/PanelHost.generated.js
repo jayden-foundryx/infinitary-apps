@@ -110692,6 +110692,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Rename`;
   }
+  function mainSessionReply() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد`;
+      case "cs":
+        return `Odpovědět`;
+      case "de":
+        return `Antworten`;
+      case "es":
+        return `Responder`;
+      case "fr":
+        return `Répondre`;
+      case "ja":
+        return `返信`;
+      case "ko":
+        return `답장`;
+      case "pl":
+        return `Odpowiedz`;
+      case "pt-BR":
+        return `Responder`;
+      case "ru":
+        return `Ответить`;
+      case "vi":
+        return `Trả lời`;
+      case "zh-Hans":
+        return `回复`;
+      case "zh-Hant":
+        return `回覆`;
+      case "en-XA":
+        return `[Ŕéþļý ~~]`;
+      case "ar-XB":
+        return `‮Reply‬`;
+    }
+    return `Reply`;
+  }
   function mainSessionReplyWent(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -111529,6 +111564,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This session's tokens could not be read.‬`;
     }
     return `This session's tokens could not be read.`;
+  }
+  function mainSessionViewBoard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوح`;
+      case "cs":
+        return `Nástěnka`;
+      case "de":
+        return `Board`;
+      case "es":
+        return `Tablero`;
+      case "fr":
+        return `Tableau`;
+      case "ja":
+        return `ボード`;
+      case "ko":
+        return `보드`;
+      case "pl":
+        return `Tablica`;
+      case "pt-BR":
+        return `Quadro`;
+      case "ru":
+        return `Доска`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `看板`;
+      case "zh-Hant":
+        return `看板`;
+      case "en-XA":
+        return `[Ɓöáŕð ~~]`;
+      case "ar-XB":
+        return `‮Board‬`;
+    }
+    return `Board`;
+  }
+  function mainSessionViewChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثة`;
+      case "cs":
+        return `Chat`;
+      case "de":
+        return `Chat`;
+      case "es":
+        return `Conversación`;
+      case "fr":
+        return `Discussion`;
+      case "ja":
+        return `チャット`;
+      case "ko":
+        return `채팅`;
+      case "pl":
+        return `Czat`;
+      case "pt-BR":
+        return `Conversa`;
+      case "ru":
+        return `Чат`;
+      case "vi":
+        return `Trò chuyện`;
+      case "zh-Hans":
+        return `聊天`;
+      case "zh-Hant":
+        return `聊天`;
+      case "en-XA":
+        return `[Çĥáţ ~~]`;
+      case "ar-XB":
+        return `‮Chat‬`;
+    }
+    return `Chat`;
+  }
+  function mainSessionViews() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُعرض`;
+      case "cs":
+        return `Co zobrazit`;
+      case "de":
+        return `Was gezeigt wird`;
+      case "es":
+        return `Qué mostrar`;
+      case "fr":
+        return `Ce qui s’affiche`;
+      case "ja":
+        return `表示するもの`;
+      case "ko":
+        return `표시할 항목`;
+      case "pl":
+        return `Co pokazać`;
+      case "pt-BR":
+        return `O que mostrar`;
+      case "ru":
+        return `Что показать`;
+      case "vi":
+        return `Nội dung hiển thị`;
+      case "zh-Hans":
+        return `显示内容`;
+      case "zh-Hant":
+        return `顯示內容`;
+      case "en-XA":
+        return `[Ŵĥáţ ţö šĥöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮What to show‬`;
+    }
+    return `What to show`;
   }
   function mainSessionWaitsForYou() {
     switch (currentLanguage()) {
@@ -305112,6 +305252,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mainSessionReadFailed,
     mainSessionReading,
     mainSessionRename,
+    mainSessionReply,
     mainSessionReplyWent,
     mainSessionRepos,
     mainSessionReposPicked,
@@ -305133,6 +305274,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mainSessionUsageTitle,
     mainSessionUsageToday,
     mainSessionUsageUnread,
+    mainSessionViewBoard,
+    mainSessionViewChat,
+    mainSessionViews,
     mainSessionWaitsForYou,
     mainSessionWorking,
     menuBrowserCopy,
@@ -312808,6 +312952,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mainSessionReadFailed": [],
     "mainSessionReading": [],
     "mainSessionRename": [],
+    "mainSessionReply": [],
     "mainSessionReplyWent": ["name"],
     "mainSessionRepos": [],
     "mainSessionReposPicked": ["count"],
@@ -312829,6 +312974,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mainSessionUsageTitle": [],
     "mainSessionUsageToday": [],
     "mainSessionUsageUnread": [],
+    "mainSessionViewBoard": [],
+    "mainSessionViewChat": [],
+    "mainSessionViews": [],
     "mainSessionWaitsForYou": [],
     "mainSessionWorking": [],
     "menuBrowserCopy": [],
@@ -337523,6 +337671,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** One dated start wait, shared with the first mate. Absent after starting. */
     queueWait: object({
       line: string(),
+      /** The line without its date, for a place with room for one short line. Absent on an older home. */
+      wait: string().optional(),
       since: number().optional(),
       /** The wait's saved fact, which a display in another language words with `since`. Absent on older waits. */
       said: saidPartSchema.optional()

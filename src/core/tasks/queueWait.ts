@@ -161,6 +161,7 @@ export function queueWaitOf(
         at === undefined
           ? m.taskQueueWaitSinceUnrecorded({ wait: words })
           : m.taskQueueWaitSince({ wait: words, since: sinceWords(at) }),
+      wait: words,
       said,
       ...(at === undefined ? {} : { since: at }),
     };
@@ -169,6 +170,7 @@ export function queueWaitOf(
     if (failed) return failedLine(failed, failed.at ?? since, reason);
     return {
       line: `${reason} · ${since === undefined ? "start of wait not recorded" : `since ${sinceWords(since)}`}`,
+      wait: reason,
       ...(since === undefined ? {} : { since }),
     };
   };
@@ -257,6 +259,7 @@ export function queueWaitOf(
     // Saved with its fact, so the phone words it in its own language (`PhoneTask.QueueWait`).
     return {
       line: m.taskQueueWaitSince({ wait: crewFilingWaitWords(filing), since: sinceWords(since) }),
+      wait: crewFilingWaitWords(filing),
       said: { m: filing === "unread" ? "taskQueueWaitFilingUnread" : "taskQueueWaitFilingYours" },
       since,
     };
@@ -275,6 +278,7 @@ export function queueWaitOf(
         at === undefined
           ? m.taskQueueWaitSinceUnrecorded({ wait })
           : m.taskQueueWaitSince({ wait, since: sinceWords(at) }),
+      wait,
       said: placement.said,
       ...(at === undefined ? {} : { since: at }),
     };

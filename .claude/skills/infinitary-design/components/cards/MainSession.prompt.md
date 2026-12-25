@@ -20,6 +20,8 @@ The app draws it in `src/renderer/src/home/`; the iPhone, iPad and Android apps 
 - One round count at its end: `--warn` for cards that wait for an answer, else `--accent` for what is unread, and its words say which.
 - One Tab stop: the up and down arrows show the session above or below.
 - **The usage line** is one line in mono `--text-xs`: each provider's name, a 24 px meter and the percentage left, in the meters' own colors.
+  Its details stand on an opaque `--bg-2` panel over everything, their labels, bars, figures and resets in four shared columns, each bar in its figure's color.
+- **In a window with room for one**, the head has Chat and Board as a pair of pressed buttons, with the orange count on the one not shown.
   Hover or focus shows every account in a panel above it.
 
 ## The header

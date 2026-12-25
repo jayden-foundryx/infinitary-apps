@@ -3101,6 +3101,7 @@ mainSessionPaused
 mainSessionReadFailed		
 mainSessionReading		
 mainSessionRename		
+mainSessionReply		
 mainSessionReplyWent	name	
 mainSessionRepos		
 mainSessionReposPicked	count	count
@@ -3122,6 +3123,9 @@ mainSessionUsageLeftOut
 mainSessionUsageTitle		
 mainSessionUsageToday		
 mainSessionUsageUnread		
+mainSessionViewBoard		
+mainSessionViewChat		
+mainSessionViews		
 mainSessionWaitsForYou		
 mainSessionWorking		
 menuBrowserCopy		

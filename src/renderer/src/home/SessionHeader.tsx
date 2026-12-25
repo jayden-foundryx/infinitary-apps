@@ -9,15 +9,68 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "../design/core/Button";
 import { Input } from "../design/core/Input";
 import { RowMenu, type RowMenuItem } from "../design/core/RowMenu";
-import { editSession, openSessionDialog, sessionName, useMainSessions } from "./mainSessions";
+import {
+  editSession,
+  listedSessions,
+  openSessionDialog,
+  sessionName,
+  showBoardAlone,
+  useMainSessions,
+} from "./mainSessions";
 import { SessionTokens } from "./SessionTokens";
+import { Count } from "./Sidebar";
+
+/**
+ * Chat or Board, where the window has room for one of them. What waits for an
+ * answer is counted on the one that is not on screen: this session's on Chat,
+ * every session's on Board.
+ */
+function ViewSwitch({ session }: { session: MainSessionSummary }) {
+  const boardShown = useMainSessions((s) => s.boardShown);
+  const everywhere = useMainSessions((s) =>
+    listedSessions(s.sessions).reduce((sum, each) => sum + (each.waiting ?? 0), 0),
+  );
+  const views = [
+    { id: "chat", label: m.mainSessionViewChat(), board: false, waits: session.waiting ?? 0 },
+    { id: "board", label: m.mainSessionViewBoard(), board: true, waits: everywhere },
+  ];
+  return (
+    <fieldset className="home-views" aria-label={m.mainSessionViews()}>
+      {views.map(({ id, label, board, waits }) => {
+        const waiting = board === boardShown ? 0 : waits;
+        return (
+          <button
+            key={id}
+            type="button"
+            data-home-view={id}
+            aria-pressed={board === boardShown}
+            aria-label={
+              waiting > 0 ? `${label}, ${m.mainSessionNeedsAnswer({ count: waiting })}` : undefined
+            }
+            onClick={() => showBoardAlone(board)}
+          >
+            {label}
+            <Count waiting={waiting} unread={0} />
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}
 
 /**
  * The shown session's head (docs/renderer.md, "The home screen"): its name,
  * its tokens today, what can be done with it, and the repositories it holds.
  * General has no repositories, no menu and no other name.
  */
-export function SessionHeader({ session }: { session: MainSessionSummary }) {
+export function SessionHeader({
+  session,
+  alone,
+}: {
+  session: MainSessionSummary;
+  /** The window has room for the conversation or the board, not both. */
+  alone: boolean;
+}) {
   const own = useMainSessions((s) => s.own);
   const [naming, setNaming] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -89,6 +142,7 @@ export function SessionHeader({ session }: { session: MainSessionSummary }) {
         ) : (
           <h1 className="home-title">{sessionName(session)}</h1>
         )}
+        {alone && !renames && <ViewSwitch session={session} />}
         {own && !renames && <SessionTokens key={session.id} session={session} />}
         {editable && !renames && (
           <span data-home-menu="">

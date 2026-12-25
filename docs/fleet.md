@@ -60,7 +60,7 @@ New session on the desktop home finds the git repositories under a folder the ca
 `findRepositories` (`src/core/workspace/findRepositories.ts`, `inf:repos:find`) reads names only and changes nothing: each folder with a `.git` folder of its own, and nothing inside one.
 It skips hidden folders, links, folders of installed packages, and a linked worktree or a submodule, whose `.git` is a file.
 It looks five folders down and stops after 20,000 folders or 200 repositories, and says when the folder held more.
-One already added shows as added.
+What is not in the app yet comes first, unticked, and one already added follows, marked as added.
 
 Each ticked one goes through the project setup every other way of adding uses, one after another, as a project of its own.
 One that could not be added stays on the list with its reason, and the rest go on.

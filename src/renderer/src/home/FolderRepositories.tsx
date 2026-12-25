@@ -4,10 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { Input } from "../design/core/Input";
+import { focusWithRing } from "../design/focus";
 import { isView } from "../devices/viewWords";
 import { PickList, shortPath } from "./SessionDialog";
 
 const wordsOf = (caught: unknown) => (caught instanceof Error ? caught.message : String(caught));
+
+const newFirst = (found: FoundRepositories["found"]) => [
+  ...found.filter((each) => !each.repoId),
+  ...found.filter((each) => each.repoId),
+];
 
 /**
  * Adding several repositories from one folder (docs/fleet.md, "Adding several
@@ -68,6 +74,16 @@ export function FolderRepositories({
     asked.current = true;
     void choose();
   }, [choose, there]);
+  // The step the captain came from is gone with its button, so the keyboard stays in the dialog:
+  // on the first repository to tick once there is a list, else on what this step starts with.
+  const form = useRef<HTMLFormElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new list is the reason to move there
+  useEffect(() => {
+    const to =
+      form.current?.querySelector<HTMLElement>('[data-pick]:not([aria-disabled="true"])') ??
+      form.current?.querySelector<HTMLElement>("input:not(:disabled), button:not(:disabled)");
+    if (to) focusWithRing(to);
+  }, [found]);
   const add = async () => {
     const chosen = (found?.found ?? []).filter((each) => picked.has(each.path));
     if (chosen.length === 0 || state !== "idle") return;
@@ -107,6 +123,7 @@ export function FolderRepositories({
   };
   return (
     <form
+      ref={form}
       data-session-found=""
       onSubmit={(event) => {
         event.preventDefault();
@@ -144,7 +161,8 @@ export function FolderRepositories({
       )}
       {found && (
         <PickList
-          rows={found.found.map((each) => ({
+          // What can be added comes before what the app already has.
+          rows={newFirst(found.found).map((each) => ({
             id: each.path,
             name: each.name,
             path: each.path,

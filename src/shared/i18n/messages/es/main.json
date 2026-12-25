@@ -97,6 +97,7 @@
   "mainSessionReadFailed": "No se pudo leer esta conversación.",
   "mainSessionReading": "Leyendo la conversación…",
   "mainSessionRename": "Cambiar el nombre",
+  "mainSessionReply": "Responder",
   "mainSessionReplyWent": "Tu respuesta fue a la conversación principal de {name}, que la contestará.",
   "mainSessionRepos": "Repositorios",
   "mainSessionReposPicked": {
@@ -123,6 +124,9 @@
   "mainSessionUsageTitle": "Uso de tokens",
   "mainSessionUsageToday": "Hoy",
   "mainSessionUsageUnread": "No se pudieron leer los tokens de esta conversación.",
+  "mainSessionViewBoard": "Tablero",
+  "mainSessionViewChat": "Conversación",
+  "mainSessionViews": "Qué mostrar",
   "mainSessionWaitsForYou": "Necesita tu respuesta",
   "mainSessionWorking": "Trabajando"
 }

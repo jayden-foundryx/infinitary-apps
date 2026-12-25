@@ -3345,6 +3345,7 @@
     <string name="mainSessionReadFailed">无法读取此对话。</string>
     <string name="mainSessionReading">正在读取对话…</string>
     <string name="mainSessionRename">重命名</string>
+    <string name="mainSessionReply">回复</string>
     <string name="mainSessionReplyWent">你的回复已进入 %1$s 的主对话，由那里回答。</string>
     <string name="mainSessionRepos">仓库</string>
     <plurals name="mainSessionReposPicked">
@@ -3368,6 +3369,9 @@
     <string name="mainSessionUsageTitle">token 用量</string>
     <string name="mainSessionUsageToday">今天</string>
     <string name="mainSessionUsageUnread">无法读取这个对话的 token。</string>
+    <string name="mainSessionViewBoard">看板</string>
+    <string name="mainSessionViewChat">聊天</string>
+    <string name="mainSessionViews">显示内容</string>
     <string name="mainSessionWaitsForYou">需要你回答</string>
     <string name="mainSessionWorking">处理中</string>
     <string name="menuBrowserCopy">拷贝</string>

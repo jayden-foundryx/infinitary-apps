@@ -3345,6 +3345,7 @@
     <string name="mainSessionReadFailed">この会話を読み込めませんでした。</string>
     <string name="mainSessionReading">会話を読み込み中…</string>
     <string name="mainSessionRename">名前を変更</string>
+    <string name="mainSessionReply">返信</string>
     <string name="mainSessionReplyWent">返信は %1$s のメインの会話に送られ、そこで回答されます。</string>
     <string name="mainSessionRepos">リポジトリ</string>
     <plurals name="mainSessionReposPicked">
@@ -3368,6 +3369,9 @@
     <string name="mainSessionUsageTitle">トークン使用量</string>
     <string name="mainSessionUsageToday">今日</string>
     <string name="mainSessionUsageUnread">この会話のトークンを読み取れませんでした。</string>
+    <string name="mainSessionViewBoard">ボード</string>
+    <string name="mainSessionViewChat">チャット</string>
+    <string name="mainSessionViews">表示するもの</string>
     <string name="mainSessionWaitsForYou">回答が必要です</string>
     <string name="mainSessionWorking">作業中</string>
     <string name="menuBrowserCopy">コピー</string>

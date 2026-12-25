@@ -96,6 +96,24 @@ test("the sidebar says what waits and what is left, and archived sessions come b
   expect(usage()?.getAttribute("aria-label")).toContain("two 12% left, running low");
   expect(usage()?.getAttribute("aria-label")).toContain("three not read");
 
+  // Section: the details stand over everything, opaque, with every bar in one column and its figure's color.
+  (usage() as HTMLElement).focus();
+  await userEvent.hover(page.getByRole("button", { name: /^Usage left/ }));
+  const details = () => document.querySelector("[data-home-left-details]");
+  await expect.poll(() => details()?.querySelectorAll("[data-home-left-window]").length).toBe(3);
+  const shownDetails = details() as HTMLElement;
+  expect(shownDetails.parentElement).toBe(document.body);
+  expect(getComputedStyle(shownDetails).backgroundColor).toMatch(/^rgb\(/);
+  const bars = [...shownDetails.querySelectorAll<HTMLElement>(".home-left-bar")];
+  expect(new Set(bars.map((bar) => bar.getBoundingClientRect().left)).size).toBe(1);
+  const toneOf = (bar: HTMLElement) => ({
+    bar: getComputedStyle(bar.firstElementChild as Element).backgroundColor,
+    figure: getComputedStyle(bar.nextElementSibling as Element).color,
+  });
+  const low = toneOf(bars[0] as HTMLElement);
+  expect(low.bar).toBe(low.figure);
+  await userEvent.unhover(page.getByRole("button", { name: /^Usage left/ }));
+
   // Section: tokens a provider left out make today at least that much, and the panel says so.
   await userEvent.click(tab(/Refunds/));
   await userEvent.click(page.getByRole("button", { name: "Today 1.2M+ tokens" }));

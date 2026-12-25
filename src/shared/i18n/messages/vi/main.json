@@ -89,6 +89,7 @@
   "mainSessionReadFailed": "Không thể đọc cuộc trò chuyện này.",
   "mainSessionReading": "Đang đọc cuộc trò chuyện…",
   "mainSessionRename": "Đổi tên",
+  "mainSessionReply": "Trả lời",
   "mainSessionReplyWent": "Câu trả lời của bạn đã vào cuộc trò chuyện chính của {name}, nơi sẽ hồi đáp.",
   "mainSessionRepos": "Kho lưu trữ",
   "mainSessionReposPicked": {
@@ -113,6 +114,9 @@
   "mainSessionUsageTitle": "Lượng token đã dùng",
   "mainSessionUsageToday": "Hôm nay",
   "mainSessionUsageUnread": "Không đọc được token của cuộc trò chuyện này.",
+  "mainSessionViewBoard": "Bảng",
+  "mainSessionViewChat": "Trò chuyện",
+  "mainSessionViews": "Nội dung hiển thị",
   "mainSessionWaitsForYou": "Cần bạn trả lời",
   "mainSessionWorking": "Đang làm việc"
 }

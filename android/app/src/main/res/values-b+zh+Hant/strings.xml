@@ -3345,6 +3345,7 @@
     <string name="mainSessionReadFailed">無法讀取此對話。</string>
     <string name="mainSessionReading">正在讀取對話…</string>
     <string name="mainSessionRename">重新命名</string>
+    <string name="mainSessionReply">回覆</string>
     <string name="mainSessionReplyWent">你的回覆已進入 %1$s 的主對話，由那裡回答。</string>
     <string name="mainSessionRepos">存放庫</string>
     <plurals name="mainSessionReposPicked">
@@ -3368,6 +3369,9 @@
     <string name="mainSessionUsageTitle">token 用量</string>
     <string name="mainSessionUsageToday">今天</string>
     <string name="mainSessionUsageUnread">無法讀取這個對話的 token。</string>
+    <string name="mainSessionViewBoard">看板</string>
+    <string name="mainSessionViewChat">聊天</string>
+    <string name="mainSessionViews">顯示內容</string>
     <string name="mainSessionWaitsForYou">需要你回答</string>
     <string name="mainSessionWorking">處理中</string>
     <string name="menuBrowserCopy">拷貝</string>

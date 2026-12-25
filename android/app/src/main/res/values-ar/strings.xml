@@ -3945,6 +3945,7 @@
     <string name="mainSessionReadFailed">تعذّرت قراءة هذه المحادثة.</string>
     <string name="mainSessionReading">جارٍ قراءة المحادثة…</string>
     <string name="mainSessionRename">إعادة التسمية</string>
+    <string name="mainSessionReply">رد</string>
     <string name="mainSessionReplyWent">ذهب ردك إلى المحادثة الرئيسية لـ %1$s، وهي التي تجيب عنه.</string>
     <string name="mainSessionRepos">المستودعات</string>
     <plurals name="mainSessionReposPicked">
@@ -3973,6 +3974,9 @@
     <string name="mainSessionUsageTitle">استخدام الرموز</string>
     <string name="mainSessionUsageToday">اليوم</string>
     <string name="mainSessionUsageUnread">تعذّرت قراءة رموز هذه المحادثة.</string>
+    <string name="mainSessionViewBoard">اللوح</string>
+    <string name="mainSessionViewChat">محادثة</string>
+    <string name="mainSessionViews">ما يُعرض</string>
     <string name="mainSessionWaitsForYou">تنتظر إجابتك</string>
     <string name="mainSessionWorking">قيد العمل</string>
     <string name="menuBrowserCopy">نسخ</string>

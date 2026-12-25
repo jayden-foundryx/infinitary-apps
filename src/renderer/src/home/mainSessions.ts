@@ -51,6 +51,8 @@ export type MainSessionsView = {
   own: boolean;
   /** The sidebar lists the archived ones in place of the others. */
   archivedShown: boolean;
+  /** Where a narrow window has no room for both, the board stands in the conversation's place. */
+  boardShown: boolean;
   /** The dialog over the window: a new session, filled in or not, or one session's repositories. */
   dialog: SessionDialogAsk | null;
   talks: Readonly<Record<string, Talk>>;
@@ -76,6 +78,7 @@ const START: MainSessionsView = {
   chosen: null,
   own: false,
   archivedShown: false,
+  boardShown: false,
   dialog: null,
   talks: {},
 };
@@ -373,6 +376,11 @@ export async function editSession(edit: MainSessionEdit): Promise<MainSessionEdi
   }
   if (result.ok && edit.archived === false) set({ archivedShown: false });
   return result;
+}
+
+/** Chat or Board, in a window with room for one of them (docs/renderer.md, "The home screen"). */
+export function showBoardAlone(boardShown: boolean): void {
+  set({ boardShown });
 }
 
 /** Opens the dialog that makes a session, or changes one's repositories. */

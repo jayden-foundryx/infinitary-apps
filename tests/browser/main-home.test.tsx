@@ -91,8 +91,24 @@ test("the home shows a session's conversation beside the board, sends to it, and
   expect(document.querySelectorAll('[data-home-reply="written"]')).toHaveLength(2);
   await expect.element(page.getByText("No model can answer now.")).toBeVisible();
 
-  // Section: a narrow window keeps the conversation and gives up the board.
+  // Section: a narrow window keeps the conversation, and Board, by keyboard too, puts the board in its place.
   await page.viewport(960, 640);
   await expect.poll(() => document.querySelector("[data-home-board]")).toBeNull();
   await expect.element(tab(/website/)).toBeVisible();
+  const view = (name: string) => page.getByRole("button", { name, exact: true });
+  await expect.element(view("Chat")).toHaveAttribute("aria-pressed", "true");
+  (view("Board").element() as HTMLElement).focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => document.querySelector("[data-home-board] iframe")).not.toBeNull();
+  expect(talk()).toBeNull();
+
+  // Section: what waits is counted on the one not shown, and a sent message brings the conversation back.
+  const waiting = { ...WEBSITE, unread: 0, waiting: 2 };
+  bridge.push("inf:main-sessions", { summary: waiting, entries: [] });
+  await expect.element(view("Chat, 2 need your answer")).toBeVisible();
+  bridge.answer("inf:main-sessions:send", { ok: true });
+  messageBox()?.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => talk()).not.toBeNull();
+  await expect.element(view("Board, 2 need your answer")).toBeVisible();
 });

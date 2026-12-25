@@ -722,6 +722,8 @@ const taskViewShape = {
   queueWait: z
     .object({
       line: z.string(),
+      /** The line without its date, for a place with room for one short line. Absent on an older home. */
+      wait: z.string().optional(),
       since: z.number().optional(),
       /** The wait's saved fact, which a display in another language words with `since`. Absent on older waits. */
       said: saidPartSchema.optional(),

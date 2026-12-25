@@ -3345,6 +3345,7 @@
     <string name="mainSessionReadFailed">이 대화를 불러올 수 없었습니다.</string>
     <string name="mainSessionReading">대화를 불러오는 중…</string>
     <string name="mainSessionRename">이름 바꾸기</string>
+    <string name="mainSessionReply">답장</string>
     <string name="mainSessionReplyWent">답장은 %1$s의 기본 대화로 갔고, 거기서 답해요.</string>
     <string name="mainSessionRepos">저장소</string>
     <plurals name="mainSessionReposPicked">
@@ -3368,6 +3369,9 @@
     <string name="mainSessionUsageTitle">토큰 사용량</string>
     <string name="mainSessionUsageToday">오늘</string>
     <string name="mainSessionUsageUnread">이 대화의 토큰을 읽을 수 없었어요.</string>
+    <string name="mainSessionViewBoard">보드</string>
+    <string name="mainSessionViewChat">채팅</string>
+    <string name="mainSessionViews">표시할 항목</string>
     <string name="mainSessionWaitsForYou">답변이 필요해요</string>
     <string name="mainSessionWorking">작업 중</string>
     <string name="menuBrowserCopy">복사하기</string>

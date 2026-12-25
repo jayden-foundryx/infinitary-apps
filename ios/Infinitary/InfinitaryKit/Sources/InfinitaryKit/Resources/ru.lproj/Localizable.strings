@@ -2982,6 +2982,7 @@
 "mainSessionReadFailed" = "Не удалось загрузить этот разговор.";
 "mainSessionReading" = "Загрузка разговора…";
 "mainSessionRename" = "Переименовать";
+"mainSessionReply" = "Ответить";
 "mainSessionReplyWent" = "Ваш ответ ушёл в основной разговор «%1$@», там на него ответят.";
 "mainSessionRepos" = "Репозитории";
 "mainSessionReposUnread" = "Не удалось прочитать ваши репозитории.";
@@ -3002,6 +3003,9 @@
 "mainSessionUsageTitle" = "Использование токенов";
 "mainSessionUsageToday" = "Сегодня";
 "mainSessionUsageUnread" = "Не удалось прочитать токены этого разговора.";
+"mainSessionViewBoard" = "Доска";
+"mainSessionViewChat" = "Чат";
+"mainSessionViews" = "Что показать";
 "mainSessionWaitsForYou" = "Ждёт вашего ответа";
 "mainSessionWorking" = "Работает";
 "menuBrowserCopy" = "Скопировать";

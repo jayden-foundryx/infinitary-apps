@@ -34,14 +34,15 @@ function CardsWaiting({ held }: { held: ReadonlySet<string> }) {
 
 /**
  * The desktop home (docs/renderer.md, "The home screen"): the captain's
- * sessions, the shown one's conversation, and the board beside it where
- * there is room. It stays mounted behind a card opened over it, so the
+ * sessions, the shown one's conversation, and the board beside it, or in its
+ * place at a press where there is room for one. It stays mounted behind a card opened over it, so the
  * board's page and the reader's place are kept.
  */
 export function MainHome({ front, greeting }: { front: boolean; greeting: ReactNode }) {
   const { side, talk: talkBox, board } = useHomeColumns();
   const view = useMainSessions();
   const shown = shownSession(view);
+  const boardInstead = board === null && view.boardShown;
   const talk = view.talks[shown.id];
   const held = new Set(
     (talk?.entries ?? []).flatMap((entry) => (entry.type === "card" ? [entry.cardId] : [])),
@@ -75,21 +76,25 @@ export function MainHome({ front, greeting }: { front: boolean; greeting: ReactN
         tabIndex={-1}
         style={at(talkBox)}
       >
-        <SessionHeader key={shown.id} session={shown} />
+        <SessionHeader key={shown.id} session={shown} alone={board === null} />
         <div
           id={TALK_PANEL_ID}
           role="tabpanel"
           aria-labelledby={sessionTabId(shown.id)}
           className="home-panel"
         >
-          <Talk
-            key={shown.id}
-            session={shown}
-            talk={talk}
-            away={!front}
-            greeting={greeting}
-            aside={<CardsWaiting held={held} />}
-          />
+          {boardInstead ? (
+            <HomeBoard session={shown} />
+          ) : (
+            <Talk
+              key={shown.id}
+              session={shown}
+              talk={talk}
+              away={!front}
+              greeting={greeting}
+              aside={<CardsWaiting held={held} />}
+            />
+          )}
         </div>
       </section>
       {board && (

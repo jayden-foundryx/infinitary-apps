@@ -3345,6 +3345,7 @@
     <string name="mainSessionReadFailed">Không thể đọc cuộc trò chuyện này.</string>
     <string name="mainSessionReading">Đang đọc cuộc trò chuyện…</string>
     <string name="mainSessionRename">Đổi tên</string>
+    <string name="mainSessionReply">Trả lời</string>
     <string name="mainSessionReplyWent">Câu trả lời của bạn đã vào cuộc trò chuyện chính của %1$s, nơi sẽ hồi đáp.</string>
     <string name="mainSessionRepos">Kho lưu trữ</string>
     <plurals name="mainSessionReposPicked">
@@ -3368,6 +3369,9 @@
     <string name="mainSessionUsageTitle">Lượng token đã dùng</string>
     <string name="mainSessionUsageToday">Hôm nay</string>
     <string name="mainSessionUsageUnread">Không đọc được token của cuộc trò chuyện này.</string>
+    <string name="mainSessionViewBoard">Bảng</string>
+    <string name="mainSessionViewChat">Trò chuyện</string>
+    <string name="mainSessionViews">Nội dung hiển thị</string>
     <string name="mainSessionWaitsForYou">Cần bạn trả lời</string>
     <string name="mainSessionWorking">Đang làm việc</string>
     <string name="menuBrowserCopy">Sao chép</string>

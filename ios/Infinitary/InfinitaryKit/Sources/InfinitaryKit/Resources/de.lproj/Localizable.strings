@@ -2982,6 +2982,7 @@
 "mainSessionReadFailed" = "Diese Unterhaltung konnte nicht gelesen werden.";
 "mainSessionReading" = "Unterhaltung wird gelesen …";
 "mainSessionRename" = "Umbenennen";
+"mainSessionReply" = "Antworten";
 "mainSessionReplyWent" = "Deine Antwort ging an die Hauptunterhaltung von %1$@, die darauf antwortet.";
 "mainSessionRepos" = "Repositorys";
 "mainSessionReposUnread" = "Deine Repositorys ließen sich nicht lesen.";
@@ -3002,6 +3003,9 @@
 "mainSessionUsageTitle" = "Token-Nutzung";
 "mainSessionUsageToday" = "Heute";
 "mainSessionUsageUnread" = "Die Tokens dieser Unterhaltung ließen sich nicht lesen.";
+"mainSessionViewBoard" = "Board";
+"mainSessionViewChat" = "Chat";
+"mainSessionViews" = "Was gezeigt wird";
 "mainSessionWaitsForYou" = "Braucht deine Antwort";
 "mainSessionWorking" = "Arbeitet";
 "menuBrowserCopy" = "Kopieren";

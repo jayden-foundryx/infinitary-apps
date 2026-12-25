@@ -3465,6 +3465,7 @@
     <string name="mainSessionReadFailed">Diese Unterhaltung konnte nicht gelesen werden.</string>
     <string name="mainSessionReading">Unterhaltung wird gelesen …</string>
     <string name="mainSessionRename">Umbenennen</string>
+    <string name="mainSessionReply">Antworten</string>
     <string name="mainSessionReplyWent">Deine Antwort ging an die Hauptunterhaltung von %1$s, die darauf antwortet.</string>
     <string name="mainSessionRepos">Repositorys</string>
     <plurals name="mainSessionReposPicked">
@@ -3489,6 +3490,9 @@
     <string name="mainSessionUsageTitle">Token-Nutzung</string>
     <string name="mainSessionUsageToday">Heute</string>
     <string name="mainSessionUsageUnread">Die Tokens dieser Unterhaltung ließen sich nicht lesen.</string>
+    <string name="mainSessionViewBoard">Board</string>
+    <string name="mainSessionViewChat">Chat</string>
+    <string name="mainSessionViews">Was gezeigt wird</string>
     <string name="mainSessionWaitsForYou">Braucht deine Antwort</string>
     <string name="mainSessionWorking">Arbeitet</string>
     <string name="menuBrowserCopy">Kopieren</string>

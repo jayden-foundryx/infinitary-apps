@@ -122,7 +122,7 @@ test("a session over three repositories talks, hands over, holds its card, and c
   await expect(card).toHaveAttribute("data-home-waits", "");
   const row = page.getByRole("tab", { name: new RegExp(NAME) });
   await expect(row.locator('[data-home-count="waiting"]')).toHaveText("1");
-  await pressKey(card.getByRole("button", { name: m.cardChat() }), "Enter");
+  await pressKey(card.getByRole("button", { name: m.mainSessionReply() }), "Enter");
   await promptInput(page).fill(REFUNDS);
   await promptInput(page).press("Enter");
   await expect(talk.locator("[data-home-about]")).toContainText(CAUSE_CARD);
@@ -153,6 +153,15 @@ test("a session over three repositories talks, hands over, holds its card, and c
   await pressKey(talk.locator("[data-home-offer]").getByRole("button"), "Enter");
   await expect(dialog.locator("[data-session-name]")).toHaveValue(OFFERED_NAME);
   await expect(dialog.locator("[data-picked]")).toHaveCount(1);
+  // The folder's repository that is not in the app yet comes before those that are.
+  await pressKey(dialog.locator("[data-session-folder]"), "Enter");
+  await expect(dialog.locator("[data-session-found] [data-pick-row]")).toHaveCount(4);
+  await expect(dialog.locator("[data-session-found] [data-pick-row]").first()).toContainText(
+    "infra",
+  );
+  await expect(dialog.locator('[data-pick-row="infra"] [data-pick]')).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog.locator("[data-session-found]")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 
@@ -170,4 +179,14 @@ test("a session over three repositories talks, hands over, holds its card, and c
   await expect(head.locator("[data-home-bring-back]")).toHaveCount(0);
   await expect(talk.getByText(DOUBLE_CHARGE)).toBeAttached();
   await expect(head.locator("[data-home-repo]")).toHaveText(HELD);
+
+  // Section: a narrow window has the board one press away, in the conversation's place.
+  await resizeWindow(app, page, { width: 960, height: 640 });
+  await expect(page.locator("[data-home-board]")).toHaveCount(0);
+  await pressKey(head.locator('[data-home-view="board"]'), "Enter");
+  await expect(board.locator("[data-board-tile]")).toHaveCount(1);
+  await expect(talk).toHaveCount(0);
+  await expect(head.locator('[data-home-view="chat"] [data-home-count]')).toHaveText("1");
+  await pressKey(head.locator('[data-home-view="chat"]'), "Enter");
+  await expect(card).toContainText(CAUSE_CARD);
 });

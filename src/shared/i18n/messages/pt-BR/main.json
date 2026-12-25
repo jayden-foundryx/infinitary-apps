@@ -97,6 +97,7 @@
   "mainSessionReadFailed": "Não foi possível ler esta conversa.",
   "mainSessionReading": "Lendo a conversa…",
   "mainSessionRename": "Renomear",
+  "mainSessionReply": "Responder",
   "mainSessionReplyWent": "Sua resposta foi para a conversa principal de {name}, que vai respondê-la.",
   "mainSessionRepos": "Repositórios",
   "mainSessionReposPicked": {
@@ -123,6 +124,9 @@
   "mainSessionUsageTitle": "Uso de tokens",
   "mainSessionUsageToday": "Hoje",
   "mainSessionUsageUnread": "Não foi possível ler os tokens desta conversa.",
+  "mainSessionViewBoard": "Quadro",
+  "mainSessionViewChat": "Conversa",
+  "mainSessionViews": "O que mostrar",
   "mainSessionWaitsForYou": "Precisa da sua resposta",
   "mainSessionWorking": "Trabalhando"
 }

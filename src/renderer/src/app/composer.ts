@@ -18,7 +18,7 @@ import {
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
 import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
-import { chooseSession, replyInMainSession, sendsTo } from "../home/mainSessions";
+import { chooseSession, replyInMainSession, sendsTo, showBoardAlone } from "../home/mainSessions";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
@@ -576,6 +576,8 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             : {}),
           ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
         };
+        // The answer comes in the conversation, so a board in its place gives way.
+        if (about || mainSession) showBoardAlone(false);
         if (about)
           return replyInMainSession({
             cardId: about.cardId,

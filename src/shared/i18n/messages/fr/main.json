@@ -97,6 +97,7 @@
   "mainSessionReadFailed": "Cette conversation n’a pas pu être lue.",
   "mainSessionReading": "Lecture de la conversation…",
   "mainSessionRename": "Renommer",
+  "mainSessionReply": "Répondre",
   "mainSessionReplyWent": "Votre réponse est partie dans la conversation principale de {name}, qui y répond.",
   "mainSessionRepos": "Dépôts",
   "mainSessionReposPicked": {
@@ -123,6 +124,9 @@
   "mainSessionUsageTitle": "Utilisation des jetons",
   "mainSessionUsageToday": "Aujourd’hui",
   "mainSessionUsageUnread": "Impossible de lire les jetons de cette conversation.",
+  "mainSessionViewBoard": "Tableau",
+  "mainSessionViewChat": "Discussion",
+  "mainSessionViews": "Ce qui s’affiche",
   "mainSessionWaitsForYou": "Attend votre réponse",
   "mainSessionWorking": "En cours"
 }

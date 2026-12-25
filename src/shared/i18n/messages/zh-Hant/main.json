@@ -89,6 +89,7 @@
   "mainSessionReadFailed": "無法讀取此對話。",
   "mainSessionReading": "正在讀取對話…",
   "mainSessionRename": "重新命名",
+  "mainSessionReply": "回覆",
   "mainSessionReplyWent": "你的回覆已進入 {name} 的主對話，由那裡回答。",
   "mainSessionRepos": "存放庫",
   "mainSessionReposPicked": {
@@ -113,6 +114,9 @@
   "mainSessionUsageTitle": "token 用量",
   "mainSessionUsageToday": "今天",
   "mainSessionUsageUnread": "無法讀取這個對話的 token。",
+  "mainSessionViewBoard": "看板",
+  "mainSessionViewChat": "聊天",
+  "mainSessionViews": "顯示內容",
   "mainSessionWaitsForYou": "需要你回答",
   "mainSessionWorking": "處理中"
 }

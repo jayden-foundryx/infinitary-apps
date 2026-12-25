@@ -3,3 +3,4 @@ A session's summary also gives its repositories, when it was made and archived, 
 `inf:main-sessions:tasks` gives the tasks a session's handovers made, and `inf:main-sessions:usage` its tokens on each of the last seven local days.
 `inf:main-sessions:automations` and `inf:main-sessions:automation-session` read and name the session an automation's cards go to.
 `inf:repos:find` lists the git repositories under a folder without changing anything.
+A task's start wait gives `queueWait.wait`, its line without the date.

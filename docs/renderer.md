@@ -81,7 +81,9 @@ It follows the newest entry while the reader is at the foot, through a resize to
 What is read to the foot in a window someone is at counts as read.
 
 **The board** is the Tasks panel's own board in its frame, never a second drawing of it, drawn for its place there (`docs/task-board.md`, "Beside a conversation").
-A room beside the sidebar narrower than a readable board and conversation (`homeColumns.ts`) gives the board up and centers the conversation; Open the board then opens it over the home.
+A room beside the sidebar narrower than a readable board and conversation (`homeColumns.ts`) holds one of them, centered: the session's head then has Chat and Board, and Board draws the board in the conversation's place, over the message box.
+What waits for an answer is counted on the one that is not shown, this session's on Chat and every session's on Board; a message sent from there brings the conversation back.
+While Chat is shown, Open task board opens the board over the home.
 
 **What stands over it.**
 The store's `homeStage` says what is in front: `home`, `entry` for one thing opened over it, or `stack` for the deck paged through.

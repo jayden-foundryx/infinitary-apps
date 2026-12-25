@@ -3705,6 +3705,7 @@
     <string name="mainSessionReadFailed">Nie udało się odczytać tej rozmowy.</string>
     <string name="mainSessionReading">Odczytywanie rozmowy…</string>
     <string name="mainSessionRename">Zmień nazwę</string>
+    <string name="mainSessionReply">Odpowiedz</string>
     <string name="mainSessionReplyWent">Twoja odpowiedź trafiła do głównej rozmowy %1$s, która na nią odpowie.</string>
     <string name="mainSessionRepos">Repozytoria</string>
     <plurals name="mainSessionReposPicked">
@@ -3731,6 +3732,9 @@
     <string name="mainSessionUsageTitle">Użycie tokenów</string>
     <string name="mainSessionUsageToday">Dziś</string>
     <string name="mainSessionUsageUnread">Nie udało się odczytać tokenów tej rozmowy.</string>
+    <string name="mainSessionViewBoard">Tablica</string>
+    <string name="mainSessionViewChat">Czat</string>
+    <string name="mainSessionViews">Co pokazać</string>
     <string name="mainSessionWaitsForYou">Czeka na twoją odpowiedź</string>
     <string name="mainSessionWorking">Pracuje</string>
     <string name="menuBrowserCopy">Kopiuj</string>

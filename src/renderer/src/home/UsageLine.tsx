@@ -1,10 +1,10 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import type { QuotaSnapshotView } from "@shared/quota";
+import type { QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
 import { formatResetText } from "@shared/quota";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useShellStore } from "../app/store";
-import { QuotaMicroMeter } from "../design/quota/QuotaMicroMeter";
 import { type QuotaMicroMeterLook, quotaMicroMeterLook } from "../design/quota/quotaMeterLook";
 import { settingsPlaceState } from "../plugins/point/settingsPlace";
 import { LINE_PROVIDERS, type ProviderLeft, providersLeft } from "./usageLeft";
@@ -17,20 +17,28 @@ const BAR: Record<QuotaMicroMeterLook["figure"], string> = {
   danger: "danger",
 };
 
+const LeftBar = ({ look }: { look: QuotaMicroMeterLook }) => (
+  <span className="home-left-bar">
+    <span style={{ width: `${look.fill}%`, background: `var(--${BAR[look.figure]})` }} />
+  </span>
+);
+
+const LeftFigure = ({ look }: { look: QuotaMicroMeterLook }) => (
+  <span
+    className="home-left-figure"
+    style={{ color: `var(--${look.figure === "fg-1" ? "fg-2" : look.figure})` }}
+  >
+    {look.text}
+  </span>
+);
+
 function ProviderMeter({ provider }: { provider: ProviderLeft }) {
   const look = quotaMicroMeterLook({ percentRemaining: provider.left, stale: provider.stale });
   return (
     <span className="home-left" data-home-left={provider.provider} data-tone={look.figure}>
       <span className="home-left-name">{provider.label}</span>
-      <span className="home-left-bar">
-        <span style={{ width: `${look.fill}%`, background: `var(--${BAR[look.figure]})` }} />
-      </span>
-      <span
-        className="home-left-figure"
-        style={{ color: `var(--${look.figure === "fg-1" ? "fg-2" : look.figure})` }}
-      >
-        {look.text}
-      </span>
+      <LeftBar look={look} />
+      <LeftFigure look={look} />
     </span>
   );
 }
@@ -48,10 +56,56 @@ function spoken(provider: ProviderLeft): string {
     : m.mainSessionLeftProvider(said);
 }
 
-function Details({ id, providers }: { id: string; providers: readonly ProviderLeft[] }) {
-  const now = Date.now();
+/** One window on the details' own columns, so every bar starts at the same place. */
+function WindowRow({
+  window,
+  stale,
+  now,
+}: {
+  window: QuotaWindowView;
+  stale: boolean;
+  now: number;
+}) {
+  const look = quotaMicroMeterLook({ percentRemaining: window.percentRemaining, stale });
+  const reset =
+    window.resetText ??
+    (window.resetsAtMs === undefined ? undefined : formatResetText(window.resetsAtMs, now));
   return (
-    <div id={id} role="tooltip" className="home-left-details" data-home-left-details="">
+    <div className="home-left-window" data-home-left-window={window.id}>
+      <span className="home-left-label">{window.label}</span>
+      <LeftBar look={look} />
+      <LeftFigure look={look} />
+      <span>{reset}</span>
+    </div>
+  );
+}
+
+/**
+ * Every account, window and reset, over the page: in the body, since the
+ * message box stands in a layer over the sidebar's.
+ */
+function Details({
+  id,
+  providers,
+  from,
+}: {
+  id: string;
+  providers: readonly ProviderLeft[];
+  from: DOMRect;
+}) {
+  const now = Date.now();
+  const rightToLeft = document.documentElement.dir === "rtl";
+  return createPortal(
+    <div
+      id={id}
+      role="tooltip"
+      className="home-left-details"
+      data-home-left-details=""
+      style={{
+        bottom: window.innerHeight - from.top + 8,
+        ...(rightToLeft ? { right: window.innerWidth - from.right } : { left: from.left }),
+      }}
+    >
       {providers.map((provider) => (
         <section key={provider.provider}>
           <h3>{provider.label}</h3>
@@ -63,32 +117,16 @@ function Details({ id, providers }: { id: string; providers: readonly ProviderLe
                   {account.detail ?? m.mainSessionLeftUnread({ provider: provider.label })}
                 </p>
               ) : (
-                account.windows.map((window) => {
-                  const reset =
-                    window.resetText ??
-                    (window.resetsAtMs === undefined
-                      ? undefined
-                      : formatResetText(window.resetsAtMs, now));
-                  return (
-                    <div key={window.id} className="home-left-window">
-                      <QuotaMicroMeter
-                        label={window.label}
-                        stale={account.stale}
-                        {...(window.percentRemaining === undefined
-                          ? {}
-                          : { percentRemaining: window.percentRemaining })}
-                        {...(window.pace ? { pace: window.pace } : {})}
-                      />
-                      {reset && <span>{reset}</span>}
-                    </div>
-                  );
-                })
+                account.windows.map((window) => (
+                  <WindowRow key={window.id} window={window} stale={account.stale} now={now} />
+                ))
               )}
             </div>
           ))}
         </section>
       ))}
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -102,6 +140,7 @@ export function UsageLine() {
   const [snapshot, setSnapshot] = useState<QuotaSnapshotView | null>(null);
   const [open, setOpen] = useState(false);
   const details = useId();
+  const line = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     let live = true;
     let pushed = false;
@@ -126,6 +165,7 @@ export function UsageLine() {
   return (
     <div className="home-usage">
       <button
+        ref={line}
         type="button"
         data-home-usage=""
         aria-label={`${m.mainSessionLeft()}: ${providers.map(spoken).join(", ")}. ${m.mainSessionLeftOpen()}`}
@@ -153,7 +193,9 @@ export function UsageLine() {
           </span>
         )}
       </button>
-      {open && <Details id={details} providers={providers} />}
+      {open && line.current && (
+        <Details id={details} providers={providers} from={line.current.getBoundingClientRect()} />
+      )}
     </div>
   );
 }

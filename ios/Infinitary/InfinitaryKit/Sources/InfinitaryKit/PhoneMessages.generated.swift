@@ -3107,6 +3107,7 @@ public enum PhoneMessages {
     public static func `mainSessionReadFailed`() -> String { PhoneWords.format("mainSessionReadFailed", []) }
     public static func `mainSessionReading`() -> String { PhoneWords.format("mainSessionReading", []) }
     public static func `mainSessionRename`() -> String { PhoneWords.format("mainSessionRename", []) }
+    public static func `mainSessionReply`() -> String { PhoneWords.format("mainSessionReply", []) }
     public static func `mainSessionReplyWent`(`name`: String) -> String { PhoneWords.format("mainSessionReplyWent", [`name`]) }
     public static func `mainSessionRepos`() -> String { PhoneWords.format("mainSessionRepos", []) }
     public static func `mainSessionReposPicked`(`count`: Int) -> String { PhoneWords.format("mainSessionReposPicked", [`count`]) }
@@ -3128,6 +3129,9 @@ public enum PhoneMessages {
     public static func `mainSessionUsageTitle`() -> String { PhoneWords.format("mainSessionUsageTitle", []) }
     public static func `mainSessionUsageToday`() -> String { PhoneWords.format("mainSessionUsageToday", []) }
     public static func `mainSessionUsageUnread`() -> String { PhoneWords.format("mainSessionUsageUnread", []) }
+    public static func `mainSessionViewBoard`() -> String { PhoneWords.format("mainSessionViewBoard", []) }
+    public static func `mainSessionViewChat`() -> String { PhoneWords.format("mainSessionViewChat", []) }
+    public static func `mainSessionViews`() -> String { PhoneWords.format("mainSessionViews", []) }
     public static func `mainSessionWaitsForYou`() -> String { PhoneWords.format("mainSessionWaitsForYou", []) }
     public static func `mainSessionWorking`() -> String { PhoneWords.format("mainSessionWorking", []) }
     public static func `menuBrowserCopy`() -> String { PhoneWords.format("menuBrowserCopy", []) }
@@ -12204,6 +12208,7 @@ extension PhoneWords {
         "mainSessionReadFailed": [],
         "mainSessionReading": [],
         "mainSessionRename": [],
+        "mainSessionReply": [],
         "mainSessionReplyWent": ["name"],
         "mainSessionRepos": [],
         "mainSessionReposPicked": ["count"],
@@ -12225,6 +12230,9 @@ extension PhoneWords {
         "mainSessionUsageTitle": [],
         "mainSessionUsageToday": [],
         "mainSessionUsageUnread": [],
+        "mainSessionViewBoard": [],
+        "mainSessionViewChat": [],
+        "mainSessionViews": [],
         "mainSessionWaitsForYou": [],
         "mainSessionWorking": [],
         "menuBrowserCopy": [],
