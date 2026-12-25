@@ -1,7 +1,16 @@
 import { GENERAL_MAIN_SESSION, type MainSessionEntry } from "@shared/mainSession";
-import { describe, expect, it } from "vitest";
-import { card } from "../app/storeTestKit";
-import { shownSession, withEntries, withNewestPage, withoutHome } from "./mainSessions";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useShellStore } from "../app/store";
+import { card, resetShell } from "../app/storeTestKit";
+import {
+  replyInMainSession,
+  shownSession,
+  useMainSessions,
+  withEntries,
+  withNewestPage,
+  withoutHome,
+} from "./mainSessions";
+import { smallCards } from "./smallCards";
 
 const said = (id: string, at: number, text = id): MainSessionEntry => ({
   id,
@@ -92,5 +101,83 @@ describe("a first mate with no main sessions", () => {
 
   it("shows no card where the stack is empty", () => {
     expect(withoutHome({ ...covered, cards: [], unreadCardIds: [] }).bootCardId).toBeNull();
+  });
+});
+
+describe("a reply on a card", () => {
+  const app = { id: "app", name: "app", state: "idle", unread: 0 } as const;
+  const fresh = useMainSessions.getState();
+  afterEach(() => {
+    useMainSessions.setState(fresh, true);
+    vi.unstubAllGlobals();
+    resetShell();
+  });
+  function bridge(answer: unknown = { ok: true, session: "app" }) {
+    const replyOnCard = vi.fn(async () => answer);
+    const send = vi.fn(async () => ({ ok: true }));
+    const reply = vi.fn(async () => ({ cardId: "plan", messages: [] }));
+    vi.stubGlobal("window", {
+      infinitary: {
+        mainSessions: { replyOnCard, send, read: async () => ({ entries: [], hasMore: false }) },
+        cards: { reply },
+      },
+    });
+    return { replyOnCard, send, reply };
+  }
+
+  it("goes to the main session only where one takes cards, and /feedback to the first mate", async () => {
+    const { replyOnCard } = bridge();
+    useMainSessions.setState({ status: "ready", sessions: [app] });
+    expect(await replyInMainSession({ cardId: "plan", text: "why?" })).toBeNull();
+    useMainSessions.setState({ sessions: [{ ...app, takesCards: true }] });
+    expect(await replyInMainSession({ cardId: "plan", text: "/feedback slow" })).toBeNull();
+    expect(replyOnCard).not.toHaveBeenCalled();
+    expect(await replyInMainSession({ cardId: "plan", text: "why?" })).toMatchObject({ ok: true });
+    expect(replyOnCard).toHaveBeenCalledExactlyOnceWith({ cardId: "plan", text: "why?" });
+  });
+
+  it("sent from the opened card keeps the draft when refused, and never reaches the author", async () => {
+    const { reply } = bridge({ ok: false, text: "That card is gone." });
+    useMainSessions.setState({ status: "ready", sessions: [{ ...app, takesCards: true }] });
+    useShellStore.setState({ cards: [card({ id: "plan", status: "ready" })], cardIndex: 0 });
+    useShellStore.getState().setReplyDraft("plan", "why?");
+    await useShellStore.getState().sendReply("plan");
+    expect(useShellStore.getState().replyDrafts.plan).toBe("why?");
+    expect(useShellStore.getState().replyErrors.plan).toBe("That card is gone.");
+    expect(reply).not.toHaveBeenCalled();
+  });
+
+  it("from the message box is about its card, and comes back about it when refused", async () => {
+    const { replyOnCard, send } = bridge({ ok: false, text: "That card is gone." });
+    useMainSessions.setState({ status: "ready", sessions: [{ ...app, takesCards: true }] });
+    const about = { cardId: "plan", title: "The plan" };
+    useShellStore.setState({ homeStage: "home" });
+    useShellStore.getState().writeAbout(about);
+    useShellStore.getState().setInputText("why?");
+    useShellStore.getState().submit();
+    expect(useShellStore.getState().about).toBeNull();
+    await vi.waitFor(() => expect(useShellStore.getState().about).toEqual(about));
+    expect(useShellStore.getState().inputText).toBe("why?");
+    expect(replyOnCard).toHaveBeenCalledOnce();
+    expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe("many cards in a row", () => {
+  const at = 1;
+  const raised = (id: string, cardId = id): MainSessionEntry => ({ id, at, type: "card", cardId });
+
+  it("draws the newest three of a run whole, and an entry of a card that came again as its line", () => {
+    const small = smallCards([
+      raised("a"),
+      raised("b"),
+      raised("c"),
+      raised("d"),
+      raised("e"),
+      said("talk", 1),
+      raised("e2", "e"),
+      raised("f"),
+    ]);
+    expect([...small].sort()).toEqual(["a", "b", "e"]);
   });
 });

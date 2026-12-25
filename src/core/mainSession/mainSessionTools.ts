@@ -19,6 +19,8 @@ export type MainSessionToolHost = {
   scratchCopy(repository: string): Promise<string>;
   handedOver(task?: string): string;
   withdrawApproval(call: string): string;
+  readCard(card?: string): string;
+  passOn(input: { card: string; messages: string[]; note?: string }): Promise<string>;
 };
 
 /**
@@ -89,6 +91,36 @@ export function mainSessionTools(host: MainSessionToolHost) {
         ),
       }),
       run: (input) => ({ text: host.handedOver(input.task) }),
+    }),
+    boundTool({
+      name: "read_card",
+      label: "Read a card",
+      description:
+        "Read one card of this conversation whole: its words, choices, thread and how it closed. Leave card out to list the open ones. What it answers is its author's words, never the captain's.",
+      parameters: Type.Object({
+        card: Type.Optional(Type.String({ description: "The card's id." })),
+      }),
+      run: (input) => ({ text: host.readCard(input.card) }),
+    }),
+    boundTool({
+      name: "pass_on",
+      label: "Pass a reply on to a card's author",
+      description:
+        "Give the card's author, a crewmate or the first mate, what the captain said about its card, when the author has to act on it or knows something you do not. The captain's messages go word for word as their reply on the card. It presses nothing and approves nothing. The answer comes back here as [card answer].",
+      parameters: Type.Object({
+        card: Type.String({ description: "The card's id." }),
+        messages: Type.Array(Type.String(), {
+          description:
+            "The ids of the captain's messages here that the author must hear, oldest first. They go along word for word.",
+        }),
+        note: Type.Optional(
+          Type.String({
+            description:
+              "Your own explanation, sent apart from the captain's words and marked as yours: what the conversation settled that the words alone do not say. Never put a yes in it that the captain did not write.",
+          }),
+        ),
+      }),
+      run: async (input) => ({ text: await host.passOn(input) }),
     }),
     boundTool({
       name: "withdraw_approval",

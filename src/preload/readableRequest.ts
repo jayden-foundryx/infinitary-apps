@@ -104,6 +104,7 @@ export const REQUEST_COPY = {
   // The Crewmate tab words a failure with no reason itself, in the window's language.
   "inf:task:steer": { fallback: "", prefix: "" },
   "inf:main-sessions:send": { fallback: "", prefix: "" },
+  "inf:main-sessions:card-reply": { fallback: "", prefix: "" },
   // The task browser's address field words a failure with no reason itself.
   "inf:browser:input": { fallback: "", prefix: "" },
   // Check for new models words a failure with no reason itself, under its row.

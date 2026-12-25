@@ -280,6 +280,12 @@ export type HoldOverride = {
    */
   mergeClick?: true;
   /**
+   * A main session chose which of the captain's words these are
+   * (docs/main-sessions.md, "Passing a reply on"), so they never pass the
+   * hold on asking before a merge.
+   */
+  relayed?: true;
+  /**
    * The words are the text of the captain's standing direction of the
    * task's project, cited by its id (INF-7021), at the revision that was
    * current and heard when the first mate cited it. The override stands

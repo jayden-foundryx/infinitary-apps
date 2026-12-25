@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
+import { cardNotesSchema } from "./cardNotes";
+import { CONVERSE_TEXT_MAX_CHARS, cardAnswersSchema } from "./cards";
 import { pastedFilesSchema } from "./composer";
 import { messageFilesSchema, messagePicturesSchema } from "./pictureSets";
 
@@ -50,6 +51,33 @@ export const handoverSchema = z.object({
 });
 export type Handover = z.infer<typeof handoverSchema>;
 
+/** The card one of the captain's messages is about, as it stood when they wrote. */
+export const aboutCardSchema = z.object({
+  cardId: z.string(),
+  title: z.string(),
+  /** The version they wrote under (`Card.offerId`). */
+  offerId: z.string().optional(),
+  /** What they pointed at on it, and picked in it, which left with the message. */
+  notes: cardNotesSchema.optional(),
+  answers: cardAnswersSchema.optional(),
+});
+export type AboutCard = z.infer<typeof aboutCardSchema>;
+
+/** One time the session gave a message to a card's author. */
+export const passedOnSchema = z.object({
+  cardId: z.string(),
+  title: z.string(),
+  to: z.enum(["crewmate", "firstmate"]),
+  /** The number of the line it became in the card's thread. */
+  line: z.number().int(),
+  at: z.number(),
+  /** The session's own explanation, sent apart from the captain's words. */
+  note: z.string().optional(),
+  /** `ended`: the card closed, or the message could not be delivered, before an answer. */
+  state: z.enum(["waiting", "answered", "ended"]),
+});
+export type PassedOn = z.infer<typeof passedOnSchema>;
+
 /** One entry of a main session's conversation, oldest first. */
 export const mainSessionEntrySchema = z.discriminatedUnion("type", [
   z.object({
@@ -59,6 +87,10 @@ export const mainSessionEntrySchema = z.discriminatedUnion("type", [
     text: z.string(),
     /** The names of the pictures and files sent with it, or a picture's number when it had none. */
     attached: z.array(z.string()).optional(),
+    /** The card it is a reply on; `text` is then only what they typed. */
+    about: aboutCardSchema.optional(),
+    /** The card authors it was passed on to. */
+    passed: z.array(passedOnSchema).optional(),
   }),
   z.object({
     type: z.literal("reply"),
@@ -76,8 +108,15 @@ export const mainSessionEntrySchema = z.discriminatedUnion("type", [
     /** The tasks the first mate made of it, once it has. */
     taskIds: z.array(z.string()),
   }),
-  /** A card of a task this session handed over; its actions go to the task itself. */
-  z.object({ type: z.literal("card"), id: z.string(), at: z.number(), cardId: z.string() }),
+  /** A card of this project's work; its actions go to the work itself. */
+  z.object({
+    type: z.literal("card"),
+    id: z.string(),
+    at: z.number(),
+    cardId: z.string(),
+    /** The opening of the card this entry is about: a card that ended and opened again has another. */
+    lifecycleId: z.string().optional(),
+  }),
   z.object({
     type: z.literal("result"),
     id: z.string(),
@@ -94,10 +133,12 @@ export const mainSessionSummarySchema = z.object({
   /** The project's name; absent for the general one, whose name is the view's own word. */
   name: z.string().optional(),
   state: z.enum(["idle", "working", "paused"]),
-  /** Entries that arrived since the captain last read it. */
+  /** What arrived since the captain last read it; cards that came one after another count once. */
   unread: z.number().int().nonnegative(),
   /** With `paused`: why, in a sentence the view shows as it is. */
   why: z.string().optional(),
+  /** This home takes a reply on a card into its main session (`inf:main-sessions:card-reply`). */
+  takesCards: z.literal(true).optional(),
 });
 export type MainSessionSummary = z.infer<typeof mainSessionSummarySchema>;
 
@@ -137,6 +178,25 @@ export const mainSessionSendResultSchema = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(false), text: z.string().min(1) }),
 ]);
 export type MainSessionSendResult = z.infer<typeof mainSessionSendResultSchema>;
+
+/** The captain's reply on a card, as `inf:cards:reply` takes one. */
+export const mainSessionCardReplySchema = z.object({
+  cardId: z.string().min(1).max(200),
+  text: z.string().max(CONVERSE_TEXT_MAX_CHARS).optional(),
+  files: pastedFilesSchema.optional(),
+  attachedFiles: messageFilesSchema.optional(),
+  images: messagePicturesSchema.optional(),
+  answers: cardAnswersSchema.optional(),
+  notes: cardNotesSchema.optional(),
+});
+export type MainSessionCardReply = z.infer<typeof mainSessionCardReplySchema>;
+
+/** Where the reply went, or why it was not kept, in words a view shows as they are. */
+export const mainSessionCardReplyResultSchema = z.discriminatedUnion("ok", [
+  z.object({ ok: z.literal(true), session: mainSessionIdSchema }),
+  z.object({ ok: z.literal(false), text: z.string().min(1) }),
+]);
+export type MainSessionCardReplyResult = z.infer<typeof mainSessionCardReplyResultSchema>;
 
 /** What changed in one session: its summary now, and each entry to add, or to replace by its id. */
 export const mainSessionChangeSchema = z.object({

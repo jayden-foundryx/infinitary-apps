@@ -4,6 +4,7 @@ import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TurnOrigin } from "./askCapture";
+import type { PassedOnFacts } from "./passedOnNote";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import type { HeldRead } from "./turnSources";
@@ -138,4 +139,6 @@ export type AcceptedSteer = {
   tagSuggestion?: TagSuggestionFacts;
   /** Where the captain wrote from, kept for parked turns and retries. */
   place?: CaptainInputPlace;
+  /** A main session passed the words on; its note rides every copy of them. */
+  passedOn?: PassedOnFacts;
 };

@@ -1,10 +1,7 @@
-import type { Card, CardAction } from "@shared/cards";
-import type { MainSessionEntry, MainSessionSummary } from "@shared/mainSession";
-import type { TaskBoard } from "@shared/tasks";
+import type { MainSessionEntry } from "@shared/mainSession";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { type FakeBridge, fakeBridge } from "./bridge";
-import { seededHome, subscribed } from "./freshHome";
+import { home, homeAt, PROJECT, SOUTH, TITLE, tab, talk, WEBSITE } from "./mainHomeKit";
 import { messageBox } from "./prompt";
 import { shownEntry } from "./stack";
 import { openWindow } from "./window";
@@ -16,73 +13,6 @@ import { openWindow } from "./window";
  * stand-ins typed by the published contract, so what the window asks and
  * draws is checked and what a main session decides is not.
  */
-
-const TITLE = "Pick the harbour";
-const SOUTH: CardAction = { id: "south", label: "South harbour", default: true };
-const PROJECT = "repo-web";
-const at = Date.now() - 60_000;
-
-const GENERAL: MainSessionSummary = { id: "general", state: "idle", unread: 0 };
-const WEBSITE: MainSessionSummary = { id: PROJECT, name: "website", state: "idle", unread: 2 };
-
-async function home(): Promise<{ bridge: FakeBridge; card: Card }> {
-  const answers = subscribed(
-    await seededHome({
-      title: TITLE,
-      actions: [SOUTH],
-      project: { repoId: PROJECT, name: "website", key: "WEB" },
-      work: "Refresh the pricing page",
-    }),
-  );
-  const card = (answers["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
-  const board = answers["inf:tasks:board"] as TaskBoard;
-  const task = board.tasks.find((each) => each.title === "Refresh the pricing page")?.id as string;
-  const bridge = fakeBridge(answers);
-  const entries: Record<string, MainSessionEntry[]> = {
-    general: [],
-    [PROJECT]: [
-      { id: "e1", at, type: "captain", text: "The pricing page is out of date." },
-      {
-        id: "e2",
-        at,
-        type: "reply",
-        text: "Two things need settling:\n\n- the **yearly** price\n- the `currency` shown",
-      },
-      {
-        id: "e3",
-        at,
-        type: "handover",
-        handover: {
-          id: "h1",
-          sessionId: PROJECT,
-          kind: "change",
-          title: "Refresh the pricing page",
-          goal: "The page shows this year's prices.",
-          captainWords: "The pricing page is out of date.",
-          decisions: [],
-          repoIds: [PROJECT],
-        },
-        taskIds: [task],
-      },
-      { id: "e4", at, type: "card", cardId: card.id },
-      { id: "e5", at, type: "result", taskId: task, outcome: "done" },
-    ],
-  };
-  bridge.answer("inf:main-sessions:list", [GENERAL, WEBSITE]);
-  bridge.answer("inf:main-sessions:read", ({ id }) => ({
-    entries: entries[id] ?? [],
-    hasMore: false,
-  }));
-  bridge.answer("inf:main-sessions:mark-read", { ok: true });
-  bridge.answer("inf:main-sessions:stop", { ok: true });
-  bridge.answer("inf:cards:act", {});
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  return { bridge, card };
-}
-
-const tab = (name: RegExp) => page.getByRole("tab", { name });
-const homeAt = () => document.querySelector("[data-main-home]")?.getAttribute("data-main-home");
-const talk = () => document.querySelector<HTMLElement>("[data-home-talk]");
 
 test("the home shows a project's conversation beside the board, sends to it, and keeps a card's press on its own task", async () => {
   const { bridge, card } = await home();

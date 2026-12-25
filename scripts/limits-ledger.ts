@@ -721,6 +721,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FIRSTMATE_MAX_MODEL_TURNS: physical("the turn ends saying it stopped after 40 model requests"),
     CLASSIFIER_MAX_OUTPUT_TOKENS: physical("a cut-short answer is still read for its option word"),
   },
+  "src/core/mainSession/cards.ts": {
+    CARD_MAX: physical(
+      "a reply's turn carries the card's first 24,000 characters and says where it was cut; the main session reads the card with read_card",
+    ),
+    BRIEF_MAX: physical(
+      "a reply's turn carries the brief's first 8,000 characters and says the rest is left out; the captain or the card's author can be asked",
+    ),
+    REPORT_MAX: physical(
+      "a reply's turn carries the report's first 12,000 characters and says where it was cut; the main session reads a handed-over task's whole report with handed_over",
+    ),
+  },
   "src/core/mainSession/mainSessions.ts": {
     REPORT_MAX: physical(
       "a result's turn carries the report's first 12,000 characters; the main session reads the whole report with handed_over",

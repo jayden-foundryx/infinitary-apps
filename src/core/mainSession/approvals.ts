@@ -53,7 +53,7 @@ const toldId = (card: string) => `main-ask-told-${card}`;
 const usedId = (card: string) => `main-ask-used-${card}`;
 
 /** An ask by its card's id; undefined for any other card. */
-function askOf(card: string): Ask | undefined {
+export function askOf(card: string): Ask | undefined {
   const [, session, key] = CARD_ID.exec(card) ?? [];
   return session && key ? { card, session, key } : undefined;
 }

@@ -34,6 +34,8 @@ export type MainConversationHost = {
   /** Whether the account it runs on cannot serve a turn now. */
   paused(): boolean;
   pictures(row: InboxRow): SessionImage[];
+  /** What changed about what a row says since it was written, told after its words. */
+  since(row: InboxRow): string;
   /** Whether a row is the captain's own message, which joins a running turn. */
   fromCaptain(row: InboxRow): boolean;
   changed(id: string, entries: MainSessionEntry[]): void;
@@ -135,6 +137,10 @@ export class MainConversation {
     return this.host.inbox.pending(this.lane, this.host.now(), { limit });
   }
 
+  private words(row: InboxRow): string {
+    return `${renderWake(row)}${this.host.since(row)}`;
+  }
+
   private close(): void {
     this.unsubscribe?.();
     this.unsubscribe = undefined;
@@ -184,7 +190,7 @@ export class MainConversation {
       this.turnRows = [];
       return;
     }
-    const text = [opened.recap, ...rows.map((row) => renderWake(row))].filter(Boolean).join("\n\n");
+    const text = [opened.recap, ...rows.map((row) => this.words(row))].filter(Boolean).join("\n\n");
     try {
       const images = rows.flatMap((row) => this.host.pictures(row));
       await opened.session.prompt(text, images.length > 0 ? images : undefined);
@@ -231,7 +237,7 @@ export class MainConversation {
     const session = this.opened?.session;
     if (!session?.isStreaming() || this.stopped) return;
     for (const row of this.due(TURN_ROWS).filter((each) => this.host.fromCaptain(each))) {
-      const words = renderWake(row);
+      const words = this.words(row);
       this.host.inbox.markDelivered([row.id]);
       this.turnRows.push(row.id);
       this.steers.set(row.id, words);

@@ -18,6 +18,7 @@ const CAPTAIN_INPUT_CHANNELS = new Set<CoreInvokeChannel>([
   "inf:cards:close",
   "inf:cards:note-done",
   "inf:cards:reply",
+  "inf:main-sessions:card-reply",
   "inf:projects:suggest-tags",
   "inf:task:steer",
 ]);

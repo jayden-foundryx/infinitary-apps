@@ -197,6 +197,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       read: (request) => invoke("inf:main-sessions:read", request),
       send: (message) =>
         readableRequest("inf:main-sessions:send", () => invoke("inf:main-sessions:send", message)),
+      replyOnCard: (reply) =>
+        readableRequest("inf:main-sessions:card-reply", () =>
+          invoke("inf:main-sessions:card-reply", reply),
+        ),
       markRead: (id) => invoke("inf:main-sessions:mark-read", { id }),
       stop: (id) => invoke("inf:main-sessions:stop", { id }),
       onChange: (listener) => subscribe("inf:main-sessions", listener),

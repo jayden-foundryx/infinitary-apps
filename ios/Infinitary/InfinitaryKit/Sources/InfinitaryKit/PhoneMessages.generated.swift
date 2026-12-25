@@ -3025,9 +3025,12 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionAboutCard`(`title`: String) -> String { PhoneWords.format("mainSessionAboutCard", [`title`]) }
+    public static func `mainSessionAboutCardDrop`() -> String { PhoneWords.format("mainSessionAboutCardDrop", []) }
     public static func `mainSessionAskBody`() -> String { PhoneWords.format("mainSessionAskBody", []) }
     public static func `mainSessionAskTitle`(`project`: String) -> String { PhoneWords.format("mainSessionAskTitle", [`project`]) }
     public static func `mainSessionAskTitleGeneral`() -> String { PhoneWords.format("mainSessionAskTitleGeneral", []) }
+    public static func `mainSessionCardGone`() -> String { PhoneWords.format("mainSessionCardGone", []) }
     public static func `mainSessionCardUnread`() -> String { PhoneWords.format("mainSessionCardUnread", []) }
     public static func `mainSessionCardsWaiting`(`count`: Int) -> String { PhoneWords.format("mainSessionCardsWaiting", [`count`]) }
     public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
@@ -3046,9 +3049,15 @@ public enum PhoneMessages {
     public static func `mainSessionOutcomeDone`() -> String { PhoneWords.format("mainSessionOutcomeDone", []) }
     public static func `mainSessionOutcomeDropped`() -> String { PhoneWords.format("mainSessionOutcomeDropped", []) }
     public static func `mainSessionOutcomeFailed`() -> String { PhoneWords.format("mainSessionOutcomeFailed", []) }
+    public static func `mainSessionPassAnswered`() -> String { PhoneWords.format("mainSessionPassAnswered", []) }
+    public static func `mainSessionPassEnded`() -> String { PhoneWords.format("mainSessionPassEnded", []) }
+    public static func `mainSessionPassWaiting`() -> String { PhoneWords.format("mainSessionPassWaiting", []) }
+    public static func `mainSessionPassedCrewmate`() -> String { PhoneWords.format("mainSessionPassedCrewmate", []) }
+    public static func `mainSessionPassedFirstmate`() -> String { PhoneWords.format("mainSessionPassedFirstmate", []) }
     public static func `mainSessionPaused`() -> String { PhoneWords.format("mainSessionPaused", []) }
     public static func `mainSessionReadFailed`() -> String { PhoneWords.format("mainSessionReadFailed", []) }
     public static func `mainSessionReading`() -> String { PhoneWords.format("mainSessionReading", []) }
+    public static func `mainSessionReplyWent`(`name`: String) -> String { PhoneWords.format("mainSessionReplyWent", [`name`]) }
     public static func `mainSessionStop`() -> String { PhoneWords.format("mainSessionStop", []) }
     public static func `mainSessionSwitcher`() -> String { PhoneWords.format("mainSessionSwitcher", []) }
     public static func `mainSessionToNewest`() -> String { PhoneWords.format("mainSessionToNewest", []) }
@@ -12014,9 +12023,12 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionAboutCard": ["title"],
+        "mainSessionAboutCardDrop": [],
         "mainSessionAskBody": [],
         "mainSessionAskTitle": ["project"],
         "mainSessionAskTitleGeneral": [],
+        "mainSessionCardGone": [],
         "mainSessionCardUnread": [],
         "mainSessionCardsWaiting": ["count"],
         "mainSessionEmpty": [],
@@ -12035,9 +12047,15 @@ extension PhoneWords {
         "mainSessionOutcomeDone": [],
         "mainSessionOutcomeDropped": [],
         "mainSessionOutcomeFailed": [],
+        "mainSessionPassAnswered": [],
+        "mainSessionPassEnded": [],
+        "mainSessionPassWaiting": [],
+        "mainSessionPassedCrewmate": [],
+        "mainSessionPassedFirstmate": [],
         "mainSessionPaused": [],
         "mainSessionReadFailed": [],
         "mainSessionReading": [],
+        "mainSessionReplyWent": ["name"],
         "mainSessionStop": [],
         "mainSessionSwitcher": [],
         "mainSessionToNewest": [],

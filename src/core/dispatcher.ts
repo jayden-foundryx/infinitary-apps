@@ -70,7 +70,7 @@ import {
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
-import { sendToMainSession } from "./mainSession/message";
+import { replyInMainSession, sendToMainSession } from "./mainSession/message";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -396,6 +396,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:main-sessions:read": (request) => services.mainSessions.read(request),
     "inf:main-sessions:send": (message) =>
       sendToMainSession(services.mainSessions, message, services.captainPlaces.sourceComputer()),
+    "inf:main-sessions:card-reply": (reply) => {
+      const sent = replyInMainSession(
+        services.mainSessions,
+        reply,
+        services.captainPlaces.sourceComputer(),
+      );
+      if (sent.ok) services.supervisor.cardActions.fieldSent(reply.cardId);
+      return sent;
+    },
     "inf:main-sessions:mark-read": ({ id }) => {
       services.mainSessions.markRead(id);
       return { ok: true as const };

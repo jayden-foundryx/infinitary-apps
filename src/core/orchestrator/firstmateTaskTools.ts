@@ -287,7 +287,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
             if (
               input.direction ||
               (cited.ok
-                ? cited.direction || cited.mergeClick
+                ? cited.direction ||
+                  cited.mergeClick ||
+                  (cited.relayed && input.policies.autonomy === true)
                 : input.policies.autonomy !== false || input.from)
             )
               throw new TaskGraphRefusal(
@@ -846,6 +848,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         const said = {
           words: cited.words,
           ...("mergeClick" in cited && cited.mergeClick ? { mergeClick: true as const } : {}),
+          ...("relayed" in cited && cited.relayed ? { relayed: true as const } : {}),
           ...(cited.direction ? { direction: cited.direction } : {}),
         };
         host.asks.attach(record.id, "update_task", undefined, "tie");

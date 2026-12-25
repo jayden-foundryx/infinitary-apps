@@ -107156,6 +107156,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization asks for a yes on this computer before another device drives it.`;
   }
+  function mainSessionAboutCard(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بخصوص ${title}`;
+      case "cs":
+        return `Ke kartě ${title}`;
+      case "de":
+        return `Zu ${title}`;
+      case "es":
+        return `Sobre ${title}`;
+      case "fr":
+        return `À propos de ${title}`;
+      case "ja":
+        return `${title} について`;
+      case "ko":
+        return `${title} 관련`;
+      case "pl":
+        return `O karcie ${title}`;
+      case "pt-BR":
+        return `Sobre ${title}`;
+      case "ru":
+        return `О карточке ${title}`;
+      case "vi":
+        return `Về ${title}`;
+      case "zh-Hans":
+        return `关于 ${title}`;
+      case "zh-Hant":
+        return `關於 ${title}`;
+      case "en-XA":
+        return `[Åƀöûţ ${title} ~~]`;
+      case "ar-XB":
+        return `‮About ‬${title}`;
+    }
+    return `About ${title}`;
+  }
+  function mainSessionAboutCardDrop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب من دون هذه البطاقة`;
+      case "cs":
+        return `Psát bez této karty`;
+      case "de":
+        return `Ohne diese Karte schreiben`;
+      case "es":
+        return `Escribir sin esta tarjeta`;
+      case "fr":
+        return `Écrire sans cette carte`;
+      case "ja":
+        return `このカードなしで書く`;
+      case "ko":
+        return `이 카드 없이 쓰기`;
+      case "pl":
+        return `Pisz bez tej karty`;
+      case "pt-BR":
+        return `Escrever sem este cartão`;
+      case "ru":
+        return `Писать без этой карточки`;
+      case "vi":
+        return `Viết mà không kèm thẻ này`;
+      case "zh-Hans":
+        return `不带这张卡片来写`;
+      case "zh-Hant":
+        return `不附這張卡片來寫`;
+      case "en-XA":
+        return `[Ŵŕîţé ŵîţĥöûţ ţĥîš çáŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write without this card‬`;
+    }
+    return `Write without this card`;
+  }
   function mainSessionAskBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -107261,6 +107332,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Let this conversation make this call?‬`;
     }
     return `Let this conversation make this call?`;
+  }
+  function mainSessionCardGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت هذه البطاقة، لذا لا تقبل ردًا. اكتب رسالتك من دونها.`;
+      case "cs":
+        return `Tato karta je zavřená, takže odpověď nepřijme. Napište zprávu bez ní.`;
+      case "de":
+        return `Diese Karte ist geschlossen und nimmt keine Antwort mehr an. Schreib deine Nachricht ohne sie.`;
+      case "es":
+        return `Esta tarjeta se cerró, así que no admite respuestas. Escribe tu mensaje sin ella.`;
+      case "fr":
+        return `Cette carte est fermée et ne reçoit plus de réponse. Écrivez votre message sans elle.`;
+      case "ja":
+        return `このカードは閉じられたため、返信できません。カードなしでメッセージを書いてください。`;
+      case "ko":
+        return `이 카드는 닫혀서 답장을 받지 않아요. 카드 없이 메시지를 써 주세요.`;
+      case "pl":
+        return `Ta karta jest zamknięta i nie przyjmuje odpowiedzi. Napisz wiadomość bez niej.`;
+      case "pt-BR":
+        return `Este cartão foi fechado e não recebe mais respostas. Escreva sua mensagem sem ele.`;
+      case "ru":
+        return `Эта карточка закрыта и не принимает ответов. Напишите сообщение без неё.`;
+      case "vi":
+        return `Thẻ này đã đóng nên không nhận trả lời. Hãy viết tin nhắn không kèm thẻ.`;
+      case "zh-Hans":
+        return `这张卡片已关闭，不再接受回复。请不带卡片直接写消息。`;
+      case "zh-Hant":
+        return `這張卡片已關閉，不再接受回覆。請不附卡片直接寫訊息。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš çļöšéð, šö îţ ţáķéš ñö ŕéþļý. Ŵŕîţé ýöûŕ ɱéššáĝé ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has closed, so it takes no reply. Write your message without it.‬`;
+    }
+    return `This card has closed, so it takes no reply. Write your message without it.`;
   }
   function mainSessionCardUnread() {
     switch (currentLanguage()) {
@@ -107990,6 +108096,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Failed`;
   }
+  function mainSessionPassAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصلت الإجابة`;
+      case "cs":
+        return `Zodpovězeno`;
+      case "de":
+        return `Beantwortet`;
+      case "es":
+        return `Respondido`;
+      case "fr":
+        return `Réponse reçue`;
+      case "ja":
+        return `回答あり`;
+      case "ko":
+        return `답변 받음`;
+      case "pl":
+        return `Jest odpowiedź`;
+      case "pt-BR":
+        return `Respondido`;
+      case "ru":
+        return `Ответ получен`;
+      case "vi":
+        return `Đã trả lời`;
+      case "zh-Hans":
+        return `已回答`;
+      case "zh-Hant":
+        return `已回答`;
+      case "en-XA":
+        return `[Åñšŵéŕéð ~~~]`;
+      case "ar-XB":
+        return `‮Answered‬`;
+    }
+    return `Answered`;
+  }
+  function mainSessionPassEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصل إجابة`;
+      case "cs":
+        return `Odpověď nepřišla`;
+      case "de":
+        return `Es kam keine Antwort`;
+      case "es":
+        return `No llegó respuesta`;
+      case "fr":
+        return `Aucune réponse reçue`;
+      case "ja":
+        return `回答はありませんでした`;
+      case "ko":
+        return `답변이 오지 않음`;
+      case "pl":
+        return `Odpowiedź nie nadeszła`;
+      case "pt-BR":
+        return `Nenhuma resposta chegou`;
+      case "ru":
+        return `Ответ не пришёл`;
+      case "vi":
+        return `Không có câu trả lời`;
+      case "zh-Hans":
+        return `没有收到回答`;
+      case "zh-Hant":
+        return `沒有收到回答`;
+      case "en-XA":
+        return `[Ñö áñšŵéŕ çáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮No answer came‬`;
+    }
+    return `No answer came`;
+  }
+  function mainSessionPassWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الإجابة`;
+      case "cs":
+        return `Čeká se na odpověď`;
+      case "de":
+        return `Wartet auf die Antwort`;
+      case "es":
+        return `Esperando la respuesta`;
+      case "fr":
+        return `En attente de la réponse`;
+      case "ja":
+        return `回答を待っています`;
+      case "ko":
+        return `답변을 기다리는 중`;
+      case "pl":
+        return `Oczekiwanie na odpowiedź`;
+      case "pt-BR":
+        return `Aguardando a resposta`;
+      case "ru":
+        return `Ожидается ответ`;
+      case "vi":
+        return `Đang chờ câu trả lời`;
+      case "zh-Hans":
+        return `正在等待回答`;
+      case "zh-Hant":
+        return `正在等待回答`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé áñšŵéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the answer‬`;
+    }
+    return `Waiting for the answer`;
+  }
+  function mainSessionPassedCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقل إلى فرد الطاقم المسؤول عنها`;
+      case "cs":
+        return `Předáno členovi posádky, který ji vede`;
+      case "de":
+        return `An ihr Crewmitglied weitergegeben`;
+      case "es":
+        return `Transmitido a su tripulante`;
+      case "fr":
+        return `Transmis à son équipier`;
+      case "ja":
+        return `担当の乗組員に伝達済み`;
+      case "ko":
+        return `담당 선원에게 전함`;
+      case "pl":
+        return `Przekazano członkowi załogi, który ją prowadzi`;
+      case "pt-BR":
+        return `Repassado ao tripulante dele`;
+      case "ru":
+        return `Передано её члену экипажа`;
+      case "vi":
+        return `Đã chuyển cho thủy thủ phụ trách thẻ`;
+      case "zh-Hans":
+        return `已转达给负责它的船员`;
+      case "zh-Hant":
+        return `已轉達給負責它的船員`;
+      case "en-XA":
+        return `[Þáššéð öñ ţö îţš çŕéŵɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed on to its crewmate‬`;
+    }
+    return `Passed on to its crewmate`;
+  }
+  function mainSessionPassedFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقل إلى نائب القبطان`;
+      case "cs":
+        return `Předáno vašemu prvnímu důstojníkovi`;
+      case "de":
+        return `An deinen ersten Offizier weitergegeben`;
+      case "es":
+        return `Transmitido a tu primer oficial`;
+      case "fr":
+        return `Transmis à votre second`;
+      case "ja":
+        return `一等航海士に伝達済み`;
+      case "ko":
+        return `일등항해사에게 전함`;
+      case "pl":
+        return `Przekazano twojemu pierwszemu oficerowi`;
+      case "pt-BR":
+        return `Repassado ao seu imediato`;
+      case "ru":
+        return `Передано вашему старпому`;
+      case "vi":
+        return `Đã chuyển cho thuyền phó của bạn`;
+      case "zh-Hans":
+        return `已转达给你的大副`;
+      case "zh-Hant":
+        return `已轉達給你的大副`;
+      case "en-XA":
+        return `[Þáššéð öñ ţö ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed on to your first mate‬`;
+    }
+    return `Passed on to your first mate`;
+  }
   function mainSessionPaused() {
     switch (currentLanguage()) {
       case "ar":
@@ -108094,6 +108375,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Reading the conversation…‬`;
     }
     return `Reading the conversation…`;
+  }
+  function mainSessionReplyWent(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذهب ردك إلى المحادثة الرئيسية لـ ${name}، وهي التي تجيب عنه.`;
+      case "cs":
+        return `Vaše odpověď šla do hlavní konverzace ${name}, která na ni odpoví.`;
+      case "de":
+        return `Deine Antwort ging an die Hauptunterhaltung von ${name}, die darauf antwortet.`;
+      case "es":
+        return `Tu respuesta fue a la conversación principal de ${name}, que la contestará.`;
+      case "fr":
+        return `Votre réponse est partie dans la conversation principale de ${name}, qui y répond.`;
+      case "ja":
+        return `返信は ${name} のメインの会話に送られ、そこで回答されます。`;
+      case "ko":
+        return `답장은 ${name}의 기본 대화로 갔고, 거기서 답해요.`;
+      case "pl":
+        return `Twoja odpowiedź trafiła do głównej rozmowy ${name}, która na nią odpowie.`;
+      case "pt-BR":
+        return `Sua resposta foi para a conversa principal de ${name}, que vai respondê-la.`;
+      case "ru":
+        return `Ваш ответ ушёл в основной разговор «${name}», там на него ответят.`;
+      case "vi":
+        return `Câu trả lời của bạn đã vào cuộc trò chuyện chính của ${name}, nơi sẽ hồi đáp.`;
+      case "zh-Hans":
+        return `你的回复已进入 ${name} 的主对话，由那里回答。`;
+      case "zh-Hant":
+        return `你的回覆已進入 ${name} 的主對話，由那裡回答。`;
+      case "en-XA":
+        return `[Ýöûŕ ŕéþļý ŵéñţ ţö ţĥé ɱáîñ çöñṽéŕšáţîöñ öƒ ${name}, ŵĥîçĥ áñšŵéŕš îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your reply went to the main conversation of ‬${name}‮, which answers it.‬`;
+    }
+    return `Your reply went to the main conversation of ${name}, which answers it.`;
   }
   function mainSessionStop() {
     switch (currentLanguage()) {
@@ -300702,9 +301019,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     localYesUpdateThere,
     localYesWaitingOn,
     localYesWhy,
+    mainSessionAboutCard,
+    mainSessionAboutCardDrop,
     mainSessionAskBody,
     mainSessionAskTitle,
     mainSessionAskTitleGeneral,
+    mainSessionCardGone,
     mainSessionCardUnread,
     mainSessionCardsWaiting,
     mainSessionEmpty,
@@ -300723,9 +301043,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mainSessionOutcomeDone,
     mainSessionOutcomeDropped,
     mainSessionOutcomeFailed,
+    mainSessionPassAnswered,
+    mainSessionPassEnded,
+    mainSessionPassWaiting,
+    mainSessionPassedCrewmate,
+    mainSessionPassedFirstmate,
     mainSessionPaused,
     mainSessionReadFailed,
     mainSessionReading,
+    mainSessionReplyWent,
     mainSessionStop,
     mainSessionSwitcher,
     mainSessionToNewest,
@@ -308294,9 +308620,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "localYesUpdateThere": [],
     "localYesWaitingOn": ["computer"],
     "localYesWhy": [],
+    "mainSessionAboutCard": ["title"],
+    "mainSessionAboutCardDrop": [],
     "mainSessionAskBody": [],
     "mainSessionAskTitle": ["project"],
     "mainSessionAskTitleGeneral": [],
+    "mainSessionCardGone": [],
     "mainSessionCardUnread": [],
     "mainSessionCardsWaiting": ["count"],
     "mainSessionEmpty": [],
@@ -308315,9 +308644,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mainSessionOutcomeDone": [],
     "mainSessionOutcomeDropped": [],
     "mainSessionOutcomeFailed": [],
+    "mainSessionPassAnswered": [],
+    "mainSessionPassEnded": [],
+    "mainSessionPassWaiting": [],
+    "mainSessionPassedCrewmate": [],
+    "mainSessionPassedFirstmate": [],
     "mainSessionPaused": [],
     "mainSessionReadFailed": [],
     "mainSessionReading": [],
+    "mainSessionReplyWent": ["name"],
     "mainSessionStop": [],
     "mainSessionSwitcher": [],
     "mainSessionToNewest": [],

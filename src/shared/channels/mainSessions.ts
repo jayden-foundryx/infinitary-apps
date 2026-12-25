@@ -1,5 +1,7 @@
 import { z } from "zod";
 import {
+  mainSessionCardReplyResultSchema,
+  mainSessionCardReplySchema,
   mainSessionIdSchema,
   mainSessionPageSchema,
   mainSessionReadRequestSchema,
@@ -38,6 +40,15 @@ export const mainSessionChannels = {
     reach: "views",
     request: z.tuple([mainSessionSendSchema]),
     response: mainSessionSendResultSchema,
+  },
+  // The captain's reply on a card, which goes to the main session the card
+  // stands in and never to its author (docs/main-sessions.md, "Cards").
+  "inf:main-sessions:card-reply": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([mainSessionCardReplySchema]),
+    response: mainSessionCardReplyResultSchema,
   },
   // The captain read the conversation to its end.
   "inf:main-sessions:mark-read": {

@@ -132,6 +132,8 @@ import type { SchedulerAnswer } from "./loadScheduler";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
 import type {
+  MainSessionCardReply,
+  MainSessionCardReplyResult,
   MainSessionChange,
   MainSessionPage,
   MainSessionReadRequest,
@@ -394,6 +396,8 @@ export type FirstmateApi = {
     /** One page, oldest first: the newest entries, or those just before `before`. */
     read: (request: MainSessionReadRequest) => Promise<MainSessionPage>;
     send: (message: MainSessionSend) => Promise<MainSessionSendResult>;
+    /** A reply on a card, which goes to the main session the card stands in. */
+    replyOnCard: (reply: MainSessionCardReply) => Promise<MainSessionCardReplyResult>;
     markRead: (id: string) => Promise<{ ok: true }>;
     /** Cuts the reply being written; work already handed over goes on. */
     stop: (id: string) => Promise<{ ok: true }>;

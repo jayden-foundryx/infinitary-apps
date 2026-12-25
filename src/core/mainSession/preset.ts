@@ -29,7 +29,7 @@ export const MAIN_SESSION_MAX_MODEL_TURNS = 200;
 export const MAIN_SESSION_RETRIES = 2;
 
 /** The revision of the main session's contract its record is stamped with. */
-export const MAIN_SESSION_CONTRACT_VERSION = "3";
+export const MAIN_SESSION_CONTRACT_VERSION = "4";
 
 /**
  * The main session's role on the one session contract

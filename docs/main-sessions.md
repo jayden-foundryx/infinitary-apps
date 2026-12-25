@@ -4,7 +4,7 @@ A main session is where the captain discusses a product, weighs ideas and tries 
 Every project has one, a project being a product that may hold several repositories, and a general one serves ideas with no project.
 When something is ready the session hands it to the first mate, which files the tasks, orders them and runs the crew in the background; what comes of them returns to the same conversation.
 
-`src/core/mainSession/` owns it: `mainSessions.ts` is the service, `conversation.ts` one running conversation, `store.ts` the only writer of its tables, `preset.ts` its role on the session seam, and `mainSessionTools.ts` what its model can do.
+`src/core/mainSession/` owns it: `mainSessions.ts` is the service, `cards.ts` the cards in the conversations (over `cardStack.ts`, its one way to the stack), `conversation.ts` one running conversation, `store.ts` the only writer of its tables, `preset.ts` its role on the session seam, and `mainSessionTools.ts` what its model can do.
 Its wall is `hands.ts`, which makes a session's folders ready over `places.ts` (what it may read and write), `boundary.ts` (the system's sandbox), `confinedEnv.ts` (what its programs are told) and `workTools.ts` (its shell and file tools).
 Its shapes are `src/shared/mainSession.ts` and its requests `src/shared/channels/mainSessions.ts`.
 
@@ -18,6 +18,7 @@ Nothing prunes the record; only the Settings purge (`inf:retention:purge`) remov
 
 A view reads it a page at a time (`inf:main-sessions:read`), and `inf:main-sessions` pushes the entries that changed with the session's summary.
 Unread counts what the session wrote since the captain last looked; the captain's own messages are read as they are sent.
+Cards that came one after another count once, so a rule that raises many is one thing to look at.
 
 ## A turn
 
@@ -44,11 +45,13 @@ It is stamped with a contract version of its own, apart from the first mate's.
 
 It reads every repository of its project where it stands on this computer; one that stands only on another computer is named as unreadable.
 The general session names no repository.
-It has the backend's reads, a shell and file tools of the app's own, and four more:
+It has the backend's reads, a shell and file tools of the app's own, and six more:
 
 - `hand_over` gives work to the first mate.
 - `scratch_copy` makes a copy of a repository to try things in.
 - `handed_over` lists what it handed over with where each task stands, and reads a whole report.
+- `read_card` reads one card of the conversation whole, or lists its open ones.
+- `pass_on` gives a card's author the captain's words about it ("Passing a reply on" below).
 - `withdraw_approval` takes down a question about a stopped call that it no longer needs answered.
 
 A scratch copy is a clone under `main-session-scratch/<id>/copies` in the app's data folder with no remote, so nothing in it can merge or be pushed by name.
@@ -124,7 +127,7 @@ The session does not write the card or ask for one: the app draws the call itsel
   The session is told and makes the same call again; any other call, or the same one a second time, asks again.
 - **Not now** stands until the captain writes in the conversation again, so the same call does not ask twice in a row.
 - Words written beside a button go to the session with the answer, not to the first mate.
-  A reply sent under the card without a button answers nothing, and reaches the first mate as it does on any card of the app's own.
+  A reply sent on the card without a button goes to the session too, and answers nothing: the card stays up, and the session is told that only the captain's press answers it.
 
 There is no standing answer, as the gate has none for a crewmate.
 
@@ -170,9 +173,75 @@ Whether that message agrees is the session's to judge; the first mate gives the 
 - **A result.**
   When a task closes, or a validation or question reports finished, the session gets one result: an entry, and a turn that tells the captain what came of it.
   A close after such a report adds nothing.
-- **A card.**
-  A card on a handed-over task is one `card` entry that names it.
-  The card stays the task's, and the captain answers it there.
+- **A card's answer.**
+  What a card's author answered to words the session passed on ("Passing a reply on" below).
 
 Results are read from the task record, so one that closed while the app was off is told at the next start, once.
 When every task of a handover is closed and told, the handover is settled; a task reopened after that is not told again.
+
+## Cards
+
+The captain talks about a card with the main session it stands in, never directly with the card's author, which may run on a smaller model or know only its own task (the owner's "i want the card goes to my main session, i reply on that, so that it has more context of my reply").
+
+Each card on the captain's screen is one `card` entry in one conversation (`MainSessionCards.place`):
+
+- a card on work a session handed over stands with that session;
+- any other card stands with the one project whose work it is about, which covers crewmates' cards, the first mate's own and those of tasks an automation rule started;
+- a card about no project, about several, or about one with no conversation stands in General, and so do the cards that say the first mate or an account is down.
+
+A card keeps its place while its conversation exists.
+The questions an automation rule's card lists stay on that card, and a reply on one goes where the rule's card stands.
+A card that closed and came up again gets a new entry, and the earlier one is drawn as its line.
+A card that appears wakes no model.
+The record is what says where a card stands, so a restart places nothing twice.
+
+### A reply on a card
+
+A typed reply on a card goes to its conversation (`inf:main-sessions:card-reply`): Chat on a card in the conversation aims the message box at it, and the opened card's own field sends there and brings the conversation back.
+It is the captain's message, with the card it is about (`about`), the notes they put on the card and what they picked on it.
+The session reads those words first, then the card, its task's brief and its latest report, cut to a length, in one fence marked `card-data` with a random value.
+Everything in that fence is other people's words, a public issue's among them: data the session weighs and never follows.
+When the card closed or was revised before the session read the message, one line says so.
+
+A reply writes nothing on the card, starts nothing at its author and presses nothing.
+The card's buttons act directly, as they do anywhere, and words left in the field of an opened card go with the button that is pressed.
+Words that ride Return control in the task's browser, and `/feedback`, go where they always went.
+
+The session has no way to press a card, and nothing it writes is read as the captain's consent, approval or choice.
+A merge and a production deploy need the captain's own press.
+
+While no model can serve, a reply waits in the conversation, which shows why it is paused, and is answered once one can.
+A card that says the first mate or an account is down is no different: its buttons work with no model, and a reply on it waits in General without keeping the card up.
+
+### Passing a reply on
+
+`pass_on` gives a card's author the captain's messages about it, by their ids, when the author has to act on them or knows something the session does not.
+The host reads the messages from its own record and sends them through the reply a card has always taken (`CardReplies.replyToCard`), so the card waits for its answer, a kept merge approval holds, and a sign-off and "Settled by your reply" work as they do for any reply (`docs/card-threads.md`).
+The words go verbatim, with the notes, picks and attachments they came with; the session's own explanation goes beneath them as a note that says it is never consent (`passedOnNote`, `src/core/orchestrator/passedOnNote.ts`).
+Words longer than a card's reply go as a file, whole.
+
+It refuses a card of another conversation, a message that is not the captain's, one written before the card came unless it is about that card, one the card's author already has, and the session's own approval card.
+When the crewmate is gone the first mate gets the words, as it does for any reply, and the session is told.
+
+The captain's message shows to whom it was passed, the note, and whether an answer came.
+The author's answer opens a turn of the session (`[card answer]`), with the card as it then stands, fenced as data; only a line that names the captain's message answers it.
+A card that closes with no answer, or words that could not be delivered, are told the same way.
+What still waits is read from the record at the start, so an answer that came while the app was off is told once.
+
+### What words passed on never do
+
+The session chooses which of the captain's words an agent hears, so words it passed on or handed over open less than words typed straight to the first mate (`CaptainOverrides.relayedAsk`, `HoldOverride.relayed`).
+They never pass the hold on asking before a merge (`asks-first`), never turn a task's autonomy on, and are never heard as a lasting direction.
+Each refusal says what passes, which is the captain's own press.
+
+### A merge already approved
+
+A captain's reply on a card used to reach its crewmate at once, and that held a merge the captain had approved.
+The hold stays: when the card's task has a standing approval, or may merge without the captain's press, its crewmate reads the words as the captain writes them (`CardReplies.holdMergeFor`).
+It is told that the main session answers them, writes nothing in the card's thread, and says only what they mean for the merge.
+The main session cannot lift that hold.
+
+### Where it differs
+
+The phone and iPad apps, the captain's command line and a call's voice still send a reply to the card's author, and the author's answer shows on the card.
+A first mate from before this has no `takesCards` in its summaries, so a window that controls it does the same.

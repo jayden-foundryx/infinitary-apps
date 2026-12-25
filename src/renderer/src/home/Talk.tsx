@@ -17,6 +17,7 @@ import {
   type Talk as TalkState,
   useMainSessions,
 } from "./mainSessions";
+import { smallCards } from "./smallCards";
 
 /** How close to the oldest end a scroll comes before the page before it is read. */
 const EDGE_PX = 120;
@@ -83,6 +84,7 @@ export function Talk({
   const [present, setPresent] = useState(windowPresent);
   const stopKeys = useCommandKeys("main-sessions.stop");
   const entries = talk?.entries ?? [];
+  const small = smallCards(entries);
   const first = entries[0]?.id;
   const last = entries.at(-1);
 
@@ -207,7 +209,7 @@ export function Talk({
                 {(!before || !sameDay(before.at, entry.at)) && (
                   <div className="conversation-day">{dayWords(entry.at, Date.now())}</div>
                 )}
-                <Entry entry={entry} away={away} />
+                <Entry entry={entry} away={away} small={small.has(entry.id)} />
               </Fragment>
             );
           })}

@@ -18,7 +18,7 @@ import {
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
 import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
-import { sendsTo } from "../home/mainSessions";
+import { chooseSession, replyInMainSession, sendsTo } from "../home/mainSessions";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
@@ -39,6 +39,13 @@ export type SaidNotice = { said: string };
 
 export type ComposerSlice = {
   inputText: string;
+  /**
+   * The card the message is about (docs/main-sessions.md, "Cards"): Chat on
+   * a card in the conversation names it over the box, and the send goes to
+   * the card's main session with the card. Its ✕ or Esc drops it and keeps
+   * the words.
+   */
+  about: { cardId: string; title: string } | null;
   attachments: ImageAttachment[];
   /** Long pastes held as chips until the turn leaves (docs/composer.md); compose state only. */
   pastes: PastedText[];
@@ -115,6 +122,9 @@ export type ComposerSlice = {
    * `yields` gives way to a control that takes focus in the same render.
    */
   focusMainMessage: (options?: { yields?: boolean }) => void;
+  writeAbout: (card: { cardId: string; title: string }) => void;
+  /** The message is about no card again, its words kept. Answers whether there was one. */
+  dropAbout: () => boolean;
   setInputText: (text: string) => void;
   keystroke: () => void;
   submit: () => void;
@@ -289,6 +299,7 @@ export function transcribeRecording(
 export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
   return {
     inputText: "",
+    about: null,
     attachments: [],
     pastes: [],
     attachedFiles: [],
@@ -313,6 +324,13 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
               focusYields: options?.yields ? s.focusRequest + 1 : null,
             },
       ),
+    writeAbout: (about) =>
+      set((s) => ({ about, focusRequest: s.focusRequest + 1, composerNotice: null })),
+    dropAbout: () => {
+      if (!get().about) return false;
+      set({ about: null });
+      return true;
+    },
     setInputText: (inputText) =>
       set((s) => ({
         inputText,
@@ -489,6 +507,8 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const visibleCardId = held ? undefined : entry?.id;
         // With main sessions served the message goes to the shown one.
         const mainSession = sendsTo();
+        const about = mainSession ? get().about : null;
+        const picked = about ? get().cardAnswers[about.cardId] : undefined;
         // A task's browser view points the turn at its task, as its record
         // does, and a panel's card - the task board among them - at the task
         // its view aims at (docs/task-board.md, its selected tile).
@@ -507,6 +527,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const roundsBefore = get().lastTurnSeq;
         set((s) => ({
           inputText: "",
+          about: null,
           attachments: [],
           pastes: [],
           attachedFiles: [],
@@ -532,6 +553,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           ) {
             set((s) => ({
               inputText: draft,
+              about,
               pastes,
               attachedFiles,
               attachments,
@@ -554,6 +576,34 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             : {}),
           ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
         };
+        if (about)
+          return replyInMainSession({
+            cardId: about.cardId,
+            ...(text ? { text } : {}),
+            ...files,
+            ...(imgs ? { images: imgs } : {}),
+            ...(picked?.picked ? { answers: picked.answers } : {}),
+          }).then(
+            (result) => {
+              if (result?.ok) chooseSession(result.session);
+              else if (result) giveBack({ said: result.text });
+              else {
+                // `/feedback`, which the first mate takes under the card.
+                return window.infinitary.cards
+                  .reply(about.cardId, {
+                    ...(text ? { text } : {}),
+                    ...files,
+                    ...(imgs ? { images: imgs } : {}),
+                  })
+                  .then(
+                    () => undefined,
+                    (caught: unknown) => giveBack(refusedWords(caught)),
+                  );
+              }
+              return undefined;
+            },
+            (caught: unknown) => giveBack(refusedWords(caught)),
+          );
         if (mainSession)
           return window.infinitary.mainSessions
             .send({ id: mainSession, text, ...files, ...(imgs ? { images: imgs } : {}) })

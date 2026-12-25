@@ -1,13 +1,17 @@
 import { randomUUID } from "node:crypto";
 import type { AttachmentRef } from "@shared/attachments";
 import type { CutOff } from "@shared/authFailure";
+import { cardAnswerLines } from "@shared/cardAnswerLines";
+import { noteTexts } from "@shared/cardNotes";
 import type { Card } from "@shared/cards";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  type AboutCard,
   GENERAL_MAIN_SESSION,
   type Handover,
   MAIN_SESSION_PAGE_MAX,
+  type MainSessionCardReplyResult,
   type MainSessionChange,
   type MainSessionEntry,
   type MainSessionPage,
@@ -27,10 +31,11 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import type { TaskChange } from "../tasks/taskWriter";
 import type { MainSessionApprovals } from "./approvals";
+import { type MainSessionCardStack, MainSessionCards } from "./cards";
 import { MainConversation, type OpenedMainSession } from "./conversation";
 import { type HandOverInput, mainSessionTools } from "./mainSessionTools";
 import { scratchCopy } from "./scratch";
-import type { KeptHandover, KeptWith, MainSessionStore } from "./store";
+import type { CaptainEntry, KeptHandover, KeptWith, MainSessionStore } from "./store";
 
 /** Each main session's inbox lane and the owner of its programs: this, then its id. */
 export const MAIN_SESSION_LANE = "main-session-";
@@ -58,6 +63,8 @@ export type MainSessionMessage = {
   served: string;
   attached: string[];
   kept: KeptWith;
+  /** The card it is a reply on. */
+  about?: { card: Card; facts: AboutCard };
 };
 
 export type MainSessionsOptions = {
@@ -77,7 +84,8 @@ export type MainSessionsOptions = {
     handOver(words: string, handover: HandoverFacts, attachments: AttachmentRef[]): string;
     pokeInbox(): void;
   };
-  openCards: () => Card[];
+  /** The captain's cards, and the way to the author of each. */
+  cards: MainSessionCardStack;
   /** The captain's answers to the calls their approval mode stops. */
   approvals: Pick<MainSessionApprovals, "resume" | "withdraw" | "withdrawGone">;
   open(
@@ -94,6 +102,20 @@ export type MainSessionsOptions = {
   push: (change: MainSessionChange) => void;
   log: (line: string) => void;
 };
+
+/**
+ * The captain's words in one message: what they typed, else what they wrote
+ * and picked on the card it is about, else the names of what they attached.
+ */
+function wordsOf(entry: CaptainEntry): string {
+  return (
+    entry.text ||
+    [...noteTexts(entry.about?.notes ?? []), ...cardAnswerLines(entry.about?.answers ?? [])].join(
+      "\n",
+    ) ||
+    `[${(entry.attached ?? []).join(", ")}]`
+  );
+}
 
 /** What a task's end means to the conversation that asked for it. */
 function outcomeOf(task: TaskRecord): "done" | "dropped" | "failed" {
@@ -116,8 +138,26 @@ export class MainSessions {
   private disposed = false;
   /** The open handovers' messages and tasks, by id: what a task change is read for. */
   private watched = new Set<string>();
+  /** The cards that stand in the conversations (docs/main-sessions.md, "Cards"). */
+  readonly cards: MainSessionCards;
 
-  constructor(private readonly options: MainSessionsOptions) {}
+  constructor(private readonly options: MainSessionsOptions) {
+    this.cards = new MainSessionCards({
+      store: options.store,
+      inbox: options.inbox,
+      tasks: options.tasks,
+      now: options.now,
+      stack: options.cards,
+      lane: (id) => this.lane(id),
+      knows: (id) => this.knows(id),
+      projectName: (id) => this.project(id)?.name,
+      changed: (id, entries, wake) => {
+        this.tell(id, entries);
+        if (wake && !this.disposed) this.conversation(id).poke();
+      },
+      log: options.log,
+    });
+  }
 
   static laneOf(id: string): string {
     return `${MAIN_SESSION_LANE}${id}`;
@@ -128,6 +168,7 @@ export class MainSessions {
     this.options.store.closeStreaming();
     this.options.approvals.resume();
     this.settle();
+    this.settleCards();
     for (const id of this.options.store.ids()) this.conversation(id).poke();
   }
 
@@ -138,6 +179,8 @@ export class MainSessions {
       conversation.poke();
       conversation.rest(IDLE_MS);
     }
+    // An answer or a card's end that no change of the stack told of.
+    this.settleCards();
     this.options.approvals.withdrawGone((id) => !this.knows(id));
     for (const summary of this.list()) {
       const before = this.told.get(summary.id);
@@ -168,6 +211,7 @@ export class MainSessions {
       store.purge();
     });
     this.told.clear();
+    this.cards.forget();
     await this.options.removeFiles();
     for (const summary of this.list()) this.tell(summary.id, []);
   }
@@ -200,7 +244,10 @@ export class MainSessions {
     const { store, inbox } = this.options;
     if (!this.knows(message.id)) return { ok: false, text: m.mainSessionGone() };
     const text = message.text.trim();
-    if (!text && message.attached.length === 0) return { ok: false, text: m.mainSessionEmpty() };
+    const about = message.about;
+    const marked = Boolean(about?.facts.notes?.length || about?.facts.answers?.length);
+    if (!text && message.attached.length === 0 && !marked)
+      return { ok: false, text: m.mainSessionEmpty() };
     const lane = this.lane(message.id);
     const entry: MainSessionEntry = {
       type: "captain",
@@ -208,12 +255,20 @@ export class MainSessions {
       at: this.options.now(),
       text,
       ...(message.attached.length > 0 ? { attached: message.attached } : {}),
+      ...(about ? { about: about.facts } : {}),
     };
+    const context = about ? `\n\n${this.cards.context(about.card, about.facts)}` : "";
     store.together(() => {
       store.open(message.id, entry.at);
       store.add(message.id, entry, message.kept);
       // i18n-exempt: served only to the main session's model
-      inbox.enqueue(lane, `[captain message ${entry.id}]\n${message.served}`, entry.id, "captain");
+      inbox.enqueue(
+        lane,
+        // i18n-exempt: served only to the main session's model
+        `[captain message ${entry.id}]\n${message.served}${context}`,
+        entry.id,
+        "captain",
+      );
       // The captain writing again is a try again: what waited out a failure goes with it, in order.
       inbox.endOutage(lane);
     });
@@ -222,6 +277,32 @@ export class MainSessions {
     this.tell(message.id, [entry]);
     this.conversation(message.id).poke();
     return { ok: true };
+  }
+
+  /** The card a reply may be written on: an open one, or an ended one still shown. */
+  cardToReplyOn(cardId: string): Card | undefined {
+    const card = this.options.cards.find(cardId);
+    return card?.replies === false ? undefined : card;
+  }
+
+  /** The captain's reply on a card, kept in the conversation the card stands in. */
+  replyOn(
+    card: Card,
+    reply: Omit<MainSessionMessage, "id" | "about"> & Pick<AboutCard, "notes" | "answers">,
+  ): MainSessionCardReplyResult {
+    const { notes, answers, ...message } = reply;
+    const session = this.cards.sessionOf(card);
+    const facts: AboutCard = {
+      cardId: card.id,
+      title: card.title,
+      ...(card.offerId ? { offerId: card.offerId } : {}),
+      ...(notes ? { notes } : {}),
+      ...(answers ? { answers } : {}),
+    };
+    const sent = this.send({ id: session, ...message, about: { card, facts } });
+    if (!sent.ok) return sent;
+    this.options.cards.holdMerge(card, facts, message.text, this.project(session)?.name);
+    return { ok: true, session };
   }
 
   markRead(id: string): void {
@@ -270,16 +351,26 @@ export class MainSessions {
     if (entries.length === 0 && !this.disposed) this.conversation(id).poke();
   }
 
-  /** Something handed over moved: read each open handover again, once. */
+  /** Something handed over moved, or a card did: read both again, once. */
   moved(): void {
-    if (this.watched.size === 0) return;
     if (this.reading || this.disposed) return;
     this.reading = true;
     // Never inside the change that told of it: a listener writes nothing of its own there.
     queueMicrotask(() => {
       this.reading = false;
-      if (!this.disposed) this.settle();
+      if (this.disposed) return;
+      this.settle();
+      this.settleCards();
     });
+  }
+
+  private settleCards(): void {
+    try {
+      this.cards.settle();
+    } catch (caught) {
+      // i18n-exempt: a log line for developers
+      this.options.log(`the cards could not be read: ${String(caught)}`);
+    }
   }
 
   private project(id: string): MainSessionProject | undefined {
@@ -304,6 +395,7 @@ export class MainSessions {
       key: (session) => this.key(session),
       paused: () => this.options.pause() !== undefined,
       pictures: (row) => this.pictures(row),
+      since: (row) => this.cards.since(this.entryOf(id, row)),
       fromCaptain: (row) => this.entryOf(id, row)?.type === "captain",
       changed: (session, entries) => this.tell(session, entries),
       usage: this.options.usage,
@@ -341,6 +433,7 @@ export class MainSessions {
       ...(project ? { name: project.name } : {}),
       state,
       unread: this.options.store.unread(id),
+      takesCards: true,
       ...(state === "paused" && why ? { why } : {}),
     };
   }
@@ -374,7 +467,7 @@ export class MainSessions {
       .flatMap((entry) => {
         if (entry.type === "captain")
           // i18n-exempt: served only to the main session's model
-          return `[captain message ${entry.id}]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
+          return `[captain message ${entry.id}]${entry.about ? ` (on the card ${entry.about.cardId})` : ""}\n${cutText(wordsOf(entry), RECAP_ENTRY_MAX)}`;
         if (entry.type === "reply") return `[you]\n${cutText(entry.text, RECAP_ENTRY_MAX)}`;
         // i18n-exempt: served only to the main session's model
         if (entry.type === "handover") return `[you handed over] ${entry.handover.title}`;
@@ -393,6 +486,13 @@ export class MainSessions {
       scratchCopy: (name) => this.copy(id, name),
       handedOver: (task) => this.handedOver(id, task),
       withdrawApproval: (call) => this.options.approvals.withdraw(id, call),
+      readCard: (card) => this.cards.read(id, card),
+      passOn: async (input) => {
+        const kept = await this.cards.loadedWith(this.captainEntries(id, input.messages));
+        // Read again: the same messages may have gone to the card meanwhile.
+        const messages = this.captainEntries(id, input.messages);
+        return this.cards.passOn(id, input.card, messages, kept, input.note);
+      },
     });
   }
 
@@ -472,7 +572,9 @@ export class MainSessions {
             ...(project ? { project: project.name } : {}),
             repositories: repositories.map(({ id: repoId, name }) => ({ id: repoId, name })),
             ...(validation ? { validatedBy: validation.key } : {}),
-            ...(words.kept.files.length > 0 ? { files: words.kept.files } : {}),
+            ...(words.kept.files.length > 0
+              ? { files: words.kept.files.map(({ name, path }) => ({ name, path })) }
+              : {}),
           },
           words.kept.pictures,
         ),
@@ -487,6 +589,19 @@ export class MainSessions {
   }
 
   private captainWords(id: string, messages: readonly string[]): { text: string; kept: KeptWith } {
+    const entries = this.captainEntries(id, messages);
+    const kept = entries.map((entry) => this.options.store.keptWith(entry.id));
+    return {
+      text: entries.map(wordsOf).join("\n\n"),
+      kept: {
+        pictures: kept.flatMap((each) => each.pictures),
+        files: kept.flatMap((each) => each.files),
+      },
+    };
+  }
+
+  /** The captain's messages here that the model named, oldest first. */
+  private captainEntries(id: string, messages: readonly string[]): CaptainEntry[] {
     const { store } = this.options;
     const named = [...new Set(messages.map((each) => each.trim()).filter(Boolean))];
     const found = named.map((message) => ({ message, entry: store.entry(id, message) }));
@@ -495,7 +610,7 @@ export class MainSessions {
       const recent = store
         .page(id, MAIN_SESSION_PAGE_MAX)
         .entries.flatMap((entry) =>
-          entry.type === "captain" ? [`${entry.id}: ${cutText(entry.text, 80)}`] : [],
+          entry.type === "captain" ? [`${entry.id}: ${cutText(wordsOf(entry), 80)}`] : [],
         )
         .slice(-10);
       // i18n-exempt: a refusal served only to the main session's model
@@ -504,17 +619,7 @@ export class MainSessions {
       );
     }
     const entries = found.flatMap(({ entry }) => (entry?.type === "captain" ? [entry] : []));
-    entries.sort((a, b) => a.at - b.at);
-    const kept = entries.map((entry) => store.keptWith(entry.id));
-    return {
-      text: entries
-        .map((entry) => entry.text || `[${(entry.attached ?? []).join(", ")}]`)
-        .join("\n\n"),
-      kept: {
-        pictures: kept.flatMap((each) => each.pictures),
-        files: kept.flatMap((each) => each.files),
-      },
-    };
+    return entries.sort((a, b) => a.at - b.at);
   }
 
   private projectRepositories(id: string, input: HandOverInput): MainSessionRepository[] {
@@ -592,7 +697,7 @@ export class MainSessions {
   }
 
   private standing(task: TaskRecord): string {
-    const cards = this.options.openCards().filter((card) => card.taskId === task.id);
+    const cards = this.options.cards.shown().filter((card) => card.taskId === task.id);
     const state =
       task.status === "open"
         ? // i18n-exempt: served only to the main session's model
@@ -626,7 +731,7 @@ export class MainSessions {
   private settle(): void {
     const open = this.options.store.openHandovers();
     if (open.length === 0) return;
-    const cards = this.options.openCards();
+    const cards = this.options.cards.shown();
     for (const kept of open) {
       try {
         this.settleOne(kept, cards);
@@ -678,13 +783,8 @@ export class MainSessions {
     const own = new Set(made.map((task) => task.id));
     for (const card of cards) {
       if (!(card.taskId && own.has(card.taskId)) && !shown.has(card.id)) continue;
-      const entry: MainSessionEntry = {
-        type: "card",
-        id: `card-${id}-${card.id}`,
-        at: this.options.now(),
-        cardId: card.id,
-      };
-      if (store.add(id, entry)) added.push(entry);
+      const placed = this.cards.place(card, id);
+      if (placed.entry && placed.session === id) added.push(placed.entry);
     }
     const settled =
       made.length > 0 && made.every((task) => task.status === "done" || task.status === "dropped");

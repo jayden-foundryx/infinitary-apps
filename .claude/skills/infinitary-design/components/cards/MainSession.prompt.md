@@ -26,7 +26,10 @@ It follows `components/cards/Conversation` for the day line, the captain's bubbl
   It grows in place while it is written.
 - **A handover** is a quiet box, `--bg-1` with a `--line-1` border and `--radius-m`: "Handed to the crew" and its kind in mono `--text-xs`, its title, its outcome, then under a hairline each task with its status mark, key and title.
 - **A card** is the card itself with a `--line-2` border and `--radius-l`, its own buttons in its foot, no shadow, no pager and no key caps on its buttons.
-  Once closed it is one line.
+  Once closed it is one line, and of more than three in a row only the newest three stand whole.
+- **A message about a card** has the card's title over its bubble, `--text-xs` in `--fg-3`, as a button that opens it.
+  What was passed on to the card's author stands under the bubble at the same size: to whom, how it stands, then the session's own note.
+- **The message box about a card** says "About" and the card's title over the field in `--fg-2` at `--text-xs`, with a 24 px ✕.
 - **A result** is one line: the outcome's badge, then the task's key and title.
 - Entries stand `--space-4` apart, on a 3 px scroll thumb in `--fg-3`.
 

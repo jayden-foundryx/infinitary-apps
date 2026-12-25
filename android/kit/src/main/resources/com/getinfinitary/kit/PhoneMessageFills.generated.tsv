@@ -3019,9 +3019,12 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionAboutCard	title	
+mainSessionAboutCardDrop		
 mainSessionAskBody		
 mainSessionAskTitle	project	
 mainSessionAskTitleGeneral		
+mainSessionCardGone		
 mainSessionCardUnread		
 mainSessionCardsWaiting	count	count
 mainSessionEmpty		
@@ -3040,9 +3043,15 @@ mainSessionNothingYet
 mainSessionOutcomeDone		
 mainSessionOutcomeDropped		
 mainSessionOutcomeFailed		
+mainSessionPassAnswered		
+mainSessionPassEnded		
+mainSessionPassWaiting		
+mainSessionPassedCrewmate		
+mainSessionPassedFirstmate		
 mainSessionPaused		
 mainSessionReadFailed		
 mainSessionReading		
+mainSessionReplyWent	name	
 mainSessionStop		
 mainSessionSwitcher		
 mainSessionToNewest		

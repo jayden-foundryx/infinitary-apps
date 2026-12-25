@@ -29,6 +29,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { MainSessionApprovals } from "./approvals";
+import { mainSessionCardStack } from "./cardStack";
 import { boundaryFinder, sessionFolders, sessionHands } from "./hands";
 import { MainSessions } from "./mainSessions";
 import { mainSessionSpec } from "./preset";
@@ -78,7 +79,7 @@ export function startMainSessions({
     jobs: Pick<JobManager, "run">;
     approval: (machineId: string) => CrewApproval;
     cards: CardStore;
-    supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
+    supervisor: Pick<CrewSupervisor, "cards" | "cardActions" | "hostOps" | "overrides">;
     /** The model that reviews a call under Automatic review. */
     decisions: ActionGateOptions["models"];
   };
@@ -136,6 +137,7 @@ export function startMainSessions({
     changed: (id, entries) => sessions.approvalMoved(id, entries),
   });
   supervisor.hostOps.setMainSessionAsk((card, words) => approvals.answered(card, words));
+  supervisor.overrides.setMainSessions(store);
   const sessions: MainSessions = new MainSessions({
     store,
     inbox,
@@ -149,7 +151,7 @@ export function startMainSessions({
         await rm(dir, { recursive: true, force: true });
     },
     firstmate,
-    openCards: () => cards.listOpen(),
+    cards: mainSessionCardStack(supervisor, tasks),
     approvals,
     open: async (id, project, tools) => {
       const picked = model();

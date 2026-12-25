@@ -212,6 +212,47 @@
   font-size: var(--text-xs);
 }
 
+/* The card the captain wrote about, over their words, and what was passed on, under them. */
+.home-you {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+.home-about {
+  max-width: 82%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--fg-3);
+  font: inherit;
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-about:hover {
+  color: var(--fg-1);
+}
+.home-passed {
+  max-width: 82%;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+.home-passed p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--space-2);
+  margin: 0;
+}
+.home-passed[data-home-passed="waiting"] p:first-child span:last-child {
+  color: var(--fg-2);
+}
+
 .home-prose {
   min-width: 0;
   color: var(--fg-1);

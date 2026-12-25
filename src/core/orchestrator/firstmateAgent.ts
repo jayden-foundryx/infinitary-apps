@@ -59,6 +59,7 @@ import { unstepped } from "../freeze/passSteps";
 import type { HandoverFacts } from "./handoverNote";
 import { FIRSTMATE_FAILURE_CARD_ID, FIRSTMATE_SIGN_IN_CARD_ID } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
+import type { PassedOnFacts } from "./passedOnNote";
 import type { ProjectFilter } from "./projectFilter";
 import { replyLine, replyWords, startedReply } from "./replyLine";
 import {
@@ -142,6 +143,8 @@ type TurnPayload =
       tagSuggestion?: TagSuggestionFacts;
       /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
       captainPlace?: CaptainInputPlace;
+      /** A main session passed this reply on (docs/main-sessions.md, "Passing a reply on"). */
+      passedOn?: PassedOnFacts;
       /** Spoken on a call (docs/live-voice.md); set only by the call's bridge. */
       spoken?: true;
       /** Hears the message's id once it is saved, before anything else runs. */
@@ -421,6 +424,7 @@ export class FirstmateAgent {
         projectFilter,
         kept,
         captainPlace,
+        passedOn,
       ) => {
         void this.converse(
           {
@@ -433,6 +437,7 @@ export class FirstmateAgent {
             ...(line !== undefined ? { aboutLine: line } : {}),
             projectFilter,
             ...(captainPlace ? { captainPlace } : {}),
+            ...(passedOn ? { passedOn } : {}),
           },
           kept,
         );
@@ -589,6 +594,7 @@ export class FirstmateAgent {
           : undefined;
     const tagSuggestion = typeof turn === "string" ? undefined : turn.tagSuggestion;
     const captainPlace = typeof turn === "string" ? undefined : turn.captainPlace;
+    const passedOn = typeof turn === "string" ? undefined : turn.passedOn;
     // The ask row exists before anything runs (capture, P1): the open card
     // or the record card is the hint the fallback prefers.
     const hintTaskId = this.resolveHint(turn, visibleCardId, pastCardId);
@@ -639,6 +645,7 @@ export class FirstmateAgent {
       askId: ask.id,
       ...(tagSuggestion ? { tagSuggestion } : {}),
       ...(captainPlace ? { place: captainPlace } : {}),
+      ...(passedOn ? { passedOn } : {}),
     };
     this.witnessAcceptance();
     const unavailable = this.options.knowledge?.availability();
@@ -699,6 +706,8 @@ export class FirstmateAgent {
         tagSuggestion,
         undefined,
         ask.spoken,
+        undefined,
+        passedOn,
       ),
     );
     const userSegment: ServedSegmentInput = { kind: "user", body: userBody, origin: "captain" };
@@ -903,6 +912,7 @@ export class FirstmateAgent {
     askId,
     tagSuggestion,
     place,
+    passedOn,
   }: AcceptedSteer): number {
     const saved = askId ? this.options.tasks.capture.getAsk(askId) : undefined;
     return this.options.inbox.enqueue(
@@ -916,6 +926,8 @@ export class FirstmateAgent {
         tagSuggestion,
         place,
         saved?.spoken,
+        undefined,
+        passedOn,
       ),
       captainTurnRef(aboutCardId),
       "captain",
@@ -1219,6 +1231,13 @@ export class FirstmateAgent {
     return askIds.some((id) => this.options.tasks.capture.getAsk(id)?.spoken === true);
   }
 
+  /** Whether a main session chose any of the captain's messages (`CaptainOverrides.relayedAsk`). */
+  private relayed(askIds: readonly string[]): boolean {
+    return askIds.some((id) =>
+      this.options.supervisor.overrides.relayedAsk(this.options.tasks.capture.getAsk(id)),
+    );
+  }
+
   /**
    * Every word of the captain's the turn read - messages, clicks' labels and
    * other acts of theirs - for the digest a seat move carries.
@@ -1268,7 +1287,8 @@ export class FirstmateAgent {
     // earlier one names what the work answers, never who asked it now, so an
     // action naming only earlier ones resolves as one naming no message.
     const held = named?.messages.filter((id) => messages.includes(id)) ?? [];
-    if (held.length > 0) return messageAuthority(this.wordsOf(held), this.anySpoken(held));
+    if (held.length > 0)
+      return messageAuthority(this.wordsOf(held), this.anySpoken(held), this.relayed(held));
     if (named?.origin) {
       // A choice the turn was only told of in captain_resolutions names where
       // the work began and gives no authority: its line says it is no request.
@@ -1287,6 +1307,7 @@ export class FirstmateAgent {
       return messageAuthority(
         this.wordsOf(latest ? [latest] : []),
         latest ? this.anySpoken([latest]) : false,
+        latest ? this.relayed([latest]) : false,
       );
     }
     const unnamed = unnamedAuthority(others);

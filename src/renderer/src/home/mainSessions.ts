@@ -1,6 +1,9 @@
+import { isFeedbackRequest } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
   GENERAL_MAIN_SESSION,
+  type MainSessionCardReply,
+  type MainSessionCardReplyResult,
   type MainSessionChange,
   type MainSessionEntry,
   type MainSessionSummary,
@@ -308,6 +311,36 @@ export function stopSession(id: string): void {
 /** The session the message box sends to, or null while this window has no main sessions. */
 export function sendsTo(): string | null {
   return useShellStore.getState().homeStage === null ? null : shownSession(get()).id;
+}
+
+/**
+ * A reply on a card (docs/main-sessions.md, "Cards"): it goes to the main
+ * session the card stands in. Null where the first mate's computer has none
+ * that take cards, and for `/feedback`, which is the first mate's: the
+ * caller then sends it to the card's author, as every reply went before.
+ */
+export async function replyInMainSession(
+  reply: MainSessionCardReply,
+): Promise<MainSessionCardReplyResult | null> {
+  if (isFeedbackRequest(reply.text)) return null;
+  if (!(await sessionsNow()).some((session) => session.takesCards)) return null;
+  return window.infinitary.mainSessions.replyOnCard(reply);
+}
+
+/** The sessions as read; the card overlay follows no conversation, so it asks which there are. */
+async function sessionsNow(): Promise<readonly MainSessionSummary[]> {
+  if (get().status === "ready") return get().sessions;
+  try {
+    return await window.infinitary.mainSessions.list();
+  } catch {
+    return [];
+  }
+}
+
+/** What a conversation is called, also before this window has read the list. */
+export function sessionNamed(id: string): string {
+  const session = get().sessions.find((each) => each.id === id);
+  return session ? sessionName(session) : m.mainSessionGeneral();
 }
 
 /**

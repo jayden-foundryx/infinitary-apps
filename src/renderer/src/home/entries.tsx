@@ -1,6 +1,8 @@
+import { cardAnswerLines } from "@shared/cardAnswerLines";
+import { noteTexts } from "@shared/cardNotes";
 import { type Card, cardPresentation, onStage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import type { HandoverKind, MainSessionEntry } from "@shared/mainSession";
+import type { HandoverKind, MainSessionEntry, PassedOn } from "@shared/mainSession";
 import { taskStatusOf } from "@shared/taskPresentation";
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { CardTile } from "../app/ConversationCard";
@@ -16,6 +18,7 @@ import { Badge, type BadgeTone } from "../design/core/Badge";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useCardKind } from "../plugins/host";
 import { useHomeTask } from "./homeTasks";
+import { useMainSessions } from "./mainSessions";
 import { Prose } from "./Prose";
 
 /**
@@ -27,11 +30,53 @@ import { Prose } from "./Prose";
  */
 type EntryOf<T extends MainSessionEntry["type"]> = Extract<MainSessionEntry, { type: T }>;
 
-function CaptainWords({ entry }: { entry: EntryOf<"captain"> }) {
+const PASS_STATE: Record<PassedOn["state"], () => string> = {
+  waiting: () => m.mainSessionPassWaiting(),
+  answered: () => m.mainSessionPassAnswered(),
+  ended: () => m.mainSessionPassEnded(),
+};
+
+/** Opens a card: a live one in front, a closed one as it closed. */
+function openCard(cardId: string): void {
+  const shell = useShellStore.getState();
+  if (shell.cards.some((card) => card.id === cardId)) shell.focusCard(cardId);
+  else shell.openPastCard(cardId);
+}
+
+/** Words the main session passed on to a card's author, with its own note and how it stands. */
+function Passed({ pass }: { pass: PassedOn }) {
   return (
-    <div className="conversation-you">
+    <div className="home-passed" data-home-passed={pass.state}>
+      <p>
+        <span>
+          {pass.to === "crewmate" ? m.mainSessionPassedCrewmate() : m.mainSessionPassedFirstmate()}
+        </span>
+        <span>{PASS_STATE[pass.state]()}</span>
+      </p>
+      {pass.note ? <p>{pass.note}</p> : null}
+    </div>
+  );
+}
+
+function CaptainWords({ entry }: { entry: EntryOf<"captain"> }) {
+  const { about, passed } = entry;
+  const placed = about
+    ? [...noteTexts(about.notes ?? []), ...cardAnswerLines(about.answers ?? [])]
+    : [];
+  return (
+    <div className="conversation-you home-you">
+      {about ? (
+        <button
+          type="button"
+          className="home-about"
+          data-home-about={about.cardId}
+          onClick={() => openCard(about.cardId)}
+        >
+          {m.mainSessionAboutCard({ title: about.title })}
+        </button>
+      ) : null}
       <div className="conversation-bubble" data-home-you="">
-        <LinkedText text={entry.text} />
+        <LinkedText text={[entry.text, ...placed].filter(Boolean).join("\n")} />
         {entry.attached?.length ? (
           <ul className="home-attached">
             {entry.attached.map((name, index) => {
@@ -42,6 +87,9 @@ function CaptainWords({ entry }: { entry: EntryOf<"captain"> }) {
           </ul>
         ) : null}
       </div>
+      {passed?.map((pass) => (
+        <Passed key={`${pass.cardId}:${pass.line}`} pass={pass} />
+      ))}
     </div>
   );
 }
@@ -127,6 +175,14 @@ function Result({ entry }: { entry: EntryOf<"result"> }) {
   );
 }
 
+/** Chat on a card here: the message box takes it, or the card's own thread where no main session does. */
+function chatAbout(card: Pick<Card, "id" | "title">): void {
+  const shell = useShellStore.getState();
+  if (useMainSessions.getState().sessions.some((session) => session.takesCards))
+    shell.writeAbout({ cardId: card.id, title: card.title });
+  else shell.focusCard(card.id);
+}
+
 /** A card that waits, drawn whole with its choices. */
 function LiveCard({ card }: { card: Card }) {
   const theme = useShellStore((s) => s.theme);
@@ -167,8 +223,8 @@ function LiveCard({ card }: { card: Card }) {
         style={{ flex: "none", height: "auto", maxHeight: "none", overflowY: "visible" }}
         collectRef={collectRef}
         collect={collect}
-        // Its conversation is read and answered on the card itself.
-        chatOpens={() => useShellStore.getState().focusCard(card.id)}
+        // Chat writes about it in the message box, and the main session answers.
+        chatOpens={() => chatAbout(card)}
         onAction={(actionId, source, value, asked, mounted, input) =>
           useShellStore
             .getState()
@@ -199,13 +255,14 @@ function ClosedCard({ cardId }: { cardId: string }) {
   );
 }
 
-function CardEntry({ cardId, away }: { cardId: string; away: boolean }) {
+function CardEntry({ cardId, away, small }: { cardId: string; away: boolean; small: boolean }) {
   const card = useShellStore((s) => s.cards.find((held) => held.id === cardId));
   const loaded = useShellStore((s) => s.cardsSnapshotLoaded);
   const place = useRef<HTMLDivElement>(null);
   // While a card stands over the home this one is not drawn twice; its room stays.
   const [height, setHeight] = useState(0);
-  const waits = card !== undefined && card.ended === undefined && !card.minimized && onStage(card);
+  const waits =
+    !small && card !== undefined && card.ended === undefined && !card.minimized && onStage(card);
   useEffect(() => {
     const element = place.current;
     if (!element || away || !waits) return;
@@ -231,10 +288,13 @@ function CardEntry({ cardId, away }: { cardId: string; away: boolean }) {
 export const Entry = memo(function Entry({
   entry,
   away,
+  small = false,
 }: {
   entry: MainSessionEntry;
   /** Something stands over the home, so nothing here is on screen. */
   away: boolean;
+  /** A card drawn as its one line: one of many that came together, or one that came again below. */
+  small?: boolean;
 }) {
   switch (entry.type) {
     case "captain":
@@ -244,7 +304,7 @@ export const Entry = memo(function Entry({
     case "handover":
       return <HandedOver entry={entry} />;
     case "card":
-      return <CardEntry cardId={entry.cardId} away={away} />;
+      return <CardEntry cardId={entry.cardId} away={away} small={small} />;
     case "result":
       return <Result entry={entry} />;
   }

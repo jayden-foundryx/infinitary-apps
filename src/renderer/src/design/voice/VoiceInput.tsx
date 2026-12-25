@@ -238,6 +238,8 @@ export type VoiceInputProps = {
    * names Enter and Esc.
    */
   replacing?: boolean;
+  /** The message is about this card: a line above the field names it, and its ✕ writes without it. */
+  about?: { title: string; onDrop: () => void };
   /** Dropping and choosing files (`docs/composer.md`, "Files"); absent, the input takes none. */
   files?: FileIntake;
   /**
@@ -600,6 +602,7 @@ export function VoiceInput({
   onRecall,
   onScrollCard,
   replacing = false,
+  about,
   files,
   call,
 }: VoiceInputProps) {
@@ -732,6 +735,43 @@ export function VoiceInput({
           }}
         >
           {m.composerReplacesLast()}
+        </div>
+      )}
+      {about && (
+        <div
+          data-voice-input-about=""
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-2)",
+            paddingTop: "var(--space-2)",
+            paddingInlineStart: FIELD_PAD,
+            fontSize: "var(--text-xs)",
+            lineHeight: "var(--leading-body)",
+            color: "var(--fg-2)",
+          }}
+        >
+          <span
+            style={{
+              flex: "0 1 auto",
+              minWidth: 0,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {m.mainSessionAboutCard({ title: about.title })}
+          </span>
+          <IconButton
+            label={m.mainSessionAboutCardDrop()}
+            size={24}
+            onClick={() => {
+              about.onDrop();
+              fieldRef.current?.focus();
+            }}
+          >
+            {VIco.x}
+          </IconButton>
         </div>
       )}
       {hasChips && (

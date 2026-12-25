@@ -6,6 +6,7 @@ import {
   mainSessionEntrySchema,
 } from "@shared/mainSession";
 import { z } from "zod";
+import type { MessageFile } from "../overflow";
 import type { SessionResume } from "../session/session";
 import type { AppDatabase } from "../storage/db";
 import { prepared } from "../storage/statements";
@@ -19,12 +20,35 @@ export type KeptHandover = {
   taskIds: string[];
 };
 
+/** A file one of the captain's messages brought; a message from before the rest was kept has only the first two. */
+export type KeptFile = Pick<MessageFile, "name" | "path"> & {
+  kind?: MessageFile["kind"];
+  bytes?: number;
+  sha256?: string;
+  /** Pasted with no name of its own (`MessageFile`). */
+  pasted?: true;
+  /** A file that stays where it is: the computer that holds it. */
+  computer?: string;
+  computerId?: string;
+};
+
 /** What one of the captain's messages brought: kept pictures, and files by where their copy stands. */
-export type KeptWith = { pictures: AttachmentRef[]; files: { name: string; path: string }[] };
+export type KeptWith = { pictures: AttachmentRef[]; files: KeptFile[] };
 
 const keptWithSchema = z.object({
   pictures: z.array(attachmentRefSchema),
-  files: z.array(z.object({ name: z.string(), path: z.string() })),
+  files: z.array(
+    z.object({
+      name: z.string(),
+      path: z.string(),
+      kind: z.enum(["text", "file", "reference"]).optional(),
+      bytes: z.number().optional(),
+      sha256: z.string().optional(),
+      pasted: z.literal(true).optional(),
+      computer: z.string().optional(),
+      computerId: z.string().optional(),
+    }),
+  ),
 });
 
 const resumeSchema = z.discriminatedUnion("backend", [
@@ -34,6 +58,9 @@ const resumeSchema = z.discriminatedUnion("backend", [
 ]);
 
 const parsed = (json: string): MainSessionEntry => mainSessionEntrySchema.parse(JSON.parse(json));
+
+/** One of the captain's own messages. */
+export type CaptainEntry = Extract<MainSessionEntry, { type: "captain" }>;
 
 type HandoverRow = { id: string; session_id: string; ask_id: string; at: number; settled: number };
 
@@ -117,6 +144,45 @@ export class MainSessionStore {
     return row ? parsed(row.entry_json) : undefined;
   }
 
+  /**
+   * The captain's messages of one conversation that were passed on to a
+   * card's author, in the order they were sent. It reads that conversation
+   * through, so a caller asks it for a rare question and keeps the answer.
+   */
+  passedOn(sessionId: string): CaptainEntry[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT entry_json FROM main_session_entries
+       WHERE session_id = ? AND type = 'captain'
+         AND json_type(entry_json, '$.passed') IS NOT NULL ORDER BY seq`,
+    ).all(sessionId) as { entry_json: string }[];
+    return rows.flatMap((row) => {
+      const entry = parsed(row.entry_json);
+      return entry.type === "captain" ? [entry] : [];
+    });
+  }
+
+  /** Whether a line in a card's thread is one a main session passed on. */
+  passedLine(cardId: string, line: number): boolean {
+    return this.ids().some((id) =>
+      this.passedOn(id).some((entry) =>
+        entry.passed?.some((pass) => pass.cardId === cardId && pass.line === line),
+      ),
+    );
+  }
+
+  /** Whether the first mate's message is one a main session handed over. */
+  handedOverAsk(askId: string): boolean {
+    return (
+      prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        "SELECT 1 FROM main_session_handovers WHERE ask_id = ? LIMIT 1",
+      ).get(askId) !== undefined
+    );
+  }
+
   /** The ids of the cards whose entries begin with `prefix`, in the order they were added. */
   cardsUnder(sessionId: string, prefix: string): string[] {
     const rows = prepared(
@@ -191,13 +257,20 @@ export class MainSessionStore {
     };
   }
 
-  /** Entries other than the captain's own that arrived since they last read it. */
+  /**
+   * Entries other than the captain's own that arrived since they last read
+   * it. Cards that came one after another count once, so a rule that raises
+   * many is one thing to look at.
+   */
   unread(id: string): number {
     const row = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT COUNT(*) AS unread FROM main_session_entries e JOIN main_sessions s ON s.id = e.session_id
-       WHERE e.session_id = ? AND e.seq > s.read_seq AND e.type <> 'captain'`,
+      `SELECT COUNT(*) AS unread FROM (
+         SELECT e.type AS type, LAG(e.type) OVER (ORDER BY e.seq) AS before
+         FROM main_session_entries e JOIN main_sessions s ON s.id = e.session_id
+         WHERE e.session_id = ? AND e.seq > s.read_seq)
+       WHERE type <> 'captain' AND NOT (type = 'card' AND before IS 'card')`,
     ).get(id) as { unread: number };
     return row.unread;
   }

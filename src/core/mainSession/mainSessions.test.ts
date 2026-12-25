@@ -63,7 +63,20 @@ function world(
     stagingDir: (id) => `/staging/${id}`,
     removeFiles,
     firstmate: first.agent,
-    openCards: () => cards,
+    cards: {
+      shown: () => cards,
+      find: (id) => cards.find((card) => card.id === id),
+      isOpen: (id) => cards.some((card) => card.id === id),
+      holder: () => undefined,
+      projects: () => [],
+      read: () => undefined,
+      messages: () => [],
+      ending: () => undefined,
+      firstmateAnswers: () => false,
+      load: async () => ({ pictures: [], text: [], files: [] }),
+      passOn: () => 1,
+      holdMerge: () => {},
+    },
     approvals,
     open: async (id, _project, tools) => {
       opened.push(tools);
@@ -169,8 +182,8 @@ describe("a main session's conversation", () => {
   it("lists the general session first, then one for each project", () => {
     const w = world();
     expect(w.sessions.list()).toEqual([
-      { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0 },
-      { id: PROJECT, name: "Harbor", state: "idle", unread: 0 },
+      { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0, takesCards: true },
+      { id: PROJECT, name: "Harbor", state: "idle", unread: 0, takesCards: true },
     ]);
   });
 
@@ -488,7 +501,7 @@ describe("a handover", () => {
     expect(after.store.openHandovers()).toEqual([]);
   });
 
-  it("refers once to a card of a task it handed over, and to no other", async () => {
+  it("refers once to a card of a task it handed over, and leaves other work's card to the general session", async () => {
     const w = world();
     const { taskId } = await validated(w);
     const own = crewCard("card-own", taskId, "Choose", "<p>Which?</p>");
@@ -498,6 +511,9 @@ describe("a handover", () => {
     await tick();
     expect(w.entries().filter((entry) => entry.type === "card")).toEqual([
       expect.objectContaining({ cardId: "card-own" }),
+    ]);
+    expect(w.entries(GENERAL_MAIN_SESSION)).toEqual([
+      expect.objectContaining({ type: "card", cardId: "card-other" }),
     ]);
     expect(await w.call("handed_over", {})).toContain("a card waiting on the captain");
   });

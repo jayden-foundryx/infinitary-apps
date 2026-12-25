@@ -1,8 +1,15 @@
 import { randomUUID } from "node:crypto";
-import type { MainSessionSend, MainSessionSendResult } from "@shared/mainSession";
+import { CARD_ANSWERS_MAX_BYTES, CARD_ANSWERS_TOO_LONG, cardAnswersBytes } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
+import type {
+  MainSessionCardReply,
+  MainSessionCardReplyResult,
+  MainSessionSend,
+  MainSessionSendResult,
+} from "@shared/mainSession";
 import { type FileReferenceComputer, keepFiles, keepImages } from "../attachments";
 import { type MessageFile, withPastedFiles } from "../overflow";
-import type { MainSessions } from "./mainSessions";
+import type { MainSessionMessage, MainSessions } from "./mainSessions";
 
 /**
  * The captain's message to a main session, its attachments kept as the
@@ -24,6 +31,37 @@ export function sendToMainSession(
       attached: [],
       kept: { pictures: [], files: [] },
     });
+  return sessions.send({ id: message.id, ...keptMessage(text, message, sourceComputer) });
+}
+
+/**
+ * The captain's reply on a card, which goes to the main session the card
+ * stands in (docs/main-sessions.md, "Cards"): the card's author hears
+ * nothing of it until the session passes it on, except that an approved
+ * merge holds.
+ */
+export function replyInMainSession(
+  sessions: MainSessions,
+  reply: MainSessionCardReply,
+  sourceComputer: FileReferenceComputer | undefined,
+): MainSessionCardReplyResult {
+  const text = (reply.text ?? "").trim();
+  const card = sessions.cardToReplyOn(reply.cardId);
+  if (!card) return { ok: false, text: m.mainSessionCardGone() };
+  if (reply.answers && cardAnswersBytes(reply.answers) > CARD_ANSWERS_MAX_BYTES)
+    return { ok: false, text: CARD_ANSWERS_TOO_LONG };
+  return sessions.replyOn(card, {
+    ...keptMessage(text, reply, sourceComputer),
+    ...(reply.notes?.length ? { notes: reply.notes } : {}),
+    ...(reply.answers?.length ? { answers: reply.answers } : {}),
+  });
+}
+
+function keptMessage(
+  text: string,
+  message: Pick<MainSessionSend, "files" | "attachedFiles" | "images">,
+  sourceComputer: FileReferenceComputer | undefined,
+): Omit<MainSessionMessage, "id" | "about"> {
   const pasted: MessageFile[] = [];
   const words = withPastedFiles(text, message.files, pasted);
   const files = message.attachedFiles?.length
@@ -46,11 +84,13 @@ export function sendToMainSession(
     .filter(Boolean)
     .join("\n\n");
   const kept = [...pasted, ...files];
-  return sessions.send({
-    id: message.id,
+  return {
     text,
     served,
     attached: [...pictures, ...kept].map((file) => file.name),
-    kept: { pictures, files: kept.map(({ name, path }) => ({ name, path })) },
-  });
+    kept: {
+      pictures,
+      files: kept.map((file) => ({ ...file })),
+    },
+  };
 }

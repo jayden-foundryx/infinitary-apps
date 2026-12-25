@@ -57,6 +57,10 @@ The choice lasts as long as the window.
 **The conversation** draws replies as prose (`Prose.tsx`: paragraphs, lists, headings, code, bold, links and task keys, never markup), grows one in place while it is written, and offers Stop while its session works.
 A handover shows what was handed over with its tasks, and a result its task and how it ended; each opens its task's record over the home.
 A card stands in the flow with its own buttons, which press the card itself (`actOnCard`), as they do on the stage; once closed it is one line.
+Of more than three cards in a row only the newest three are drawn whole, and the rest are lines that open them.
+Chat on a card names it over the message box (`about`, `src/renderer/src/app/composer.ts`), and the message goes to the card's main session; the ✕ there or Escape writes without it and keeps the words.
+A reply on an opened card goes there too and brings that conversation to the front, except where the card is docked beside a page, which says where the reply went.
+A message about a card names the card over its words, and under them says what was passed on to the card's author and whether an answer came.
 It follows the newest entry while the reader is at the foot, through a resize too, keeps their place once they scroll up, and reads older entries as they reach the top.
 What is read to the foot in a window someone is at counts as read.
 
@@ -73,7 +77,8 @@ Escape, Hide or answering the last one gives the conversation back.
 A first mate from before main sessions refuses the list (`src/shared/contract-changes/main-sessions.md`).
 `homeStage` is then null, and the window keeps the first mate's own conversation above the message box and the card stack on the stage, with nothing drawn behind them.
 
-`tests/browser/main-home.test.tsx` covers the screen on scripted answers, and `tests/e2e/main-session-home.spec.ts` the whole round on the real core.
+`tests/browser/main-home.test.tsx` covers the screen on scripted answers and `tests/browser/main-home-cards.test.tsx` a message about a card.
+`tests/e2e/main-session-home.spec.ts` covers the whole round on the real core, and `tests/e2e/main-session-cards.spec.ts` a card talked through there.
 Journeys and browser tests about anything else run on a first mate from before main sessions (`tests/e2e/earlierHome.ts`, `docs/e2e-contracts.md`).
 
 ## What the first frame loads
