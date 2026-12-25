@@ -435,6 +435,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest failed update tries drop so the local file stays small; the newest 200 are kept",
     ),
   },
+  "src/core/update/repositoryBuilder.ts": {
+    NODE_FLOOR: outside(
+      "Node.js before 24 cannot run the app's own TypeScript scripts; the update names the command that installs one",
+    ),
+    LIMITS: physical(
+      "a step of the build that never ends is stopped, and the update says which step and where its log is; the person presses Try again",
+    ),
+  },
+  "src/core/update/repositorySwap.ts": {
+    SWAP_LIMITS: physical(
+      "an app that does not close in 5 minutes stays as it is, and a new one that does not start in 2 is replaced by the one before it, which says so; the person presses Try again",
+    ),
+  },
   "src/core/claude/claudeSessionOptions.ts": {
     CLAUDE_THINKING_FLOOR_TOKENS: outside("thinking turns off when the output cap is at or under it"),
     // The captain chose 3 days (2026-11-04), a policy value, not a measured need.

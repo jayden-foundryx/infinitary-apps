@@ -57,8 +57,10 @@ export async function answerOwnApp(
       const [options] = parseInvokeRequest("inf:update:install", rawArgs);
       if (home) {
         const said = await home.version();
-        const own = (await updates.getStatus()).currentVersion;
-        const decision = ownInstallUnderHome(own, said);
+        const { currentVersion: own, source } = await updates.getStatus();
+        // A copy built from its repository follows that repository, whose commits have no
+        // place among the first mate's computer's versions.
+        const decision = source?.built ? "own" : ownInstallUnderHome(own, said);
         // The follower installs that computer's exact version, never the channel's newest.
         if (decision === "follow") {
           home.follow();

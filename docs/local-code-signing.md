@@ -14,6 +14,7 @@ An install often runs with nobody there: pnpm installs on its own before a `pnpm
 Signing can unlock the signing keychain, rebuild it, or regenerate the certificate, and none of that may happen without the captain’s consent.
 So run from any install stage (`preinstall`, `install`, `postinstall`, `prepare`, as `npm_lifecycle_event` names it), `scripts/prepare-local-codesign.mjs` only checks the dev Electron: it reads `designated-requirement.txt`, runs `codesign --verify`, and never calls `security`, signs, or writes the material.
 Signing waits for a command the captain runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, or `pnpm package:mac`.
+Update and restart in a locally packaged app is such a command: the person's press runs `pnpm package:mac` with the same material, and only when the running app already meets `designated-requirement.txt` (`docs/alpha.md`, "Updates built on this Mac").
 
 ## In a crewmate's working copy
 

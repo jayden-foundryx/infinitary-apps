@@ -72,10 +72,34 @@ function outputBundleFor(sourcePath) {
   return undefined;
 }
 
+/**
+ * The GitHub repository a remote's address names, as `owner/name`; null for
+ * any other address. A packaged app reads it from the map to follow the
+ * repository it was built from (docs/alpha.md, "Updates built on this Mac"),
+ * so nothing else of the address, such as a sign-in in it, is recorded.
+ */
+export function repositoryOf(remoteUrl) {
+  const match =
+    /^(?:https:\/\/(?:[^@/]+@)?github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(
+      remoteUrl.trim(),
+    );
+  return match ? `${match[1]}/${match[2]}` : null;
+}
+
+function originRepository() {
+  try {
+    return repositoryOf(git(["remote", "get-url", "origin"]));
+  } catch {
+    // A copy with no origin follows no repository.
+    return null;
+  }
+}
+
 export function buildSelfMap({
   comparingBuilds,
   version,
   commit,
+  repository = null,
   trackedFiles,
   sources,
   tools,
@@ -97,6 +121,7 @@ export function buildSelfMap({
     comparingBuilds,
     version,
     commit,
+    repository,
     modules,
     ipc,
     tools: tools.firstmate,
@@ -135,6 +160,7 @@ export async function generateSelfSource({ outDir, writeRepoMap = false } = {}) 
   const map = buildSelfMap({
     version: selfMapVersion(pkg.version),
     commit,
+    repository: originRepository(),
     trackedFiles,
     sources: {
       cards: readFileSync(join(repoRoot, "src/shared/cards.ts"), "utf8"),

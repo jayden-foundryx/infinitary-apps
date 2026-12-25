@@ -291261,6 +291261,899 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The update is already installing.`;
   }
+  function updateBuiltApart(input2) {
+    const branch = input2.branch;
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بُنيت هذه النسخة من ${commit}، وهو غير موجود في سجل ${branch}.`;
+      case "cs":
+        return `Tato kopie byla sestavena z commitu ${commit}, který není v historii větve ${branch}.`;
+      case "de":
+        return `Diese Kopie wurde aus ${commit} gebaut, das nicht im Verlauf von ${branch} steht.`;
+      case "es":
+        return `Esta copia se compiló a partir de ${commit}, que no está en el historial de ${branch}.`;
+      case "fr":
+        return `Cette copie a été compilée à partir de ${commit}, qui n’est pas dans l’historique de ${branch}.`;
+      case "ja":
+        return `このコピーは ${commit} からビルドされましたが、このコミットは ${branch} の履歴にありません。`;
+      case "ko":
+        return `이 사본은 ${commit}에서 빌드됐는데, 이 커밋은 ${branch}의 기록에 없어요.`;
+      case "pl":
+        return `Tę kopię zbudowano z commita ${commit}, którego nie ma w historii gałęzi ${branch}.`;
+      case "pt-BR":
+        return `Esta cópia foi compilada a partir de ${commit}, que não está no histórico de ${branch}.`;
+      case "ru":
+        return `Эта копия собрана из коммита ${commit}, которого нет в истории ветки ${branch}.`;
+      case "vi":
+        return `Bản sao này được xây dựng từ ${commit}, commit này không có trong lịch sử của ${branch}.`;
+      case "zh-Hans":
+        return `这份副本构建自 ${commit}，而它不在 ${branch} 的历史中。`;
+      case "zh-Hant":
+        return `這份副本建置自 ${commit}，而它不在 ${branch} 的歷史中。`;
+      case "en-XA":
+        return `[Ţĥîš çöþý ŵáš ƀûîļţ ƒŕöɱ ${commit}, ŵĥîçĥ îš ñöţ îñ ţĥé ĥîšţöŕý öƒ ${branch}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This copy was built from ‬${commit}‮, which is not in the history of ‬${branch}‮.‬`;
+    }
+    return `This copy was built from ${commit}, which is not in the history of ${branch}.`;
+  }
+  function updateBuiltApartOffer(input2) {
+    const branch = input2.branch;
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحدث إيداع على ${branch} هو ${commit}.`;
+      case "cs":
+        return `Nejnovější commit ve větvi ${branch} je ${commit}.`;
+      case "de":
+        return `Der neueste Commit auf ${branch} ist ${commit}.`;
+      case "es":
+        return `El commit más reciente de ${branch} es ${commit}.`;
+      case "fr":
+        return `Le commit le plus récent de ${branch} est ${commit}.`;
+      case "ja":
+        return `${branch} の最新のコミットは ${commit} です。`;
+      case "ko":
+        return `${branch}의 최신 커밋은 ${commit}이에요.`;
+      case "pl":
+        return `Najnowszy commit w gałęzi ${branch} to ${commit}.`;
+      case "pt-BR":
+        return `O commit mais recente de ${branch} é ${commit}.`;
+      case "ru":
+        return `Последний коммит в ветке ${branch} - ${commit}.`;
+      case "vi":
+        return `Commit mới nhất trên ${branch} là ${commit}.`;
+      case "zh-Hans":
+        return `${branch} 上最新的提交是 ${commit}。`;
+      case "zh-Hant":
+        return `${branch} 上最新的提交是 ${commit}。`;
+      case "en-XA":
+        return `[Ţĥé ñéŵéšţ çöɱɱîţ öñ ${branch} îš ${commit}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The newest commit on ‬${branch}‮ is ‬${commit}‮.‬`;
+    }
+    return `The newest commit on ${branch} is ${commit}.`;
+  }
+  function updateBuiltBuildFailed(input2) {
+    const log = input2.log;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر بناء التطبيق الجديد، لذا لم يتغيّر شيء. السجل موجود في ${log}.`;
+      case "cs":
+        return `Novou aplikaci se nepodařilo sestavit, takže se nic nezměnilo. Protokol je v ${log}.`;
+      case "de":
+        return `Die neue App ließ sich nicht bauen, daher hat sich nichts geändert. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `La nueva app no se pudo compilar, así que no cambió nada. El registro está en ${log}.`;
+      case "fr":
+        return `La nouvelle app n’a pas pu être compilée ; rien n’a changé. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `新しいアプリをビルドできなかったため、何も変わっていません。ログは ${log} にあります。`;
+      case "ko":
+        return `새 앱을 빌드하지 못해 아무것도 바뀌지 않았어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Nowej aplikacji nie udało się zbudować, więc nic się nie zmieniło. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `Não foi possível compilar o novo app, então nada mudou. O registro está em ${log}.`;
+      case "ru":
+        return `Новое приложение не удалось собрать, поэтому ничего не изменилось. Журнал находится в ${log}.`;
+      case "vi":
+        return `Không xây dựng được ứng dụng mới, nên chưa có gì thay đổi. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `新应用未能构建，因此没有任何改动。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `新的應用程式無法建置，因此沒有任何變更。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[Ţĥé ñéŵ áþþ ðîð ñöţ ƀûîļð, šö ñöţĥîñĝ çĥáñĝéð. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The new app did not build, so nothing changed. The log is at ‬${log}‮.‬`;
+    }
+    return `The new app did not build, so nothing changed. The log is at ${log}.`;
+  }
+  function updateBuiltBusy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك Infinitary آخر على جهاز Mac هذا يبني تحديثًا بالفعل.`;
+      case "cs":
+        return `Jiná aplikace Infinitary na tomto Macu už aktualizaci sestavuje.`;
+      case "de":
+        return `Ein anderes Infinitary auf diesem Mac baut bereits ein Update.`;
+      case "es":
+        return `Otro Infinitary de este Mac ya está compilando una actualización.`;
+      case "fr":
+        return `Un autre Infinitary sur ce Mac compile déjà une mise à jour.`;
+      case "ja":
+        return `この Mac の別の Infinitary が、すでにアップデートをビルドしています。`;
+      case "ko":
+        return `이 Mac의 다른 Infinitary가 이미 업데이트를 빌드하고 있어요.`;
+      case "pl":
+        return `Inne Infinitary na tym Macu już buduje aktualizację.`;
+      case "pt-BR":
+        return `Outro Infinitary neste Mac já está compilando uma atualização.`;
+      case "ru":
+        return `Другой Infinitary на этом Mac уже собирает обновление.`;
+      case "vi":
+        return `Một Infinitary khác trên máy Mac này đang xây dựng bản cập nhật.`;
+      case "zh-Hans":
+        return `这台 Mac 上的另一个 Infinitary 已在构建更新。`;
+      case "zh-Hant":
+        return `這台 Mac 上的另一個 Infinitary 已在建置更新。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ Îñƒîñîţáŕý öñ ţĥîš Ṁáç îš áļŕéáðý ƀûîļðîñĝ áñ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another Infinitary on this Mac is already building an update.‬`;
+    }
+    return `Another Infinitary on this Mac is already building an update.`;
+  }
+  function updateBuiltCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "cs":
+        return `Zrušit`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function updateBuiltChanges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجديد منذ هذه النسخة`;
+      case "cs":
+        return `Novinky od této kopie`;
+      case "de":
+        return `Neu seit dieser Kopie`;
+      case "es":
+        return `Novedades desde esta copia`;
+      case "fr":
+        return `Nouveautés depuis cette copie`;
+      case "ja":
+        return `このコピー以降の変更`;
+      case "ko":
+        return `이 사본 이후 새로운 변경`;
+      case "pl":
+        return `Nowości od tej kopii`;
+      case "pt-BR":
+        return `Novidades desde esta cópia`;
+      case "ru":
+        return `Новое после этой копии`;
+      case "vi":
+        return `Mới kể từ bản sao này`;
+      case "zh-Hans":
+        return `这份副本之后的新内容`;
+      case "zh-Hant":
+        return `這份副本之後的新內容`;
+      case "en-XA":
+        return `[Ñéŵ šîñçé ţĥîš çöþý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮New since this copy‬`;
+    }
+    return `New since this copy`;
+  }
+  function updateBuiltCheckFailed(input2) {
+    const log = input2.log;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يجتز التطبيق الجديد الفحص، لذا لم يتغيّر شيء. السجل موجود في ${log}.`;
+      case "cs":
+        return `Nová aplikace neprošla kontrolou, takže se nic nezměnilo. Protokol je v ${log}.`;
+      case "de":
+        return `Die neue App hat die Prüfung nicht bestanden, daher hat sich nichts geändert. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `La nueva app no superó su comprobación, así que no cambió nada. El registro está en ${log}.`;
+      case "fr":
+        return `La nouvelle app n’a pas passé sa vérification ; rien n’a changé. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `新しいアプリが確認に通らなかったため、何も変わっていません。ログは ${log} にあります。`;
+      case "ko":
+        return `새 앱이 확인을 통과하지 못해 아무것도 바뀌지 않았어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Nowa aplikacja nie przeszła sprawdzenia, więc nic się nie zmieniło. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `O novo app não passou na verificação, então nada mudou. O registro está em ${log}.`;
+      case "ru":
+        return `Новое приложение не прошло проверку, поэтому ничего не изменилось. Журнал находится в ${log}.`;
+      case "vi":
+        return `Ứng dụng mới không vượt qua bước kiểm tra, nên chưa có gì thay đổi. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `新应用未通过检查，因此没有任何改动。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `新的應用程式未通過檢查，因此沒有任何變更。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[Ţĥé ñéŵ áþþ ðîð ñöţ þášš îţš çĥéçķ, šö ñöţĥîñĝ çĥáñĝéð. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The new app did not pass its check, so nothing changed. The log is at ‬${log}‮.‬`;
+    }
+    return `The new app did not pass its check, so nothing changed. The log is at ${log}.`;
+  }
+  function updateBuiltEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وتغييرات أقدم`;
+      case "cs":
+        return `a starší změny`;
+      case "de":
+        return `und frühere Änderungen`;
+      case "es":
+        return `y cambios anteriores`;
+      case "fr":
+        return `et des changements plus anciens`;
+      case "ja":
+        return `ほか、それ以前の変更`;
+      case "ko":
+        return `그리고 이전 변경`;
+      case "pl":
+        return `i wcześniejsze zmiany`;
+      case "pt-BR":
+        return `e mudanças anteriores`;
+      case "ru":
+        return `и более ранние изменения`;
+      case "vi":
+        return `và các thay đổi trước đó`;
+      case "zh-Hans":
+        return `以及更早的更改`;
+      case "zh-Hant":
+        return `以及更早的變更`;
+      case "en-XA":
+        return `[áñð éáŕļîéŕ çĥáñĝéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮and earlier changes‬`;
+    }
+    return `and earlier changes`;
+  }
+  function updateBuiltFetchFailed(input2) {
+    const log = input2.log;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تنزيل التغييرات الجديدة، لذا لم يتغيّر شيء. السجل موجود في ${log}.`;
+      case "cs":
+        return `Nové změny se nepodařilo stáhnout, takže se nic nezměnilo. Protokol je v ${log}.`;
+      case "de":
+        return `Die neuen Änderungen ließen sich nicht laden, daher hat sich nichts geändert. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `Los nuevos cambios no se pudieron descargar, así que no cambió nada. El registro está en ${log}.`;
+      case "fr":
+        return `Les nouveaux changements n’ont pas pu être téléchargés ; rien n’a changé. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `新しい変更をダウンロードできなかったため、何も変わっていません。ログは ${log} にあります。`;
+      case "ko":
+        return `새 변경을 다운로드하지 못해 아무것도 바뀌지 않았어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Nowych zmian nie udało się pobrać, więc nic się nie zmieniło. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `Não foi possível baixar as novas mudanças, então nada mudou. O registro está em ${log}.`;
+      case "ru":
+        return `Новые изменения не удалось загрузить, поэтому ничего не изменилось. Журнал находится в ${log}.`;
+      case "vi":
+        return `Không tải xuống được các thay đổi mới, nên chưa có gì thay đổi. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `新的更改未能下载，因此没有任何改动。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `新的變更無法下載，因此沒有任何變更。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[Ţĥé ñéŵ çĥáñĝéš çöûļð ñöţ ƀé ðöŵñļöáðéð, šö ñöţĥîñĝ çĥáñĝéð. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The new changes could not be downloaded, so nothing changed. The log is at ‬${log}‮.‬`;
+    }
+    return `The new changes could not be downloaded, so nothing changed. The log is at ${log}.`;
+  }
+  function updateBuiltHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُبنى التطبيق الجديد على جهاز Mac هذا بينما تواصل عملك، ثم يُحفظ العمل الجاري ويُعاد تشغيل Infinitary.`;
+      case "cs":
+        return `Nová aplikace se sestaví na tomto Macu, zatímco dál pracujete. Potom se uloží běžící práce a Infinitary se restartuje.`;
+      case "de":
+        return `Die neue App wird auf diesem Mac gebaut, während du weiterarbeitest. Danach wird laufende Arbeit gesichert und Infinitary neu gestartet.`;
+      case "es":
+        return `La nueva app se compila en este Mac mientras sigues trabajando; después se guarda el trabajo en curso e Infinitary se reinicia.`;
+      case "fr":
+        return `La nouvelle app est compilée sur ce Mac pendant que vous continuez à travailler, puis le travail en cours est enregistré et Infinitary redémarre.`;
+      case "ja":
+        return `作業を続けている間に、この Mac で新しいアプリをビルドします。その後、実行中の作業を保存して Infinitary を再起動します。`;
+      case "ko":
+        return `계속 작업하는 동안 이 Mac에서 새 앱을 빌드하고, 그다음 실행 중인 작업을 저장한 뒤 Infinitary를 다시 시작해요.`;
+      case "pl":
+        return `Nowa aplikacja jest budowana na tym Macu, a ty możesz dalej pracować. Potem trwająca praca zostanie zapisana, a Infinitary uruchomi się ponownie.`;
+      case "pt-BR":
+        return `O novo app é compilado neste Mac enquanto você continua trabalhando; depois, o trabalho em andamento é salvo e o Infinitary reinicia.`;
+      case "ru":
+        return `Новое приложение собирается на этом Mac, пока вы продолжаете работать. Затем текущая работа сохраняется, и Infinitary перезапускается.`;
+      case "vi":
+        return `Ứng dụng mới được xây dựng trên máy Mac này trong khi bạn tiếp tục làm việc, sau đó công việc đang chạy được lưu và Infinitary khởi động lại.`;
+      case "zh-Hans":
+        return `新应用会在这台 Mac 上构建，期间你可以继续工作；随后会保存正在运行的工作并重新启动 Infinitary。`;
+      case "zh-Hant":
+        return `新的應用程式會在這台 Mac 上建置，期間你可以繼續工作；接著會儲存執行中的工作並重新啟動 Infinitary。`;
+      case "en-XA":
+        return `[Ţĥé ñéŵ áþþ îš ƀûîļţ öñ ţĥîš Ṁáç ŵĥîļé ýöû ķééþ ŵöŕķîñĝ. Ţĥéñ ŕûññîñĝ ŵöŕķ îš šáṽéð áñð Îñƒîñîţáŕý ŕéšţáŕţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The new app is built on this Mac while you keep working. Then running work is saved and Infinitary restarts.‬`;
+    }
+    return `The new app is built on this Mac while you keep working. Then running work is saved and Infinitary restarts.`;
+  }
+  function updateBuiltInstallFailed(input2) {
+    const log = input2.log;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تثبيت حزم التطبيق الجديد، لذا لم يتغيّر شيء. السجل موجود في ${log}.`;
+      case "cs":
+        return `Balíčky pro novou aplikaci se nenainstalovaly, takže se nic nezměnilo. Protokol je v ${log}.`;
+      case "de":
+        return `Die Pakete für die neue App ließen sich nicht installieren, daher hat sich nichts geändert. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `Los paquetes de la nueva app no se instalaron, así que no cambió nada. El registro está en ${log}.`;
+      case "fr":
+        return `Les paquets de la nouvelle app n’ont pas pu être installés ; rien n’a changé. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `新しいアプリのパッケージをインストールできなかったため、何も変わっていません。ログは ${log} にあります。`;
+      case "ko":
+        return `새 앱의 패키지를 설치하지 못해 아무것도 바뀌지 않았어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Nie udało się zainstalować zależności nowej aplikacji, więc nic się nie zmieniło. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `Os pacotes do novo app não foram instalados, então nada mudou. O registro está em ${log}.`;
+      case "ru":
+        return `Зависимости нового приложения не установились, поэтому ничего не изменилось. Журнал находится в ${log}.`;
+      case "vi":
+        return `Không cài đặt được các gói cho ứng dụng mới, nên chưa có gì thay đổi. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `新应用的软件包未能安装，因此没有任何改动。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `新應用程式的套件無法安裝，因此沒有任何變更。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[Ţĥé þáçķáĝéš ƒöŕ ţĥé ñéŵ áþþ ðîð ñöţ îñšţáļļ, šö ñöţĥîñĝ çĥáñĝéð. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The packages for the new app did not install, so nothing changed. The log is at ‬${log}‮.‬`;
+    }
+    return `The packages for the new app did not install, so nothing changed. The log is at ${log}.`;
+  }
+  function updateBuiltNeedsNode(input2) {
+    const command = input2.command;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج بناء التحديث إلى Node.js ${version2} أو أحدث. شغّل ${command} في Terminal، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Sestavení aktualizace potřebuje Node.js ${version2} nebo novější. Spusťte ${command} v Terminálu a zkuste to znovu.`;
+      case "de":
+        return `Zum Bauen des Updates wird Node.js ${version2} oder neuer gebraucht. Führe ${command} im Terminal aus und versuche es erneut.`;
+      case "es":
+        return `Para compilar la actualización hace falta Node.js ${version2} o posterior. Ejecuta ${command} en Terminal e inténtalo de nuevo.`;
+      case "fr":
+        return `La compilation de la mise à jour nécessite Node.js ${version2} ou une version ultérieure. Lancez ${command} dans le Terminal, puis réessayez.`;
+      case "ja":
+        return `アップデートのビルドには Node.js ${version2} 以降が必要です。ターミナルで ${command} を実行してから、もう一度お試しください。`;
+      case "ko":
+        return `업데이트를 빌드하려면 Node.js ${version2} 이상이 필요해요. 터미널에서 ${command} 명령을 실행한 후 다시 시도하세요.`;
+      case "pl":
+        return `Do zbudowania aktualizacji potrzebny jest Node.js ${version2} lub nowszy. Uruchom ${command} w Terminalu, a potem spróbuj ponownie.`;
+      case "pt-BR":
+        return `Para compilar a atualização é preciso ter o Node.js ${version2} ou posterior. Execute ${command} no Terminal e tente de novo.`;
+      case "ru":
+        return `Для сборки обновления нужен Node.js ${version2} или новее. Выполните ${command} в Терминале и попробуйте снова.`;
+      case "vi":
+        return `Để xây dựng bản cập nhật cần Node.js ${version2} trở lên. Chạy ${command} trong Terminal rồi thử lại.`;
+      case "zh-Hans":
+        return `构建更新需要 Node.js ${version2} 或更高版本。在终端中运行 ${command}，然后重试。`;
+      case "zh-Hant":
+        return `建置更新需要 Node.js ${version2} 或更新版本。在終端機中執行 ${command}，然後再試一次。`;
+      case "en-XA":
+        return `[Ɓûîļðîñĝ ţĥé ûþðáţé ñééðš Ñöðé.ĵš ${version2} öŕ ļáţéŕ. Ŕûñ ${command} îñ Ţéŕɱîñáļ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Building the update needs Node.js ‬${version2}‮ or later. Run ‬${command}‮ in Terminal, then try again.‬`;
+    }
+    return `Building the update needs Node.js ${version2} or later. Run ${command} in Terminal, then try again.`;
+  }
+  function updateBuiltNeedsTool(input2) {
+    const command = input2.command;
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج بناء التحديث إلى ${tool}. شغّل ${command} في Terminal، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Sestavení aktualizace potřebuje ${tool}. Spusťte ${command} v Terminálu a zkuste to znovu.`;
+      case "de":
+        return `Zum Bauen des Updates wird ${tool} gebraucht. Führe ${command} im Terminal aus und versuche es erneut.`;
+      case "es":
+        return `Para compilar la actualización hace falta ${tool}. Ejecuta ${command} en Terminal e inténtalo de nuevo.`;
+      case "fr":
+        return `La compilation de la mise à jour nécessite ${tool}. Lancez ${command} dans le Terminal, puis réessayez.`;
+      case "ja":
+        return `アップデートのビルドには ${tool} が必要です。ターミナルで ${command} を実行してから、もう一度お試しください。`;
+      case "ko":
+        return `업데이트를 빌드하려면 다음이 필요해요: ${tool}. 터미널에서 ${command} 명령을 실행한 후 다시 시도하세요.`;
+      case "pl":
+        return `Do zbudowania aktualizacji potrzebne jest: ${tool}. Uruchom ${command} w Terminalu, a potem spróbuj ponownie.`;
+      case "pt-BR":
+        return `Para compilar a atualização é preciso ter ${tool}. Execute ${command} no Terminal e tente de novo.`;
+      case "ru":
+        return `Для сборки обновления нужно: ${tool}. Выполните ${command} в Терминале и попробуйте снова.`;
+      case "vi":
+        return `Để xây dựng bản cập nhật cần ${tool}. Chạy ${command} trong Terminal rồi thử lại.`;
+      case "zh-Hans":
+        return `构建更新需要 ${tool}。在终端中运行 ${command}，然后重试。`;
+      case "zh-Hant":
+        return `建置更新需要 ${tool}。在終端機中執行 ${command}，然後再試一次。`;
+      case "en-XA":
+        return `[Ɓûîļðîñĝ ţĥé ûþðáţé ñééðš ${tool}. Ŕûñ ${command} îñ Ţéŕɱîñáļ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Building the update needs ‬${tool}‮. Run ‬${command}‮ in Terminal, then try again.‬`;
+    }
+    return `Building the update needs ${tool}. Run ${command} in Terminal, then try again.`;
+  }
+  function updateBuiltNoRecord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تذكر هذه النسخة المستودع الذي بُنيت منه، لذا لا يمكنها تحديث نفسها. ابنِها مرة أخرى من نسخة مستنسخة من مستودعك على GitHub.`;
+      case "cs":
+        return `Tato kopie neuvádí, z jakého repozitáře byla sestavena, takže se nemůže sama aktualizovat. Sestavte ji znovu z klonu svého repozitáře na GitHubu.`;
+      case "de":
+        return `Diese Kopie sagt nicht, aus welchem Repository sie gebaut wurde, daher kann sie sich nicht selbst aktualisieren. Baue sie neu aus einem Klon deines Repositorys auf GitHub.`;
+      case "es":
+        return `Esta copia no dice a partir de qué repositorio se compiló, así que no puede actualizarse sola. Vuelve a compilarla desde un clon de tu repositorio en GitHub.`;
+      case "fr":
+        return `Cette copie n’indique pas à partir de quel dépôt elle a été compilée ; elle ne peut donc pas se mettre à jour seule. Compilez-la de nouveau à partir d’un clone de votre dépôt sur GitHub.`;
+      case "ja":
+        return `このコピーにはビルド元のリポジトリの記録がないため、自分ではアップデートできません。GitHub にあるリポジトリのクローンから、もう一度ビルドしてください。`;
+      case "ko":
+        return `이 사본에는 어떤 저장소에서 빌드됐는지 기록이 없어 스스로 업데이트할 수 없어요. GitHub에 있는 저장소의 클론에서 다시 빌드하세요.`;
+      case "pl":
+        return `Ta kopia nie podaje, z jakiego repozytorium ją zbudowano, więc nie może sama się zaktualizować. Zbuduj ją ponownie z klonu swojego repozytorium na GitHubie.`;
+      case "pt-BR":
+        return `Esta cópia não diz a partir de qual repositório foi compilada, então não pode se atualizar sozinha. Compile-a de novo a partir de um clone do seu repositório no GitHub.`;
+      case "ru":
+        return `Эта копия не сообщает, из какого репозитория она собрана, поэтому не может обновиться сама. Соберите её снова из клона вашего репозитория на GitHub.`;
+      case "vi":
+        return `Bản sao này không cho biết nó được xây dựng từ kho mã nào, nên không thể tự cập nhật. Hãy xây dựng lại từ bản clone kho mã của bạn trên GitHub.`;
+      case "zh-Hans":
+        return `这份副本没有说明它构建自哪个仓库，因此无法自行更新。请从你在 GitHub 上的仓库的克隆重新构建。`;
+      case "zh-Hant":
+        return `這份副本沒有說明它建置自哪個儲存庫，因此無法自行更新。請從你在 GitHub 上的儲存庫的複製品重新建置。`;
+      case "en-XA":
+        return `[Ţĥîš çöþý ðöéš ñöţ šáý ŵĥîçĥ ŕéþöšîţöŕý îţ ŵáš ƀûîļţ ƒŕöɱ, šö îţ çáññöţ ûþðáţé îţšéļƒ. Ɓûîļð îţ áĝáîñ ƒŕöɱ á çļöñé öƒ ýöûŕ ŕéþöšîţöŕý öñ ĜîţĤûƀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This copy does not say which repository it was built from, so it cannot update itself. Build it again from a clone of your repository on GitHub.‬`;
+    }
+    return `This copy does not say which repository it was built from, so it cannot update itself. Build it again from a clone of your repository on GitHub.`;
+  }
+  function updateBuiltNotClosed(input2) {
+    const log = input2.log;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استغرق إغلاق Infinitary وقتًا أطول من اللازم، لذا لم يُثبَّت ${to}. السجل موجود في ${log}.`;
+      case "cs":
+        return `Zavření aplikace Infinitary trvalo příliš dlouho, takže se ${to} nenainstalovala. Protokol je v ${log}.`;
+      case "de":
+        return `Infinitary brauchte zu lange zum Schließen, daher wurde ${to} nicht installiert. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `Infinitary tardó demasiado en cerrarse, así que ${to} no se instaló. El registro está en ${log}.`;
+      case "fr":
+        return `Infinitary a mis trop de temps à se fermer ; ${to} n’a donc pas été installé. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `Infinitary の終了に時間がかかりすぎたため、${to} はインストールされませんでした。ログは ${log} にあります。`;
+      case "ko":
+        return `Infinitary가 닫히는 데 너무 오래 걸려 ${to}을(를) 설치하지 않았어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Infinitary zamykało się zbyt długo, więc nie zainstalowano ${to}. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `O Infinitary demorou demais para fechar, então ${to} não foi instalado. O registro está em ${log}.`;
+      case "ru":
+        return `Infinitary закрывался слишком долго, поэтому ${to} не установлено. Журнал находится в ${log}.`;
+      case "vi":
+        return `Infinitary mất quá nhiều thời gian để đóng, nên ${to} chưa được cài đặt. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `Infinitary 关闭用时过长，因此未安装 ${to}。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `Infinitary 關閉的時間過長，因此未安裝 ${to}。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ţööķ ţöö ļöñĝ ţö çļöšé, šö ${to} ŵáš ñöţ îñšţáļļéð. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary took too long to close, so ‬${to}‮ was not installed. The log is at ‬${log}‮.‬`;
+    }
+    return `Infinitary took too long to close, so ${to} was not installed. The log is at ${log}.`;
+  }
+  function updateBuiltNotInApplications() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقل Infinitary إلى Applications وافتح تلك النسخة قبل التحديث.`;
+      case "cs":
+        return `Před aktualizací přesuňte Infinitary do složky Aplikace a otevřete tuto kopii.`;
+      case "de":
+        return `Bewege Infinitary in den Ordner „Programme“ und öffne diese Kopie, bevor du aktualisierst.`;
+      case "es":
+        return `Mueve Infinitary a Aplicaciones y abre esa copia antes de actualizar.`;
+      case "fr":
+        return `Placez Infinitary dans Applications et ouvrez cette copie avant de mettre à jour.`;
+      case "ja":
+        return `アップデートする前に、Infinitary を「アプリケーション」に移動して、そのコピーを開いてください。`;
+      case "ko":
+        return `업데이트하기 전에 Infinitary를 응용 프로그램 폴더로 옮기고 그 사본을 여세요.`;
+      case "pl":
+        return `Przed aktualizacją przenieś Infinitary do folderu Aplikacje i otwórz tę kopię.`;
+      case "pt-BR":
+        return `Mova o Infinitary para Aplicativos e abra essa cópia antes de atualizar.`;
+      case "ru":
+        return `Перед обновлением переместите Infinitary в папку «Программы» и откройте эту копию.`;
+      case "vi":
+        return `Hãy chuyển Infinitary vào Ứng dụng (Applications) và mở bản sao đó trước khi cập nhật.`;
+      case "zh-Hans":
+        return `更新前，请将 Infinitary 移到“应用程序”并打开那份副本。`;
+      case "zh-Hant":
+        return `更新前，請將 Infinitary 移到「應用程式」並打開那份副本。`;
+      case "en-XA":
+        return `[Ṁöṽé Îñƒîñîţáŕý ţö Åþþļîçáţîöñš áñð öþéñ ţĥáţ çöþý ƀéƒöŕé ûþðáţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move Infinitary to Applications and open that copy before updating.‬`;
+    }
+    return `Move Infinitary to Applications and open that copy before updating.`;
+  }
+  function updateBuiltNotMoved(input2) {
+    const log = input2.log;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يسمح macOS للتحديث باستبدال هذه النسخة، لذا أُبقيت. اسمح لتطبيق Infinitary ضمن إدارة التطبيقات (App Management) في إعدادات النظام، ثم حاول مرة أخرى. السجل موجود في ${log}.`;
+      case "cs":
+        return `macOS nedovolil aktualizaci tuto kopii nahradit, takže zůstala zachována. Povolte Infinitary v části Správa aplikací v Nastavení systému a zkuste to znovu. Protokol je v ${log}.`;
+      case "de":
+        return `macOS ließ das Update diese Kopie nicht ersetzen, daher blieb sie erhalten. Erlaube Infinitary in den Systemeinstellungen unter „App-Verwaltung“ und versuche es erneut. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `macOS no permitió que la actualización sustituyera esta copia, así que se conservó. Permite Infinitary en Gestión de apps, en Ajustes del Sistema, e inténtalo de nuevo. El registro está en ${log}.`;
+      case "fr":
+        return `macOS n’a pas laissé la mise à jour remplacer cette copie ; elle a donc été conservée. Autorisez Infinitary dans Gestion des apps, dans Réglages Système, puis réessayez. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `macOS がこのコピーの置き換えを許可しなかったため、このコピーをそのまま残しました。システム設定の「アプリ管理」で Infinitary を許可してから、もう一度お試しください。ログは ${log} にあります。`;
+      case "ko":
+        return `macOS가 이 사본을 바꾸도록 허용하지 않아 이 사본을 그대로 유지했어요. 시스템 설정의 앱 관리에서 Infinitary를 허용한 후 다시 시도하세요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `macOS nie pozwolił aktualizacji zastąpić tej kopii, więc ją zachowano. Zezwól Infinitary w sekcji Zarządzanie aplikacjami w Ustawieniach systemowych, a potem spróbuj ponownie. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `O macOS não deixou a atualização substituir esta cópia, então ela foi mantida. Permita o Infinitary em Gerenciamento de Apps, nos Ajustes do Sistema, e tente de novo. O registro está em ${log}.`;
+      case "ru":
+        return `macOS не разрешила обновлению заменить эту копию, поэтому она осталась. Разрешите Infinitary в разделе «Управление приложениями» в Системных настройках и попробуйте снова. Журнал находится в ${log}.`;
+      case "vi":
+        return `macOS không cho bản cập nhật thay thế bản sao này, nên nó được giữ nguyên. Hãy cho phép Infinitary trong mục Quản lý ứng dụng (App Management) ở Cài đặt hệ thống rồi thử lại. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `macOS 不允许这次更新替换这份副本，因此保留了它。请在系统设置的“App 管理”中允许 Infinitary，然后重试。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `macOS 不允許這次更新取代這份副本，因此保留了它。請在系統設定的「App 管理」中允許 Infinitary，然後再試一次。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[ɱáçÖŠ ðîð ñöţ ļéţ ţĥé ûþðáţé ŕéþļáçé ţĥîš çöþý, šö îţ ŵáš ķéþţ. Åļļöŵ Îñƒîñîţáŕý ûñðéŕ Åþþ Ṁáñáĝéɱéñţ îñ Šýšţéɱ Šéţţîñĝš, ţĥéñ ţŕý áĝáîñ. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮macOS did not let the update replace this copy, so it was kept. Allow Infinitary under App Management in System Settings, then try again. The log is at ‬${log}‮.‬`;
+    }
+    return `macOS did not let the update replace this copy, so it was kept. Allow Infinitary under App Management in System Settings, then try again. The log is at ${log}.`;
+  }
+  function updateBuiltOtherCertificate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه النسخة غير موقّعة بشهادة جهاز Mac هذا، لذا لا يمكنها استبدال نفسها. ابنِها وثبّتها يدويًا مرة واحدة.`;
+      case "cs":
+        return `Tato kopie není podepsaná vlastním certifikátem tohoto Macu, takže se nemůže sama nahradit. Jednou ji sestavte a nainstalujte ručně.`;
+      case "de":
+        return `Diese Kopie ist nicht mit dem eigenen Zertifikat dieses Macs signiert, daher kann sie sich nicht selbst ersetzen. Baue und installiere sie einmal von Hand.`;
+      case "es":
+        return `Esta copia no está firmada con el certificado propio de este Mac, así que no puede sustituirse sola. Compílala e instálala a mano una vez.`;
+      case "fr":
+        return `Cette copie n’est pas signée avec le certificat propre à ce Mac ; elle ne peut donc pas se remplacer seule. Compilez-la et installez-la une fois à la main.`;
+      case "ja":
+        return `このコピーはこの Mac 自身の証明書で署名されていないため、自分を置き換えられません。一度だけ手動でビルドしてインストールしてください。`;
+      case "ko":
+        return `이 사본은 이 Mac의 자체 인증서로 서명되지 않아 스스로 바뀔 수 없어요. 한 번은 직접 빌드해서 설치하세요.`;
+      case "pl":
+        return `Ta kopia nie jest podpisana własnym certyfikatem tego Maca, więc nie może sama się zastąpić. Zbuduj ją i zainstaluj raz ręcznie.`;
+      case "pt-BR":
+        return `Esta cópia não está assinada com o certificado próprio deste Mac, então não pode se substituir sozinha. Compile e instale o app manualmente uma vez.`;
+      case "ru":
+        return `Эта копия не подписана собственным сертификатом этого Mac, поэтому не может заменить себя сама. Один раз соберите и установите её вручную.`;
+      case "vi":
+        return `Bản sao này không được ký bằng chứng chỉ riêng của máy Mac này, nên không thể tự thay thế. Hãy tự xây dựng và cài đặt một lần.`;
+      case "zh-Hans":
+        return `这份副本不是用这台 Mac 自己的证书签名的，因此无法替换自身。请手动构建并安装一次。`;
+      case "zh-Hant":
+        return `這份副本不是用這台 Mac 自己的憑證簽署的，因此無法取代自己。請手動建置並安裝一次。`;
+      case "en-XA":
+        return `[Ţĥîš çöþý îš ñöţ šîĝñéð ŵîţĥ ţĥîš Ṁáç'š öŵñ çéŕţîƒîçáţé, šö îţ çáññöţ ŕéþļáçé îţšéļƒ. Ɓûîļð áñð îñšţáļļ îţ ƀý ĥáñð öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This copy is not signed with this Mac's own certificate, so it cannot replace itself. Build and install it by hand once.‬`;
+    }
+    return `This copy is not signed with this Mac's own certificate, so it cannot replace itself. Build and install it by hand once.`;
+  }
+  function updateBuiltProgress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقدّم التحديث`;
+      case "cs":
+        return `Průběh aktualizace`;
+      case "de":
+        return `Fortschritt des Updates`;
+      case "es":
+        return `Progreso de la actualización`;
+      case "fr":
+        return `Progression de la mise à jour`;
+      case "ja":
+        return `アップデートの進行状況`;
+      case "ko":
+        return `업데이트 진행률`;
+      case "pl":
+        return `Postęp aktualizacji`;
+      case "pt-BR":
+        return `Progresso da atualização`;
+      case "ru":
+        return `Ход обновления`;
+      case "vi":
+        return `Tiến trình cập nhật`;
+      case "zh-Hans":
+        return `更新进度`;
+      case "zh-Hant":
+        return `更新進度`;
+      case "en-XA":
+        return `[Ûþðáţé þŕöĝŕéšš ~~~~~]`;
+      case "ar-XB":
+        return `‮Update progress‬`;
+    }
+    return `Update progress`;
+  }
+  function updateBuiltStepBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 3 من 4: بناء التطبيق الجديد وتوقيعه. يمكنك مواصلة العمل.`;
+      case "cs":
+        return `Krok 3 ze 4: sestavuje a podepisuje se nová aplikace. Můžete dál pracovat.`;
+      case "de":
+        return `Schritt 3 von 4: Die neue App wird gebaut und signiert. Du kannst weiterarbeiten.`;
+      case "es":
+        return `Paso 3 de 4: compilando y firmando la nueva app. Puedes seguir trabajando.`;
+      case "fr":
+        return `Étape 3 sur 4 : compilation et signature de la nouvelle app. Vous pouvez continuer à travailler.`;
+      case "ja":
+        return `ステップ 3/4：新しいアプリをビルドして署名しています。作業を続けられます。`;
+      case "ko":
+        return `4단계 중 3단계: 새 앱을 빌드하고 서명하고 있어요. 계속 작업해도 돼요.`;
+      case "pl":
+        return `Krok 3 z 4: budowanie i podpisywanie nowej aplikacji. Możesz dalej pracować.`;
+      case "pt-BR":
+        return `Etapa 3 de 4: compilando e assinando o novo app. Você pode continuar trabalhando.`;
+      case "ru":
+        return `Шаг 3 из 4: сборка и подпись нового приложения. Можно продолжать работу.`;
+      case "vi":
+        return `Bước 3/4: đang xây dựng và ký ứng dụng mới. Bạn có thể tiếp tục làm việc.`;
+      case "zh-Hans":
+        return `第 3 步，共 4 步：正在构建并签名新应用。你可以继续工作。`;
+      case "zh-Hant":
+        return `第 3 步，共 4 步：正在建置並簽署新的應用程式。你可以繼續工作。`;
+      case "en-XA":
+        return `[Šţéþ 3 öƒ 4: ƀûîļðîñĝ áñð šîĝñîñĝ ţĥé ñéŵ áþþ. Ýöû çáñ ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 3 of 4: building and signing the new app. You can keep working.‬`;
+    }
+    return `Step 3 of 4: building and signing the new app. You can keep working.`;
+  }
+  function updateBuiltStepCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 4 من 4: فحص التطبيق الجديد. يمكنك مواصلة العمل.`;
+      case "cs":
+        return `Krok 4 ze 4: kontroluje se nová aplikace. Můžete dál pracovat.`;
+      case "de":
+        return `Schritt 4 von 4: Die neue App wird geprüft. Du kannst weiterarbeiten.`;
+      case "es":
+        return `Paso 4 de 4: comprobando la nueva app. Puedes seguir trabajando.`;
+      case "fr":
+        return `Étape 4 sur 4 : vérification de la nouvelle app. Vous pouvez continuer à travailler.`;
+      case "ja":
+        return `ステップ 4/4：新しいアプリを確認しています。作業を続けられます。`;
+      case "ko":
+        return `4단계 중 4단계: 새 앱을 확인하고 있어요. 계속 작업해도 돼요.`;
+      case "pl":
+        return `Krok 4 z 4: sprawdzanie nowej aplikacji. Możesz dalej pracować.`;
+      case "pt-BR":
+        return `Etapa 4 de 4: verificando o novo app. Você pode continuar trabalhando.`;
+      case "ru":
+        return `Шаг 4 из 4: проверка нового приложения. Можно продолжать работу.`;
+      case "vi":
+        return `Bước 4/4: đang kiểm tra ứng dụng mới. Bạn có thể tiếp tục làm việc.`;
+      case "zh-Hans":
+        return `第 4 步，共 4 步：正在检查新应用。你可以继续工作。`;
+      case "zh-Hant":
+        return `第 4 步，共 4 步：正在檢查新的應用程式。你可以繼續工作。`;
+      case "en-XA":
+        return `[Šţéþ 4 öƒ 4: çĥéçķîñĝ ţĥé ñéŵ áþþ. Ýöû çáñ ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 4 of 4: checking the new app. You can keep working.‬`;
+    }
+    return `Step 4 of 4: checking the new app. You can keep working.`;
+  }
+  function updateBuiltStepFetch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 1 من 4: تنزيل التغييرات الجديدة. يمكنك مواصلة العمل.`;
+      case "cs":
+        return `Krok 1 ze 4: stahují se nové změny. Můžete dál pracovat.`;
+      case "de":
+        return `Schritt 1 von 4: Die neuen Änderungen werden geladen. Du kannst weiterarbeiten.`;
+      case "es":
+        return `Paso 1 de 4: descargando los nuevos cambios. Puedes seguir trabajando.`;
+      case "fr":
+        return `Étape 1 sur 4 : téléchargement des nouveaux changements. Vous pouvez continuer à travailler.`;
+      case "ja":
+        return `ステップ 1/4：新しい変更をダウンロードしています。作業を続けられます。`;
+      case "ko":
+        return `4단계 중 1단계: 새 변경을 다운로드하고 있어요. 계속 작업해도 돼요.`;
+      case "pl":
+        return `Krok 1 z 4: pobieranie nowych zmian. Możesz dalej pracować.`;
+      case "pt-BR":
+        return `Etapa 1 de 4: baixando as novas mudanças. Você pode continuar trabalhando.`;
+      case "ru":
+        return `Шаг 1 из 4: загрузка новых изменений. Можно продолжать работу.`;
+      case "vi":
+        return `Bước 1/4: đang tải xuống các thay đổi mới. Bạn có thể tiếp tục làm việc.`;
+      case "zh-Hans":
+        return `第 1 步，共 4 步：正在下载新的更改。你可以继续工作。`;
+      case "zh-Hant":
+        return `第 1 步，共 4 步：正在下載新的變更。你可以繼續工作。`;
+      case "en-XA":
+        return `[Šţéþ 1 öƒ 4: ðöŵñļöáðîñĝ ţĥé ñéŵ çĥáñĝéš. Ýöû çáñ ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 1 of 4: downloading the new changes. You can keep working.‬`;
+    }
+    return `Step 1 of 4: downloading the new changes. You can keep working.`;
+  }
+  function updateBuiltStepInstall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 2 من 4: تثبيت الحزم. يمكنك مواصلة العمل.`;
+      case "cs":
+        return `Krok 2 ze 4: instalují se balíčky. Můžete dál pracovat.`;
+      case "de":
+        return `Schritt 2 von 4: Pakete werden installiert. Du kannst weiterarbeiten.`;
+      case "es":
+        return `Paso 2 de 4: instalando paquetes. Puedes seguir trabajando.`;
+      case "fr":
+        return `Étape 2 sur 4 : installation des paquets. Vous pouvez continuer à travailler.`;
+      case "ja":
+        return `ステップ 2/4：パッケージをインストールしています。作業を続けられます。`;
+      case "ko":
+        return `4단계 중 2단계: 패키지를 설치하고 있어요. 계속 작업해도 돼요.`;
+      case "pl":
+        return `Krok 2 z 4: instalowanie zależności. Możesz dalej pracować.`;
+      case "pt-BR":
+        return `Etapa 2 de 4: instalando pacotes. Você pode continuar trabalhando.`;
+      case "ru":
+        return `Шаг 2 из 4: установка зависимостей. Можно продолжать работу.`;
+      case "vi":
+        return `Bước 2/4: đang cài đặt các gói. Bạn có thể tiếp tục làm việc.`;
+      case "zh-Hans":
+        return `第 2 步，共 4 步：正在安装软件包。你可以继续工作。`;
+      case "zh-Hant":
+        return `第 2 步，共 4 步：正在安裝套件。你可以繼續工作。`;
+      case "en-XA":
+        return `[Šţéþ 2 öƒ 4: îñšţáļļîñĝ þáçķáĝéš. Ýöû çáñ ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 2 of 4: installing packages. You can keep working.‬`;
+    }
+    return `Step 2 of 4: installing packages. You can keep working.`;
+  }
+  function updateBuiltUnwritable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لـ Infinitary استبدال هذه النسخة، لأن هذا الحساب لا يملك صلاحية تغييرها في Applications.`;
+      case "cs":
+        return `Infinitary nemůže tuto kopii nahradit, protože ji tento účet nesmí ve složce Aplikace měnit.`;
+      case "de":
+        return `Infinitary kann diese Kopie nicht ersetzen, weil dieser Account sie im Ordner „Programme“ nicht ändern darf.`;
+      case "es":
+        return `Infinitary no puede sustituir esta copia porque esta cuenta no puede cambiarla en Aplicaciones.`;
+      case "fr":
+        return `Infinitary ne peut pas remplacer cette copie, car ce compte n’a pas le droit de la modifier dans Applications.`;
+      case "ja":
+        return `このアカウントでは「アプリケーション」にあるこのコピーを変更できないため、Infinitary はこのコピーを置き換えられません。`;
+      case "ko":
+        return `이 계정은 응용 프로그램 폴더에서 이 사본을 변경할 수 없어 Infinitary가 이 사본을 바꿀 수 없어요.`;
+      case "pl":
+        return `Infinitary nie może zastąpić tej kopii, bo to konto nie może jej zmieniać w folderze Aplikacje.`;
+      case "pt-BR":
+        return `O Infinitary não pode substituir esta cópia porque esta conta não pode alterá-la em Aplicativos.`;
+      case "ru":
+        return `Infinitary не может заменить эту копию, потому что эта учётная запись не может изменять её в папке «Программы».`;
+      case "vi":
+        return `Infinitary không thể thay thế bản sao này vì tài khoản này không được phép thay đổi nó trong Ứng dụng (Applications).`;
+      case "zh-Hans":
+        return `Infinitary 无法替换这份副本，因为此账户不能更改“应用程序”中的它。`;
+      case "zh-Hant":
+        return `Infinitary 無法取代這份副本，因為這個帳號不能變更「應用程式」中的它。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ŕéþļáçé ţĥîš çöþý, ƀéçáûšé ţĥîš áççöûñţ ɱáý ñöţ çĥáñĝé îţ îñ Åþþļîçáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot replace this copy, because this account may not change it in Applications.‬`;
+    }
+    return `Infinitary cannot replace this copy, because this account may not change it in Applications.`;
+  }
+  function updateBuiltWentBack(input2) {
+    const from = input2.from;
+    const log = input2.log;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ ${to}، لذا عاد Infinitary إلى ${from}. السجل موجود في ${log}.`;
+      case "cs":
+        return `Verze ${to} se nespustila, takže se Infinitary vrátila k verzi ${from}. Protokol je v ${log}.`;
+      case "de":
+        return `${to} ist nicht gestartet, daher ist Infinitary zu ${from} zurückgekehrt. Das Protokoll liegt unter ${log}.`;
+      case "es":
+        return `${to} no se inició, así que Infinitary volvió a ${from}. El registro está en ${log}.`;
+      case "fr":
+        return `${to} n’a pas démarré ; Infinitary est donc revenu à ${from}. Le journal se trouve dans ${log}.`;
+      case "ja":
+        return `${to} が起動しなかったため、Infinitary は ${from} に戻りました。ログは ${log} にあります。`;
+      case "ko":
+        return `${to}이(가) 시작되지 않아 Infinitary가 ${from}(으)로 돌아갔어요. 로그는 ${log}에 있어요.`;
+      case "pl":
+        return `Wersja ${to} się nie uruchomiła, więc Infinitary wróciło do wersji ${from}. Dziennik jest w ${log}.`;
+      case "pt-BR":
+        return `${to} não iniciou, então o Infinitary voltou para ${from}. O registro está em ${log}.`;
+      case "ru":
+        return `Версия ${to} не запустилась, поэтому Infinitary вернулся к версии ${from}. Журнал находится в ${log}.`;
+      case "vi":
+        return `${to} không khởi động được, nên Infinitary đã quay về ${from}. Nhật ký nằm ở ${log}.`;
+      case "zh-Hans":
+        return `${to} 未能启动，因此 Infinitary 已回到 ${from}。日志位于 ${log}。`;
+      case "zh-Hant":
+        return `${to} 無法啟動，因此 Infinitary 已回到 ${from}。記錄檔位於 ${log}。`;
+      case "en-XA":
+        return `[${to} ðîð ñöţ šţáŕţ, šö Îñƒîñîţáŕý ŵéñţ ƀáçķ ţö ${from}. Ţĥé ļöĝ îš áţ ${log}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${to}‮ did not start, so Infinitary went back to ‬${from}‮. The log is at ‬${log}‮.‬`;
+    }
+    return `${to} did not start, so Infinitary went back to ${from}. The log is at ${log}.`;
+  }
   function updateCaskFailed(input2) {
     const command = input2.command;
     switch (currentLanguage()) {
@@ -305491,6 +306384,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiVoiceSubmit,
     uiVoiceTaskPrompt,
     updateAlreadyInstalling,
+    updateBuiltApart,
+    updateBuiltApartOffer,
+    updateBuiltBuildFailed,
+    updateBuiltBusy,
+    updateBuiltCancel,
+    updateBuiltChanges,
+    updateBuiltCheckFailed,
+    updateBuiltEarlier,
+    updateBuiltFetchFailed,
+    updateBuiltHow,
+    updateBuiltInstallFailed,
+    updateBuiltNeedsNode,
+    updateBuiltNeedsTool,
+    updateBuiltNoRecord,
+    updateBuiltNotClosed,
+    updateBuiltNotInApplications,
+    updateBuiltNotMoved,
+    updateBuiltOtherCertificate,
+    updateBuiltProgress,
+    updateBuiltStepBuild,
+    updateBuiltStepCheck,
+    updateBuiltStepFetch,
+    updateBuiltStepInstall,
+    updateBuiltUnwritable,
+    updateBuiltWentBack,
     updateCaskFailed,
     updateChannelNotRecorded,
     updateDownloadChecksum,
@@ -313083,6 +314001,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiVoiceSubmit": [],
     "uiVoiceTaskPrompt": [],
     "updateAlreadyInstalling": [],
+    "updateBuiltApart": ["branch", "commit"],
+    "updateBuiltApartOffer": ["branch", "commit"],
+    "updateBuiltBuildFailed": ["log"],
+    "updateBuiltBusy": [],
+    "updateBuiltCancel": [],
+    "updateBuiltChanges": [],
+    "updateBuiltCheckFailed": ["log"],
+    "updateBuiltEarlier": [],
+    "updateBuiltFetchFailed": ["log"],
+    "updateBuiltHow": [],
+    "updateBuiltInstallFailed": ["log"],
+    "updateBuiltNeedsNode": ["command", "version"],
+    "updateBuiltNeedsTool": ["command", "tool"],
+    "updateBuiltNoRecord": [],
+    "updateBuiltNotClosed": ["log", "to"],
+    "updateBuiltNotInApplications": [],
+    "updateBuiltNotMoved": ["log"],
+    "updateBuiltOtherCertificate": [],
+    "updateBuiltProgress": [],
+    "updateBuiltStepBuild": [],
+    "updateBuiltStepCheck": [],
+    "updateBuiltStepFetch": [],
+    "updateBuiltStepInstall": [],
+    "updateBuiltUnwritable": [],
+    "updateBuiltWentBack": ["from", "log", "to"],
     "updateCaskFailed": ["command"],
     "updateChannelNotRecorded": [],
     "updateDownloadChecksum": [],
@@ -328576,6 +329519,7 @@ ${startersHtml()}`;
      */
     allowPasswordFree: literal(true).optional()
   });
+  const UPDATE_BUILD_STEPS = ["fetch", "install", "build", "check"];
   object({
     currentVersion: string(),
     /** The subscription the status was read for. */
@@ -328634,7 +329578,20 @@ ${startersHtml()}`;
     source: object({
       branch: string(),
       behind: number().int().min(0),
-      held: _enum(["edited", "ahead"]).optional()
+      held: _enum(["edited", "ahead"]).optional(),
+      /**
+       * An app built from its repository on this computer, which builds its
+       * own updates (`update-built-here.md`): the newest changes the branch
+       * has that this copy lacks, newest first, with `more` when there are
+       * earlier ones; `apart` when the branch's history does not have this
+       * copy's commit; and the step of a build under way.
+       */
+      built: object({
+        changes: array(string()),
+        more: literal(true).optional(),
+        apart: literal(true).optional(),
+        step: _enum(UPDATE_BUILD_STEPS).optional()
+      }).optional()
     }).optional(),
     /**
      * The paired phone or Mac, by its name, that started the update under way

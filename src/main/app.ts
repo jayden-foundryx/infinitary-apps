@@ -102,6 +102,7 @@ import {
 } from "./host/nativeSecrets";
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { followWindowHiding } from "./host/outsideWords";
+import { claimRepositorySwap } from "./host/repositoryUpdates";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
@@ -184,6 +185,14 @@ if (devStarterDir) {
 }
 /** A run from source that quits with its last window: every one but the starter's. */
 const quitsWithWindow = isDev && !devStarterDir;
+// The new app of an update built on this Mac says its main process runs, so the
+// swap that waits for it keeps it (docs/alpha.md, "Updates built on this Mac").
+if (!isDev && hostPlatform() === "darwin")
+  claimRepositorySwap({
+    packaged: true,
+    flavor: packagedFlavor(readPackageJsonAt(app.getAppPath())),
+    resourcesDir: process.resourcesPath,
+  });
 const isRelease = !isDev && packagedFlavor(readPackageJsonAt(app.getAppPath())) === "release";
 // Windows files the app's windows and notifications under the identity its
 // Start menu entry carries (./windowsStartup.ts).
@@ -1114,7 +1123,7 @@ export async function startApp(
                 chooseRecoveryPaths: chooseSecretRecoveryPaths,
                 ...(host.capture ? { capturePanel: host.capture.capturePanel } : {}),
                 // Only a window installs an update on a Mac that updates itself.
-                installsUpdates: Boolean(host.macUpdates),
+                installsUpdates: Boolean(host.macUpdates || host.repositoryUpdates),
                 programReplaced,
                 ...(starter ? { starter } : {}),
                 ...(startedAt === undefined ? {} : { startedAt }),
@@ -1296,6 +1305,7 @@ export async function startApp(
         updates: createInstalledUpdateChecker({
           app: { ...host.app, userDataDir: dataDir },
           ...(host.macUpdates ? { macDriver: host.macUpdates } : {}),
+          ...(host.repositoryUpdates ? { repository: host.repositoryUpdates } : {}),
           openExternal: (url) => host.openExternal(url),
           ...(host.relaunch ? { relaunch: host.relaunch } : {}),
           // A Windows window follows its home's version by its installer once
@@ -1313,7 +1323,7 @@ export async function startApp(
             : {}),
           // Beside a command's first mate, an update this window installs waits for
           // that first mate to save its crew's work, and holds it saved meanwhile.
-          ...(besideRun && host.macUpdates
+          ...(besideRun && (host.macUpdates || host.repositoryUpdates)
             ? {
                 work: crewWorkHeldThere((step) => shell.dispatch("inf:update:hold", [step])),
               }

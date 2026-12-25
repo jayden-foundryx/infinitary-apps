@@ -2,6 +2,7 @@ import { packageLauncher } from "@core/helper/launcher";
 import type { HostCapabilities } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import type { SecretClipboard } from "@core/secrets/clipboard";
+import { builtHere } from "@core/update/repositoryBuild";
 import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import {
@@ -41,6 +42,8 @@ import { outsideNotifications } from "./outsideWords";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
+import { repositoryUpdateStandIn } from "./repositoryUpdateStandIn";
+import { createRepositoryUpdateDriver } from "./repositoryUpdates";
 import { createSecretRecoveryDialogs } from "./secretRecoveryDialogs";
 import { createSetAsideProcessSpawner } from "./setAsideProcess";
 import { createSqlProcessSpawner } from "./sqlProcess";
@@ -220,6 +223,11 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
   // A copied value still on the clipboard leaves with the app (docs/secrets.md,
   // "Copying a value"); each writer's clear runs synchronously inside.
   if (secretClipboard) app.on("will-quit", () => void secretClipboard.clear());
+  const builtFromRepository = builtHere({
+    packaged: app.isPackaged,
+    flavor: app.isPackaged ? packagedFlavor(readPackageJsonAt(app.getAppPath())) : "dev",
+    resourcesDir: process.resourcesPath,
+  });
   return {
     ...(options.secrets
       ? {
@@ -259,9 +267,23 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     app.isPackaged &&
     !isolatedUserDataDir &&
     packagedFlavor(readPackageJsonAt(app.getAppPath())) === "release" &&
+    !builtFromRepository &&
     options.prepareUpdateRestart
       ? { macUpdates: createMacUpdateDriver(options.prepareUpdateRestart) }
       : {}),
+    // An app built from a repository on this Mac builds its own updates (docs/alpha.md).
+    ...(() => {
+      const standIn = repositoryUpdateStandIn(process.env, app.isPackaged, () => app.quit());
+      if (standIn) return { repositoryUpdates: standIn };
+      const driver =
+        hostPlatform() === "darwin" &&
+        builtFromRepository?.build &&
+        !isolatedUserDataDir &&
+        options.prepareUpdateRestart
+          ? createRepositoryUpdateDriver(options.prepareUpdateRestart)
+          : undefined;
+      return driver ? { repositoryUpdates: { driver } } : {};
+    })(),
     // A development or test run may stand in a direct copy's update (macUpdateStandIn.ts).
     ...(() => {
       const standIn = macUpdateStandIn(process.env, app.isPackaged);

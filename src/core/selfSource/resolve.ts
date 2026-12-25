@@ -34,6 +34,9 @@ export type SelfSourceLocation = {
   sourceCommit?: string | null;
 };
 
+/** A source index as its file holds it, before any check of its shape. */
+export const readIndexFile = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
+
 /** The commit a build names: an installed build's index's, or a clean source run's. */
 const commitOf = (location: SelfSourceLocation, indexed: string | null): string | null =>
   location.isPackaged ? indexed : (location.sourceCommit ?? null);
@@ -99,11 +102,11 @@ export function readSelfSource(
     availability: "unavailable",
   };
   try {
-    const map = sourceMapSchema.parse(JSON.parse(readFileSync(index, "utf8")));
+    const map = sourceMapSchema.parse(readIndexFile(index));
     // The development map indexes an earlier snapshot, not the mutable checkout.
     if (location.isPackaged) {
       const outer = sourceMapSchema.parse(
-        JSON.parse(readFileSync(join(location.resourcesPath, "self-map.json"), "utf8")),
+        readIndexFile(join(location.resourcesPath, "self-map.json")),
       );
       if (map.version !== location.version || JSON.stringify(map) !== JSON.stringify(outer))
         throw new Error("The installed app and its source metadata disagree.");
@@ -148,7 +151,7 @@ export function readSelfSourceIdentity(
   };
   if (!location.isPackaged) return identity;
   try {
-    const read = (path: string) => sourceMapSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+    const read = (path: string) => sourceMapSchema.parse(readIndexFile(path));
     const map = read(join(resolveSelfSourceDir(location), "self-map.json"));
     const outer = read(join(location.resourcesPath, "self-map.json"));
     if (map.version !== location.version || JSON.stringify(map) !== JSON.stringify(outer))

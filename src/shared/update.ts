@@ -53,6 +53,13 @@ export const updateInstallOptionsSchema = z.strictObject({
 });
 export type UpdateInstallOptions = z.infer<typeof updateInstallOptionsSchema>;
 
+/**
+ * The steps of an update this computer builds itself (docs/alpha.md,
+ * "Updates built on this Mac"), in order, before the crew's work is saved.
+ */
+export const UPDATE_BUILD_STEPS = ["fetch", "install", "build", "check"] as const;
+export type UpdateBuildStep = (typeof UPDATE_BUILD_STEPS)[number];
+
 export const updateStatusSchema = z.object({
   currentVersion: z.string(),
   /** The subscription the status was read for. */
@@ -115,6 +122,21 @@ export const updateStatusSchema = z.object({
       branch: z.string(),
       behind: z.number().int().min(0),
       held: z.enum(["edited", "ahead"]).optional(),
+      /**
+       * An app built from its repository on this computer, which builds its
+       * own updates (`update-built-here.md`): the newest changes the branch
+       * has that this copy lacks, newest first, with `more` when there are
+       * earlier ones; `apart` when the branch's history does not have this
+       * copy's commit; and the step of a build under way.
+       */
+      built: z
+        .object({
+          changes: z.array(z.string()),
+          more: z.literal(true).optional(),
+          apart: z.literal(true).optional(),
+          step: z.enum(UPDATE_BUILD_STEPS).optional(),
+        })
+        .optional(),
     })
     .optional(),
   /**

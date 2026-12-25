@@ -17,7 +17,7 @@ import { createHomeUpdates } from "./homeUpdate";
 export function dispatcherHomeUpdates({ services, host, emit, ownWindow }: CoreDispatcherOptions) {
   const homeUpdates = createHomeUpdates({
     updates: services.updateChecker,
-    ...(ownWindow && host.macUpdates
+    ...(ownWindow && (host.macUpdates || host.repositoryUpdates)
       ? {
           window: {
             open: () => ownWindow.open(),
