@@ -3371,6 +3371,9 @@
     <string name="localYesUpdateThere">Infinitary bleibt dort, wie es ist, bis die Person an diesem Computer dieses Update zulässt.</string>
     <string name="localYesWaitingOn">Wartet auf Zustimmung an %1$s.</string>
     <string name="localYesWhy">Deine Organisation verlangt eine Zustimmung an diesem Computer, bevor ein anderes Gerät ihn steuert.</string>
+    <string name="mainSessionAskBody">Deine Freigabe-Einstellung hält diesen Aufruf an, bis du antwortest. Auch mit einem Ja kann er die eigenen Dateien deines Projekts nicht ändern, und er hat keine Anmeldung.</string>
+    <string name="mainSessionAskTitle">Darf die Unterhaltung zu %1$s diesen Aufruf ausführen?</string>
+    <string name="mainSessionAskTitleGeneral">Darf diese Unterhaltung diesen Aufruf ausführen?</string>
     <string name="mainSessionCardUnread">Eine Karte, die nicht mehr gelesen werden kann</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">%1$s Karte wartet</item>

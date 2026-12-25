@@ -3603,6 +3603,9 @@
     <string name="localYesUpdateThere">Aplikace Infinitary tam zůstane beze změny, dokud tuto aktualizaci nepovolí osoba u toho počítače.</string>
     <string name="localYesWaitingOn">Čeká se na souhlas na počítači %1$s.</string>
     <string name="localYesWhy">Vaše organizace vyžaduje na tomto počítači souhlas, než ho začne ovládat jiné zařízení.</string>
+    <string name="mainSessionAskBody">Vaše nastavení schvalování drží toto volání, dokud neodpovíte. Ani se souhlasem nemůže měnit vlastní soubory projektu a nemá žádné přihlášení.</string>
+    <string name="mainSessionAskTitle">Povolit konverzaci projektu %1$s toto volání?</string>
+    <string name="mainSessionAskTitleGeneral">Povolit této konverzaci toto volání?</string>
     <string name="mainSessionCardUnread">Karta, kterou už nelze načíst</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">Čeká %1$s karta</item>

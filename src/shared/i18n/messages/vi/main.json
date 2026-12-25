@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Thiết lập phê duyệt của bạn giữ lệnh gọi này cho đến khi bạn trả lời. Dù bạn đồng ý, nó không thể thay đổi tệp của chính dự án và không mang theo đăng nhập nào.",
+  "mainSessionAskTitle": "Cho phép cuộc trò chuyện {project} thực hiện lệnh gọi này?",
+  "mainSessionAskTitleGeneral": "Cho phép cuộc trò chuyện này thực hiện lệnh gọi này?",
   "mainSessionCardUnread": "Thẻ không còn đọc được",
   "mainSessionCardsWaiting": {
     "plural": "count",

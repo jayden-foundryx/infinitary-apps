@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "Infinitary sigue igual allí hasta que la persona en esa computadora permita esta actualización.";
 "localYesWaitingOn" = "Esperando permiso en %1$@.";
 "localYesWhy" = "Tu organización pide un permiso en esta computadora antes de que otro dispositivo la controle.";
+"mainSessionAskBody" = "Tu ajuste de aprobación retiene esta llamada hasta que respondas. Ni con un sí puede cambiar los archivos propios de tu proyecto, y no lleva ningún inicio de sesión.";
+"mainSessionAskTitle" = "¿Permitir que la conversación de %1$@ haga esta llamada?";
+"mainSessionAskTitleGeneral" = "¿Permitir que esta conversación haga esta llamada?";
 "mainSessionCardUnread" = "Una tarjeta que ya no se puede leer";
 "mainSessionEmpty" = "Primero escribe un mensaje o adjunta algo.";
 "mainSessionGeneral" = "General";

@@ -1,6 +1,7 @@
 # The action gate
 
 Every tool call a crewmate makes passes one action gate, on every model: Claude's client, Pi and Antigravity.
+A main session's calls pass the same gate, and a stopped one goes up as a card in its conversation ([main sessions](main-sessions.md), "Approvals in the conversation").
 The gate reads the crew's approval mode, the person's Crew actions pick within the organization's policy ([managed policy](managed-policy.md), "Approval modes"), and decides whether the call runs.
 A crewmate on any model can therefore work under every mode, and routing leaves no model out for the mode.
 

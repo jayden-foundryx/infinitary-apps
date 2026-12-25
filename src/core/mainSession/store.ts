@@ -117,6 +117,31 @@ export class MainSessionStore {
     return row ? parsed(row.entry_json) : undefined;
   }
 
+  /** The ids of the cards whose entries begin with `prefix`, in the order they were added. */
+  cardsUnder(sessionId: string, prefix: string): string[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT entry_json FROM main_session_entries
+       WHERE id >= ? AND id < ? AND session_id = ? AND type = 'card' ORDER BY seq`,
+    ).all(prefix, `${prefix}\u{10ffff}`, sessionId) as { entry_json: string }[];
+    return rows.flatMap((row) => {
+      const entry = parsed(row.entry_json);
+      return entry.type === "card" ? [entry.cardId] : [];
+    });
+  }
+
+  /** The captain's newest message in a conversation. */
+  lastFromCaptain(sessionId: string): MainSessionEntry | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT entry_json FROM main_session_entries
+       WHERE session_id = ? AND type = 'captain' ORDER BY seq DESC LIMIT 1`,
+    ).get(sessionId) as { entry_json: string } | undefined;
+    return row && parsed(row.entry_json);
+  }
+
   /** What one of the captain's messages brought with it. */
   keptWith(id: string): KeptWith {
     // i18n-exempt: SQL, never shown to a person

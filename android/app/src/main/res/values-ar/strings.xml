@@ -3835,6 +3835,9 @@
     <string name="localYesUpdateThere">يبقى Infinitary هناك كما هو حتى يسمح الشخص عند ذلك الكمبيوتر بهذا التحديث.</string>
     <string name="localYesWaitingOn">بانتظار موافقة على %1$s.</string>
     <string name="localYesWhy">تطلب مؤسستك موافقة على هذا الحاسوب قبل أن يتحكم فيه جهاز آخر.</string>
+    <string name="mainSessionAskBody">إعداد الموافقة لديك يوقف هذا الاستدعاء حتى تجيب. لا تتيح موافقتك له تغيير ملفات مشروعك نفسها، ولا يحمل أي تسجيل دخول.</string>
+    <string name="mainSessionAskTitle">هل تسمح لمحادثة %1$s بإجراء هذا الاستدعاء؟</string>
+    <string name="mainSessionAskTitleGeneral">هل تسمح لهذه المحادثة بإجراء هذا الاستدعاء؟</string>
     <string name="mainSessionCardUnread">بطاقة لم تعد قراءتها ممكنة</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="zero">لا بطاقات في الانتظار</item>

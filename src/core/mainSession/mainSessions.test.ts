@@ -48,6 +48,11 @@ function world(
   const cutOff = vi.fn();
   const removeFiles = vi.fn(async () => {});
   let cards: Card[] = [];
+  const approvals = {
+    resume: vi.fn(),
+    withdraw: vi.fn(() => "Taken down."),
+    withdrawGone: vi.fn(),
+  };
   const sessions = new MainSessions({
     store,
     inbox,
@@ -59,6 +64,7 @@ function world(
     removeFiles,
     firstmate: first.agent,
     openCards: () => cards,
+    approvals,
     open: async (id, _project, tools) => {
       opened.push(tools);
       const session = await factory.open({ owner: id } as Parameters<typeof factory.open>[0]);
@@ -86,6 +92,7 @@ function world(
     factory,
     pushes,
     cutOff,
+    approvals,
     removeFiles,
     showCards: (next: Card[]) => {
       cards = next;
@@ -493,5 +500,38 @@ describe("a handover", () => {
       expect.objectContaining({ cardId: "card-own" }),
     ]);
     expect(await w.call("handed_over", {})).toContain("a card waiting on the captain");
+  });
+});
+
+describe("an approval's card", () => {
+  it("is told when it goes up, and its answer opens a turn", async () => {
+    const w = world();
+    say(w, "Try the build");
+    await tick();
+    await answer(w, "It waits on your answer.");
+    expect(await w.call("withdraw_approval", { call: "act-1" })).toBe("Taken down.");
+    expect(w.approvals.withdraw).toHaveBeenCalledWith(PROJECT, "act-1");
+
+    const entry = { type: "card" as const, id: "card-1", at: 1, cardId: "card-main-ask" };
+    w.sessions.approvalMoved(PROJECT, [entry]);
+    expect(w.pushes.at(-1)?.entries).toEqual([entry]);
+    const turns = playing(w).prompts.length;
+    w.inbox.enqueue(MainSessions.laneOf(PROJECT), "[approval] Allowed.", "card-main-ask", "agent");
+    w.sessions.approvalMoved(PROJECT, []);
+    await tick();
+    expect(playing(w).prompts).toHaveLength(turns + 1);
+    expect(playing(w).prompts.at(-1)?.text).toContain("[approval] Allowed.");
+  });
+
+  it("is read again at the start and goes with its project or the purge", async () => {
+    const w = world();
+    w.sessions.start();
+    expect(w.approvals.resume).toHaveBeenCalledOnce();
+    w.sessions.tick();
+    const gone = w.approvals.withdrawGone.mock.lastCall?.[0] as (id: string) => boolean;
+    expect([GENERAL_MAIN_SESSION, PROJECT, "removed"].map(gone)).toEqual([false, false, true]);
+    await w.sessions.purge();
+    const all = w.approvals.withdrawGone.mock.lastCall?.[0] as (id: string) => boolean;
+    expect(all(PROJECT)).toBe(true);
   });
 });

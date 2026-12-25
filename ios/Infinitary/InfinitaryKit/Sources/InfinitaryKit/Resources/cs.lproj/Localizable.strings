@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "Aplikace Infinitary tam zůstane beze změny, dokud tuto aktualizaci nepovolí osoba u toho počítače.";
 "localYesWaitingOn" = "Čeká se na souhlas na počítači %1$@.";
 "localYesWhy" = "Vaše organizace vyžaduje na tomto počítači souhlas, než ho začne ovládat jiné zařízení.";
+"mainSessionAskBody" = "Vaše nastavení schvalování drží toto volání, dokud neodpovíte. Ani se souhlasem nemůže měnit vlastní soubory projektu a nemá žádné přihlášení.";
+"mainSessionAskTitle" = "Povolit konverzaci projektu %1$@ toto volání?";
+"mainSessionAskTitleGeneral" = "Povolit této konverzaci toto volání?";
 "mainSessionCardUnread" = "Karta, kterou už nelze načíst";
 "mainSessionEmpty" = "Nejdřív napište zprávu nebo něco přiložte.";
 "mainSessionGeneral" = "Obecné";

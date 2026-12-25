@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "Infinitary pozostaje tam bez zmian, dopóki osoba przy tamtym komputerze nie zezwoli na tę aktualizację.";
 "localYesWaitingOn" = "Oczekiwanie na zgodę na komputerze %1$@.";
 "localYesWhy" = "Twoja organizacja wymaga zgody na tym komputerze, zanim zacznie nim sterować inne urządzenie.";
+"mainSessionAskBody" = "Twoje ustawienie zatwierdzania wstrzymuje to wywołanie, dopóki nie odpowiesz. Nawet po zgodzie nie może zmienić własnych plików projektu i nie ma żadnego logowania.";
+"mainSessionAskTitle" = "Pozwolić rozmowie projektu %1$@ na to wywołanie?";
+"mainSessionAskTitleGeneral" = "Pozwolić tej rozmowie na to wywołanie?";
 "mainSessionCardUnread" = "Karta, której nie można już odczytać";
 "mainSessionEmpty" = "Najpierw napisz wiadomość lub coś załącz.";
 "mainSessionGeneral" = "Ogólna";

@@ -1344,7 +1344,7 @@ export async function createServices(
     routing: homeRouting,
     homeQuota,
     sessionFactories,
-    crew: { jobs, approval: crewApproval, cards: cardStore },
+    crew: { jobs, approval: crewApproval, cards: cardStore, supervisor, decisions },
     recordUsage,
     ticker,
     emit,

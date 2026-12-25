@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "在那台电脑前的人允许这次更新之前，那里的 Infinitary 保持不变。";
 "localYesWaitingOn" = "正在等待 %1$@ 上的许可。";
 "localYesWhy" = "你的组织要求在其他设备操作这台电脑之前，先在这台电脑上获得许可。";
+"mainSessionAskBody" = "你的批准设置会保留这次调用，直到你回答。即使同意，它也不能更改项目本身的文件，并且不带任何登录信息。";
+"mainSessionAskTitle" = "允许“%1$@”的对话进行这次调用吗？";
+"mainSessionAskTitleGeneral" = "允许这个对话进行这次调用吗？";
 "mainSessionCardUnread" = "无法再读取的卡片";
 "mainSessionEmpty" = "请先写一条消息或添加附件。";
 "mainSessionGeneral" = "通用";

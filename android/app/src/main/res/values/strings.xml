@@ -3371,6 +3371,9 @@
     <string name="localYesUpdateThere">Infinitary there stays as it is until the person at that computer allows this update.</string>
     <string name="localYesWaitingOn">Waiting for a yes on %1$s.</string>
     <string name="localYesWhy">Your organization asks for a yes on this computer before another device drives it.</string>
+    <string name="mainSessionAskBody">Your approval setting holds this call until you answer. A yes can\'t let it change your project\'s own files, and it carries no sign-in.</string>
+    <string name="mainSessionAskTitle">Let the %1$s conversation make this call?</string>
+    <string name="mainSessionAskTitleGeneral">Let this conversation make this call?</string>
     <string name="mainSessionCardUnread">A card that can no longer be read</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">%1$s card waiting</item>

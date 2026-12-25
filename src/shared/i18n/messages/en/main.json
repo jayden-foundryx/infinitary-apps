@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.",
+  "mainSessionAskTitle": "Let the {project} conversation make this call?",
+  "mainSessionAskTitleGeneral": "Let this conversation make this call?",
   "mainSessionCardUnread": "A card that can no longer be read",
   "mainSessionCardsWaiting": {
     "plural": "count",

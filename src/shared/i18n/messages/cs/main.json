@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Vaše nastavení schvalování drží toto volání, dokud neodpovíte. Ani se souhlasem nemůže měnit vlastní soubory projektu a nemá žádné přihlášení.",
+  "mainSessionAskTitle": "Povolit konverzaci projektu {project} toto volání?",
+  "mainSessionAskTitleGeneral": "Povolit této konverzaci toto volání?",
   "mainSessionCardUnread": "Karta, kterou už nelze načíst",
   "mainSessionCardsWaiting": {
     "plural": "count",

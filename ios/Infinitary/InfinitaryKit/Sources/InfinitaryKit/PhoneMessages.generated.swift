@@ -3025,6 +3025,9 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionAskBody`() -> String { PhoneWords.format("mainSessionAskBody", []) }
+    public static func `mainSessionAskTitle`(`project`: String) -> String { PhoneWords.format("mainSessionAskTitle", [`project`]) }
+    public static func `mainSessionAskTitleGeneral`() -> String { PhoneWords.format("mainSessionAskTitleGeneral", []) }
     public static func `mainSessionCardUnread`() -> String { PhoneWords.format("mainSessionCardUnread", []) }
     public static func `mainSessionCardsWaiting`(`count`: Int) -> String { PhoneWords.format("mainSessionCardsWaiting", [`count`]) }
     public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
@@ -12011,6 +12014,9 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionAskBody": [],
+        "mainSessionAskTitle": ["project"],
+        "mainSessionAskTitleGeneral": [],
         "mainSessionCardUnread": [],
         "mainSessionCardsWaiting": ["count"],
         "mainSessionEmpty": [],

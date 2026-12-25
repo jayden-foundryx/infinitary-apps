@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "承認の設定により、回答するまでこの呼び出しは止まっています。許可してもプロジェクト自体のファイルは変更できず、サインイン情報も渡りません。",
+  "mainSessionAskTitle": "{project} の会話にこの呼び出しを許可しますか？",
+  "mainSessionAskTitleGeneral": "この会話にこの呼び出しを許可しますか？",
   "mainSessionCardUnread": "読み込めなくなったカード",
   "mainSessionCardsWaiting": {
     "plural": "count",

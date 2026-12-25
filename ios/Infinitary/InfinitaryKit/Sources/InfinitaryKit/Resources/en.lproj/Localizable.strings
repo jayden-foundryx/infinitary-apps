@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "Infinitary there stays as it is until the person at that computer allows this update.";
 "localYesWaitingOn" = "Waiting for a yes on %1$@.";
 "localYesWhy" = "Your organization asks for a yes on this computer before another device drives it.";
+"mainSessionAskBody" = "Your approval setting holds this call until you answer. A yes can't let it change your project's own files, and it carries no sign-in.";
+"mainSessionAskTitle" = "Let the %1$@ conversation make this call?";
+"mainSessionAskTitleGeneral" = "Let this conversation make this call?";
 "mainSessionCardUnread" = "A card that can no longer be read";
 "mainSessionEmpty" = "Write a message or attach something first.";
 "mainSessionGeneral" = "General";

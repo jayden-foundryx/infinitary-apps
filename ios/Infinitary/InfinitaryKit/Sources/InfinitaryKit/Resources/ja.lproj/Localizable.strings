@@ -2904,6 +2904,9 @@
 "localYesUpdateThere" = "そのコンピュータの前にいる人がこの更新を許可するまで、そこの Infinitary はそのままです。";
 "localYesWaitingOn" = "%1$@ で許可待ち。";
 "localYesWhy" = "組織の設定により、ほかのデバイスがこのコンピューターを操作する前に、このコンピューターでの許可が必要です。";
+"mainSessionAskBody" = "承認の設定により、回答するまでこの呼び出しは止まっています。許可してもプロジェクト自体のファイルは変更できず、サインイン情報も渡りません。";
+"mainSessionAskTitle" = "%1$@ の会話にこの呼び出しを許可しますか？";
+"mainSessionAskTitleGeneral" = "この会話にこの呼び出しを許可しますか？";
 "mainSessionCardUnread" = "読み込めなくなったカード";
 "mainSessionEmpty" = "先にメッセージを書くか、何かを添付してください。";
 "mainSessionGeneral" = "全般";

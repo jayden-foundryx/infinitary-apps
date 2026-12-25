@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Deine Freigabe-Einstellung hält diesen Aufruf an, bis du antwortest. Auch mit einem Ja kann er die eigenen Dateien deines Projekts nicht ändern, und er hat keine Anmeldung.",
+  "mainSessionAskTitle": "Darf die Unterhaltung zu {project} diesen Aufruf ausführen?",
+  "mainSessionAskTitleGeneral": "Darf diese Unterhaltung diesen Aufruf ausführen?",
   "mainSessionCardUnread": "Eine Karte, die nicht mehr gelesen werden kann",
   "mainSessionCardsWaiting": {
     "plural": "count",

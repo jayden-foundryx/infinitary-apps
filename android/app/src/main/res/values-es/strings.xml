@@ -3487,6 +3487,9 @@
     <string name="localYesUpdateThere">Infinitary sigue igual allí hasta que la persona en esa computadora permita esta actualización.</string>
     <string name="localYesWaitingOn">Esperando permiso en %1$s.</string>
     <string name="localYesWhy">Tu organización pide un permiso en esta computadora antes de que otro dispositivo la controle.</string>
+    <string name="mainSessionAskBody">Tu ajuste de aprobación retiene esta llamada hasta que respondas. Ni con un sí puede cambiar los archivos propios de tu proyecto, y no lleva ningún inicio de sesión.</string>
+    <string name="mainSessionAskTitle">¿Permitir que la conversación de %1$s haga esta llamada?</string>
+    <string name="mainSessionAskTitleGeneral">¿Permitir que esta conversación haga esta llamada?</string>
     <string name="mainSessionCardUnread">Una tarjeta que ya no se puede leer</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">%1$s tarjeta en espera</item>

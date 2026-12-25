@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "إعداد الموافقة لديك يوقف هذا الاستدعاء حتى تجيب. لا تتيح موافقتك له تغيير ملفات مشروعك نفسها، ولا يحمل أي تسجيل دخول.",
+  "mainSessionAskTitle": "هل تسمح لمحادثة {project} بإجراء هذا الاستدعاء؟",
+  "mainSessionAskTitleGeneral": "هل تسمح لهذه المحادثة بإجراء هذا الاستدعاء؟",
   "mainSessionCardUnread": "بطاقة لم تعد قراءتها ممكنة",
   "mainSessionCardsWaiting": {
     "plural": "count",

@@ -3603,6 +3603,9 @@
     <string name="localYesUpdateThere">Infinitary pozostaje tam bez zmian, dopóki osoba przy tamtym komputerze nie zezwoli na tę aktualizację.</string>
     <string name="localYesWaitingOn">Oczekiwanie na zgodę na komputerze %1$s.</string>
     <string name="localYesWhy">Twoja organizacja wymaga zgody na tym komputerze, zanim zacznie nim sterować inne urządzenie.</string>
+    <string name="mainSessionAskBody">Twoje ustawienie zatwierdzania wstrzymuje to wywołanie, dopóki nie odpowiesz. Nawet po zgodzie nie może zmienić własnych plików projektu i nie ma żadnego logowania.</string>
+    <string name="mainSessionAskTitle">Pozwolić rozmowie projektu %1$s na to wywołanie?</string>
+    <string name="mainSessionAskTitleGeneral">Pozwolić tej rozmowie na to wywołanie?</string>
     <string name="mainSessionCardUnread">Karta, której nie można już odczytać</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">Czeka %1$s karta</item>

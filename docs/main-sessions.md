@@ -44,11 +44,12 @@ It is stamped with a contract version of its own, apart from the first mate's.
 
 It reads every repository of its project where it stands on this computer; one that stands only on another computer is named as unreadable.
 The general session names no repository.
-It has the backend's reads, a shell and file tools of the app's own, and three more:
+It has the backend's reads, a shell and file tools of the app's own, and four more:
 
 - `hand_over` gives work to the first mate.
 - `scratch_copy` makes a copy of a repository to try things in.
 - `handed_over` lists what it handed over with where each task stands, and reads a whole report.
+- `withdraw_approval` takes down a question about a stopped call that it no longer needs answered.
 
 A scratch copy is a clone under `main-session-scratch/<id>/copies` in the app's data folder with no remote, so nothing in it can merge or be pushed by name.
 It shares no object file with the project: git's own local clone would name each one twice, and a write through one name changes both.
@@ -112,6 +113,35 @@ A push into a folder on the computer meets the sandbox.
 
 `boundary.integration.test.ts` tries each refusal on the real sandbox of the computer it runs on.
 On a Mac, and on GitHub's Linux machines, where the `linux-test-tools` action installs bubblewrap, a missing sandbox fails that file; on any other computer without one its sandbox tests are skipped.
+
+## Approvals in the conversation
+
+Under Ask first and Automatic review, the action gate that a crewmate's calls meet decides a main session's too ([the action gate](action-gate.md)).
+A call it stops goes up at once as the app's own card in the conversation, one `card` entry, and the captain's press on it is the answer (`src/core/mainSession/approvals.ts`).
+The session does not write the card or ask for one: the app draws the call itself, its tool and its whole input as the gate stopped it, with the strip a crewmate's consent card gets (`gateStrip`).
+
+- **Only this time** lets that exact call through once.
+  The session is told and makes the same call again; any other call, or the same one a second time, asks again.
+- **Not now** stands until the captain writes in the conversation again, so the same call does not ask twice in a row.
+- Words written beside a button go to the session with the answer, not to the first mate.
+  A reply sent under the card without a button answers nothing, and reaches the first mate as it does on any card of the app's own.
+
+There is no standing answer, as the gate has none for a crewmate.
+
+A yes only answers the mode.
+The boundary is checked before the gate is asked and holds the call after it, so an approved command still writes nowhere but the session's own folders and still holds no sign-in.
+The production lock and the secret holds are not in its reach, since the session has no deploy tool and no secret.
+An administrator's refusal, a hook's refusal and the reviewer's hard deny raise no card, since no yes lifts them.
+A call too long for a card to show whole raises none either, and the session reads to make shorter calls.
+
+What the captain chose is read only from the card's own record, where their press is kept as their choice.
+Nothing the session writes is read as an answer, a card's own page cannot press for them, and a call's voice cannot either (`clickOnlyForVoice`).
+The reviewer reads the captain's messages apart from the session's replies.
+
+The card and its record are the whole state, so nothing else has to survive a restart.
+A question stays up over a quit, and an answer the session was not told before one is told at the next start, once.
+Stop ends the turn and leaves the question up.
+A question comes down when the session takes it back, when the same call runs without it because the mode changed, when its project is removed or archived, and in the Settings purge.
 
 ## Handing over
 

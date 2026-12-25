@@ -200,7 +200,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   },
   {
     paths: ["src/renderer/src/home/", "src/core/mainSession/"],
-    specs: ["main-session-home.spec.ts"],
+    specs: ["main-session-home.spec.ts", "main-session-approval.spec.ts"],
   },
   {
     paths: ["src/renderer/src/app/focusRecovery.ts", "src/renderer/src/plugins/frames/frameFocus.ts"],

@@ -3255,6 +3255,9 @@
     <string name="localYesUpdateThere">그 컴퓨터 앞의 사람이 이 업데이트를 허용할 때까지 그곳의 Infinitary는 그대로입니다.</string>
     <string name="localYesWaitingOn">%1$s에서 허용 대기 중.</string>
     <string name="localYesWhy">조직에서 다른 기기가 이 컴퓨터를 조작하기 전에 이 컴퓨터에서 허용을 받도록 하고 있어요.</string>
+    <string name="mainSessionAskBody">승인 설정에 따라 답할 때까지 이 호출이 멈춰 있습니다. 허락해도 프로젝트 자체의 파일은 바꿀 수 없고, 로그인 정보도 전달되지 않습니다.</string>
+    <string name="mainSessionAskTitle">%1$s 대화가 이 호출을 하도록 허락할까요?</string>
+    <string name="mainSessionAskTitleGeneral">이 대화가 이 호출을 하도록 허락할까요?</string>
     <string name="mainSessionCardUnread">더 이상 불러올 수 없는 카드</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="other">카드 %1$s개 대기 중</item>

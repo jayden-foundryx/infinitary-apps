@@ -1,4 +1,7 @@
 {
+  "mainSessionAskBody": "Tu ajuste de aprobación retiene esta llamada hasta que respondas. Ni con un sí puede cambiar los archivos propios de tu proyecto, y no lleva ningún inicio de sesión.",
+  "mainSessionAskTitle": "¿Permitir que la conversación de {project} haga esta llamada?",
+  "mainSessionAskTitleGeneral": "¿Permitir que esta conversación haga esta llamada?",
   "mainSessionCardUnread": "Una tarjeta que ya no se puede leer",
   "mainSessionCardsWaiting": {
     "plural": "count",

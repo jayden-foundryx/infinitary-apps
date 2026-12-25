@@ -3487,6 +3487,9 @@
     <string name="localYesUpdateThere">Infinitary reste tel quel là-bas jusqu’à ce que la personne devant cet ordinateur autorise cette mise à jour.</string>
     <string name="localYesWaitingOn">En attente d’un accord sur %1$s.</string>
     <string name="localYesWhy">Votre organisation demande un accord sur cet ordinateur avant qu’un autre appareil le pilote.</string>
+    <string name="mainSessionAskBody">Votre réglage d’approbation retient cet appel jusqu’à votre réponse. Même avec un oui, il ne peut pas modifier les fichiers de votre projet, et il ne porte aucune connexion.</string>
+    <string name="mainSessionAskTitle">Autoriser la conversation %1$s à faire cet appel ?</string>
+    <string name="mainSessionAskTitleGeneral">Autoriser cette conversation à faire cet appel ?</string>
     <string name="mainSessionCardUnread">Une carte qui ne peut plus être lue</string>
     <plurals name="mainSessionCardsWaiting">
         <item quantity="one">%1$s carte en attente</item>
