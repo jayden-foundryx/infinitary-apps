@@ -13,3 +13,4 @@ The names are invented and the models are stand-ins. Never merged.
 | 6-general | General, with All sessions on the board |
 | 7-from-a-folder | Add repos from a folder |
 | 8-narrow | a narrow window |
+- 9-narrow-board: the same narrow window after pressing Board.
