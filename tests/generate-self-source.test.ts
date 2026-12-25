@@ -68,6 +68,7 @@ describe("generate-self-source", () => {
       comparingBuilds: string;
       version: string;
       commit: string;
+      repository: string | null;
       modules: Record<string, string | string[]>;
       ipc: { invoke: string[]; push: string[] };
       tools: { name: string; module: string }[];
@@ -88,6 +89,9 @@ describe("generate-self-source", () => {
     };
     expect(map.version).toBe(pkg.version);
     expect(map.commit).toMatch(/^[0-9a-f]{40}$/);
+    // The repository a packaged app follows for its updates, by name alone (docs/alpha.md,
+    // "Updates built on this Mac"); null in a checkout with no GitHub origin.
+    expect(map.repository === null || /^[\w.-]+\/[\w.-]+$/.test(map.repository)).toBe(true);
     expect(map.modules["src/main/index.ts"]).toBe("out/main");
     expect(map.modules["src/preload/index.ts"]).toBe("out/preload");
     expect(map.modules["src/renderer/src/app/store.ts"]).toBe("out/renderer");

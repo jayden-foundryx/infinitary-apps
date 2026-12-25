@@ -81842,6 +81842,37 @@
                   "edited",
                   "ahead"
                 ]
+              },
+              "built": {
+                "type": "object",
+                "properties": {
+                  "changes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "more": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "apart": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "fetch",
+                      "install",
+                      "build",
+                      "check"
+                    ]
+                  }
+                },
+                "required": [
+                  "changes"
+                ]
               }
             },
             "required": [
@@ -82055,6 +82086,37 @@
                 "enum": [
                   "edited",
                   "ahead"
+                ]
+              },
+              "built": {
+                "type": "object",
+                "properties": {
+                  "changes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "more": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "apart": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "fetch",
+                      "install",
+                      "build",
+                      "check"
+                    ]
+                  }
+                },
+                "required": [
+                  "changes"
                 ]
               }
             },
@@ -82279,6 +82341,37 @@
                 "enum": [
                   "edited",
                   "ahead"
+                ]
+              },
+              "built": {
+                "type": "object",
+                "properties": {
+                  "changes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "more": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "apart": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "fetch",
+                      "install",
+                      "build",
+                      "check"
+                    ]
+                  }
+                },
+                "required": [
+                  "changes"
                 ]
               }
             },
@@ -82576,6 +82669,37 @@
                   "edited",
                   "ahead"
                 ]
+              },
+              "built": {
+                "type": "object",
+                "properties": {
+                  "changes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "more": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "apart": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "fetch",
+                      "install",
+                      "build",
+                      "check"
+                    ]
+                  }
+                },
+                "required": [
+                  "changes"
+                ]
               }
             },
             "required": [
@@ -82789,6 +82913,37 @@
                 "enum": [
                   "edited",
                   "ahead"
+                ]
+              },
+              "built": {
+                "type": "object",
+                "properties": {
+                  "changes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "more": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "apart": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "fetch",
+                      "install",
+                      "build",
+                      "check"
+                    ]
+                  }
+                },
+                "required": [
+                  "changes"
                 ]
               }
             },
@@ -157017,6 +157172,37 @@
                             "enum": [
                               "edited",
                               "ahead"
+                            ]
+                          },
+                          "built": {
+                            "type": "object",
+                            "properties": {
+                              "changes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "more": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "apart": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "step": {
+                                "type": "string",
+                                "enum": [
+                                  "fetch",
+                                  "install",
+                                  "build",
+                                  "check"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "changes"
                             ]
                           }
                         },

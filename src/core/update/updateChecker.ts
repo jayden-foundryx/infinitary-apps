@@ -39,6 +39,9 @@ import {
   WINDOWS_INSTALLER,
 } from "./releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
+import { builtHere } from "./repositoryBuild";
+import { readMain } from "./repositoryMain";
+import { createRepositoryUpdateChecker, type RepositoryUpdates } from "./repositoryUpdates";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
 import { createSourceUpdateChecker } from "./sourceUpdates";
 import {
@@ -937,8 +940,10 @@ function keptAndSettled(follow: {
 
 export type InstalledUpdateCheckerOptions = {
   macDriver?: MacUpdateDriver;
+  /** What builds the next version of an app built from a repository on this Mac. */
+  repository?: RepositoryUpdates;
   app: Pick<HostAppInfo, "version" | "packaged" | "userDataDir"> &
-    Partial<Pick<HostAppInfo, "platform" | "resourcesDir">>;
+    Partial<Pick<HostAppInfo, "platform" | "resourcesDir" | "flavor">>;
   openExternal: (url: string) => void | Promise<void>;
   /**
    * Quits and starts the app again, from `execPath` when an AppImage was
@@ -1049,6 +1054,22 @@ export function createInstalledUpdateChecker(
       // The app ends and its starter starts it again.
       ...(options.endForInstaller ? { end: options.endForInstaller } : {}),
       openExternal: options.openExternal,
+    });
+  // An app built from a repository follows that repository and reads no release,
+  // whatever its host gave it (./repositoryUpdates.ts, docs/alpha.md "Updates built on this Mac").
+  const { repository } = options;
+  const here = repository?.build && !app.packaged ? { build: repository.build } : builtHere(app);
+  if (here)
+    return createRepositoryUpdateChecker({
+      build: here.build,
+      version: app.version,
+      channel: () => policyChannel() ?? resolveUpdateChannel(app.userDataDir, currentVersion),
+      saving: createUpdateSaving(options.work),
+      ...(repository ? { driver: repository.driver } : {}),
+      openExternal: options.openExternal,
+      ...(repository?.api && !app.packaged
+        ? { read: (build) => readMain(build, { api: repository.api }) }
+        : {}),
     });
   const installation = options.macDriver?.installation;
   const cannotUpdate =

@@ -1,7 +1,12 @@
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { feedRelativeAge } from "@shared/relativeAge";
-import { checksUpdates, type UpdateStatus } from "@shared/update";
+import {
+  checksUpdates,
+  UPDATE_BUILD_STEPS,
+  type UpdateBuildStep,
+  type UpdateStatus,
+} from "@shared/update";
 import {
   UPDATE_NOTICES,
   UPDATE_PROBLEMS,
@@ -60,6 +65,10 @@ export type UpdateStep = {
   waiting?: string[];
   /** Downloading: how far, out of 100. */
   percent?: number;
+  /** An update built here: which step of how many, for its bar. */
+  building?: { step: number; of: number };
+  /** An app built from its repository: what is new there, newest first. */
+  changes?: { titles: string[]; more: boolean };
   /** The command that installs the offered version by hand, selectable. */
   command?: string;
   /** The offered version, as the line names it: it opens the version's release page. */
@@ -122,6 +131,17 @@ export function updateStep(
       line: UPDATE_WORK_WORDS.updating,
       problem: false,
       primary: { action: "install", label: installLabel, pending: UPDATE_WORDS.updating },
+    };
+  const step = status.source?.built?.step;
+  if (status.phase === "downloading" && step)
+    return {
+      state: "downloading",
+      line: BUILD_STEP[step](),
+      problem: false,
+      building: { step: UPDATE_BUILD_STEPS.indexOf(step) + 1, of: UPDATE_BUILD_STEPS.length },
+      ...changesIn(status),
+      primary: { action: "install", label: installLabel, pending: UPDATE_WORDS.updating },
+      secondary: { action: "later", label: m.updateBuiltCancel() },
     };
   if (status.phase === "downloading")
     return {
@@ -203,7 +223,11 @@ function offeredStep(
     : [available(status, version), read.checked].filter(Boolean).join(" ");
   // The version in the line opens its page; a source commit's only where that page exists.
   const linked = fromSource(status) && !status.releaseUrl ? {} : { version };
-  const offer = { ...linked, ...(status.upgradeCommand ? { command: status.upgradeCommand } : {}) };
+  const offer = {
+    ...linked,
+    ...changesIn(status),
+    ...(status.upgradeCommand ? { command: status.upgradeCommand } : {}),
+  };
   if (problem !== null)
     // The app installs it here and the failure can pass on a retry; with no
     // way to install it here, the releases page is the way on, or for a copy
@@ -233,13 +257,16 @@ function offeredStep(
       line: `${found} ${
         pressed.later ??
         (install.restarts
-          ? UPDATE_STEP_WORDS.restarts
+          ? status.source?.built
+            ? m.updateBuiltHow()
+            : UPDATE_STEP_WORDS.restarts
           : install.asksPassword
             ? UPDATE_STEP_WORDS.asksPassword
             : UPDATE_STEP_WORDS.replaces)
       }`,
       problem: checkFailed,
       ...linked,
+      ...changesIn(status),
       primary: {
         action: "install",
         label: installLabel,
@@ -263,6 +290,7 @@ function offeredStep(
     line: held ? `${found} ${SOURCE_HELD[held](status.source?.branch ?? "")}` : found,
     problem: checkFailed,
     ...linked,
+    ...changesIn(status),
     primary: check,
   };
 }
@@ -279,9 +307,35 @@ const SOURCE_HELD = {
   ahead: (branch: string) => m.updateSourceAhead({ branch }),
 } as const;
 
+/** Each step of an update this computer builds itself (docs/alpha.md, "Updates built on this Mac"). */
+const BUILD_STEP: Record<UpdateBuildStep, () => string> = {
+  fetch: () => m.updateBuiltStepFetch(),
+  install: () => m.updateBuiltStepInstall(),
+  build: () => m.updateBuiltStepBuild(),
+  check: () => m.updateBuiltStepCheck(),
+};
+
+/** What is new where an app built from its repository gets its updates. */
+function changesIn(status: UpdateStatus): Pick<UpdateStep, "changes"> {
+  const built = status.source?.built;
+  return built && built.changes.length > 0
+    ? { changes: { titles: built.changes, more: built.more === true } }
+    : {};
+}
+
+/** The branch no longer has the commit this copy was built from: said, never counted. */
+function apart(status: UpdateStatus, version: string): string | null {
+  const source = status.source;
+  if (!source?.built?.apart) return null;
+  const { branch } = source;
+  return `${m.updateBuiltApart({ branch, commit: status.currentVersion })} ${m.updateBuiltApartOffer({ branch, commit: version })}`;
+}
+
 /** What a read found, as a release or, for a copy run from source, as newer commits. */
 function available(status: UpdateStatus, version: string): string {
   const source = status.source;
+  const other = apart(status, version);
+  if (other) return other;
   return source
     ? m.updateSourceAvailable({ branch: source.branch, count: source.behind, commit: version })
     : UPDATE_NOTICES.available(version);
@@ -290,6 +344,8 @@ function available(status: UpdateStatus, version: string): string {
 /** After a failed check or update: what the last read found still waits. */
 function stillAvailable(status: UpdateStatus, version: string): string {
   const source = status.source;
+  const other = apart(status, version);
+  if (other) return other;
   return source
     ? m.updateSourceStillAvailable({ branch: source.branch, count: source.behind, commit: version })
     : UPDATE_NOTICES.stillAvailable(version);

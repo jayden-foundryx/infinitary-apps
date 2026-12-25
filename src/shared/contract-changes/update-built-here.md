@@ -1,0 +1,2 @@
+The update status's `source` gains the optional `built`, for an app built from its repository on the computer it runs on: the newest changes the branch it follows has that the copy lacks, whether there are earlier ones, whether that branch's history lacks the copy's own commit, and the step of a build under way (`src/shared/update.ts`).
+A side without this change never sends it, and a window without it reads such a status as a copy run from source, with a build under way shown as a download.

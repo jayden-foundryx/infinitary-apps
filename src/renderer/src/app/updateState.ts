@@ -42,9 +42,9 @@ export function setUpdateNoticeOpen(next: boolean | ((open: boolean) => boolean)
     noticeOpen: typeof next === "function" ? next(state.noticeOpen) : next,
   }));
 }
-/** An update is saving the crew's work before it replaces the copy, so it can still wait. */
+/** An update is being built here or is saving the crew's work, before it replaces the copy, so it can still wait. */
 export const savingForUpdate = (status: UpdateStatus | null): boolean =>
-  status?.work?.state === "saving";
+  status?.work?.state === "saving" || status?.source?.built?.step !== undefined;
 
 export { checksUpdates };
 
@@ -77,9 +77,26 @@ export async function refreshUpdateStatus(): Promise<void> {
     // A view's update can start before this window listens for its push, as when a
     // command-started first mate opens it to install: the first reading naming who asked opens the notice.
     if (status.askedFrom && !before?.askedFrom) followAskedUpdate();
+    followBuild(status);
   } catch {
     /* An unanswered check never invents an offer. */
   }
+}
+
+let followingBuild: ReturnType<typeof setTimeout> | null = null;
+
+/**
+ * An update built here goes on for minutes, past the window that pressed it:
+ * one opened meanwhile, which runs no install of its own, reads on until it ends.
+ */
+function followBuild(status: UpdateStatus): void {
+  const goesOn = savingForUpdate(status) || status.phase === "installing";
+  if (!status.source?.built || !goesOn || useUpdateState.getState().installing) return;
+  if (followingBuild) return;
+  followingBuild = setTimeout(() => {
+    followingBuild = null;
+    void refreshUpdateStatus();
+  }, 1_000);
 }
 
 /** Check for updates: a second press joins the check already reading. */

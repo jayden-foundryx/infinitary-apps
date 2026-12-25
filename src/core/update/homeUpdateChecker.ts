@@ -17,7 +17,7 @@ export function startHomeUpdateChecker({
 }: {
   host: Pick<
     HostCapabilities,
-    "app" | "macUpdates" | "openExternal" | "relaunch" | "endForInstaller"
+    "app" | "macUpdates" | "repositoryUpdates" | "openExternal" | "relaunch" | "endForInstaller"
   >;
   supervisor: Pick<CrewSupervisor, "updates">;
   policy: ManagedPolicyOwner;
@@ -25,6 +25,7 @@ export function startHomeUpdateChecker({
   return createInstalledUpdateChecker({
     app: host.app,
     ...(host.macUpdates ? { macDriver: host.macUpdates } : {}),
+    ...(host.repositoryUpdates ? { repository: host.repositoryUpdates } : {}),
     openExternal: (url) => host.openExternal(url),
     ...(host.relaunch ? { relaunch: host.relaunch } : {}),
     ...(host.endForInstaller ? { endForInstaller: host.endForInstaller } : {}),

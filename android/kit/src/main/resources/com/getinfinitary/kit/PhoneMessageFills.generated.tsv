@@ -8807,6 +8807,31 @@ uiVoiceRemove	name
 uiVoiceSubmit		
 uiVoiceTaskPrompt		
 updateAlreadyInstalling		
+updateBuiltApart	branch,commit	
+updateBuiltApartOffer	branch,commit	
+updateBuiltBuildFailed	log	
+updateBuiltBusy		
+updateBuiltCancel		
+updateBuiltChanges		
+updateBuiltCheckFailed	log	
+updateBuiltEarlier		
+updateBuiltFetchFailed	log	
+updateBuiltHow		
+updateBuiltInstallFailed	log	
+updateBuiltNeedsNode	command,version	
+updateBuiltNeedsTool	command,tool	
+updateBuiltNoRecord		
+updateBuiltNotClosed	log,to	
+updateBuiltNotInApplications		
+updateBuiltNotMoved	log	
+updateBuiltOtherCertificate		
+updateBuiltProgress		
+updateBuiltStepBuild		
+updateBuiltStepCheck		
+updateBuiltStepFetch		
+updateBuiltStepInstall		
+updateBuiltUnwritable		
+updateBuiltWentBack	from,log,to	
 updateCaskFailed	command	
 updateChannelNotRecorded		
 updateDownloadChecksum		
