@@ -249,6 +249,50 @@ An app that crashes after its main process ran is not moved back.
 A clean starter run names its commit in the build's identity (`readSelfSource`), still mutable, since the copy can change.
 Every other run from source, journeys among them, keeps the simulated update; `INFINITARY_SIMULATE_UPDATE=1` gives a starter run the simulated one too.
 
+## Updates built on this Mac
+
+An app packaged with `pnpm package:mac` follows the repository it was built from, not the published releases.
+`scripts/generate-self-source.mjs` records two facts in the package's `self-map.json`: the commit, and the GitHub repository of the checkout's `origin` as `owner/name`, with nothing else of its address.
+`builtHere` (`src/core/update/repositoryBuild.ts`) is the one rule every reader asks: a local package, or any package whose record names a repository other than the one in `packaging/release-source.json`, never reads, offers or installs a release.
+It has no release channel to choose, sends no active mark, takes no other computer's version (`docs/view.md`, "Following the home's version") and gives other computers no published build.
+A local package with no readable record says it does not know its repository and cannot update itself.
+
+**The check.**
+`src/core/update/repositoryMain.ts` asks GitHub, with no sign-in, to compare the recorded commit with that repository's `main`, every 4 hours or when the person presses Check for updates; a quiet check that fails tries again after 10 minutes.
+Its versions are short commits.
+The notice and the Version row name the newest changes on `main`, each a merged pull request's title with its number or a commit's own subject, at most 10, and the commit opens GitHub's page comparing the two.
+When `main` is at the recorded commit it says up to date.
+When `main`'s history does not have that commit, it says so and counts nothing; it offers `main`'s newest commit only when `main` has something the copy lacks.
+A private repository answers as one that cannot be read, so the check fails there.
+
+**The build.**
+Nothing is built before the person presses Update and restart.
+`src/core/update/repositoryBuilder.ts` then works in `~/.infinitary/app-update`, never in a checkout of the person's, while the app stays open:
+
+1. It fetches `main` alone, over https from the recorded repository, with the person's own git settings and hooks left out.
+2. It finds the tools on the search path the app gives every child (`hostEnv`), and in Homebrew's folder for a numbered Node.js: Node.js as `package.json` asks, Go, the Xcode Command Line Tools, and pnpm, which answers in the repository as the version pinned there.
+   A missing one is named with the command that installs it.
+   Then it installs the packages from the lockfile.
+3. It runs the repository's own `pnpm package:mac`, which signs with this Mac's certificate (`docs/local-code-signing.md`).
+4. It checks that the built app records that commit and repository, and meets the same signing requirement as the installed app.
+
+The notice names the step; Cancel, or Update later in command search, ends the build and everything it started.
+Every step writes to `logs/app-update.log` in the app's data folder, and a step that fails says which it was and where that log is.
+An app that is built and not yet swapped in is used by the next press while `main` has not moved.
+Before the first step the app refuses when it does not run from Applications, may not be changed by this account, or is not signed with this Mac's certificate, since what it built could not take its place.
+
+**The swap.**
+Once the app is built, the crew's work is saved ("Saving work before an update"), the app starts a small shell script (`src/core/update/repositorySwap.ts`) and quits.
+The script waits up to 5 minutes for it to close, puts the new app beside the old one, and exchanges the two by renaming.
+The new app claims the update as its main process starts.
+When it has not in 2 minutes, the script ends it, puts the old app back and opens that, which says what happened.
+An app that stops after its claim is not put back.
+The old app stays in `~/.infinitary/app-update/previous` until the next update; to go back by hand, quit Infinitary, and copy that folder over `/Applications/Infinitary Dev.app`.
+An app from before a change to the saved data may refuse to open data a newer one has opened (`docs/saved-data-compatibility.md`).
+
+macOS may ask once whether Infinitary may change other apps (System Settings, Privacy & Security, App Management); refused, the old app stays and says so.
+A Linux run stands in every program only a Mac has (`MacPrograms`), so `node scripts/check-app-update.ts` proves the build on a Mac: it runs the app's own builder with the search path of an app opened from Finder and changes no installed app.
+
 ## Casks and update targets
 
 The cask generator and strict tap readers remain active release prerequisites for Homebrew installations.

@@ -11,6 +11,7 @@ import type { MediaProbe, TypefaceProbe } from "./pi/cardImages";
 import type { FreshAuthentication } from "./secrets/approvals";
 import type { SecretCustody } from "./secrets/custody";
 import type { MacUpdateDriver } from "./update/macUpdates";
+import type { RepositoryUpdates } from "./update/repositoryUpdates";
 /**
  * The host seam (daemon study D0, data/fm3000-daemon-process-study-s1
  * sections 1.6 and 4.5).
@@ -787,6 +788,13 @@ export type HostCapabilities = {
   needsLinger?: () => Promise<boolean>;
   /** Signed Mac update effects; absent outside an installed release. */
   macUpdates?: MacUpdateDriver;
+  /**
+   * What builds and swaps in the next version of an app built from a
+   * repository on this Mac (docs/alpha.md, "Updates built on this Mac");
+   * absent for every other copy. `build` and `api` only stand in for a run
+   * from source: a packaged app reads its own record and GitHub.
+   */
+  repositoryUpdates?: RepositoryUpdates;
   readonly notifications: HostNotifications;
   readonly presence: HostPresence;
   /** Desktop-served voice model; absent on hosts without voice capture. */

@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
 import { UPDATE_WORDS, UPDATE_WORK_WORDS } from "@shared/updateWords";
 import { useEffect, useState } from "react";
@@ -106,6 +107,27 @@ function StepLine({
   );
 }
 
+/** What is new in the repository a locally built app follows, in its authors' own words. */
+function Changes({ titles, more }: { titles: string[]; more: boolean }) {
+  return (
+    <div
+      data-update-changes=""
+      style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", overflowWrap: "anywhere" }}
+    >
+      {m.updateBuiltChanges()}
+      <ul style={{ margin: "var(--space-1) 0 0", paddingInlineStart: "var(--space-4)" }}>
+        {titles.map((title, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: two changes may share one title, and the list is drawn whole.
+          <li key={index} dir="auto">
+            {title}
+          </li>
+        ))}
+        {more && <li style={{ color: "var(--fg-3)" }}>{m.updateBuiltEarlier()}</li>}
+      </ul>
+    </div>
+  );
+}
+
 export function UpdateStepText({
   step,
   strong = false,
@@ -146,6 +168,16 @@ export function UpdateStepText({
           style={{ width: "100%", accentColor: "var(--accent)" }}
         />
       )}
+      {step.building && (
+        <progress
+          aria-label={m.updateBuiltProgress()}
+          // The step under way counts as begun, not done.
+          value={step.building.step - 1}
+          max={step.building.of}
+          style={{ width: "100%", accentColor: "var(--accent)" }}
+        />
+      )}
+      {step.changes && <Changes {...step.changes} />}
       {step.waiting?.map((task) => (
         <div
           key={task}

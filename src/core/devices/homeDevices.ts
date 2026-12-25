@@ -85,6 +85,7 @@ import { movingOffLine } from "../tasks/movingOffLine";
 import { TaskService } from "../tasks/taskService";
 import { TEMP_DIR_NAME } from "../tasks/taskTemp";
 import { linuxUpdateCommand, readLinuxInstallation } from "../update/linuxInstall";
+import { builtHere } from "../update/repositoryBuild";
 import { findOnPath } from "../userBin";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { announcedFor, dnsSdAnnounceArgs, HomeAnnouncement } from "./announce";
@@ -543,13 +544,13 @@ export async function startHomeDevices(options: {
   // The Firstmate a computer of another system gets from this one
   // (docs/devices.md, "Infinitary for another system"): this app's own when it
   // suits, else the one published for that system at this version. Only an
-  // installed release reads the public tap; a development run reads a
+  // installed release reads the public tap, never an app built from a repository; a development run reads a
   // stand-in tap a test names, or none, and so keeps link pairing.
   const tapStandIn = standIns.publishedTap;
   const farBuilds = new FarBuilds({
     own: () => appBundle,
     published:
-      (packaged && flavor === "release") || tapStandIn
+      (packaged && flavor === "release" && !builtHere(host.app)) || tapStandIn
         ? new PublishedBuilds({
             version: host.app.version,
             dir: join(paths.devicesDir, "builds"),

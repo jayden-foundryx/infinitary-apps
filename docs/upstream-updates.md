@@ -54,6 +54,11 @@ These rules settle the common ones:
 - **`pnpm-lock.yaml`**: take the original's, then `pnpm install` adds the fork's own packages back.
 - **A file the fork removed or rebuilt**: read what the original changed in it and carry over what still applies; keeping the fork's version unread drops fixes.
 
+## Getting it into the installed app
+
+Merging changes no installed app.
+An app packaged from this fork follows the fork's `main`, so once the pull request is merged its Update and restart offers it (`docs/alpha.md`, "Updates built on this Mac").
+
 ## Going back
 
 Before the merge, close the pull request and delete its branch.

@@ -97,3 +97,30 @@ it("never offers or installs a version newer than the first mate's computer runs
         }
   expect(cases).toBe(RELEASES.length * (RELEASES.length + 1) * (RELEASES.length + 1) * 2);
 });
+
+// An app built from a repository names commits, which have no place among the versions of the
+// computer it controls: its own Update and restart takes its own repository's newest.
+it("lets a copy built from its repository install its own update under any home", async () => {
+  for (const home of [...RELEASES, null]) {
+    const status: UpdateStatus = {
+      ...statusOf("1a2b3c4", "5d6e7f8", true),
+      source: { branch: "main", behind: 1, built: { changes: ["A clearer sidebar"] } },
+    };
+    let installs = 0;
+    let follows = 0;
+    const updates = {
+      getStatus: async () => status,
+      install: async () => {
+        installs++;
+        return { ok: true };
+      },
+    } as unknown as UpdateChecker;
+    const own = { version: async () => home, follow: () => void follows++ };
+    expect(await answerOwnApp(updates, "inf:update:status", [], own)).toMatchObject({
+      updateAvailable: true,
+      latestVersion: "5d6e7f8",
+    });
+    expect(await answerOwnApp(updates, "inf:update:install", [], own)).toEqual({ ok: true });
+    expect([installs, follows]).toEqual([1, 0]);
+  }
+});

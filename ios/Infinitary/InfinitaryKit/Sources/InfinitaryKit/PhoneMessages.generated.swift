@@ -8804,6 +8804,31 @@ public enum PhoneMessages {
     public static func `uiVoiceSubmit`() -> String { PhoneWords.format("uiVoiceSubmit", []) }
     public static func `uiVoiceTaskPrompt`() -> String { PhoneWords.format("uiVoiceTaskPrompt", []) }
     public static func `updateAlreadyInstalling`() -> String { PhoneWords.format("updateAlreadyInstalling", []) }
+    public static func `updateBuiltApart`(`branch`: String, `commit`: String) -> String { PhoneWords.format("updateBuiltApart", [`branch`, `commit`]) }
+    public static func `updateBuiltApartOffer`(`branch`: String, `commit`: String) -> String { PhoneWords.format("updateBuiltApartOffer", [`branch`, `commit`]) }
+    public static func `updateBuiltBuildFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltBuildFailed", [`log`]) }
+    public static func `updateBuiltBusy`() -> String { PhoneWords.format("updateBuiltBusy", []) }
+    public static func `updateBuiltCancel`() -> String { PhoneWords.format("updateBuiltCancel", []) }
+    public static func `updateBuiltChanges`() -> String { PhoneWords.format("updateBuiltChanges", []) }
+    public static func `updateBuiltCheckFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltCheckFailed", [`log`]) }
+    public static func `updateBuiltEarlier`() -> String { PhoneWords.format("updateBuiltEarlier", []) }
+    public static func `updateBuiltFetchFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltFetchFailed", [`log`]) }
+    public static func `updateBuiltHow`() -> String { PhoneWords.format("updateBuiltHow", []) }
+    public static func `updateBuiltInstallFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltInstallFailed", [`log`]) }
+    public static func `updateBuiltNeedsNode`(`command`: String, `version`: String) -> String { PhoneWords.format("updateBuiltNeedsNode", [`command`, `version`]) }
+    public static func `updateBuiltNeedsTool`(`command`: String, `tool`: String) -> String { PhoneWords.format("updateBuiltNeedsTool", [`command`, `tool`]) }
+    public static func `updateBuiltNoRecord`() -> String { PhoneWords.format("updateBuiltNoRecord", []) }
+    public static func `updateBuiltNotClosed`(`log`: String, `to`: String) -> String { PhoneWords.format("updateBuiltNotClosed", [`log`, `to`]) }
+    public static func `updateBuiltNotInApplications`() -> String { PhoneWords.format("updateBuiltNotInApplications", []) }
+    public static func `updateBuiltNotMoved`(`log`: String) -> String { PhoneWords.format("updateBuiltNotMoved", [`log`]) }
+    public static func `updateBuiltOtherCertificate`() -> String { PhoneWords.format("updateBuiltOtherCertificate", []) }
+    public static func `updateBuiltProgress`() -> String { PhoneWords.format("updateBuiltProgress", []) }
+    public static func `updateBuiltStepBuild`() -> String { PhoneWords.format("updateBuiltStepBuild", []) }
+    public static func `updateBuiltStepCheck`() -> String { PhoneWords.format("updateBuiltStepCheck", []) }
+    public static func `updateBuiltStepFetch`() -> String { PhoneWords.format("updateBuiltStepFetch", []) }
+    public static func `updateBuiltStepInstall`() -> String { PhoneWords.format("updateBuiltStepInstall", []) }
+    public static func `updateBuiltUnwritable`() -> String { PhoneWords.format("updateBuiltUnwritable", []) }
+    public static func `updateBuiltWentBack`(`from`: String, `log`: String, `to`: String) -> String { PhoneWords.format("updateBuiltWentBack", [`from`, `log`, `to`]) }
     public static func `updateCaskFailed`(`command`: String) -> String { PhoneWords.format("updateCaskFailed", [`command`]) }
     public static func `updateChannelNotRecorded`() -> String { PhoneWords.format("updateChannelNotRecorded", []) }
     public static func `updateDownloadChecksum`() -> String { PhoneWords.format("updateDownloadChecksum", []) }
@@ -17793,6 +17818,31 @@ extension PhoneWords {
         "uiVoiceSubmit": [],
         "uiVoiceTaskPrompt": [],
         "updateAlreadyInstalling": [],
+        "updateBuiltApart": ["branch", "commit"],
+        "updateBuiltApartOffer": ["branch", "commit"],
+        "updateBuiltBuildFailed": ["log"],
+        "updateBuiltBusy": [],
+        "updateBuiltCancel": [],
+        "updateBuiltChanges": [],
+        "updateBuiltCheckFailed": ["log"],
+        "updateBuiltEarlier": [],
+        "updateBuiltFetchFailed": ["log"],
+        "updateBuiltHow": [],
+        "updateBuiltInstallFailed": ["log"],
+        "updateBuiltNeedsNode": ["command", "version"],
+        "updateBuiltNeedsTool": ["command", "tool"],
+        "updateBuiltNoRecord": [],
+        "updateBuiltNotClosed": ["log", "to"],
+        "updateBuiltNotInApplications": [],
+        "updateBuiltNotMoved": ["log"],
+        "updateBuiltOtherCertificate": [],
+        "updateBuiltProgress": [],
+        "updateBuiltStepBuild": [],
+        "updateBuiltStepCheck": [],
+        "updateBuiltStepFetch": [],
+        "updateBuiltStepInstall": [],
+        "updateBuiltUnwritable": [],
+        "updateBuiltWentBack": ["from", "log", "to"],
         "updateCaskFailed": ["command"],
         "updateChannelNotRecorded": [],
         "updateDownloadChecksum": [],
