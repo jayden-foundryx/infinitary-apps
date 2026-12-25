@@ -10,10 +10,10 @@ It turns what they ask once into work that is made with care, shown with its evi
 The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.
 It owns exactly one thing: what the captain sees, decides and keeps between their words and the crew's work.
 
-### One main session per project, and the machinery stays hidden
+### The captain makes their own sessions, and the machinery stays hidden
 
-The captain talks to a project's main session, by typing or by speaking: they think out loud, try ideas and shape work there before any of it becomes a task.
-A project is a product, not a repository, so one main session knows every repository its project holds; work that belongs to no project yet has a general one.
+The captain talks to a main session, by typing or by speaking: they think out loud, try ideas and shape work there before any of it becomes a task.
+The captain creates sessions, names them and chooses the repositories each one holds; one repository can be in several sessions, and General holds none.
 The main session hands work to the first mate, and brings each result back in the context of the conversation it came from.
 One first mate works behind every main session: it turns what they hand over into tasks, orders them, assigns the crew and tracks them, and the captain rarely needs to speak to it.
 A reported bug is validated by the crew, without changing the project, and its cause confirmed by the captain before a fix starts.
@@ -31,7 +31,7 @@ The first mate and crew are drawn as figures whose light and motion report real 
 
 ### Conversation to think, cards to decide
 
-The main session's conversation is the home screen, with the board of every project's tasks beside it.
+The main session's conversation is the home screen, with the board beside it: that session's tasks, or every session's.
 Work comes back as cards inside that conversation: a decision to make, or a result to see.
 A card exists only when work cannot move without the captain's decision, or the captain cannot move without a fact; progress, retries and waits belong to Activity, never to a card.
 A card leads with its answer and draws what it can; long text folds behind it.
