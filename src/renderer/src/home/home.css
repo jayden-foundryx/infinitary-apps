@@ -629,6 +629,7 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   /* A short conversation stands at the foot, beside the message box. */
   justify-content: flex-end;
   padding: var(--space-4) 0 var(--space-2);
+  overflow-wrap: anywhere;
 }
 /* Words read out, or read beside a mark, never drawn. */
 .home-said {
@@ -762,7 +763,8 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
   max-width: 100%;
 }
 .home-prose {
-  min-width: 0;
+  /* Never wider than the conversation, however long a line of code is. */
+  max-width: 100%;
   color: var(--fg-1);
   font-size: 13.5px;
   line-height: var(--leading-body);
@@ -799,8 +801,7 @@ html[data-sessions-home] [data-voice-input-field]::placeholder {
 }
 .home-prose pre {
   padding: var(--space-3);
-  overflow-x: auto;
-  overflow-wrap: normal;
+  white-space: pre-wrap;
 }
 
 .home-handover {
