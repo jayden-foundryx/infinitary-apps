@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "main-session-tables",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Tables show as tables in a session's chat",
+      "body": "When a reply holds a table, the chat now draws its headings, rows and columns instead of the bars and dashes it is written with. Its cells wrap to fit beside the board.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

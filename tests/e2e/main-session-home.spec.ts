@@ -13,6 +13,7 @@ import {
   HANDOVER_TITLE,
   mainSession,
   RESULT_REPLY,
+  TABLE_HEADINGS,
 } from "./scenarios/mainSession";
 import { pressKey } from "./windowKeys";
 
@@ -61,10 +62,15 @@ test("talking work through, handing it over, and hearing back, all on the home",
   await expect(talk.locator('[data-home-reply="written"] li')).toHaveCount(2);
   await expect(talk.locator("strong").first()).toHaveText("Titles only.");
   expect(DISCUSS_REPLY).toContain("**Titles only.**");
+  // A table stands as one, its headings over its rows.
+  const table = talk.locator("[data-home-prose] table");
+  await expect(table.getByRole("columnheader")).toHaveText(TABLE_HEADINGS);
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await expect(talk).not.toContainText("|---|");
   // Every line wraps, code too: nothing in the conversation scrolls sideways.
   const code = talk.locator("[data-home-prose] pre");
   await expect(code).toHaveCount(1);
-  for (const part of [talk, code])
+  for (const part of [talk, code, table.locator("..")])
     expect(await part.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 
   // Section: agreed work is handed over, and its task stands in the conversation and on the board.
