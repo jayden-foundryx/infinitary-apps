@@ -1,12 +1,17 @@
+import { isFeedbackRequest } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
   GENERAL_MAIN_SESSION,
+  type MainSessionCardReply,
+  type MainSessionCardReplyResult,
   type MainSessionChange,
+  type MainSessionCreate,
+  type MainSessionEdit,
+  type MainSessionEditResult,
   type MainSessionEntry,
   type MainSessionSummary,
 } from "@shared/mainSession";
 import { create } from "zustand";
-import { projectFocus } from "../app/projectFocus";
 import { centerView, homeShown, shownEntry, withoutShown } from "../app/stack";
 import { type ShellState, useShellStore } from "../app/store";
 import { changesOff, isView, linkCameBack } from "../devices/viewWords";
@@ -40,18 +45,41 @@ export type MainSessionsView = {
    */
   status: "loading" | "ready" | "refused" | "away" | "failed";
   sessions: readonly MainSessionSummary[];
-  /** The one the captain chose; null follows the project in focus. */
+  /** The one the captain chose, kept for the next launch; null, or one that is gone, is General. */
   chosen: string | null;
-  /** The project in focus, or null for All projects. */
-  focus: string | null;
+  /** This home lets the captain make sessions and choose their repositories. */
+  own: boolean;
+  /** The sidebar lists the archived ones in place of the others. */
+  archivedShown: boolean;
+  /** Where a narrow window has no room for both, the board stands in the conversation's place. */
+  boardShown: boolean;
+  /** The dialog over the window: a new session, filled in or not, or one session's repositories. */
+  dialog: SessionDialogAsk | null;
   talks: Readonly<Record<string, Talk>>;
 };
+
+export type SessionDialogAsk =
+  | ({ kind: "new" } & Partial<MainSessionCreate>)
+  | { kind: "repositories"; id: string };
+
+const CHOSEN_KEY = "infinitary.main-session";
+
+function keptChoice(): string | null {
+  try {
+    return window.localStorage.getItem(CHOSEN_KEY);
+  } catch {
+    return null;
+  }
+}
 
 const START: MainSessionsView = {
   status: "loading",
   sessions: [],
   chosen: null,
-  focus: null,
+  own: false,
+  archivedShown: false,
+  boardShown: false,
+  dialog: null,
   talks: {},
 };
 
@@ -59,13 +87,26 @@ export const useMainSessions = create<MainSessionsView>(() => START);
 
 const GENERAL: MainSessionSummary = { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0 };
 
-/** The session on screen: the chosen one, else the focused project's, else the general one. */
+/** The session on screen: the chosen one, else the general one. */
 export function shownSession(
-  view: Pick<MainSessionsView, "sessions" | "chosen" | "focus">,
+  view: Pick<MainSessionsView, "sessions" | "chosen">,
 ): MainSessionSummary {
   const of = (id: string | null) =>
     id === null ? undefined : view.sessions.find((session) => session.id === id);
-  return of(view.chosen) ?? of(view.focus) ?? of(GENERAL_MAIN_SESSION) ?? GENERAL;
+  return of(view.chosen) ?? of(GENERAL_MAIN_SESSION) ?? GENERAL;
+}
+
+/** The sessions as the sidebar lists them: the newest first and General last, or the archived ones. */
+export function listedSessions(
+  sessions: readonly MainSessionSummary[],
+  archived = false,
+): readonly MainSessionSummary[] {
+  const last = (session: MainSessionSummary) => Number(session.id === GENERAL_MAIN_SESSION);
+  const at = (session: MainSessionSummary) =>
+    (archived ? session.archivedAt : session.createdAt) ?? 0;
+  return sessions
+    .filter((session) => (session.archivedAt !== undefined) === archived)
+    .sort((a, b) => last(a) - last(b) || at(b) - at(a));
 }
 
 /** `entries` with each of `changed` in place of the one with its id, or at its time's place. */
@@ -265,6 +306,7 @@ export async function readSessions(): Promise<void> {
     const sessions = await window.infinitary.mainSessions.list();
     if (asked !== reading) return;
     set({ status: "ready", sessions });
+    void readOwn(asked);
     if (useShellStore.getState().homeStage === null)
       useShellStore.setState({ homeStage: "home", conversation: null });
     // Every conversation already opened may have moved on meanwhile.
@@ -280,10 +322,79 @@ export async function readSessions(): Promise<void> {
   }
 }
 
+/** Whether this home has sessions of the captain's own (`own-sessions.md`); an older one draws none of it. */
+async function readOwn(asked: number): Promise<void> {
+  try {
+    const { changes } = await window.infinitary.app.healthcheck();
+    if (asked === reading) set({ own: changes?.includes("own-sessions") ?? false });
+  } catch {
+    // What was read before stays; the next read asks again.
+  }
+}
+
 /** Shows a session, and reads it the first time it is shown. */
 export function chooseSession(id: string): void {
   set({ chosen: id });
+  try {
+    window.localStorage.setItem(CHOSEN_KEY, id);
+  } catch {
+    // The choice then lasts until the window closes.
+  }
   if (!get().talks[id]) void readTalk(id);
+}
+
+/** A session the captain made or changed, in the list at once; its words when nothing changed. */
+async function settled(ask: () => Promise<MainSessionEditResult>): Promise<MainSessionEditResult> {
+  try {
+    const result = await ask();
+    if (result.ok) set((view) => ({ sessions: withSummary(view.sessions, result.session) }));
+    return result;
+  } catch {
+    return { ok: false, text: m.mainSessionNotSaved() };
+  }
+}
+
+/** Makes a session and shows it, with the caret in its message box. */
+export async function createSession(session: MainSessionCreate): Promise<MainSessionEditResult> {
+  const result = await settled(() => window.infinitary.mainSessions.create(session));
+  if (result.ok) {
+    set({ archivedShown: false });
+    useShellStore.getState().goHome();
+    chooseSession(result.session.id);
+    useShellStore.getState().focusMainMessage();
+  }
+  return result;
+}
+
+/** Renames a session, changes its repositories, archives it or brings it back. */
+export async function editSession(edit: MainSessionEdit): Promise<MainSessionEditResult> {
+  const result = await settled(() => window.infinitary.mainSessions.edit(edit));
+  // An archived session leaves the list, and what is read next stands in its place.
+  if (result.ok && edit.archived === true && shownSession(get()).id === edit.id) {
+    const next = listedSessions(get().sessions)[0];
+    if (next) chooseSession(next.id);
+  }
+  if (result.ok && edit.archived === false) set({ archivedShown: false });
+  return result;
+}
+
+/** Chat or Board, in a window with room for one of them (docs/renderer.md, "The home screen"). */
+export function showBoardAlone(boardShown: boolean): void {
+  set({ boardShown });
+}
+
+/** Opens the dialog that makes a session, or changes one's repositories. */
+export function openSessionDialog(dialog: SessionDialogAsk): void {
+  if (get().own) set({ dialog });
+}
+
+export function closeSessionDialog(): void {
+  set({ dialog: null });
+}
+
+/** The sidebar's list: the archived sessions, or the others. */
+export function showArchived(archivedShown: boolean): void {
+  set({ archivedShown });
 }
 
 /** Tells the core the captain has read a session to its foot. */
@@ -311,6 +422,36 @@ export function sendsTo(): string | null {
 }
 
 /**
+ * A reply on a card (docs/main-sessions.md, "Cards"): it goes to the main
+ * session the card stands in. Null where the first mate's computer has none
+ * that take cards, and for `/feedback`, which is the first mate's: the
+ * caller then sends it to the card's author, as every reply went before.
+ */
+export async function replyInMainSession(
+  reply: MainSessionCardReply,
+): Promise<MainSessionCardReplyResult | null> {
+  if (isFeedbackRequest(reply.text)) return null;
+  if (!(await sessionsNow()).some((session) => session.takesCards)) return null;
+  return window.infinitary.mainSessions.replyOnCard(reply);
+}
+
+/** The sessions as read; the card overlay follows no conversation, so it asks which there are. */
+async function sessionsNow(): Promise<readonly MainSessionSummary[]> {
+  if (get().status === "ready") return get().sessions;
+  try {
+    return await window.infinitary.mainSessions.list();
+  } catch {
+    return [];
+  }
+}
+
+/** What a conversation is called, also before this window has read the list. */
+export function sessionNamed(id: string): string {
+  const session = get().sessions.find((each) => each.id === id);
+  return session ? sessionName(session) : m.mainSessionGeneral();
+}
+
+/**
  * Follows the main sessions for as long as the window's shell is up. The
  * home is drawn at once, before the first answer, so the window never opens
  * on one screen and turns into another.
@@ -319,16 +460,7 @@ export function followMainSessions(): () => void {
   const api = window.infinitary.mainSessions;
   useShellStore.setState({ homeStage: "home" });
   const stops = [api.onChange(heard)];
-  const focused = () => {
-    const { focus } = projectFocus.state();
-    if (focus === get().focus) return;
-    // A project picked in the top bar brings its conversation.
-    set({ focus, chosen: null });
-    const { id } = shownSession(get());
-    if (get().status === "ready" && !get().talks[id]) void readTalk(id);
-  };
-  stops.push(projectFocus.subscribe(focused));
-  focused();
+  set({ chosen: keptChoice() });
   stops.push(
     useShellStore.subscribe((s, before) => {
       if (s.firstMates !== before.firstMates && before.firstMates) {
@@ -337,7 +469,7 @@ export function followMainSessions(): () => void {
           // Another first mate: nothing read so far is theirs.
           reading += 1;
           pushedMeanwhile.clear();
-          set({ ...START, focus: get().focus });
+          set({ ...START, chosen: keptChoice() });
           useShellStore.setState({ homeStage: "home" });
           void readSessions();
           return;
@@ -365,7 +497,7 @@ export function followMainSessions(): () => void {
   };
 }
 
-/** The general session's name is the window's own word; a project's is the project's. */
+/** The general session's name is the window's own word; every other has the captain's. */
 export function sessionName(session: MainSessionSummary): string {
   return session.name ?? m.mainSessionGeneral();
 }

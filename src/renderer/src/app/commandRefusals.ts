@@ -34,6 +34,7 @@ import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
 import {
   cardFindable,
+  hasHome,
   homeShown,
   isHeldEntry,
   newCardIndex,
@@ -137,8 +138,8 @@ export type WindowFacts = {
   linkInputReady?: boolean;
   /** The shown decision offers a way to say no (INF-3108). */
   declineReady?: boolean;
-  /** The main sessions: how many there are, and whether the shown one is working. */
-  mainSessions?: { count: number; working: boolean };
+  /** The main sessions: how many are listed, whether the shown one is working, and whether the captain makes them. */
+  mainSessions?: { count: number; working: boolean; own?: boolean };
   /** The top bar's project pill: whether it shows, and the focus that holds (docs/project-focus.md). */
   projectFocus?: { shown: boolean; focus: string | null };
   updateAvailable?: boolean;
@@ -223,6 +224,12 @@ function refusedUntilUpdate(s: RefusalState): string | null {
 function sessionRefusal(s: RefusalState, facts: WindowFacts): string | null {
   if (s.view !== "home") return m.refuseSettingsIsOpen();
   return (facts.mainSessions?.count ?? 0) > 1 ? null : m.refuseThisIsTheOnlyConversation();
+}
+
+/** What only a home with sessions of the captain's own has. */
+function ownSessionRefusal(s: RefusalState, facts: WindowFacts): string | null {
+  if (s.view !== "home") return m.refuseSettingsIsOpen();
+  return facts.mainSessions?.own ? null : m.refuseNoSessionsHere();
 }
 
 /** Over the main session's conversation the pager's keys show the stack, if anything is on it. */
@@ -350,6 +357,11 @@ const REFUSALS: Readonly<
   "regions.down": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.up": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.right": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
+  "main-sessions.new": ownSessionRefusal,
+  "main-sessions.archived": ownSessionRefusal,
+  // Only the main sessions' home folds the side panels away.
+  "main-sessions.panels": (s) =>
+    s.view !== "home" ? m.refuseSettingsIsOpen() : hasHome(s) ? null : m.refuseNoSessionsHere(),
   "main-sessions.previous": sessionRefusal,
   "main-sessions.next": sessionRefusal,
   "main-sessions.stop": (s, facts) =>

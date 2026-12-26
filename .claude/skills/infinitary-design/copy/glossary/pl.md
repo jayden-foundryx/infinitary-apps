@@ -261,6 +261,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Secrets | Sekrety | As GitHub's Polish pages name secrets. |
 | Secrets approvals (the phone's Settings row) | Zatwierdzanie sekretów | Under This phone. |
 | send back (a change out of a batch) | odesłać | "Odeślij z wyjaśnieniem"; the change "wraca" to its crewmate. |
+| session (a chat on the home that holds the repositories the person picked) | rozmowa | The home's list, dialog and board all use this word, the same as conversation. |
 | session (a provider's allowance window, such as Claude's five hours) | sesja | "limit sesji"; never for a conversation, which is "rozmowa". |
 | Settings | Ustawienia | Plural, so "Ustawienia są otwarte". |
 | Sharing (Settings section) | Udostępnianie | As macOS Polish names Sharing. |

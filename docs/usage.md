@@ -177,6 +177,19 @@ When there is no fold yet, or the time zone differs from the one recorded, it co
 The totals are derived, never a second ledger: they add no migration or saved-data format, the first read on a connection makes their tables, and an older build ignores them.
 Nothing deletes or rewrites ledger rows; a writer that did would have to count the days again.
 
+## A session's tokens
+
+A main session's header says today's tokens, and a press shows the last seven local days, a bar a day in two parts: this chat, and its crew.
+`sessionDays` (`src/core/storage/sessionUsage.ts`) adds them up from the daily totals, and nothing else keeps a count.
+
+- **This chat** is what the session's own model used, recorded under its lane, `main-session-<id>`.
+- **Its crew** is what the tasks its handovers made used.
+  A task handed over by two sessions counts in the one that handed it over first, so adding sessions up counts it once.
+- **The total** is input, output and tokens written to a cache.
+  What was read back from a cache is said on a line of its own, outside it.
+- **The first mate's own tokens** are in neither, since one of its turns may serve several sessions; the panel says so.
+- A day on which a provider left out its input or its output reads `+` after its number, and the panel says the total is incomplete.
+
 ## Off the main thread
 
 The summary, the recent tasks, the cost per task and the Wrapped numbers run in the read-only record process (`src/core/recordReads/`), never on the main thread that handles clicks and keys and runs the core (`usageReads`, `src/core/storage/homeUsage.ts`).

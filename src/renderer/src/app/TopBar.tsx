@@ -9,10 +9,12 @@ import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../desi
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { CoveredCall } from "./CoveredCall";
+import { toggleHomePanels, useHomePanels } from "./homePanels";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
-import type { ShellView } from "./store";
+import { homeShown } from "./stack";
+import { type ShellView, useShellStore } from "./store";
 import { UpdateIndicator } from "./UpdateIndicator";
 import { WorkSetupLine } from "./WorkSetupNotice";
 import { WrappedDoor } from "./WrappedDoor";
@@ -30,6 +32,13 @@ const Ico = {
     <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
       <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
       <circle cx="12" cy="12" r="3" />
+    </svg>
+  ),
+  // Lucide panels-left-bottom, turned to the two rails.
+  panels: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M8 3v18M16 3v18" />
     </svg>
   ),
   back: (
@@ -196,9 +205,28 @@ function WindowControls() {
   );
 }
 
+/** Shows the side panels beside the main sessions' home, or folds them away (./homePanels). */
+function SidePanelsButton({ style }: { style: React.CSSProperties }) {
+  const shown = useHomePanels((s) => s.shown);
+  const keys = useCommandKeys("main-sessions.panels");
+  return (
+    <IconButton
+      label={shown ? m.mainSessionPanelsHide() : m.mainSessionPanelsShow()}
+      aria-pressed={shown}
+      onClick={toggleHomePanels}
+      style={style}
+      {...keys}
+    >
+      {Ico.panels}
+    </IconButton>
+  );
+}
+
 export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const settingsKeys = useCommandKeys("settings.open");
+  // The main sessions' home has its own Settings row and no project of its own.
+  const onHome = useShellStore((s) => view === "home" && homeShown(s) && !s.firstRun?.gateOpen);
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
@@ -231,6 +259,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           justifyContent: "space-between",
           // Leave room for a Mac's window buttons, which sit on the bar's line,
           // or for the window's own buttons where the app draws them.
+          // Under the bar the home's own buttons take their clicks; it still drags the window.
+          pointerEvents: onHome ? "none" : "auto",
           padding: appControls
             ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
             : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
@@ -247,6 +277,7 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           gap: 10,
           minWidth: 0,
           maxWidth: startRoom ?? undefined,
+          pointerEvents: "auto",
         }}
       >
         {view === "settings" && (
@@ -271,10 +302,10 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <WorkSetupLine style={noDrag} />}
       </div>
       {/* The project pill, centred: focus the window on one project (docs/project-focus.md). */}
-      {view !== "settings" && <ProjectFocusControl room={room} />}
+      {view !== "settings" && <ProjectFocusControl room={room} onlyOpen={onHome} />}
       <div
         ref={endRef}
-        style={{ display: "flex", alignItems: "center", gap: 6 }}
+        style={{ display: "flex", alignItems: "center", gap: 6, pointerEvents: "auto" }}
         data-topbar-actions
       >
         {/* In December, Wrapped's door, first in the group (docs/usage.md, "The December door"). */}
@@ -284,7 +315,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
         {view !== "settings" && <AmbientSoundControl />}
-        {view !== "settings" && (
+        {onHome && <SidePanelsButton style={noDrag} />}
+        {view !== "settings" && !onHome && (
           <IconButton
             label={m.shellTopBarSettings()}
             onClick={onSettings}

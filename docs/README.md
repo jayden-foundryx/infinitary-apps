@@ -25,7 +25,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 ## The first mate, the crew and their guidance
 
 - `orchestrator-contract.md`: the first mate's served prompt and tools, contract revisions and what served text may name.
-- `main-sessions.md`: the captain's conversation about each project, handing its work to the first mate and what comes back.
+- `main-sessions.md`: the conversations the captain makes over the repositories they choose, handing work to the first mate and what comes back.
 - `firstmate-runaway-hardening.md`: the first mate flagship model and the guards on its turns.
 - `task-capture.md`: every captain ask lands in a task, and answer delivery.
 - `report-sort.md`: the whose-turn rule, sorting a crewmate's report from typed state and the idle ladder.

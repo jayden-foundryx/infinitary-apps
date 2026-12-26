@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
-import type { MainSessionEntry } from "@shared/mainSession";
+import type { MainSessionEntry, SessionOffer } from "@shared/mainSession";
 import { renderWake } from "../orchestrator/wakes";
 import type { ModelSession, SessionEvent, SessionImage } from "../session/session";
 import type { InboxRow, InboxStore } from "../storage/inboxStore";
@@ -17,8 +17,10 @@ export type OpenedMainSession = {
   session: ModelSession;
   accountId?: string;
   model: { provider: string; id: string };
-  /** The model, account and place it was opened on: another one opens it anew. */
+  /** The model, account and repositories it was opened on: another one opens it anew. */
   key: string;
+  /** What it may read now, told before its first turn (`sessionPlaceWords`). */
+  place?: string;
   /** The recent conversation, when the model itself remembers none of it. */
   recap?: string;
 };
@@ -31,9 +33,11 @@ export type MainConversationHost = {
   open(id: string): Promise<OpenedMainSession>;
   /** What `open` would open now; undefined while no model can answer. */
   key(id: string): string | undefined;
-  /** Whether the account it runs on cannot serve a turn now. */
-  paused(): boolean;
+  /** Whether no turn may run now: its account cannot serve, or the session is archived. */
+  paused(id: string): boolean;
   pictures(row: InboxRow): SessionImage[];
+  /** What changed about what a row says since it was written, told after its words. */
+  since(row: InboxRow): string;
   /** Whether a row is the captain's own message, which joins a running turn. */
   fromCaptain(row: InboxRow): boolean;
   changed(id: string, entries: MainSessionEntry[]): void;
@@ -59,6 +63,8 @@ export class MainConversation {
   private turnRows: number[] = [];
   private steers = new Map<number, string>();
   private stopped = false;
+  /** What it may read shrank: the open session ends, and a turn cut for it runs again. */
+  private narrowing = false;
   private disposed = false;
   private failure: { error: string; cutOff?: CutOff } | undefined;
   private reply: { entry: ReplyEntry; closed: string[]; open: string; saved: boolean } | undefined;
@@ -92,7 +98,7 @@ export class MainConversation {
       void this.steerWaiting();
       return;
     }
-    if (this.host.paused() || this.due(1).length === 0) return;
+    if (this.host.paused(this.id) || this.due(1).length === 0) return;
     this.running = this.run().finally(() => {
       this.running = undefined;
       this.idleSince = this.host.now();
@@ -109,6 +115,28 @@ export class MainConversation {
     this.stopped = true;
     await this.opened?.session.abort();
     await this.running;
+  }
+
+  /**
+   * A repository was taken out: the model session that could read it ends
+   * now, and what a running turn was asked is asked again without it. The
+   * conversation and what was written of the reply stay.
+   */
+  async narrow(): Promise<void> {
+    if (!this.running) {
+      this.close();
+      return;
+    }
+    this.narrowing = true;
+    await this.opened?.session.abort();
+    await this.running;
+  }
+
+  /** Puts a suggested session on the reply being written. */
+  offer(offer: SessionOffer): void {
+    this.write((reply) => {
+      reply.entry = { ...reply.entry, offer };
+    }, true);
   }
 
   /** Lets a session go that has said nothing for `idleMs`; its next turn resumes it. */
@@ -133,6 +161,10 @@ export class MainConversation {
 
   private due(limit: number): InboxRow[] {
     return this.host.inbox.pending(this.lane, this.host.now(), { limit });
+  }
+
+  private words(row: InboxRow): string {
+    return `${renderWake(row)}${this.host.since(row)}`;
   }
 
   private close(): void {
@@ -173,6 +205,7 @@ export class MainConversation {
       inbox.releaseAfterProviderFailure(this.due(TURN_ROWS).map((row) => row.id));
       return;
     }
+    if (this.endNarrowed()) return;
     const rows = this.due(TURN_ROWS);
     if (rows.length === 0) return;
     this.turnRows = rows.map((row) => row.id);
@@ -184,7 +217,9 @@ export class MainConversation {
       this.turnRows = [];
       return;
     }
-    const text = [opened.recap, ...rows.map((row) => renderWake(row))].filter(Boolean).join("\n\n");
+    const text = [opened.recap, opened.place, ...rows.map((row) => this.words(row))]
+      .filter(Boolean)
+      .join("\n\n");
     try {
       const images = rows.flatMap((row) => this.host.pictures(row));
       await opened.session.prompt(text, images.length > 0 ? images : undefined);
@@ -193,6 +228,16 @@ export class MainConversation {
     }
     if (this.disposed) return;
     this.finishReply();
+    if (this.narrowing) {
+      // Whatever it had read is asked again; a steer it never took is among the rows.
+      opened.session.takeUndeliveredSteers();
+      inbox.reparkUndelivered(this.turnRows);
+      this.turnRows = [];
+      const resume = opened.session.resume();
+      if (resume) this.host.store.setResume(this.id, resume);
+      this.endNarrowed();
+      return;
+    }
     const unread = this.unreadSteers(opened.session);
     const read = this.turnRows.filter((row) => !unread.includes(row));
     this.turnRows = [];
@@ -200,6 +245,7 @@ export class MainConversation {
     if (resume) this.host.store.setResume(this.id, resume);
     if (this.stopped || !this.failure) {
       opened.recap = undefined;
+      opened.place = undefined;
       this.trouble = undefined;
       inbox.ack(read);
       inbox.reparkUndelivered(unread);
@@ -214,6 +260,13 @@ export class MainConversation {
       [...read, ...unread],
       cutOff?.resetsAt !== undefined ? { notBefore: cutOff.resetsAt } : {},
     );
+  }
+
+  private endNarrowed(): boolean {
+    if (!this.narrowing) return false;
+    this.narrowing = false;
+    this.close();
+    return true;
   }
 
   /** Steers the run ended without reading, matched by their words to the rows they came from. */
@@ -231,7 +284,7 @@ export class MainConversation {
     const session = this.opened?.session;
     if (!session?.isStreaming() || this.stopped) return;
     for (const row of this.due(TURN_ROWS).filter((each) => this.host.fromCaptain(each))) {
-      const words = renderWake(row);
+      const words = this.words(row);
       this.host.inbox.markDelivered([row.id]);
       this.turnRows.push(row.id);
       this.steers.set(row.id, words);

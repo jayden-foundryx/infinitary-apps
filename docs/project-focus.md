@@ -3,6 +3,7 @@
 The window can be focused on one project, so the captain sees that project's work while the rest keeps running.
 One focus serves every surface: the top bar's project pill, the Tasks panel's project chip and the task board's chip are the same choice (the captain's answer to INF-1091).
 How the pill looks and moves is the design skill's `components/core/ProjectFocus.prompt.md`.
+On the desktop home a session, not a project, chooses the chat, so the pill stands there only while a focus is held (`docs/renderer.md`, "The home screen").
 
 | Piece | Where |
 | --- | --- |

@@ -47,21 +47,43 @@ The original before/after measurements and pictures were local evidence and are 
 ## The home screen
 
 The home is the shown main session's conversation (`docs/main-sessions.md`), with the task board beside it and the message box under it.
-`src/renderer/src/home/` owns it: `MainHome.tsx` the screen and its switcher, `Talk.tsx` the conversation, `entries.tsx` what each entry draws, `HomeBoard.tsx` the board's region, `homeColumns.ts` where the two columns stand, and `mainSessions.ts` the window's one reading of the sessions.
+The sidebar stands at the window's start edge, for its whole height.
+`src/renderer/src/home/` owns it: `MainHome.tsx` the screen, `Sidebar.tsx` the list of sessions, `UsageLine.tsx` its foot, `SessionHeader.tsx` and `SessionTokens.tsx` the shown session's header, `SessionDialog.tsx` and `FolderRepositories.tsx` New session, `Talk.tsx` the conversation, `entries.tsx` what each entry draws, `HomeBoard.tsx` the board's region, `homeColumns.ts` where the columns stand, and `mainSessions.ts` the window's one reading of the sessions.
 
-**The switcher** holds General and then each project's conversation, as tabs.
-A tab says what is new in it and whether its session is working.
-The shown one is the one chosen, else the project the window is focused on, else General; focusing another project shows its conversation.
-The choice lasts as long as the window.
+**The sidebar** holds New session, the captain's sessions newest first, General last, then Archived sessions, Settings and the usage line (`docs/quota.md`, "The home's usage line").
+A row says the session's name, its repositories and one count: cards waiting for an answer, else what is unread.
+Its words name which count it is, so the color never says it alone.
+Archived sessions shows the archived ones in the list's place, and counts the cards that wait in them.
+The list is one Tab stop, and the up and down arrows show the session above or below.
+The shown one is the one chosen, kept for the next launch, else General.
+The project focus decides nothing here, so its pill stands on the home only while a focus is held, to let go of it.
+On macOS the window's own controls keep their place at its head.
+
+**The header** says the shown session's name, its repositories, Add repo, today's tokens (`docs/usage.md`, "A session's tokens"), and a menu to rename it, change its repositories or archive it.
+General has none of those but its tokens.
+
+**New session** takes a name and any of the added repositories, found by name.
+Add repos from a folder lists the git repositories under a folder and adds those ticked (`docs/fleet.md`, "Adding several from a folder").
+A session with none ticked is allowed.
+The same dialog changes a session's repositories.
+
+**The side panels** are folded away while the home shows.
+One button in the top bar and a window command show and hide them (`homePanels.ts`), and the choice is kept for the next launch.
 
 **The conversation** draws replies as prose (`Prose.tsx`: paragraphs, lists, headings, code, bold, links and task keys, never markup), grows one in place while it is written, and offers Stop while its session works.
 A handover shows what was handed over with its tasks, and a result its task and how it ended; each opens its task's record over the home.
 A card stands in the flow with its own buttons, which press the card itself (`actOnCard`), as they do on the stage; once closed it is one line.
+Of more than three cards in a row only the newest three are drawn whole, and the rest are lines that open them.
+Chat on a card names it over the message box (`about`, `src/renderer/src/app/composer.ts`), and the message goes to the card's main session; the ✕ there or Escape writes without it and keeps the words.
+A reply on an opened card goes there too and brings that conversation to the front, except where the card is docked beside a page, which says where the reply went.
+A message about a card names the card over its words, and under them says what was passed on to the card's author and whether an answer came.
 It follows the newest entry while the reader is at the foot, through a resize too, keeps their place once they scroll up, and reads older entries as they reach the top.
 What is read to the foot in a window someone is at counts as read.
 
-**The board** is the Tasks panel's own board in its frame, never a second drawing of it.
-A room narrower than `BOARD_LEAST_ROOM` between the docked panels gives the board up and centers the conversation; Open the board then opens it over the home.
+**The board** is the Tasks panel's own board in its frame, never a second drawing of it, drawn for its place there (`docs/task-board.md`, "Beside a conversation").
+A room beside the sidebar narrower than a readable board and conversation (`homeColumns.ts`) holds one of them, centered: the session's head then has Chat and Board, and Board draws the board in the conversation's place, over the message box.
+What waits for an answer is counted on the one that is not shown, this session's on Chat and every session's on Board; a message sent from there brings the conversation back.
+While Chat is shown, Open task board opens the board over the home.
 
 **What stands over it.**
 The store's `homeStage` says what is in front: `home`, `entry` for one thing opened over it, or `stack` for the deck paged through.
@@ -73,7 +95,8 @@ Escape, Hide or answering the last one gives the conversation back.
 A first mate from before main sessions refuses the list (`src/shared/contract-changes/main-sessions.md`).
 `homeStage` is then null, and the window keeps the first mate's own conversation above the message box and the card stack on the stage, with nothing drawn behind them.
 
-`tests/browser/main-home.test.tsx` covers the screen on scripted answers, and `tests/e2e/main-session-home.spec.ts` the whole round on the real core.
+`tests/browser/main-home.test.tsx` covers the screen on scripted answers and `tests/browser/main-home-cards.test.tsx` a message about a card.
+`tests/e2e/own-sessions.spec.ts` covers a session from its repositories to its archive on the real core, `tests/e2e/main-session-home.spec.ts` a handover's whole round, and `tests/e2e/main-session-cards.spec.ts` a card talked through there.
 Journeys and browser tests about anything else run on a first mate from before main sessions (`tests/e2e/earlierHome.ts`, `docs/e2e-contracts.md`).
 
 ## What the first frame loads

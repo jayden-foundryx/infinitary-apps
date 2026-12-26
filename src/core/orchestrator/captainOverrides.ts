@@ -17,6 +17,7 @@ import type { KnowledgeDirectionHeard } from "@shared/knowledge";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
 import { appTool } from "../axi/appToolWords";
+import type { AskRecord } from "../storage/askStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { allowedLineage, alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
@@ -38,7 +39,7 @@ export const OVERRIDE_REFUSED = "Override refused: nothing was recorded.";
  * words are his.
  */
 export function captainWordsIn(
-  turn: { canCreate: boolean; asked: readonly string[] },
+  turn: { canCreate: boolean; asked: readonly string[]; relayed?: true },
   from: string | undefined,
   cite: (from: string) => ReturnType<CaptainOverrides["citedCaptainWords"]>,
   scheduledElse?: string,
@@ -53,7 +54,7 @@ export function captainWordsIn(
   }
   const words = turn.asked.join("\n").trim();
   return words
-    ? { ok: true, words }
+    ? { ok: true, words, ...(turn.relayed ? { relayed: true as const } : {}) }
     : {
         ok: false,
         text: `${OVERRIDE_REFUSED} Only the captain's own words declare one: this turn's, or their reply or click on a card of the task or line in its Crewmate tab, cited with from.`,
@@ -127,6 +128,8 @@ export const DIRECTION_HEARD_FIELD_REFUSAL = `${DIRECTION_REFUSED} value has unr
 /** Why a direction change's citation is refused, after `DIRECTION_REFUSED`. */
 // i18n-exempt: refusals served to the first mate, never shown to a person
 const DIRECTION_WHY = {
+  relayed:
+    "A main session passed these words of the captain's on, so they hear no direction: save the change on your own judgment by leaving from out, or offer the direction on a card and cite the captain's press there.",
   taskAlone: `task names a task only beside from. ${DIRECTION_CITES}`,
   noTurnWords: `This turn carries no words of the captain's. ${DIRECTION_CITES}`,
   choiceOnly:
@@ -162,6 +165,14 @@ const DIRECTION_WHY = {
     `The captain's standing yes on card "${title}" heard only "${covers}" for project ${scope ?? "(none)"}: save those words as text, with that project as scope.`,
 };
 
+/**
+ * Why words a main session passed on let no merge skip the captain: the
+ * session chose them, and only their own press approves a merge
+ * (docs/main-sessions.md, "Passing a reply on").
+ */
+// i18n-exempt: a refusal served to the first mate, never shown to a person
+export const RELAYED_MERGE_REFUSED = `${OVERRIDE_REFUSED} A main session passed these words of the captain's on, and words passed on never let a merge go without the captain's own press. Leave asks-first out to record the other holds; the captain merges with the button on the merge card.`;
+
 /** A card control whose value is a direction's `d:` id: an offer to tick it. */
 const OFFERED_DIRECTION = /\bvalue\s*=\s*["']d:[a-z0-9][a-z0-9-]{0,63}["']/i;
 
@@ -181,7 +192,13 @@ function directionRefused(why: string): { ok: false; text: string } {
  * does not hold is refused, so nothing is saved under a mark it lacks.
  */
 export function heardDirection(
-  turn: { canCreate: boolean; asked: readonly string[]; typed: boolean; spoken?: true },
+  turn: {
+    canCreate: boolean;
+    asked: readonly string[];
+    typed: boolean;
+    spoken?: true;
+    relayed?: true;
+  },
   change: DirectionCitation & { id?: string; text?: string; scope?: string },
   overrides: Pick<CaptainOverrides, "directionWords">,
 ): { ok: true; heard?: KnowledgeDirectionHeard } | { ok: false; text: string } {
@@ -191,6 +208,7 @@ export function heardDirection(
     // Words spoken on a call are a transcript, never the captain's own typed
     // words, so they cite nothing a crewmate may take as the captain's yes.
     if (turn.spoken) return directionRefused(DIRECTION_WHY.spoken);
+    if (turn.relayed) return directionRefused(DIRECTION_WHY.relayed);
     if (turn.typed && turn.asked.join("\n").trim()) return { ok: true, heard: { from: "turn" } };
     return directionRefused(
       turn.asked.length > 0 ? DIRECTION_WHY.choiceOnly : DIRECTION_WHY.noTurnWords,
@@ -204,6 +222,12 @@ export function heardDirection(
 function citesKeptWords(turn: { canCreate: boolean; asked: readonly string[] }): boolean {
   return turn.canCreate || turn.asked.length > 0;
 }
+
+/** What the main sessions' record says about words that came through one. */
+export type MainSessionRelay = {
+  passedLine(cardId: string, line: number): boolean;
+  handedOverAsk(askId: string): boolean;
+};
 
 /** What the captain's overrides reach of the supervisor beyond its options. */
 export type CaptainOverridesHost = {
@@ -257,6 +281,7 @@ export class CaptainOverrides {
       holds: OverridableHold[];
       until: "version" | "task";
       mergeClick?: true;
+      relayed?: true;
       direction?: CitedDirection;
     },
   ): { ok: boolean; text: string } {
@@ -269,6 +294,8 @@ export class CaptainOverrides {
     if (holds.length === 0)
       return { ok: false, text: "Name at least one soft hold the captain's words pass." };
     if (input.mergeClick) return { ok: false, text: mergeClickRefusal(input.words) };
+    if (input.relayed && holds.includes("asks-first"))
+      return { ok: false, text: RELAYED_MERGE_REFUSED };
     const head = record.delivery?.headSha;
     const standing = standingOverride(record.delivery, head);
     if (input.direction && standing && !standing.direction)
@@ -299,6 +326,7 @@ export class CaptainOverrides {
         ? { head, ...(prNumber !== undefined ? { prNumber, prUrl: record.delivery?.prUrl } : {}) }
         : {}),
       ...(input.direction ? { direction: input.direction } : {}),
+      ...(input.relayed ? { relayed: true as const } : {}),
       at: this.host.now(),
     };
     const line = input.direction
@@ -626,7 +654,7 @@ export class CaptainOverrides {
     from: string,
     reach: { partOf?: boolean } = {},
   ):
-    | { ok: true; words: string; mergeClick?: true; direction?: CitedDirection }
+    | { ok: true; words: string; mergeClick?: true; relayed?: true; direction?: CitedDirection }
     | { ok: false; text: string } {
     const record = this.options.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
@@ -641,6 +669,7 @@ export class CaptainOverrides {
           ok: true,
           words: standing.words,
           ...(standing.mergeClick ? { mergeClick: true as const } : {}),
+          ...(standing.relayed ? { relayed: true as const } : {}),
           ...(standing.direction ? { direction: standing.direction } : {}),
         };
       // A part may carry the override on a task it is part of where the
@@ -652,6 +681,7 @@ export class CaptainOverrides {
             ok: true,
             words: inherited.override.words,
             ...(inherited.override.mergeClick ? { mergeClick: true as const } : {}),
+            ...(inherited.override.relayed ? { relayed: true as const } : {}),
             ...(inherited.override.direction ? { direction: inherited.override.direction } : {}),
           }
         : {
@@ -726,6 +756,7 @@ export class CaptainOverrides {
       const standing = standingOverride(record.delivery, record.delivery?.headSha);
       if (!standing) return directionRefused(DIRECTION_WHY.noStanding(handle));
       if (standing.mergeClick) return directionRefused(DIRECTION_WHY.mergeClick);
+      if (standing.relayed) return directionRefused(DIRECTION_WHY.relayed);
       // A direction's own words never hear a direction change, or a
       // direction could confirm itself.
       if (standing.direction)
@@ -740,6 +771,7 @@ export class CaptainOverrides {
     const words = this.captainWordsOnCard(card);
     if (!words) return directionRefused(DIRECTION_WHY.silentCard(card.title));
     if (words.mergeClick) return directionRefused(DIRECTION_WHY.mergeClick);
+    if (words.relayed) return directionRefused(DIRECTION_WHY.relayed);
     // A card offering a standing yes hears only that click, and only the
     // words and project its strip showed (docs/forge.md, "A yes that still
     // stands"): its send or Not now is a yes to one write, never a direction.
@@ -861,7 +893,15 @@ export class CaptainOverrides {
     taskId: string,
     cited: string,
   ):
-    | { ok: true; words: string; at: number; line?: number; mergeClick?: true; actionId?: string }
+    | {
+        ok: true;
+        words: string;
+        at: number;
+        line?: number;
+        mergeClick?: true;
+        relayed?: true;
+        actionId?: string;
+      }
     | { ok: false; missing: "tab" | "card" }
     | { ok: false; missing: "elsewhere" | "silent"; card: string } {
     if (cited === CREWMATE_TAB_VIA) {
@@ -890,10 +930,15 @@ export class CaptainOverrides {
    * body's own script choosing is never his click. A click on a merge says
    * so (`clickApprovesMerge`).
    */
-  private captainWordsOnCard(
-    card: Card,
-  ):
-    | { words: string; at: number; line?: number; mergeClick?: true; actionId?: string }
+  private captainWordsOnCard(card: Card):
+    | {
+        words: string;
+        at: number;
+        line?: number;
+        mergeClick?: true;
+        relayed?: true;
+        actionId?: string;
+      }
     | undefined {
     const reply = this.host.cards
       .messages(card.id)
@@ -916,7 +961,44 @@ export class CaptainOverrides {
           }
         : undefined;
     if (clicked && (!typed || !reply || clicked.at >= reply.at)) return clicked;
-    return typed && reply ? { words: typed, at: reply.at, line: reply.id } : undefined;
+    if (!typed || !reply) return undefined;
+    const relayed = this.mainSessions?.passedLine(card.id, reply.id);
+    return {
+      words: typed,
+      at: reply.at,
+      line: reply.id,
+      ...(relayed ? { relayed: true as const } : {}),
+    };
+  }
+
+  private mainSessions: MainSessionRelay | undefined;
+
+  /** The main sessions' own record of what they passed on and handed over. */
+  setMainSessions(relay: MainSessionRelay): void {
+    this.mainSessions = relay;
+  }
+
+  /**
+   * Whether a main session chose this message of the captain's for the
+   * first mate: a reply it passed on, work it handed over, or either asked
+   * again. The words are the captain's, but they typed them to the session.
+   */
+  relayedAsk(ask: AskRecord | undefined): boolean {
+    const relay = this.mainSessions;
+    if (!relay) return false;
+    const seen = new Set<string>();
+    for (
+      let at = ask;
+      at && !seen.has(at.id);
+      at = at.deliveryFacts.retryOf
+        ? this.options.tasks.capture.getAsk(at.deliveryFacts.retryOf)
+        : undefined
+    ) {
+      seen.add(at.id);
+      if (relay.handedOverAsk(at.id)) return true;
+      if (at.typedUnder && relay.passedLine(at.typedUnder.cardId, at.typedUnder.line)) return true;
+    }
+    return false;
   }
 
   /**

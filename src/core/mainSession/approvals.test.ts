@@ -46,7 +46,7 @@ function world(
     cards: on.cardStore,
     hostCards: on.supervisor.cards.hostCards,
     lane: (id) => `main-session-${id}`,
-    projectName: (id) => (id === SESSION ? "Harbor" : undefined),
+    nameOf: (id) => (id === SESSION ? "Harbor" : undefined),
     approval: () => ({ mode: options.mode ?? "ask" }),
     models: {
       allowsUse: () => true,

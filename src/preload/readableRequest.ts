@@ -62,6 +62,7 @@ export const REQUEST_COPY = {
     fallback: "Could not answer this held batch. Please try again.",
     prefix: "Could not answer this held batch: ",
   },
+  "inf:repos:find": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:repos:setup": { fallback: "Could not add this project. Please try again.", prefix: "" },
   "inf:projects:rename": PROJECT_CHANGE,
   "inf:projects:tags": PROJECT_CHANGE,
@@ -104,6 +105,9 @@ export const REQUEST_COPY = {
   // The Crewmate tab words a failure with no reason itself, in the window's language.
   "inf:task:steer": { fallback: "", prefix: "" },
   "inf:main-sessions:send": { fallback: "", prefix: "" },
+  "inf:main-sessions:card-reply": { fallback: "", prefix: "" },
+  "inf:main-sessions:create": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:main-sessions:edit": { fallback: m.settingsSaveFailed(), prefix: "" },
   // The task browser's address field words a failure with no reason itself.
   "inf:browser:input": { fallback: "", prefix: "" },
   // Check for new models words a failure with no reason itself, under its row.

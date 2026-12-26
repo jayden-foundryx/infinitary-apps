@@ -1627,6 +1627,20 @@
       <string>Đã kết thúc %1$ld sự đồng ý.</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld tác vụ của nó vẫn tiếp tục.</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1639,6 +1653,48 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld thẻ đang chờ</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Thêm %1$ld kho lưu trữ</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mục cần bạn trả lời</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đã chọn %1$ld</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

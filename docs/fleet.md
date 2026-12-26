@@ -54,6 +54,18 @@ A repository's own `.infinitary/settings.json` may set its scope, standing rigor
 A project of several has a name of its own, which the Name field in its page's Project box and the first mate's `project-name` action change through `inf:projects:rename` (`RepoRegistry.renameProject`), with one feed line and operation; a project of one is named with its repository and renamed with it.
 A project that shrinks back to one repository takes that repository's name again, in the same transaction that removes the other (`RepoRegistry.unregister`).
 
+## Adding several from a folder
+
+New session on the desktop home finds the git repositories under a folder the captain picks and adds those they tick (`docs/renderer.md`, "The home screen").
+`findRepositories` (`src/core/workspace/findRepositories.ts`, `inf:repos:find`) reads names only and changes nothing: each folder with a `.git` folder of its own, and nothing inside one.
+It skips hidden folders, links, folders of installed packages, and a linked worktree or a submodule, whose `.git` is a file.
+It looks five folders down and stops after 20,000 folders or 200 repositories, and says when the folder held more.
+What is not in the app yet comes first, unticked, and one already added follows, marked as added.
+
+Each ticked one goes through the project setup every other way of adding uses, one after another, as a project of its own.
+One that could not be added stays on the list with its reason, and the rest go on.
+A window that controls another computer has no folder picker for that one, so the captain types the folder's path there.
+
 ## Moving a repository to another project
 
 `project-move` moves one or more repositories into another project in one step (`inf:repos:move`, `src/core/dispatcher/repositoryMove.ts`, amending rev-11's remove-and-add-back with rev-12 in `docs/architecture.md`).

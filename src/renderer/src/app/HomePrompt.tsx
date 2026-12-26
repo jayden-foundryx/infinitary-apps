@@ -69,7 +69,7 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
-  /** The main session the box writes to: its project's name, or null for the general one. */
+  /** The main session the box writes to: its name, or null for the general one. */
   mainSession?: { name: string | null } | undefined;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
@@ -78,6 +78,9 @@ export function inputPlaceholder(input: {
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
   if (input.onCall) return [m.shellPromptOnCall()];
+  // A main session's box says whose it is; the microphone beside it says it takes speech.
+  if (input.mainSession?.name && !input.returnToMessageKey)
+    return [m.mainSessionMessageAbout({ name: input.mainSession.name }), m.mainSessionMessage()];
   const typeOnly = input.mainSession
     ? input.mainSession.name === null
       ? [m.mainSessionMessage()]
@@ -169,6 +172,8 @@ export const HomePrompt = memo(function HomePrompt() {
   const removeAttachedFile = useShellStore((s) => s.removeAttachedFile);
   const recallLastSent = useShellStore((s) => s.recallLastSent);
   const replacing = useShellStore((s) => s.replacing !== null);
+  const about = useShellStore((s) => s.about);
+  const dropAbout = useShellStore((s) => s.dropAbout);
   const showComposerNotice = useShellStore((s) => s.showComposerNotice);
   const dictation = useShellStore((s) => s.dictation);
   const voiceSupported = useShellStore((s) => s.voiceSupported);
@@ -321,13 +326,14 @@ export const HomePrompt = memo(function HomePrompt() {
         data-voice-transcribing={transcribing ? "true" : "false"}
         // One of the window's parts F6 moves between (./regions.ts).
         data-window-region="main-message"
-        // Esc on a replacing draft only drops the mark and keeps the words;
+        // Esc on a replacing draft, or on one about a card, only drops the mark and keeps the words;
         // the next Esc does what it always does (docs/composer.md "Recall
         // and a failed send").
         onKeyDownCapture={(event) => {
           if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
           if (event.target !== inputRef.current) return;
-          if (!useShellStore.getState().dropReplacing()) return;
+          const { dropReplacing, dropAbout } = useShellStore.getState();
+          if (!dropReplacing() && !dropAbout()) return;
           event.preventDefault();
           event.stopPropagation();
         }}
@@ -390,6 +396,7 @@ export const HomePrompt = memo(function HomePrompt() {
           onRecall={recallLastSent}
           onScrollCard={front ? scrollTalk : scrollShownCard}
           replacing={replacing}
+          {...(about && mainHome ? { about: { title: about.title, onDrop: dropAbout } } : {})}
           onChange={(e) => setInputText(e.target.value)}
           onKeystroke={keystroke}
           onAbandon={abandonRecording}

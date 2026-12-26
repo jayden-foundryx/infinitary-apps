@@ -1417,7 +1417,10 @@ commandFocusCardReplyWords
 commandFocusMainMessage		
 commandHomeUpdate		
 commandHomeUpdateWords		
+commandMainSessionArchived		
+commandMainSessionNew		
 commandMainSessionNext		
+commandMainSessionPanels		
 commandMainSessionPrevious		
 commandMainSessionStop		
 commandMessageDeleteToLineEnd		
@@ -2401,6 +2404,7 @@ filePreparing
 fileReady		
 fileReadyAnnounce	name	
 fileStaysOnComputer		
+findRepositoriesUnreadable	folder	
 firstCrewmateCards		
 firstCrewmateHandoff		
 firstCrewmateLater		
@@ -3019,33 +3023,110 @@ localYesUpdate	from,to
 localYesUpdateThere		
 localYesWaitingOn	computer	
 localYesWhy		
+mainSessionAboutCard	title	
+mainSessionAboutCardDrop		
+mainSessionActions		
+mainSessionAddFromFolder		
+mainSessionAddRepo		
+mainSessionArchive		
+mainSessionArchiveAbout		
+mainSessionArchivedBack		
+mainSessionArchivedList		
+mainSessionArchivedNoMessage		
+mainSessionArchivedRunning	count	count
+mainSessionArchivedSaid		
 mainSessionAskBody		
 mainSessionAskTitle	project	
 mainSessionAskTitleGeneral		
+mainSessionBringBack		
+mainSessionCardGone		
 mainSessionCardUnread		
 mainSessionCardsWaiting	count	count
+mainSessionChangeRepos		
+mainSessionEarlier		
 mainSessionEmpty		
+mainSessionFindRepo		
+mainSessionFolderAdd	count	count
+mainSessionFolderAdding	name	
+mainSessionFolderAnother		
+mainSessionFolderFailed	name,why	
+mainSessionFolderHave		
+mainSessionFolderLook		
+mainSessionFolderLooking		
+mainSessionFolderMore		
+mainSessionFolderNone		
+mainSessionFolderPath	name	
+mainSessionFolderTitle	folder	
+mainSessionFromCrew	key	
 mainSessionGeneral		
+mainSessionGeneralStays		
 mainSessionGone		
 mainSessionHandedOver		
 mainSessionKindAnswer		
 mainSessionKindChange		
 mainSessionKindDeploy		
 mainSessionKindValidate		
+mainSessionLeft		
+mainSessionLeftLow	percent,provider	
+mainSessionLeftMore	count	
+mainSessionLeftOpen		
+mainSessionLeftProvider	percent,provider	
+mainSessionLeftUnread	provider	
 mainSessionMessage		
 mainSessionMessageAbout	name	
+mainSessionName		
+mainSessionNeedsAnswer	count	count
+mainSessionNew		
+mainSessionNewAbout		
 mainSessionNoModel		
+mainSessionNoRepoMatches		
+mainSessionNoRepos		
+mainSessionNoReposYet		
 mainSessionNoTasksYet		
+mainSessionNoneArchived		
+mainSessionNotSaved		
 mainSessionNothingYet		
+mainSessionOfferPress	name	
 mainSessionOutcomeDone		
 mainSessionOutcomeDropped		
 mainSessionOutcomeFailed		
+mainSessionPanelsHide		
+mainSessionPanelsShow		
+mainSessionPassAnswered		
+mainSessionPassEnded		
+mainSessionPassWaiting		
+mainSessionPassedCrewmate		
+mainSessionPassedFirstmate		
 mainSessionPaused		
 mainSessionReadFailed		
 mainSessionReading		
+mainSessionRename		
+mainSessionReply		
+mainSessionReplyWent	name	
+mainSessionRepos		
+mainSessionReposPicked	count	count
+mainSessionReposUnread		
+mainSessionRepositoryGone		
+mainSessionSave		
+mainSessionStart		
 mainSessionStop		
 mainSessionSwitcher		
 mainSessionToNewest		
+mainSessionToday	tokens	
+mainSessionUsageCached	tokens	
+mainSessionUsageChat		
+mainSessionUsageCrew		
+mainSessionUsageDay	chat,crew,day	
+mainSessionUsageDays		
+mainSessionUsageIncomplete		
+mainSessionUsageLeftOut		
+mainSessionUsageTitle		
+mainSessionUsageToday		
+mainSessionUsageUnread		
+mainSessionViewBoard		
+mainSessionViewChat		
+mainSessionViews		
+mainSessionWaitsForYou		
 mainSessionWorking		
 menuBrowserCopy		
 menuBrowserPaste		
@@ -3202,6 +3283,7 @@ noticeReadyToMerge
 noticeReply		
 nowPanelAllTags		
 nowPanelBoardAllProjects		
+nowPanelBoardAllSessions		
 nowPanelBoardAnotherTask		
 nowPanelBoardAskQueue	key	
 nowPanelBoardAskStart	key	
@@ -3256,6 +3338,7 @@ nowPanelBoardMenuShowCard
 nowPanelBoardMenuStartDetail		
 nowPanelBoardMenuStopDetail		
 nowPanelBoardMenuUnqueueDetail		
+nowPanelBoardMoreViews		
 nowPanelBoardMoveAlreadyHere		
 nowPanelBoardMoveAlreadyQueued		
 nowPanelBoardMoveAlreadyStarted		
@@ -3300,10 +3383,12 @@ nowPanelBoardPreviousPage	lane
 nowPanelBoardQueueLabel		
 nowPanelBoardRange	first,last,total	
 nowPanelBoardReadOnly		
+nowPanelBoardScope		
 nowPanelBoardStartLabel		
 nowPanelBoardStartNowLabel		
 nowPanelBoardStartedBacklogText		
 nowPanelBoardTagsTable		
+nowPanelBoardThisSession		
 nowPanelBoardTileActions	key	
 nowPanelBoardTileFoundOn	key	
 nowPanelBoardTilePartOf	key	
@@ -4927,6 +5012,7 @@ refuseNoPageToPointAt
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
 refuseNoReplyIsBeingWritten		
+refuseNoSessionsHere		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
 refuseNothingIsBeingFound		
@@ -5473,6 +5559,7 @@ settingsAutomationSaturday
 settingsAutomationSave		
 settingsAutomationSaveDraft		
 settingsAutomationSearch		
+settingsAutomationSession		
 settingsAutomationSetUpByFirstMate		
 settingsAutomationSetup		
 settingsAutomationStoppedNote		
@@ -8798,6 +8885,31 @@ uiVoiceRemove	name
 uiVoiceSubmit		
 uiVoiceTaskPrompt		
 updateAlreadyInstalling		
+updateBuiltApart	branch,commit	
+updateBuiltApartOffer	branch,commit	
+updateBuiltBuildFailed	log	
+updateBuiltBusy		
+updateBuiltCancel		
+updateBuiltChanges		
+updateBuiltCheckFailed	log	
+updateBuiltEarlier		
+updateBuiltFetchFailed	log	
+updateBuiltHow		
+updateBuiltInstallFailed	log	
+updateBuiltNeedsNode	command,version	
+updateBuiltNeedsTool	command,tool	
+updateBuiltNoRecord		
+updateBuiltNotClosed	log,to	
+updateBuiltNotInApplications		
+updateBuiltNotMoved	log	
+updateBuiltOtherCertificate		
+updateBuiltProgress		
+updateBuiltStepBuild		
+updateBuiltStepCheck		
+updateBuiltStepFetch		
+updateBuiltStepInstall		
+updateBuiltUnwritable		
+updateBuiltWentBack	from,log,to	
 updateCaskFailed	command	
 updateChannelNotRecorded		
 updateDownloadChecksum		

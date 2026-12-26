@@ -26610,6 +26610,7 @@ ${events}` : prompt;
      */
     allowPasswordFree: literal(true).optional()
   });
+  const UPDATE_BUILD_STEPS = ["fetch", "install", "build", "check"];
   object({
     currentVersion: string(),
     /** The subscription the status was read for. */
@@ -26668,7 +26669,20 @@ ${events}` : prompt;
     source: object({
       branch: string(),
       behind: number().int().min(0),
-      held: _enum(["edited", "ahead"]).optional()
+      held: _enum(["edited", "ahead"]).optional(),
+      /**
+       * An app built from its repository on this computer, which builds its
+       * own updates (`update-built-here.md`): the newest changes the branch
+       * has that this copy lacks, newest first, with `more` when there are
+       * earlier ones; `apart` when the branch's history does not have this
+       * copy's commit; and the step of a build under way.
+       */
+      built: object({
+        changes: array(string()),
+        more: literal(true).optional(),
+        apart: literal(true).optional(),
+        step: _enum(UPDATE_BUILD_STEPS).optional()
+      }).optional()
     }).optional(),
     /**
      * The paired phone or Mac, by its name, that started the update under way
@@ -29751,6 +29765,20 @@ ${events}` : prompt;
     object({ kind: literal("card"), cardId: string().min(1) }),
     object({ kind: literal("already"), name: string().min(1) })
   ]);
+  const foundRepositorySchema = object({
+    path: string().min(1),
+    name: string().min(1),
+    /** The added repository it already is. */
+    repoId: string().optional()
+  });
+  object({
+    /** The folder that was searched, in full. */
+    folder: string(),
+    /** By path. */
+    found: array(foundRepositorySchema),
+    /** The search stopped at its bounds, so there may be more. */
+    more: literal(true).optional()
+  });
   union([
     string().trim().min(1),
     strictObject({ own: literal(true), key: string().trim().min(1).optional() })

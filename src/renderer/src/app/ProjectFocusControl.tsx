@@ -178,7 +178,14 @@ function OptionPill({
   );
 }
 
-export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
+export function ProjectFocusControl({
+  room,
+  onlyOpen = false,
+}: {
+  room: () => BarRoom | null;
+  /** The main sessions' home draws no pill, since a project chooses nothing there; its command still opens the row. */
+  onlyOpen?: boolean;
+}) {
   const state = useProjectFocus();
   const { pills, focus, shown: pillShown, elsewhere } = state;
   const openKeys = useCommandKeys("project-focus.open");
@@ -377,7 +384,7 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
     pillRefs.current.get(id)?.focus();
   };
 
-  if (!pillShown && phase === "closed") return null;
+  if ((!pillShown || onlyOpen) && phase === "closed") return null;
 
   if (phase === "closed") {
     const name = focused ? focused.name : m.shellProjectAll();

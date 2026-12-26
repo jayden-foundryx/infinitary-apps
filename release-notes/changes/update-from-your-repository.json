@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "update-from-your-repository",
+      "kind": "feature",
+      "area": "updates",
+      "title": "Update an app you built from its own repository",
+      "body": "An app packaged on this Mac now follows the main branch of the repository it was built from. It lists what changed there, and Update and restart builds, signs and installs the new version while you keep working.",
+      "picture": {
+        "dark": "update-from-your-repository-dark.webp",
+        "light": "update-from-your-repository-light.webp",
+        "alt": "The update notice listing two merged pull requests on main, with Check for updates and Update and restart."
+      },
+      "noDocsSite": "The docs site covers the published app; only an app someone packages from their own repository updates this way.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

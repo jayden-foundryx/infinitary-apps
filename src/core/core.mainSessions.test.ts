@@ -16,7 +16,7 @@ it("keeps the captain's message while no model can answer, and has it after a re
       if (channel === "inf:main-sessions") pushed.push(payload as MainSessionChange);
     });
     expect(await core.dispatch("inf:main-sessions:list", [])).toEqual([
-      { id: "general", state: "paused", why: expect.any(String), unread: 0 },
+      { id: "general", state: "paused", why: expect.any(String), unread: 0, takesCards: true },
     ]);
     expect(
       await core.dispatch("inf:main-sessions:send", [{ id: "general", text: "An idea" }]),
@@ -25,7 +25,7 @@ it("keeps the captain's message while no model can answer, and has it after a re
     await waitFor(() => pushed.some((change) => change.entries.length > 0));
     expect(pushed.flatMap((change) => change.entries)).toEqual(said);
     expect(await core.dispatch("inf:main-sessions:list", [])).toEqual([
-      { id: "general", state: "paused", why: expect.any(String), unread: 0 },
+      { id: "general", state: "paused", why: expect.any(String), unread: 0, takesCards: true },
     ]);
     expect(
       await core.dispatch("inf:main-sessions:send", [{ id: "nowhere", text: "Hi" }]),

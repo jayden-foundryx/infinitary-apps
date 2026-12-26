@@ -77,6 +77,7 @@ export function packInvokeFrames(
 export const STAGED_CHANNELS: ReadonlySet<string> = new Set([
   "inf:converse",
   "inf:cards:reply",
+  "inf:main-sessions:card-reply",
   "inf:cards:act",
   "inf:cards:note-done",
   "inf:task:steer",

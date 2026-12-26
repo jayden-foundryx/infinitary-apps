@@ -891,3 +891,120 @@
   outline: none;
   box-shadow: none;
 }
+
+/* Beside a conversation (docs/task-board.md, "Beside a conversation"): whose
+   tasks in place of the count and the projects, five narrower columns, each
+   tile's repository under its key, and no foot until a tile is carried. */
+.fm-board[data-board-beside] [hidden] {
+  display: none !important;
+}
+.fm-board-scopes {
+  display: flex;
+  gap: 6px;
+}
+.fm-board-scope {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fm-board-scope:hover {
+  color: var(--fg-1);
+}
+.fm-board-scope[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--fg-1);
+}
+.fm-board-tile-repo {
+  display: block;
+  overflow: hidden;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-board[data-board-beside] .fm-board-chrome {
+  padding: 11px 14px;
+}
+.fm-board[data-board-beside] .fm-board-find-field {
+  flex: 0 1 150px;
+  min-width: 90px;
+}
+.fm-board[data-board-beside] .fm-board-find:not(:focus) {
+  border-color: transparent;
+  background: transparent;
+}
+.fm-board[data-board-beside]:not([data-board-dragging]) .fm-board-foot {
+  display: none;
+}
+.fm-board[data-board-beside][data-board-view="board"] .fm-board-body {
+  padding: var(--space-3) 8px;
+}
+.fm-board[data-board-beside] .fm-board-columns:not([data-board-stacked]) {
+  flex: 1;
+  gap: 0;
+}
+.fm-board[data-board-beside] .fm-board-columns:not([data-board-stacked]) > .fm-board-column {
+  padding: 0 6px;
+}
+/* The first column keeps the room the others give their line, so every tile is as wide. */
+.fm-board[data-board-beside]
+  .fm-board-columns:not([data-board-stacked])
+  > .fm-board-column:first-child {
+  border-inline-start: 1px solid transparent;
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-lane-label {
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+/* A column's 0 already says it is empty. */
+.fm-board[data-board-beside] .fm-board-column .fm-board-empty {
+  display: none;
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile {
+  gap: 2px;
+  padding: 8px 9px;
+  background: var(--bg-2);
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile:hover {
+  background: var(--bg-3);
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile-key {
+  font-size: 10px;
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile-title {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  -webkit-line-clamp: 3;
+}
+.fm-board[data-board-beside] .fm-board-column .fm-board-tile-status:not([hidden]) {
+  display: block;
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-board[data-board-beside]
+  .fm-board-column
+  .fm-board-tile:is(:hover, :focus-visible)
+  .fm-board-tile-status:not([hidden]) {
+  white-space: normal;
+}
+.fm-board[data-board-beside] .fm-board-tile[data-board-waits] {
+  border-color: var(--hot);
+  border-inline-start-width: 1px;
+}
+.fm-board[data-board-beside] .fm-board-tile[data-board-waits] .fm-board-tile-word-status {
+  color: var(--hot);
+}

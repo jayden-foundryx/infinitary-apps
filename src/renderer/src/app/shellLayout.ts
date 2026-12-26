@@ -80,10 +80,11 @@ export function useShellLayout(): ShellLayout {
 
 /**
  * What folds the docked rails: a card that needs their room, the main
- * message, or Settings, which keeps its own centred composition while the
- * rails' panels keep their pages behind it.
+ * message, Settings, which keeps its own centred composition while the
+ * rails' panels keep their pages behind it, or the main sessions' home,
+ * which has its own sidebar and board (./homePanels).
  */
-export type RailFold = "card" | "prompt" | "settings";
+export type RailFold = "card" | "prompt" | "settings" | "home";
 
 const folding = new Set<RailFold>();
 const foldListeners = new Set<() => void>();
@@ -102,6 +103,7 @@ export function foldRails(reason: RailFold, folds: boolean): void {
   root.toggleAttribute("data-rails-folded", folding.size > 0);
   root.toggleAttribute("data-rails-folded-for-prompt", folding.has("prompt"));
   root.toggleAttribute("data-rails-folded-for-settings", folding.has("settings"));
+  root.toggleAttribute("data-rails-folded-for-home", folding.has("home"));
   if (was !== folding.size > 0) for (const listener of [...foldListeners]) listener();
 }
 

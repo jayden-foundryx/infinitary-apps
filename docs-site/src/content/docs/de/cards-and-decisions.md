@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "62a80ff7d6df6a5b"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -155,7 +155,9 @@ Eine Antwort unter einer Karte, die erscheint, während dein erster Offizier aus
 - Schreib hinein und drück auf **Chat**, um eine Antwort zu senden, ohne zu wählen.
 - Schreib hinein und drück auf eine Möglichkeit, um deine Worte mit dieser Wahl zu senden.
 
-Eine Antwort geht an den, der die Karte geschrieben hat.
+Im Fenster auf deinem Computer geht eine Antwort an die Unterhaltung, in der die Karte steht, und dort wird dir geantwortet.
+Deine Worte gehen unverändert an den Verfasser der Karte weiter, wenn er etwas tun muss.
+Von deinem Telefon geht eine Antwort direkt an den, der die Karte geschrieben hat.
 Auf einer Karte, die Infinitary selbst zeigt, geht eine Antwort an das Crewmitglied, das sie angefragt hat, sonst an deinen ersten Offizier.
 Die erste Antwort öffnet neben der Karte einen Verlauf, und der Verfasser antwortet dort.
 Das Feld und die Knöpfe der Karte wandern an den Fuß des Verlaufs, und **Chat** bleibt der letzte, nach der Hauptwahl.

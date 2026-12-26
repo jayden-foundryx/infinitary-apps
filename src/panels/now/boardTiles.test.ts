@@ -12,6 +12,7 @@ import {
   boardEarlierOf,
   boardLaneOf,
   boardNavMove,
+  boardOf,
   boardPageOf,
   boardTagChipsOf,
   boardTagRowsOf,
@@ -20,6 +21,7 @@ import {
   EARLIER_SEARCH_LIMIT,
   failedInBacklog,
   newInBacklog,
+  repositoryOf,
   type TilePoint,
   tileWordOf,
 } from "./boardTiles";
@@ -888,5 +890,43 @@ describe("the Idle column's resting tiles (INF-7344)", () => {
     const tiles = boardTilesOf(board(tasks), noFilter);
     expect(keys(tiles, "working")).toEqual(["FI3-3"]);
     expect(keys(tiles, "idle")).toEqual(["FI3-4", "FI3-2", "FI3-1"]);
+  });
+});
+
+describe("the board beside a conversation", () => {
+  const shop = project({
+    id: "p-shop",
+    name: "Shop",
+    repos: [{ name: "shop-web" }, { name: "shop-api" }] as PanelProject["repos"],
+  });
+
+  it("holds a session's own tasks with everything under them, and nothing beside them", () => {
+    const own = task({ id: "own" });
+    const child = task({ id: "child", parentId: "own" });
+    const grandchild = task({ id: "grandchild", parentId: "child" });
+    const other = task({ id: "other" });
+    const whole = board([own, child, grandchild, other]);
+    expect(boardOf(whole, ["own"]).tasks.map((each) => each.id)).toEqual([
+      "own",
+      "child",
+      "grandchild",
+    ]);
+    expect(boardOf(whole, []).tasks).toEqual([]);
+    expect(boardOf(whole, ["child"]).tasks.map((each) => each.id)).toEqual(["child", "grandchild"]);
+  });
+
+  it("ends on a parent that names itself", () => {
+    const a = task({ id: "a", parentId: "b" });
+    const b = task({ id: "b", parentId: "a" });
+    expect(boardOf(board([a, b]), ["other"]).tasks).toEqual([]);
+  });
+
+  it("names the task's own repository, else its project's only one, else the project", () => {
+    const own = task({ projectId: "p-shop", repo: { name: "shop-api", branch: "main" } });
+    const unsaid = task({ projectId: "p-shop", repo: undefined });
+    const single = { ...shop, repos: shop.repos?.slice(0, 1) } as PanelProject;
+    expect(repositoryOf(own, board([own], [shop]))).toBe("shop-api");
+    expect(repositoryOf(unsaid, board([unsaid], [single]))).toBe("shop-web");
+    expect(repositoryOf(unsaid, board([unsaid], [shop]))).toBe("Shop");
   });
 });

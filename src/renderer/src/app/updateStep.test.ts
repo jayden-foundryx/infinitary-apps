@@ -293,6 +293,71 @@ describe("the update ladder", () => {
     );
   });
 
+  // An app built from its repository names what changed there, builds the update itself
+  // step by step with Cancel beside it, and never counts from a commit main does not have.
+  it("walks an app built from its repository from what changed through its own build", () => {
+    const built = { changes: ["A clearer sidebar (#4)"], more: true as const };
+    const offered: UpdateStatus = {
+      ...OFFERED,
+      currentVersion: "1a2b3c4",
+      latestVersion: "5d6e7f8",
+      releaseUrl: "https://github.com/o/p/compare/1a2b3c4...main",
+      channelChoice: undefined,
+      source: { branch: "main", behind: 3, built },
+    };
+    const changes = { titles: built.changes, more: true };
+    expect(reads(offered)).toEqual([
+      `${m.updateSourceAvailable({ branch: "main", count: 3, commit: "5d6e7f8" })} Checked just now. ${m.updateBuiltHow()}`,
+      UPDATE_WORDS.check,
+      UPDATE_WORDS.restart,
+    ]);
+    expect(step(offered)).toMatchObject({ version: "5d6e7f8", changes });
+
+    const lines = [
+      m.updateBuiltStepFetch(),
+      m.updateBuiltStepInstall(),
+      m.updateBuiltStepBuild(),
+      m.updateBuiltStepCheck(),
+    ];
+    for (const [index, name] of (["fetch", "install", "build", "check"] as const).entries())
+      expect(
+        step({
+          ...offered,
+          phase: "downloading",
+          source: { branch: "main", behind: 3, built: { ...built, step: name } },
+        }),
+      ).toEqual({
+        state: "downloading",
+        line: lines[index],
+        problem: false,
+        building: { step: index + 1, of: 4 },
+        changes,
+        primary: {
+          action: "install",
+          label: UPDATE_WORDS.restart,
+          pending: UPDATE_WORDS.updating,
+        },
+        secondary: { action: "later", label: m.updateBuiltCancel() },
+      });
+
+    const failed = m.updateBuiltBuildFailed({ log: "~/app-update.log" });
+    expect(step({ ...offered, problem: failed })).toMatchObject({
+      state: "retry",
+      line: `${failed} ${m.updateSourceStillAvailable({ branch: "main", count: 3, commit: "5d6e7f8" })}`,
+      primary: { action: "install", label: UPDATE_WORDS.retry },
+      changes,
+    });
+
+    const apart = step({
+      ...offered,
+      source: { branch: "main", behind: 0, built: { changes: [], apart: true } },
+    });
+    expect(apart?.line).toBe(
+      `${m.updateBuiltApart({ branch: "main", commit: "1a2b3c4" })} ${m.updateBuiltApartOffer({ branch: "main", commit: "5d6e7f8" })} Checked just now. ${m.updateBuiltHow()}`,
+    );
+    expect(apart?.changes).toBeUndefined();
+  });
+
   // INF-5635's approved plan, piece 2, review finding f-source-release-link: a copy run
   // from source has no releases page, so no control offers one, and its offered commit
   // opens only a page comparing the two commits where the project's host has one.

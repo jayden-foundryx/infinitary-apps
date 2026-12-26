@@ -2323,6 +2323,26 @@
       <string>Отозвано %1$ld согласия.</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Продолжается %1$ld его задача.</string>
+      <key>few</key>
+      <string>Продолжаются %1$ld его задачи.</string>
+      <key>many</key>
+      <string>Продолжаются %1$ld его задач.</string>
+      <key>other</key>
+      <string>Продолжается %1$ld его задачи.</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2341,6 +2361,66 @@
       <string>Ждут %1$ld карточек</string>
       <key>other</key>
       <string>Ждёт %1$ld карточки</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Добавить %1$ld репозиторий</string>
+      <key>few</key>
+      <string>Добавить %1$ld репозитория</string>
+      <key>many</key>
+      <string>Добавить %1$ld репозиториев</string>
+      <key>other</key>
+      <string>Добавить %1$ld репозитория</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт вашего ответа</string>
+      <key>few</key>
+      <string>%1$ld ждут вашего ответа</string>
+      <key>many</key>
+      <string>%1$ld ждут вашего ответа</string>
+      <key>other</key>
+      <string>%1$ld ждёт вашего ответа</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Выбран %1$ld</string>
+      <key>few</key>
+      <string>Выбрано %1$ld</string>
+      <key>many</key>
+      <string>Выбрано %1$ld</string>
+      <key>other</key>
+      <string>Выбрано %1$ld</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

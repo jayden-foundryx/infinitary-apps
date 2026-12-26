@@ -1,6 +1,7 @@
 import { DEPLOY_TABLES } from "../deploys/deployTables";
 import type { AppDatabase } from "./db";
 import { addMainSessions } from "./mainSessionMigration";
+import { OWN_SESSIONS } from "./ownSessionsMigration";
 
 /**
  * The migrations this fork adds to userData/firstmate.db, kept apart from
@@ -26,4 +27,6 @@ export const FORK_MIGRATIONS: readonly ForkMigration[] = [
   { name: "main-sessions", run: addMainSessions },
   // Deploy recipes, trusted host keys and deploys; its own comment says what and how to undo it.
   { name: "deploys", run: DEPLOY_TABLES },
+  // Sessions the captain makes; its own comment says what and how to undo it.
+  { name: "own-sessions", run: OWN_SESSIONS },
 ];

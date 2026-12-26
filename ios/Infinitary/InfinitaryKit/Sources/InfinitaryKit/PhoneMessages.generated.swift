@@ -1423,7 +1423,10 @@ public enum PhoneMessages {
     public static func `commandFocusMainMessage`() -> String { PhoneWords.format("commandFocusMainMessage", []) }
     public static func `commandHomeUpdate`() -> String { PhoneWords.format("commandHomeUpdate", []) }
     public static func `commandHomeUpdateWords`() -> String { PhoneWords.format("commandHomeUpdateWords", []) }
+    public static func `commandMainSessionArchived`() -> String { PhoneWords.format("commandMainSessionArchived", []) }
+    public static func `commandMainSessionNew`() -> String { PhoneWords.format("commandMainSessionNew", []) }
     public static func `commandMainSessionNext`() -> String { PhoneWords.format("commandMainSessionNext", []) }
+    public static func `commandMainSessionPanels`() -> String { PhoneWords.format("commandMainSessionPanels", []) }
     public static func `commandMainSessionPrevious`() -> String { PhoneWords.format("commandMainSessionPrevious", []) }
     public static func `commandMainSessionStop`() -> String { PhoneWords.format("commandMainSessionStop", []) }
     public static func `commandMessageDeleteToLineEnd`() -> String { PhoneWords.format("commandMessageDeleteToLineEnd", []) }
@@ -2407,6 +2410,7 @@ public enum PhoneMessages {
     public static func `fileReady`() -> String { PhoneWords.format("fileReady", []) }
     public static func `fileReadyAnnounce`(`name`: String) -> String { PhoneWords.format("fileReadyAnnounce", [`name`]) }
     public static func `fileStaysOnComputer`() -> String { PhoneWords.format("fileStaysOnComputer", []) }
+    public static func `findRepositoriesUnreadable`(`folder`: String) -> String { PhoneWords.format("findRepositoriesUnreadable", [`folder`]) }
     public static func `firstCrewmateCards`() -> String { PhoneWords.format("firstCrewmateCards", []) }
     public static func `firstCrewmateHandoff`() -> String { PhoneWords.format("firstCrewmateHandoff", []) }
     public static func `firstCrewmateLater`() -> String { PhoneWords.format("firstCrewmateLater", []) }
@@ -3025,33 +3029,110 @@ public enum PhoneMessages {
     public static func `localYesUpdateThere`() -> String { PhoneWords.format("localYesUpdateThere", []) }
     public static func `localYesWaitingOn`(`computer`: String) -> String { PhoneWords.format("localYesWaitingOn", [`computer`]) }
     public static func `localYesWhy`() -> String { PhoneWords.format("localYesWhy", []) }
+    public static func `mainSessionAboutCard`(`title`: String) -> String { PhoneWords.format("mainSessionAboutCard", [`title`]) }
+    public static func `mainSessionAboutCardDrop`() -> String { PhoneWords.format("mainSessionAboutCardDrop", []) }
+    public static func `mainSessionActions`() -> String { PhoneWords.format("mainSessionActions", []) }
+    public static func `mainSessionAddFromFolder`() -> String { PhoneWords.format("mainSessionAddFromFolder", []) }
+    public static func `mainSessionAddRepo`() -> String { PhoneWords.format("mainSessionAddRepo", []) }
+    public static func `mainSessionArchive`() -> String { PhoneWords.format("mainSessionArchive", []) }
+    public static func `mainSessionArchiveAbout`() -> String { PhoneWords.format("mainSessionArchiveAbout", []) }
+    public static func `mainSessionArchivedBack`() -> String { PhoneWords.format("mainSessionArchivedBack", []) }
+    public static func `mainSessionArchivedList`() -> String { PhoneWords.format("mainSessionArchivedList", []) }
+    public static func `mainSessionArchivedNoMessage`() -> String { PhoneWords.format("mainSessionArchivedNoMessage", []) }
+    public static func `mainSessionArchivedRunning`(`count`: Int) -> String { PhoneWords.format("mainSessionArchivedRunning", [`count`]) }
+    public static func `mainSessionArchivedSaid`() -> String { PhoneWords.format("mainSessionArchivedSaid", []) }
     public static func `mainSessionAskBody`() -> String { PhoneWords.format("mainSessionAskBody", []) }
     public static func `mainSessionAskTitle`(`project`: String) -> String { PhoneWords.format("mainSessionAskTitle", [`project`]) }
     public static func `mainSessionAskTitleGeneral`() -> String { PhoneWords.format("mainSessionAskTitleGeneral", []) }
+    public static func `mainSessionBringBack`() -> String { PhoneWords.format("mainSessionBringBack", []) }
+    public static func `mainSessionCardGone`() -> String { PhoneWords.format("mainSessionCardGone", []) }
     public static func `mainSessionCardUnread`() -> String { PhoneWords.format("mainSessionCardUnread", []) }
     public static func `mainSessionCardsWaiting`(`count`: Int) -> String { PhoneWords.format("mainSessionCardsWaiting", [`count`]) }
+    public static func `mainSessionChangeRepos`() -> String { PhoneWords.format("mainSessionChangeRepos", []) }
+    public static func `mainSessionEarlier`() -> String { PhoneWords.format("mainSessionEarlier", []) }
     public static func `mainSessionEmpty`() -> String { PhoneWords.format("mainSessionEmpty", []) }
+    public static func `mainSessionFindRepo`() -> String { PhoneWords.format("mainSessionFindRepo", []) }
+    public static func `mainSessionFolderAdd`(`count`: Int) -> String { PhoneWords.format("mainSessionFolderAdd", [`count`]) }
+    public static func `mainSessionFolderAdding`(`name`: String) -> String { PhoneWords.format("mainSessionFolderAdding", [`name`]) }
+    public static func `mainSessionFolderAnother`() -> String { PhoneWords.format("mainSessionFolderAnother", []) }
+    public static func `mainSessionFolderFailed`(`name`: String, `why`: String) -> String { PhoneWords.format("mainSessionFolderFailed", [`name`, `why`]) }
+    public static func `mainSessionFolderHave`() -> String { PhoneWords.format("mainSessionFolderHave", []) }
+    public static func `mainSessionFolderLook`() -> String { PhoneWords.format("mainSessionFolderLook", []) }
+    public static func `mainSessionFolderLooking`() -> String { PhoneWords.format("mainSessionFolderLooking", []) }
+    public static func `mainSessionFolderMore`() -> String { PhoneWords.format("mainSessionFolderMore", []) }
+    public static func `mainSessionFolderNone`() -> String { PhoneWords.format("mainSessionFolderNone", []) }
+    public static func `mainSessionFolderPath`(`name`: String) -> String { PhoneWords.format("mainSessionFolderPath", [`name`]) }
+    public static func `mainSessionFolderTitle`(`folder`: String) -> String { PhoneWords.format("mainSessionFolderTitle", [`folder`]) }
+    public static func `mainSessionFromCrew`(`key`: String) -> String { PhoneWords.format("mainSessionFromCrew", [`key`]) }
     public static func `mainSessionGeneral`() -> String { PhoneWords.format("mainSessionGeneral", []) }
+    public static func `mainSessionGeneralStays`() -> String { PhoneWords.format("mainSessionGeneralStays", []) }
     public static func `mainSessionGone`() -> String { PhoneWords.format("mainSessionGone", []) }
     public static func `mainSessionHandedOver`() -> String { PhoneWords.format("mainSessionHandedOver", []) }
     public static func `mainSessionKindAnswer`() -> String { PhoneWords.format("mainSessionKindAnswer", []) }
     public static func `mainSessionKindChange`() -> String { PhoneWords.format("mainSessionKindChange", []) }
     public static func `mainSessionKindDeploy`() -> String { PhoneWords.format("mainSessionKindDeploy", []) }
     public static func `mainSessionKindValidate`() -> String { PhoneWords.format("mainSessionKindValidate", []) }
+    public static func `mainSessionLeft`() -> String { PhoneWords.format("mainSessionLeft", []) }
+    public static func `mainSessionLeftLow`(`percent`: String, `provider`: String) -> String { PhoneWords.format("mainSessionLeftLow", [`percent`, `provider`]) }
+    public static func `mainSessionLeftMore`(`count`: String) -> String { PhoneWords.format("mainSessionLeftMore", [`count`]) }
+    public static func `mainSessionLeftOpen`() -> String { PhoneWords.format("mainSessionLeftOpen", []) }
+    public static func `mainSessionLeftProvider`(`percent`: String, `provider`: String) -> String { PhoneWords.format("mainSessionLeftProvider", [`percent`, `provider`]) }
+    public static func `mainSessionLeftUnread`(`provider`: String) -> String { PhoneWords.format("mainSessionLeftUnread", [`provider`]) }
     public static func `mainSessionMessage`() -> String { PhoneWords.format("mainSessionMessage", []) }
     public static func `mainSessionMessageAbout`(`name`: String) -> String { PhoneWords.format("mainSessionMessageAbout", [`name`]) }
+    public static func `mainSessionName`() -> String { PhoneWords.format("mainSessionName", []) }
+    public static func `mainSessionNeedsAnswer`(`count`: Int) -> String { PhoneWords.format("mainSessionNeedsAnswer", [`count`]) }
+    public static func `mainSessionNew`() -> String { PhoneWords.format("mainSessionNew", []) }
+    public static func `mainSessionNewAbout`() -> String { PhoneWords.format("mainSessionNewAbout", []) }
     public static func `mainSessionNoModel`() -> String { PhoneWords.format("mainSessionNoModel", []) }
+    public static func `mainSessionNoRepoMatches`() -> String { PhoneWords.format("mainSessionNoRepoMatches", []) }
+    public static func `mainSessionNoRepos`() -> String { PhoneWords.format("mainSessionNoRepos", []) }
+    public static func `mainSessionNoReposYet`() -> String { PhoneWords.format("mainSessionNoReposYet", []) }
     public static func `mainSessionNoTasksYet`() -> String { PhoneWords.format("mainSessionNoTasksYet", []) }
+    public static func `mainSessionNoneArchived`() -> String { PhoneWords.format("mainSessionNoneArchived", []) }
+    public static func `mainSessionNotSaved`() -> String { PhoneWords.format("mainSessionNotSaved", []) }
     public static func `mainSessionNothingYet`() -> String { PhoneWords.format("mainSessionNothingYet", []) }
+    public static func `mainSessionOfferPress`(`name`: String) -> String { PhoneWords.format("mainSessionOfferPress", [`name`]) }
     public static func `mainSessionOutcomeDone`() -> String { PhoneWords.format("mainSessionOutcomeDone", []) }
     public static func `mainSessionOutcomeDropped`() -> String { PhoneWords.format("mainSessionOutcomeDropped", []) }
     public static func `mainSessionOutcomeFailed`() -> String { PhoneWords.format("mainSessionOutcomeFailed", []) }
+    public static func `mainSessionPanelsHide`() -> String { PhoneWords.format("mainSessionPanelsHide", []) }
+    public static func `mainSessionPanelsShow`() -> String { PhoneWords.format("mainSessionPanelsShow", []) }
+    public static func `mainSessionPassAnswered`() -> String { PhoneWords.format("mainSessionPassAnswered", []) }
+    public static func `mainSessionPassEnded`() -> String { PhoneWords.format("mainSessionPassEnded", []) }
+    public static func `mainSessionPassWaiting`() -> String { PhoneWords.format("mainSessionPassWaiting", []) }
+    public static func `mainSessionPassedCrewmate`() -> String { PhoneWords.format("mainSessionPassedCrewmate", []) }
+    public static func `mainSessionPassedFirstmate`() -> String { PhoneWords.format("mainSessionPassedFirstmate", []) }
     public static func `mainSessionPaused`() -> String { PhoneWords.format("mainSessionPaused", []) }
     public static func `mainSessionReadFailed`() -> String { PhoneWords.format("mainSessionReadFailed", []) }
     public static func `mainSessionReading`() -> String { PhoneWords.format("mainSessionReading", []) }
+    public static func `mainSessionRename`() -> String { PhoneWords.format("mainSessionRename", []) }
+    public static func `mainSessionReply`() -> String { PhoneWords.format("mainSessionReply", []) }
+    public static func `mainSessionReplyWent`(`name`: String) -> String { PhoneWords.format("mainSessionReplyWent", [`name`]) }
+    public static func `mainSessionRepos`() -> String { PhoneWords.format("mainSessionRepos", []) }
+    public static func `mainSessionReposPicked`(`count`: Int) -> String { PhoneWords.format("mainSessionReposPicked", [`count`]) }
+    public static func `mainSessionReposUnread`() -> String { PhoneWords.format("mainSessionReposUnread", []) }
+    public static func `mainSessionRepositoryGone`() -> String { PhoneWords.format("mainSessionRepositoryGone", []) }
+    public static func `mainSessionSave`() -> String { PhoneWords.format("mainSessionSave", []) }
+    public static func `mainSessionStart`() -> String { PhoneWords.format("mainSessionStart", []) }
     public static func `mainSessionStop`() -> String { PhoneWords.format("mainSessionStop", []) }
     public static func `mainSessionSwitcher`() -> String { PhoneWords.format("mainSessionSwitcher", []) }
     public static func `mainSessionToNewest`() -> String { PhoneWords.format("mainSessionToNewest", []) }
+    public static func `mainSessionToday`(`tokens`: String) -> String { PhoneWords.format("mainSessionToday", [`tokens`]) }
+    public static func `mainSessionUsageCached`(`tokens`: String) -> String { PhoneWords.format("mainSessionUsageCached", [`tokens`]) }
+    public static func `mainSessionUsageChat`() -> String { PhoneWords.format("mainSessionUsageChat", []) }
+    public static func `mainSessionUsageCrew`() -> String { PhoneWords.format("mainSessionUsageCrew", []) }
+    public static func `mainSessionUsageDay`(`chat`: String, `crew`: String, `day`: String) -> String { PhoneWords.format("mainSessionUsageDay", [`chat`, `crew`, `day`]) }
+    public static func `mainSessionUsageDays`() -> String { PhoneWords.format("mainSessionUsageDays", []) }
+    public static func `mainSessionUsageIncomplete`() -> String { PhoneWords.format("mainSessionUsageIncomplete", []) }
+    public static func `mainSessionUsageLeftOut`() -> String { PhoneWords.format("mainSessionUsageLeftOut", []) }
+    public static func `mainSessionUsageTitle`() -> String { PhoneWords.format("mainSessionUsageTitle", []) }
+    public static func `mainSessionUsageToday`() -> String { PhoneWords.format("mainSessionUsageToday", []) }
+    public static func `mainSessionUsageUnread`() -> String { PhoneWords.format("mainSessionUsageUnread", []) }
+    public static func `mainSessionViewBoard`() -> String { PhoneWords.format("mainSessionViewBoard", []) }
+    public static func `mainSessionViewChat`() -> String { PhoneWords.format("mainSessionViewChat", []) }
+    public static func `mainSessionViews`() -> String { PhoneWords.format("mainSessionViews", []) }
+    public static func `mainSessionWaitsForYou`() -> String { PhoneWords.format("mainSessionWaitsForYou", []) }
     public static func `mainSessionWorking`() -> String { PhoneWords.format("mainSessionWorking", []) }
     public static func `menuBrowserCopy`() -> String { PhoneWords.format("menuBrowserCopy", []) }
     public static func `menuBrowserPaste`() -> String { PhoneWords.format("menuBrowserPaste", []) }
@@ -3208,6 +3289,7 @@ public enum PhoneMessages {
     public static func `noticeReply`() -> String { PhoneWords.format("noticeReply", []) }
     public static func `nowPanelAllTags`() -> String { PhoneWords.format("nowPanelAllTags", []) }
     public static func `nowPanelBoardAllProjects`() -> String { PhoneWords.format("nowPanelBoardAllProjects", []) }
+    public static func `nowPanelBoardAllSessions`() -> String { PhoneWords.format("nowPanelBoardAllSessions", []) }
     public static func `nowPanelBoardAnotherTask`() -> String { PhoneWords.format("nowPanelBoardAnotherTask", []) }
     public static func `nowPanelBoardAskQueue`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskQueue", [`key`]) }
     public static func `nowPanelBoardAskStart`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskStart", [`key`]) }
@@ -3262,6 +3344,7 @@ public enum PhoneMessages {
     public static func `nowPanelBoardMenuStartDetail`() -> String { PhoneWords.format("nowPanelBoardMenuStartDetail", []) }
     public static func `nowPanelBoardMenuStopDetail`() -> String { PhoneWords.format("nowPanelBoardMenuStopDetail", []) }
     public static func `nowPanelBoardMenuUnqueueDetail`() -> String { PhoneWords.format("nowPanelBoardMenuUnqueueDetail", []) }
+    public static func `nowPanelBoardMoreViews`() -> String { PhoneWords.format("nowPanelBoardMoreViews", []) }
     public static func `nowPanelBoardMoveAlreadyHere`() -> String { PhoneWords.format("nowPanelBoardMoveAlreadyHere", []) }
     public static func `nowPanelBoardMoveAlreadyQueued`() -> String { PhoneWords.format("nowPanelBoardMoveAlreadyQueued", []) }
     public static func `nowPanelBoardMoveAlreadyStarted`() -> String { PhoneWords.format("nowPanelBoardMoveAlreadyStarted", []) }
@@ -3306,10 +3389,12 @@ public enum PhoneMessages {
     public static func `nowPanelBoardQueueLabel`() -> String { PhoneWords.format("nowPanelBoardQueueLabel", []) }
     public static func `nowPanelBoardRange`(`first`: String, `last`: String, `total`: String) -> String { PhoneWords.format("nowPanelBoardRange", [`first`, `last`, `total`]) }
     public static func `nowPanelBoardReadOnly`() -> String { PhoneWords.format("nowPanelBoardReadOnly", []) }
+    public static func `nowPanelBoardScope`() -> String { PhoneWords.format("nowPanelBoardScope", []) }
     public static func `nowPanelBoardStartLabel`() -> String { PhoneWords.format("nowPanelBoardStartLabel", []) }
     public static func `nowPanelBoardStartNowLabel`() -> String { PhoneWords.format("nowPanelBoardStartNowLabel", []) }
     public static func `nowPanelBoardStartedBacklogText`() -> String { PhoneWords.format("nowPanelBoardStartedBacklogText", []) }
     public static func `nowPanelBoardTagsTable`() -> String { PhoneWords.format("nowPanelBoardTagsTable", []) }
+    public static func `nowPanelBoardThisSession`() -> String { PhoneWords.format("nowPanelBoardThisSession", []) }
     public static func `nowPanelBoardTileActions`(`key`: String) -> String { PhoneWords.format("nowPanelBoardTileActions", [`key`]) }
     public static func `nowPanelBoardTileFoundOn`(`key`: String) -> String { PhoneWords.format("nowPanelBoardTileFoundOn", [`key`]) }
     public static func `nowPanelBoardTilePartOf`(`key`: String) -> String { PhoneWords.format("nowPanelBoardTilePartOf", [`key`]) }
@@ -4933,6 +5018,7 @@ public enum PhoneMessages {
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
     public static func `refuseNoReplyIsBeingWritten`() -> String { PhoneWords.format("refuseNoReplyIsBeingWritten", []) }
+    public static func `refuseNoSessionsHere`() -> String { PhoneWords.format("refuseNoSessionsHere", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
     public static func `refuseNoUpdateIsSavingWorkNow`() -> String { PhoneWords.format("refuseNoUpdateIsSavingWorkNow", []) }
     public static func `refuseNothingIsBeingFound`() -> String { PhoneWords.format("refuseNothingIsBeingFound", []) }
@@ -5479,6 +5565,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationSave`() -> String { PhoneWords.format("settingsAutomationSave", []) }
     public static func `settingsAutomationSaveDraft`() -> String { PhoneWords.format("settingsAutomationSaveDraft", []) }
     public static func `settingsAutomationSearch`() -> String { PhoneWords.format("settingsAutomationSearch", []) }
+    public static func `settingsAutomationSession`() -> String { PhoneWords.format("settingsAutomationSession", []) }
     public static func `settingsAutomationSetUpByFirstMate`() -> String { PhoneWords.format("settingsAutomationSetUpByFirstMate", []) }
     public static func `settingsAutomationSetup`() -> String { PhoneWords.format("settingsAutomationSetup", []) }
     public static func `settingsAutomationStoppedNote`() -> String { PhoneWords.format("settingsAutomationStoppedNote", []) }
@@ -8804,6 +8891,31 @@ public enum PhoneMessages {
     public static func `uiVoiceSubmit`() -> String { PhoneWords.format("uiVoiceSubmit", []) }
     public static func `uiVoiceTaskPrompt`() -> String { PhoneWords.format("uiVoiceTaskPrompt", []) }
     public static func `updateAlreadyInstalling`() -> String { PhoneWords.format("updateAlreadyInstalling", []) }
+    public static func `updateBuiltApart`(`branch`: String, `commit`: String) -> String { PhoneWords.format("updateBuiltApart", [`branch`, `commit`]) }
+    public static func `updateBuiltApartOffer`(`branch`: String, `commit`: String) -> String { PhoneWords.format("updateBuiltApartOffer", [`branch`, `commit`]) }
+    public static func `updateBuiltBuildFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltBuildFailed", [`log`]) }
+    public static func `updateBuiltBusy`() -> String { PhoneWords.format("updateBuiltBusy", []) }
+    public static func `updateBuiltCancel`() -> String { PhoneWords.format("updateBuiltCancel", []) }
+    public static func `updateBuiltChanges`() -> String { PhoneWords.format("updateBuiltChanges", []) }
+    public static func `updateBuiltCheckFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltCheckFailed", [`log`]) }
+    public static func `updateBuiltEarlier`() -> String { PhoneWords.format("updateBuiltEarlier", []) }
+    public static func `updateBuiltFetchFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltFetchFailed", [`log`]) }
+    public static func `updateBuiltHow`() -> String { PhoneWords.format("updateBuiltHow", []) }
+    public static func `updateBuiltInstallFailed`(`log`: String) -> String { PhoneWords.format("updateBuiltInstallFailed", [`log`]) }
+    public static func `updateBuiltNeedsNode`(`command`: String, `version`: String) -> String { PhoneWords.format("updateBuiltNeedsNode", [`command`, `version`]) }
+    public static func `updateBuiltNeedsTool`(`command`: String, `tool`: String) -> String { PhoneWords.format("updateBuiltNeedsTool", [`command`, `tool`]) }
+    public static func `updateBuiltNoRecord`() -> String { PhoneWords.format("updateBuiltNoRecord", []) }
+    public static func `updateBuiltNotClosed`(`log`: String, `to`: String) -> String { PhoneWords.format("updateBuiltNotClosed", [`log`, `to`]) }
+    public static func `updateBuiltNotInApplications`() -> String { PhoneWords.format("updateBuiltNotInApplications", []) }
+    public static func `updateBuiltNotMoved`(`log`: String) -> String { PhoneWords.format("updateBuiltNotMoved", [`log`]) }
+    public static func `updateBuiltOtherCertificate`() -> String { PhoneWords.format("updateBuiltOtherCertificate", []) }
+    public static func `updateBuiltProgress`() -> String { PhoneWords.format("updateBuiltProgress", []) }
+    public static func `updateBuiltStepBuild`() -> String { PhoneWords.format("updateBuiltStepBuild", []) }
+    public static func `updateBuiltStepCheck`() -> String { PhoneWords.format("updateBuiltStepCheck", []) }
+    public static func `updateBuiltStepFetch`() -> String { PhoneWords.format("updateBuiltStepFetch", []) }
+    public static func `updateBuiltStepInstall`() -> String { PhoneWords.format("updateBuiltStepInstall", []) }
+    public static func `updateBuiltUnwritable`() -> String { PhoneWords.format("updateBuiltUnwritable", []) }
+    public static func `updateBuiltWentBack`(`from`: String, `log`: String, `to`: String) -> String { PhoneWords.format("updateBuiltWentBack", [`from`, `log`, `to`]) }
     public static func `updateCaskFailed`(`command`: String) -> String { PhoneWords.format("updateCaskFailed", [`command`]) }
     public static func `updateChannelNotRecorded`() -> String { PhoneWords.format("updateChannelNotRecorded", []) }
     public static func `updateDownloadChecksum`() -> String { PhoneWords.format("updateDownloadChecksum", []) }
@@ -10412,7 +10524,10 @@ extension PhoneWords {
         "commandFocusMainMessage": [],
         "commandHomeUpdate": [],
         "commandHomeUpdateWords": [],
+        "commandMainSessionArchived": [],
+        "commandMainSessionNew": [],
         "commandMainSessionNext": [],
+        "commandMainSessionPanels": [],
         "commandMainSessionPrevious": [],
         "commandMainSessionStop": [],
         "commandMessageDeleteToLineEnd": [],
@@ -11396,6 +11511,7 @@ extension PhoneWords {
         "fileReady": [],
         "fileReadyAnnounce": ["name"],
         "fileStaysOnComputer": [],
+        "findRepositoriesUnreadable": ["folder"],
         "firstCrewmateCards": [],
         "firstCrewmateHandoff": [],
         "firstCrewmateLater": [],
@@ -12014,33 +12130,110 @@ extension PhoneWords {
         "localYesUpdateThere": [],
         "localYesWaitingOn": ["computer"],
         "localYesWhy": [],
+        "mainSessionAboutCard": ["title"],
+        "mainSessionAboutCardDrop": [],
+        "mainSessionActions": [],
+        "mainSessionAddFromFolder": [],
+        "mainSessionAddRepo": [],
+        "mainSessionArchive": [],
+        "mainSessionArchiveAbout": [],
+        "mainSessionArchivedBack": [],
+        "mainSessionArchivedList": [],
+        "mainSessionArchivedNoMessage": [],
+        "mainSessionArchivedRunning": ["count"],
+        "mainSessionArchivedSaid": [],
         "mainSessionAskBody": [],
         "mainSessionAskTitle": ["project"],
         "mainSessionAskTitleGeneral": [],
+        "mainSessionBringBack": [],
+        "mainSessionCardGone": [],
         "mainSessionCardUnread": [],
         "mainSessionCardsWaiting": ["count"],
+        "mainSessionChangeRepos": [],
+        "mainSessionEarlier": [],
         "mainSessionEmpty": [],
+        "mainSessionFindRepo": [],
+        "mainSessionFolderAdd": ["count"],
+        "mainSessionFolderAdding": ["name"],
+        "mainSessionFolderAnother": [],
+        "mainSessionFolderFailed": ["name", "why"],
+        "mainSessionFolderHave": [],
+        "mainSessionFolderLook": [],
+        "mainSessionFolderLooking": [],
+        "mainSessionFolderMore": [],
+        "mainSessionFolderNone": [],
+        "mainSessionFolderPath": ["name"],
+        "mainSessionFolderTitle": ["folder"],
+        "mainSessionFromCrew": ["key"],
         "mainSessionGeneral": [],
+        "mainSessionGeneralStays": [],
         "mainSessionGone": [],
         "mainSessionHandedOver": [],
         "mainSessionKindAnswer": [],
         "mainSessionKindChange": [],
         "mainSessionKindDeploy": [],
         "mainSessionKindValidate": [],
+        "mainSessionLeft": [],
+        "mainSessionLeftLow": ["percent", "provider"],
+        "mainSessionLeftMore": ["count"],
+        "mainSessionLeftOpen": [],
+        "mainSessionLeftProvider": ["percent", "provider"],
+        "mainSessionLeftUnread": ["provider"],
         "mainSessionMessage": [],
         "mainSessionMessageAbout": ["name"],
+        "mainSessionName": [],
+        "mainSessionNeedsAnswer": ["count"],
+        "mainSessionNew": [],
+        "mainSessionNewAbout": [],
         "mainSessionNoModel": [],
+        "mainSessionNoRepoMatches": [],
+        "mainSessionNoRepos": [],
+        "mainSessionNoReposYet": [],
         "mainSessionNoTasksYet": [],
+        "mainSessionNoneArchived": [],
+        "mainSessionNotSaved": [],
         "mainSessionNothingYet": [],
+        "mainSessionOfferPress": ["name"],
         "mainSessionOutcomeDone": [],
         "mainSessionOutcomeDropped": [],
         "mainSessionOutcomeFailed": [],
+        "mainSessionPanelsHide": [],
+        "mainSessionPanelsShow": [],
+        "mainSessionPassAnswered": [],
+        "mainSessionPassEnded": [],
+        "mainSessionPassWaiting": [],
+        "mainSessionPassedCrewmate": [],
+        "mainSessionPassedFirstmate": [],
         "mainSessionPaused": [],
         "mainSessionReadFailed": [],
         "mainSessionReading": [],
+        "mainSessionRename": [],
+        "mainSessionReply": [],
+        "mainSessionReplyWent": ["name"],
+        "mainSessionRepos": [],
+        "mainSessionReposPicked": ["count"],
+        "mainSessionReposUnread": [],
+        "mainSessionRepositoryGone": [],
+        "mainSessionSave": [],
+        "mainSessionStart": [],
         "mainSessionStop": [],
         "mainSessionSwitcher": [],
         "mainSessionToNewest": [],
+        "mainSessionToday": ["tokens"],
+        "mainSessionUsageCached": ["tokens"],
+        "mainSessionUsageChat": [],
+        "mainSessionUsageCrew": [],
+        "mainSessionUsageDay": ["chat", "crew", "day"],
+        "mainSessionUsageDays": [],
+        "mainSessionUsageIncomplete": [],
+        "mainSessionUsageLeftOut": [],
+        "mainSessionUsageTitle": [],
+        "mainSessionUsageToday": [],
+        "mainSessionUsageUnread": [],
+        "mainSessionViewBoard": [],
+        "mainSessionViewChat": [],
+        "mainSessionViews": [],
+        "mainSessionWaitsForYou": [],
         "mainSessionWorking": [],
         "menuBrowserCopy": [],
         "menuBrowserPaste": [],
@@ -12197,6 +12390,7 @@ extension PhoneWords {
         "noticeReply": [],
         "nowPanelAllTags": [],
         "nowPanelBoardAllProjects": [],
+        "nowPanelBoardAllSessions": [],
         "nowPanelBoardAnotherTask": [],
         "nowPanelBoardAskQueue": ["key"],
         "nowPanelBoardAskStart": ["key"],
@@ -12251,6 +12445,7 @@ extension PhoneWords {
         "nowPanelBoardMenuStartDetail": [],
         "nowPanelBoardMenuStopDetail": [],
         "nowPanelBoardMenuUnqueueDetail": [],
+        "nowPanelBoardMoreViews": [],
         "nowPanelBoardMoveAlreadyHere": [],
         "nowPanelBoardMoveAlreadyQueued": [],
         "nowPanelBoardMoveAlreadyStarted": [],
@@ -12295,10 +12490,12 @@ extension PhoneWords {
         "nowPanelBoardQueueLabel": [],
         "nowPanelBoardRange": ["first", "last", "total"],
         "nowPanelBoardReadOnly": [],
+        "nowPanelBoardScope": [],
         "nowPanelBoardStartLabel": [],
         "nowPanelBoardStartNowLabel": [],
         "nowPanelBoardStartedBacklogText": [],
         "nowPanelBoardTagsTable": [],
+        "nowPanelBoardThisSession": [],
         "nowPanelBoardTileActions": ["key"],
         "nowPanelBoardTileFoundOn": ["key"],
         "nowPanelBoardTilePartOf": ["key"],
@@ -13922,6 +14119,7 @@ extension PhoneWords {
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
         "refuseNoReplyIsBeingWritten": [],
+        "refuseNoSessionsHere": [],
         "refuseNoUpdateIsAvailable": [],
         "refuseNoUpdateIsSavingWorkNow": [],
         "refuseNothingIsBeingFound": [],
@@ -14468,6 +14666,7 @@ extension PhoneWords {
         "settingsAutomationSave": [],
         "settingsAutomationSaveDraft": [],
         "settingsAutomationSearch": [],
+        "settingsAutomationSession": [],
         "settingsAutomationSetUpByFirstMate": [],
         "settingsAutomationSetup": [],
         "settingsAutomationStoppedNote": [],
@@ -17793,6 +17992,31 @@ extension PhoneWords {
         "uiVoiceSubmit": [],
         "uiVoiceTaskPrompt": [],
         "updateAlreadyInstalling": [],
+        "updateBuiltApart": ["branch", "commit"],
+        "updateBuiltApartOffer": ["branch", "commit"],
+        "updateBuiltBuildFailed": ["log"],
+        "updateBuiltBusy": [],
+        "updateBuiltCancel": [],
+        "updateBuiltChanges": [],
+        "updateBuiltCheckFailed": ["log"],
+        "updateBuiltEarlier": [],
+        "updateBuiltFetchFailed": ["log"],
+        "updateBuiltHow": [],
+        "updateBuiltInstallFailed": ["log"],
+        "updateBuiltNeedsNode": ["command", "version"],
+        "updateBuiltNeedsTool": ["command", "tool"],
+        "updateBuiltNoRecord": [],
+        "updateBuiltNotClosed": ["log", "to"],
+        "updateBuiltNotInApplications": [],
+        "updateBuiltNotMoved": ["log"],
+        "updateBuiltOtherCertificate": [],
+        "updateBuiltProgress": [],
+        "updateBuiltStepBuild": [],
+        "updateBuiltStepCheck": [],
+        "updateBuiltStepFetch": [],
+        "updateBuiltStepInstall": [],
+        "updateBuiltUnwritable": [],
+        "updateBuiltWentBack": ["from", "log", "to"],
         "updateCaskFailed": ["command"],
         "updateChannelNotRecorded": [],
         "updateDownloadChecksum": [],
@@ -18097,7 +18321,11 @@ extension PhoneWords {
         "knowledgePanelMoreFindings": "count",
         "knowledgePanelSourceCount": "count",
         "localYesCliEnded": "count",
+        "mainSessionArchivedRunning": "count",
         "mainSessionCardsWaiting": "count",
+        "mainSessionFolderAdd": "count",
+        "mainSessionNeedsAnswer": "count",
+        "mainSessionReposPicked": "count",
         "modelWhyUnplaced": "count",
         "nowPanelBoardDroppedToggle": "count",
         "nowPanelBoardListLabel": "count",

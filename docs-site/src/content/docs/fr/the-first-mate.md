@@ -6,8 +6,8 @@ source:
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
-  "#a-conversation-for-each-project":
-    "283f226cd290ebd8"
+  "#your-sessions":
+    "74e2439a7c56c1ba"
   "#talking-to-your-first-mate":
     "d095246c755bdbfe"
   "#take-back-a-message":
@@ -48,13 +48,24 @@ Tout ce qui demande les fichiers de votre projet, une compilation ou un examen d
 Chaque équipier travaille dans sa propre copie de travail de votre projet, si bien que vos propres fichiers restent tels quels.
 Voir [Tâches et équipiers](/fr/tasks-and-crewmates/).
 
-## Une conversation pour chaque projet {#a-conversation-for-each-project}
+## Vos conversations {#your-sessions}
 
-Dans la fenêtre de votre ordinateur, chacun de vos projets a sa propre conversation, et **Général** sert à tout le reste.
-Discutez-y d’une idée, et ce sur quoi vous vous mettez d’accord part à l’équipage sous forme de tâches.
-Les onglets au-dessus de la conversation montrent lesquelles ont du nouveau ou travaillent.
-Le tableau de toutes vos tâches se tient à côté, sauf si la fenêtre est trop étroite pour les deux.
-Les résultats reviennent dans la conversation, et les cartes aussi, avec leurs boutons.
+Dans la fenêtre de votre ordinateur, vous parlez dans des conversations, listées à gauche.
+Une conversation porte sur les dépôts que vous choisissez : elle peut tous les lire, et ce que vous décidez ensemble part à l’équipage sous forme de tâches.
+**Général** est toujours là pour tout le reste, sans dépôt.
+
+- **En commencer une.**
+  Appuyez sur **Nouvelle conversation**, donnez-lui un nom et cochez ses dépôts.
+  **Ajouter des dépôts depuis un dossier...** trouve ceux d’un dossier et ajoute ceux que vous cochez.
+- **La modifier.**
+  Le menu à côté de son nom la renomme, change ses dépôts ou l’archive, et les échanges restent.
+  L’archiver ne perd rien : ses tâches continuent, et **Conversations archivées** permet de la récupérer.
+- **Voir son travail.**
+  Le tableau à côté de la conversation montre ses tâches ou toutes, sauf si la fenêtre est trop étroite pour les deux.
+  Les résultats et les cartes reviennent dans la conversation, avec leurs boutons.
+- **Voir ce qu’elle utilise.**
+  Ses jetons du jour sont en haut, et un appui montre les sept derniers jours.
+  Le coin inférieur gauche montre ce qu’il reste de chaque abonnement.
 
 ## Parler à votre second {#talking-to-your-first-mate}
 

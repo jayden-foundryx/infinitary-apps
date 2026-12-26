@@ -30,6 +30,11 @@ export function runCardIdOf(ruleId: string): string {
   return `${RUN_CARD_PREFIX}${ruleId}`;
 }
 
+/** The rule whose own card this is; undefined for any other card. */
+export function ruleOfRunCard(cardId: string): string | undefined {
+  return isRunCard(cardId) ? cardId.slice(RUN_CARD_PREFIX.length) : undefined;
+}
+
 export function isRunCard(cardId: string): boolean {
   return cardId.startsWith(RUN_CARD_PREFIX);
 }

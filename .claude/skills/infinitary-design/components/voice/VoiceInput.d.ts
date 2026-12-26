@@ -51,6 +51,8 @@ export interface VoiceInputProps {
   onScrollCard?: ((dir: 1 | -1) => boolean) | undefined;
   /** The draft replaces the newest message: "Replaces your last message" over the field, and the hint names Enter and Esc. */
   replacing?: boolean;
+  /** The message is about this card: a line above the field names it, and its ✕ writes without it. */
+  about?: { title: string; onDrop: () => void };
   /** Calls with the first mate ("On a call"): the Call button at the end of the empty pill and, while `face` is on, the row the pill grows by. Absent, the input offers no call. */
   call?: {
     /** Null while no call may start, as during any field's recording: the button is not drawn. */

@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "62a80ff7d6df6a5b"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -155,7 +155,9 @@ Una respuesta bajo una tarjeta que aparece mientras tu primer oficial está dete
 - Escribe en él y presiona **Conversar** para enviar una respuesta sin elegir.
 - Escribe en él y presiona una opción para enviar tus palabras con esa opción.
 
-Una respuesta le llega a quien escribió la tarjeta.
+En la ventana de tu computadora, una respuesta va a la conversación donde está la tarjeta, y ahí te contestan.
+Tus palabras le llegan sin cambios al autor de la tarjeta cuando le toca actuar.
+Desde tu teléfono, una respuesta le llega directamente a quien escribió la tarjeta.
 En una tarjeta que muestra el propio Infinitary, la respuesta le llega al tripulante que la pidió, o si no, a tu primer oficial.
 La primera respuesta abre un hilo junto a la tarjeta, y el autor responde ahí.
 El campo y los botones de la tarjeta pasan al pie del hilo, con **Conversar** todavía al final, después de la opción principal.

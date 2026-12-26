@@ -6,8 +6,8 @@ source:
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
-  "#a-conversation-for-each-project":
-    "283f226cd290ebd8"
+  "#your-sessions":
+    "74e2439a7c56c1ba"
   "#talking-to-your-first-mate":
     "d095246c755bdbfe"
   "#take-back-a-message":
@@ -48,13 +48,24 @@ Tudo o que precisa dos arquivos do seu projeto, de um build ou de uma olhada no 
 Cada tripulante trabalha na própria cópia de trabalho do seu projeto, então seus arquivos ficam como estão.
 Veja [Tarefas e tripulantes](/pt-br/tasks-and-crewmates/).
 
-## Uma conversa para cada projeto {#a-conversation-for-each-project}
+## Suas conversas {#your-sessions}
 
-Na janela do seu computador, cada um dos seus projetos tem a própria conversa, e **Geral** é para todo o resto.
-Converse ali sobre uma ideia, e o que vocês combinarem vai para a tripulação como tarefas.
-As abas acima da conversa mostram quais têm novidade ou estão trabalhando.
-O quadro com todas as suas tarefas fica ao lado, a menos que a janela seja estreita demais para os dois.
-Os resultados voltam para a conversa, e os cartões também, com seus botões.
+Na janela do seu computador, você fala em conversas, listadas à esquerda.
+Uma conversa trata dos repositórios que você escolhe: ela pode ler todos, e o que vocês combinam vai para a tripulação como tarefas.
+**Geral** está sempre lá para todo o resto, sem repositórios.
+
+- **Comece uma.**
+  Pressione **Nova conversa**, dê um nome e marque os repositórios.
+  **Adicionar repositórios de uma pasta...** encontra os de uma pasta e adiciona os que você marcar.
+- **Mude-a.**
+  O menu ao lado do nome renomeia, troca os repositórios ou arquiva a conversa, e o que foi dito fica.
+  Arquivar não perde nada: as tarefas continuam, e **Conversas arquivadas** a traz de volta.
+- **Veja o trabalho dela.**
+  O quadro ao lado da conversa mostra as tarefas dela ou todas, a menos que a janela seja estreita demais para os dois.
+  Resultados e cartões voltam para a conversa, com seus botões.
+- **Veja o que ela usa.**
+  Os tokens de hoje ficam no topo, e pressioná-los mostra os últimos sete dias.
+  O canto inferior esquerdo mostra quanto resta de cada assinatura.
 
 ## Falar com o seu imediato {#talking-to-your-first-mate}
 

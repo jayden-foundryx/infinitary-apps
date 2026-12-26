@@ -194,13 +194,19 @@ export class CardActions {
       projectFilter,
       reply.attachedFiles,
     );
-    // A window or the phone sends its card field whole and empties it. The
-    // captain's command sends words typed elsewhere, a call's voice words it
-    // heard, and a view that keeps no drafts sent a field of its own, so the
-    // field the draft keeps stays.
-    if (!throughNow() && (!askedFromAView() || askingViewLists(CARD_DRAFTS_CHANGE)))
-      this.core.options.emptyCardField?.(thread.cardId);
+    this.fieldSent(thread.cardId);
     return thread;
+  }
+
+  /**
+   * A window or the phone sends its card field whole and empties it. The
+   * captain's command sends words typed elsewhere, a call's voice words it
+   * heard, and a view that keeps no drafts sent a field of its own, so the
+   * field the draft keeps stays.
+   */
+  fieldSent(cardId: string): void {
+    if (!throughNow() && (!askedFromAView() || askingViewLists(CARD_DRAFTS_CHANGE)))
+      this.core.options.emptyCardField?.(cardId);
   }
 
   /**
@@ -252,6 +258,16 @@ export class CardActions {
   }
 
   /** A reply typed under a card; its owner is `CardReplies`. */
+  /** Whether the first mate, rather than a crewmate, answers a reply on this card. */
+  firstmateAnswers(card: Card): boolean {
+    return this.replies.replyToFirstmate(card, "", false);
+  }
+
+  /** The captain wrote about this card in a main session (`CardReplies.holdMergeFor`). */
+  holdMergeFor(...args: Parameters<CardReplies["holdMergeFor"]>): void {
+    this.replies.holdMergeFor(...args);
+  }
+
   replyToCard(...args: Parameters<CardReplies["replyToCard"]>): CardThread {
     return this.replies.replyToCard(...args);
   }

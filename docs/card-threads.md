@@ -1,7 +1,7 @@
 # Cards as threads
 
 Every card is the head of a thread between the captain and the card's AUTHOR.
-What the captain types under a card goes to that author, and the author always answers with one short message in the thread, whether or not the card changes.
+The captain's words reach that author from the card itself or through a main session ("Where a reply goes" below), and the author always answers with one short message in the thread, whether or not the card changes.
 When the card should change too, the author revises it and passes the answer as `emit_card`'s `reply`: the head re-renders and the thread shows the host's revision line, saying what changed ("A revision's line"), then the author's answer.
 
 Captain-approved on the Lavish board on 2026-09-20 ("cards-as-threads over a decision model - ship it"); the decided design is section R4 of `fm3000-card-close-decision-model-s1/report.md`, R1-R3 carry the review rounds in the captain's own words, and `board/thread-prototype.html` is the shell prototype the captain reviewed.
@@ -10,6 +10,15 @@ This file is the one home for the feature as built (phase 1 and phase 2).
 Only a card's own author withdraws it.
 Minus puts decisions and pending notes aside and reads ordinary completed notes; it never chooses or ends work.
 The first mate does not close someone else's card to relay the captain's words (`CardService.close` refuses that and names the door).
+
+## Where a reply goes
+
+In the desktop window a reply on a card goes to the main session the card stands in, which answers it and passes it on to the author when the author has to act (`docs/main-sessions.md`, "Cards").
+The owner asked for it: "i want the card goes to my main session, i reply on that, so that it has more context of my reply".
+It replaces, for the desktop window, the approved rule that a reply goes straight to the author.
+The phone and iPad apps, the captain's command line, a call's voice, `/feedback` and a window on a first mate from before it still send the reply to the author.
+
+Everything below describes a reply once it reaches the author, whichever way it came: words a main session passed on are a captain's line in the thread like any other, with the session's note beneath them for the author alone.
 
 ## The record
 

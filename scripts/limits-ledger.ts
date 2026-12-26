@@ -435,6 +435,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest failed update tries drop so the local file stays small; the newest 200 are kept",
     ),
   },
+  "src/core/update/repositoryBuilder.ts": {
+    NODE_FLOOR: outside(
+      "Node.js before 24 cannot run the app's own TypeScript scripts; the update names the command that installs one",
+    ),
+    LIMITS: physical(
+      "a step of the build that never ends is stopped, and the update says which step and where its log is; the person presses Try again",
+    ),
+  },
+  "src/core/update/repositorySwap.ts": {
+    SWAP_LIMITS: physical(
+      "an app that does not close in 5 minutes stays as it is, and a new one that does not start in 2 is replaced by the one before it, which says so; the person presses Try again",
+    ),
+  },
   "src/core/claude/claudeSessionOptions.ts": {
     CLAUDE_THINKING_FLOOR_TOKENS: outside("thinking turns off when the output cap is at or under it"),
     // The captain chose 3 days (2026-11-04), a policy value, not a measured need.
@@ -721,6 +734,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FIRSTMATE_MAX_MODEL_TURNS: physical("the turn ends saying it stopped after 40 model requests"),
     CLASSIFIER_MAX_OUTPUT_TOKENS: physical("a cut-short answer is still read for its option word"),
   },
+  "src/core/mainSession/cards.ts": {
+    CARD_MAX: physical(
+      "a reply's turn carries the card's first 24,000 characters and says where it was cut; the main session reads the card with read_card",
+    ),
+    BRIEF_MAX: physical(
+      "a reply's turn carries the brief's first 8,000 characters and says the rest is left out; the captain or the card's author can be asked",
+    ),
+    REPORT_MAX: physical(
+      "a reply's turn carries the report's first 12,000 characters and says where it was cut; the main session reads a handed-over task's whole report with handed_over",
+    ),
+  },
   "src/core/mainSession/mainSessions.ts": {
     REPORT_MAX: physical(
       "a result's turn carries the report's first 12,000 characters; the main session reads the whole report with handed_over",
@@ -743,6 +767,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/mainSession.ts": {
     MAIN_SESSION_PAGE_MAX: physical(
       "a page holds at most that many entries and says more remain; the view reads on with before",
+    ),
+    MAIN_SESSION_NAME_MAX: physical(
+      "the name field takes no more characters; the captain picks a shorter name",
+    ),
+    MAIN_SESSION_REPOSITORIES_MAX: physical(
+      "the request is refused; the captain ticks fewer repositories or starts a second session",
+    ),
+  },
+  "src/core/workspace/findRepositories.ts": {
+    FOLDERS_MAX: physical(
+      "the list says the folder holds more; the captain picks a smaller folder to see the rest",
+    ),
+    FOUND_MAX: physical(
+      "the list says the folder holds more; the captain picks a smaller folder to see the rest",
     ),
   },
   // INF-6664's approved plan set 12 rows; the captain's review choice puts rows marked new first, then oldest first.
