@@ -152,9 +152,12 @@ export const REVERSE_CARD_DRAFTS =
   REVERSE_ASK_THREAD_CARRIES +
   "DROP TRIGGER IF EXISTS card_drafts_resolved;\nDROP TRIGGER IF EXISTS card_drafts_removed;\nDROP TABLE IF EXISTS card_drafts;\n";
 
-/** Undoes the fork migration that adds deploys (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"), its entry in the fork's record included. */
-export const REVERSE_DEPLOYS =
-  "DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs; DELETE FROM fork_migrations WHERE name = 'deploys';";
+/** Undoes the fork migration that lets the captain make sessions, its entry in the fork's record included. */
+const REVERSE_OWN_SESSIONS =
+  "DROP TABLE main_session_automations; DROP TABLE main_session_repositories; ALTER TABLE main_sessions DROP COLUMN archived_at; ALTER TABLE main_sessions DROP COLUMN name; DELETE FROM fork_migrations WHERE name = 'own-sessions';";
+
+/** Undoes the fork migration that adds deploys, once the later one is undone (docs/saved-data-compatibility.md, "Deploy recipes, host keys and deploys"), its entry in the fork's record included. */
+export const REVERSE_DEPLOYS = `${REVERSE_OWN_SESSIONS} DROP TABLE deploy_recipes; DROP TABLE deploy_host_keys; DROP TABLE deploy_runs; DELETE FROM fork_migrations WHERE name = 'deploys';`;
 
 /** Undoes the fork's first migration, the main sessions', once the deploys' is undone: its tables go, children first, then the fork's record and its mark. */
 export const REVERSE_MAIN_SESSIONS = `

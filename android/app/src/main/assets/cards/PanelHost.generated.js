@@ -56397,6 +56397,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `update, computer, remote, restart, version`;
   }
+  function commandMainSessionArchived() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض المحادثات المؤرشفة`;
+      case "cs":
+        return `Zobrazit archivované konverzace`;
+      case "de":
+        return `Archivierte Unterhaltungen anzeigen`;
+      case "es":
+        return `Mostrar las conversaciones archivadas`;
+      case "fr":
+        return `Afficher les conversations archivées`;
+      case "ja":
+        return `アーカイブした会話を表示`;
+      case "ko":
+        return `보관한 대화 표시`;
+      case "pl":
+        return `Pokaż zarchiwizowane rozmowy`;
+      case "pt-BR":
+        return `Mostrar as conversas arquivadas`;
+      case "ru":
+        return `Показать разговоры в архиве`;
+      case "vi":
+        return `Hiện các cuộc trò chuyện đã cất`;
+      case "zh-Hans":
+        return `显示已归档的对话`;
+      case "zh-Hant":
+        return `顯示已封存的對話`;
+      case "en-XA":
+        return `[Šĥöŵ áŕçĥîṽéð šéššîöñš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show archived sessions‬`;
+    }
+    return `Show archived sessions`;
+  }
+  function commandMainSessionNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء محادثة جديدة`;
+      case "cs":
+        return `Začít novou konverzaci`;
+      case "de":
+        return `Neue Unterhaltung beginnen`;
+      case "es":
+        return `Empezar una conversación nueva`;
+      case "fr":
+        return `Commencer une nouvelle conversation`;
+      case "ja":
+        return `新しい会話を始める`;
+      case "ko":
+        return `새 대화 시작`;
+      case "pl":
+        return `Rozpocznij nową rozmowę`;
+      case "pt-BR":
+        return `Começar uma nova conversa`;
+      case "ru":
+        return `Начать новый разговор`;
+      case "vi":
+        return `Bắt đầu cuộc trò chuyện mới`;
+      case "zh-Hans":
+        return `开始新对话`;
+      case "zh-Hant":
+        return `開始新對話`;
+      case "en-XA":
+        return `[Šţáŕţ á ñéŵ šéššîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start a new session‬`;
+    }
+    return `Start a new session`;
+  }
   function commandMainSessionNext() {
     switch (currentLanguage()) {
       case "ar":
@@ -56426,11 +56496,46 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `顯示下一個對話`;
       case "en-XA":
-        return `[Šĥöŵ ţĥé ñéẋţ çöñṽéŕšáţîöñ ~~~~~~~~~]`;
+        return `[Šĥöŵ ţĥé ñéẋţ šéššîöñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Show the next conversation‬`;
+        return `‮Show the next session‬`;
     }
-    return `Show the next conversation`;
+    return `Show the next session`;
+  }
+  function commandMainSessionPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار اللوحات الجانبية أو إخفاؤها في الشاشة الرئيسية`;
+      case "cs":
+        return `Zobrazit nebo skrýt postranní panely na domovské obrazovce`;
+      case "de":
+        return `Seitenpanels auf dem Startbildschirm ein- oder ausblenden`;
+      case "es":
+        return `Mostrar u ocultar los paneles laterales en la pantalla de inicio`;
+      case "fr":
+        return `Afficher ou masquer les panneaux latéraux sur l’écran d’accueil`;
+      case "ja":
+        return `ホーム画面のサイドパネルを表示または非表示`;
+      case "ko":
+        return `홈 화면의 옆 패널 표시 또는 숨기기`;
+      case "pl":
+        return `Pokaż lub ukryj panele boczne na ekranie głównym`;
+      case "pt-BR":
+        return `Mostrar ou ocultar os painéis laterais na tela inicial`;
+      case "ru":
+        return `Показать или скрыть боковые панели на главном экране`;
+      case "vi":
+        return `Hiện hoặc ẩn các bảng bên trên màn hình chính`;
+      case "zh-Hans":
+        return `在主屏幕上显示或隐藏侧边面板`;
+      case "zh-Hant":
+        return `在主畫面上顯示或隱藏側邊面板`;
+      case "en-XA":
+        return `[Šĥöŵ öŕ ĥîðé ţĥé šîðé þáñéļš öñ ţĥé ĥöɱé šçŕééñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show or hide the side panels on the home screen‬`;
+    }
+    return `Show or hide the side panels on the home screen`;
   }
   function commandMainSessionPrevious() {
     switch (currentLanguage()) {
@@ -56461,11 +56566,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `顯示上一個對話`;
       case "en-XA":
-        return `[Šĥöŵ ţĥé þŕéṽîöûš çöñṽéŕšáţîöñ ~~~~~~~~~~]`;
+        return `[Šĥöŵ ţĥé þŕéṽîöûš šéššîöñ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show the previous conversation‬`;
+        return `‮Show the previous session‬`;
     }
-    return `Show the previous conversation`;
+    return `Show the previous session`;
   }
   function commandMainSessionStop() {
     switch (currentLanguage()) {
@@ -93219,6 +93324,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stays on this computer`;
   }
+  function findRepositoriesUnreadable(input2) {
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر فتح ${folder}. تحقّق من وجود المجلد ومن أن Infinitary يستطيع قراءته.`;
+      case "cs":
+        return `Složku ${folder} se nepodařilo otevřít. Zkontrolujte, že tam je a že ji Infinitary smí číst.`;
+      case "de":
+        return `${folder} ließ sich nicht öffnen. Prüf, ob der Ordner dort ist und Infinitary ihn lesen darf.`;
+      case "es":
+        return `No se pudo abrir ${folder}. Comprueba que exista y que Infinitary pueda leerla.`;
+      case "fr":
+        return `Impossible d’ouvrir ${folder}. Vérifiez que ce dossier existe et qu’Infinitary peut le lire.`;
+      case "ja":
+        return `${folder} を開けませんでした。フォルダがあり、Infinitary が読み取れることを確認してください。`;
+      case "ko":
+        return `${folder} 폴더를 열 수 없었어요. 폴더가 있는지, Infinitary가 읽을 수 있는지 확인하세요.`;
+      case "pl":
+        return `Nie udało się otworzyć ${folder}. Sprawdź, czy ten folder istnieje i czy Infinitary może go odczytać.`;
+      case "pt-BR":
+        return `Não foi possível abrir ${folder}. Verifique se a pasta existe e se o Infinitary pode lê-la.`;
+      case "ru":
+        return `Не удалось открыть ${folder}. Проверьте, что папка на месте и Infinitary может её читать.`;
+      case "vi":
+        return `Không mở được ${folder}. Hãy kiểm tra thư mục có ở đó không và Infinitary có được đọc nó không.`;
+      case "zh-Hans":
+        return `无法打开 ${folder}。请检查文件夹是否存在，以及 Infinitary 能否读取它。`;
+      case "zh-Hant":
+        return `無法開啟 ${folder}。請檢查資料夾是否存在，以及 Infinitary 能否讀取它。`;
+      case "en-XA":
+        return `[${folder} çöûļð ñöţ ƀé öþéñéð. Çĥéçķ ţĥáţ îţ îš ţĥéŕé áñð ţĥáţ Îñƒîñîţáŕý ɱáý ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${folder}‮ could not be opened. Check that it is there and that Infinitary may read it.‬`;
+    }
+    return `${folder} could not be opened. Check that it is there and that Infinitary may read it.`;
+  }
   function firstCrewmateCards() {
     switch (currentLanguage()) {
       case "ar":
@@ -107417,6 +107558,524 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization asks for a yes on this computer before another device drives it.`;
   }
+  function mainSessionAboutCard(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردًا على: ${title}`;
+      case "cs":
+        return `Odpověď na: ${title}`;
+      case "de":
+        return `Antwort auf: ${title}`;
+      case "es":
+        return `En respuesta a: ${title}`;
+      case "fr":
+        return `En réponse à : ${title}`;
+      case "ja":
+        return `返信先：${title}`;
+      case "ko":
+        return `답장 대상: ${title}`;
+      case "pl":
+        return `Odpowiedź na: ${title}`;
+      case "pt-BR":
+        return `Em resposta a: ${title}`;
+      case "ru":
+        return `Ответ на: ${title}`;
+      case "vi":
+        return `Trả lời: ${title}`;
+      case "zh-Hans":
+        return `回复：${title}`;
+      case "zh-Hant":
+        return `回覆：${title}`;
+      case "en-XA":
+        return `[Ŕéþļýîñĝ ţö: ${title} ~~~~~]`;
+      case "ar-XB":
+        return `‮Replying to: ‬${title}`;
+    }
+    return `Replying to: ${title}`;
+  }
+  function mainSessionAboutCardDrop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب من دون هذه البطاقة`;
+      case "cs":
+        return `Psát bez této karty`;
+      case "de":
+        return `Ohne diese Karte schreiben`;
+      case "es":
+        return `Escribir sin esta tarjeta`;
+      case "fr":
+        return `Écrire sans cette carte`;
+      case "ja":
+        return `このカードなしで書く`;
+      case "ko":
+        return `이 카드 없이 쓰기`;
+      case "pl":
+        return `Pisz bez tej karty`;
+      case "pt-BR":
+        return `Escrever sem este cartão`;
+      case "ru":
+        return `Писать без этой карточки`;
+      case "vi":
+        return `Viết mà không kèm thẻ này`;
+      case "zh-Hans":
+        return `不带这张卡片来写`;
+      case "zh-Hant":
+        return `不附這張卡片來寫`;
+      case "en-XA":
+        return `[Ŵŕîţé ŵîţĥöûţ ţĥîš çáŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write without this card‬`;
+    }
+    return `Write without this card`;
+  }
+  function mainSessionActions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراءات المحادثة`;
+      case "cs":
+        return `Akce konverzace`;
+      case "de":
+        return `Aktionen der Unterhaltung`;
+      case "es":
+        return `Acciones de la conversación`;
+      case "fr":
+        return `Actions de la conversation`;
+      case "ja":
+        return `会話の操作`;
+      case "ko":
+        return `대화 동작`;
+      case "pl":
+        return `Działania rozmowy`;
+      case "pt-BR":
+        return `Ações da conversa`;
+      case "ru":
+        return `Действия с разговором`;
+      case "vi":
+        return `Thao tác với cuộc trò chuyện`;
+      case "zh-Hans":
+        return `对话操作`;
+      case "zh-Hant":
+        return `對話操作`;
+      case "en-XA":
+        return `[Šéššîöñ áçţîöñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Session actions‬`;
+    }
+    return `Session actions`;
+  }
+  function mainSessionAddFromFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مستودعات من مجلد...`;
+      case "cs":
+        return `Přidat repozitáře ze složky...`;
+      case "de":
+        return `Repositorys aus einem Ordner hinzufügen ...`;
+      case "es":
+        return `Agregar repositorios desde una carpeta...`;
+      case "fr":
+        return `Ajouter des dépôts depuis un dossier...`;
+      case "ja":
+        return `フォルダからリポジトリを追加...`;
+      case "ko":
+        return `폴더에서 저장소 추가...`;
+      case "pl":
+        return `Dodaj repozytoria z folderu...`;
+      case "pt-BR":
+        return `Adicionar repositórios de uma pasta...`;
+      case "ru":
+        return `Добавить репозитории из папки…`;
+      case "vi":
+        return `Thêm kho lưu trữ từ một thư mục…`;
+      case "zh-Hans":
+        return `从文件夹添加仓库...`;
+      case "zh-Hant":
+        return `從資料夾加入存放庫…`;
+      case "en-XA":
+        return `[Åðð ŕéþöš ƒŕöɱ á ƒöļðéŕ… ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add repos from a folder…‬`;
+    }
+    return `Add repos from a folder…`;
+  }
+  function mainSessionAddRepo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مستودع`;
+      case "cs":
+        return `Přidat repozitář`;
+      case "de":
+        return `Repository hinzufügen`;
+      case "es":
+        return `Agregar repositorio`;
+      case "fr":
+        return `Ajouter un dépôt`;
+      case "ja":
+        return `リポジトリを追加`;
+      case "ko":
+        return `저장소 추가`;
+      case "pl":
+        return `Dodaj repozytorium`;
+      case "pt-BR":
+        return `Adicionar repositório`;
+      case "ru":
+        return `Добавить репозиторий`;
+      case "vi":
+        return `Thêm kho lưu trữ`;
+      case "zh-Hans":
+        return `添加仓库`;
+      case "zh-Hant":
+        return `加入存放庫`;
+      case "en-XA":
+        return `[Åðð ŕéþö ~~~]`;
+      case "ar-XB":
+        return `‮Add repo‬`;
+    }
+    return `Add repo`;
+  }
+  function mainSessionArchive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرشفة`;
+      case "cs":
+        return `Archivovat`;
+      case "de":
+        return `Archivieren`;
+      case "es":
+        return `Archivar`;
+      case "fr":
+        return `Archiver`;
+      case "ja":
+        return `アーカイブ`;
+      case "ko":
+        return `보관`;
+      case "pl":
+        return `Zarchiwizuj`;
+      case "pt-BR":
+        return `Arquivar`;
+      case "ru":
+        return `В архив`;
+      case "vi":
+        return `Cất đi`;
+      case "zh-Hans":
+        return `归档`;
+      case "zh-Hant":
+        return `封存`;
+      case "en-XA":
+        return `[Åŕçĥîṽé ~~~]`;
+      case "ar-XB":
+        return `‮Archive‬`;
+    }
+    return `Archive`;
+  }
+  function mainSessionArchiveAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يضيع شيء، ومهامها الجارية تستمر.`;
+      case "cs":
+        return `Nic se neztratí a její běžící úkoly pokračují.`;
+      case "de":
+        return `Nichts geht verloren, und ihre laufenden Aufgaben gehen weiter.`;
+      case "es":
+        return `No se pierde nada y sus tareas en curso siguen.`;
+      case "fr":
+        return `Rien n’est perdu et ses tâches en cours continuent.`;
+      case "ja":
+        return `何も失われず、進行中のタスクも続きます。`;
+      case "ko":
+        return `아무것도 사라지지 않고, 진행 중인 작업은 계속돼요.`;
+      case "pl":
+        return `Nic nie przepada, a trwające zadania idą dalej.`;
+      case "pt-BR":
+        return `Nada se perde, e as tarefas em andamento continuam.`;
+      case "ru":
+        return `Ничего не пропадёт, а его текущие задачи продолжатся.`;
+      case "vi":
+        return `Không mất gì cả, và các tác vụ đang chạy vẫn tiếp tục.`;
+      case "zh-Hans":
+        return `不会丢失任何内容，进行中的任务会继续。`;
+      case "zh-Hant":
+        return `不會遺失任何內容，進行中的任務會繼續。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îš ļöšţ, áñð îţš ŕûññîñĝ ţášķš ĝö öñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing is lost, and its running tasks go on.‬`;
+    }
+    return `Nothing is lost, and its running tasks go on.`;
+  }
+  function mainSessionArchivedBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى المحادثات`;
+      case "cs":
+        return `Zpět na konverzace`;
+      case "de":
+        return `Zurück zu den Unterhaltungen`;
+      case "es":
+        return `Volver a las conversaciones`;
+      case "fr":
+        return `Retour aux conversations`;
+      case "ja":
+        return `会話に戻る`;
+      case "ko":
+        return `대화로 돌아가기`;
+      case "pl":
+        return `Wróć do rozmów`;
+      case "pt-BR":
+        return `Voltar às conversas`;
+      case "ru":
+        return `Назад к разговорам`;
+      case "vi":
+        return `Quay lại các cuộc trò chuyện`;
+      case "zh-Hans":
+        return `返回对话`;
+      case "zh-Hant":
+        return `返回對話`;
+      case "en-XA":
+        return `[Ɓáçķ ţö šéššîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to sessions‬`;
+    }
+    return `Back to sessions`;
+  }
+  function mainSessionArchivedList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحادثات المؤرشفة`;
+      case "cs":
+        return `Archivované konverzace`;
+      case "de":
+        return `Archivierte Unterhaltungen`;
+      case "es":
+        return `Conversaciones archivadas`;
+      case "fr":
+        return `Conversations archivées`;
+      case "ja":
+        return `アーカイブした会話`;
+      case "ko":
+        return `보관한 대화`;
+      case "pl":
+        return `Zarchiwizowane rozmowy`;
+      case "pt-BR":
+        return `Conversas arquivadas`;
+      case "ru":
+        return `Разговоры в архиве`;
+      case "vi":
+        return `Các cuộc trò chuyện đã cất`;
+      case "zh-Hans":
+        return `已归档的对话`;
+      case "zh-Hant":
+        return `已封存的對話`;
+      case "en-XA":
+        return `[Åŕçĥîṽéð šéššîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Archived sessions‬`;
+    }
+    return `Archived sessions`;
+  }
+  function mainSessionArchivedNoMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المحادثة مؤرشفة. أعدها لتكتب هنا.`;
+      case "cs":
+        return `Tato konverzace je archivovaná. Pokud zde chcete psát, vraťte ji zpět.`;
+      case "de":
+        return `Diese Unterhaltung ist archiviert. Hol sie zurück, um hier zu schreiben.`;
+      case "es":
+        return `Esta conversación está archivada. Recupérala para escribir aquí.`;
+      case "fr":
+        return `Cette conversation est archivée. Récupérez-la pour écrire ici.`;
+      case "ja":
+        return `この会話はアーカイブされています。ここに書くには元に戻してください。`;
+      case "ko":
+        return `이 대화는 보관되어 있어요. 여기에 쓰려면 다시 가져오세요.`;
+      case "pl":
+        return `Ta rozmowa jest zarchiwizowana. Przywróć ją, aby tu pisać.`;
+      case "pt-BR":
+        return `Esta conversa está arquivada. Traga-a de volta para escrever aqui.`;
+      case "ru":
+        return `Этот разговор в архиве. Верните его, чтобы писать здесь.`;
+      case "vi":
+        return `Cuộc trò chuyện này đã được cất đi. Hãy đưa nó trở lại để viết ở đây.`;
+      case "zh-Hans":
+        return `这个对话已归档。恢复后才能在这里写消息。`;
+      case "zh-Hant":
+        return `這個對話已封存。還原後才能在這裡寫訊息。`;
+      case "en-XA":
+        return `[Ţĥîš šéššîöñ îš áŕçĥîṽéð. Ɓŕîñĝ îţ ƀáçķ ţö ŵŕîţé ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This session is archived. Bring it back to write here.‬`;
+    }
+    return `This session is archived. Bring it back to write here.`;
+  }
+  function mainSessionArchivedRunning(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا مهام جارية لها.`;
+          case "one":
+            return `تستمر مهمة واحدة من مهامها.`;
+          case "two":
+            return `تستمر مهمتان من مهامها.`;
+          case "few":
+            return `تستمر ${count} من مهامها.`;
+          case "many":
+            return `تستمر ${count} من مهامها.`;
+          default:
+            return `تستمر ${count} من مهامها.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Pokračuje ${count} její úkol.`;
+          case "few":
+            return `Pokračují ${count} její úkoly.`;
+          case "many":
+            return `Pokračuje ${count} jejího úkolu.`;
+          default:
+            return `Pokračuje ${count} jejích úkolů.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ihrer Aufgaben geht weiter.`;
+          default:
+            return `${count} ihrer Aufgaben gehen weiter.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} de sus tareas sigue en curso.`;
+          case "many":
+            return `${count} de sus tareas siguen en curso.`;
+          default:
+            return `${count} de sus tareas siguen en curso.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} de ses tâches continue.`;
+          case "many":
+            return `${count} de ses tâches continuent.`;
+          default:
+            return `${count} de ses tâches continuent.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `この会話のタスク ${count} 件は続いています。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이 대화의 작업 ${count}개가 계속돼요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} z jej zadań trwa dalej.`;
+          case "few":
+            return `${count} z jej zadań trwają dalej.`;
+          case "many":
+            return `${count} z jej zadań trwa dalej.`;
+          default:
+            return `${count} z jej zadań trwa dalej.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} das tarefas dela continua.`;
+          case "many":
+            return `${count} das tarefas dela continuam.`;
+          default:
+            return `${count} das tarefas dela continuam.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Продолжается ${count} его задача.`;
+          case "few":
+            return `Продолжаются ${count} его задачи.`;
+          case "many":
+            return `Продолжаются ${count} его задач.`;
+          default:
+            return `Продолжается ${count} его задачи.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} tác vụ của nó vẫn tiếp tục.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它有 ${count} 个任务会继续。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它有 ${count} 個任務會繼續。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} öƒ îţš ţášķš ĝöéš öñ. ~~~~~~~~]`;
+          default:
+            return `[${count} öƒ îţš ţášķš ĝö öñ. ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ of its tasks goes on.‬`;
+          default:
+            return `${count}‮ of its tasks go on.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} of its tasks goes on.`;
+      default:
+        return `${count} of its tasks go on.`;
+    }
+  }
+  function mainSessionArchivedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المحادثة مؤرشفة. كل ما فيها محفوظ.`;
+      case "cs":
+        return `Tato konverzace je archivovaná. Vše v ní zůstává.`;
+      case "de":
+        return `Diese Unterhaltung ist archiviert. Alles darin bleibt erhalten.`;
+      case "es":
+        return `Esta conversación está archivada. Se conserva todo lo que contiene.`;
+      case "fr":
+        return `Cette conversation est archivée. Tout son contenu est conservé.`;
+      case "ja":
+        return `この会話はアーカイブされています。中身はすべて残っています。`;
+      case "ko":
+        return `이 대화는 보관되어 있어요. 내용은 모두 그대로 있어요.`;
+      case "pl":
+        return `Ta rozmowa jest zarchiwizowana. Wszystko w niej zostaje.`;
+      case "pt-BR":
+        return `Esta conversa está arquivada. Tudo o que há nela foi mantido.`;
+      case "ru":
+        return `Этот разговор в архиве. Всё в нём сохранено.`;
+      case "vi":
+        return `Cuộc trò chuyện này đã được cất đi. Mọi thứ trong đó vẫn được giữ.`;
+      case "zh-Hans":
+        return `这个对话已归档。其中的一切都会保留。`;
+      case "zh-Hant":
+        return `這個對話已封存。其中的一切都會保留。`;
+      case "en-XA":
+        return `[Ţĥîš šéššîöñ îš áŕçĥîṽéð. Éṽéŕýţĥîñĝ îñ îţ îš ķéþţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This session is archived. Everything in it is kept.‬`;
+    }
+    return `This session is archived. Everything in it is kept.`;
+  }
   function mainSessionAskBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -107522,6 +108181,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Let this conversation make this call?‬`;
     }
     return `Let this conversation make this call?`;
+  }
+  function mainSessionBringBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة`;
+      case "cs":
+        return `Vrátit zpět`;
+      case "de":
+        return `Zurückholen`;
+      case "es":
+        return `Recuperar`;
+      case "fr":
+        return `Récupérer`;
+      case "ja":
+        return `元に戻す`;
+      case "ko":
+        return `다시 가져오기`;
+      case "pl":
+        return `Przywróć`;
+      case "pt-BR":
+        return `Trazer de volta`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Đưa trở lại`;
+      case "zh-Hans":
+        return `恢复`;
+      case "zh-Hant":
+        return `還原`;
+      case "en-XA":
+        return `[Ɓŕîñĝ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Bring back‬`;
+    }
+    return `Bring back`;
+  }
+  function mainSessionCardGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت هذه البطاقة، لذا لا تقبل ردًا. اكتب رسالتك من دونها.`;
+      case "cs":
+        return `Tato karta je zavřená, takže odpověď nepřijme. Napište zprávu bez ní.`;
+      case "de":
+        return `Diese Karte ist geschlossen und nimmt keine Antwort mehr an. Schreib deine Nachricht ohne sie.`;
+      case "es":
+        return `Esta tarjeta se cerró, así que no admite respuestas. Escribe tu mensaje sin ella.`;
+      case "fr":
+        return `Cette carte est fermée et ne reçoit plus de réponse. Écrivez votre message sans elle.`;
+      case "ja":
+        return `このカードは閉じられたため、返信できません。カードなしでメッセージを書いてください。`;
+      case "ko":
+        return `이 카드는 닫혀서 답장을 받지 않아요. 카드 없이 메시지를 써 주세요.`;
+      case "pl":
+        return `Ta karta jest zamknięta i nie przyjmuje odpowiedzi. Napisz wiadomość bez niej.`;
+      case "pt-BR":
+        return `Este cartão foi fechado e não recebe mais respostas. Escreva sua mensagem sem ele.`;
+      case "ru":
+        return `Эта карточка закрыта и не принимает ответов. Напишите сообщение без неё.`;
+      case "vi":
+        return `Thẻ này đã đóng nên không nhận trả lời. Hãy viết tin nhắn không kèm thẻ.`;
+      case "zh-Hans":
+        return `这张卡片已关闭，不再接受回复。请不带卡片直接写消息。`;
+      case "zh-Hant":
+        return `這張卡片已關閉，不再接受回覆。請不附卡片直接寫訊息。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš çļöšéð, šö îţ ţáķéš ñö ŕéþļý. Ŵŕîţé ýöûŕ ɱéššáĝé ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has closed, so it takes no reply. Write your message without it.‬`;
+    }
+    return `This card has closed, so it takes no reply. Write your message without it.`;
   }
   function mainSessionCardUnread() {
     switch (currentLanguage()) {
@@ -107690,6 +108419,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} cards waiting`;
     }
   }
+  function mainSessionChangeRepos() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير المستودعات`;
+      case "cs":
+        return `Změnit repozitáře`;
+      case "de":
+        return `Repositorys ändern`;
+      case "es":
+        return `Cambiar repositorios`;
+      case "fr":
+        return `Changer les dépôts`;
+      case "ja":
+        return `リポジトリを変更`;
+      case "ko":
+        return `저장소 변경`;
+      case "pl":
+        return `Zmień repozytoria`;
+      case "pt-BR":
+        return `Trocar repositórios`;
+      case "ru":
+        return `Изменить репозитории`;
+      case "vi":
+        return `Đổi kho lưu trữ`;
+      case "zh-Hans":
+        return `更改仓库`;
+      case "zh-Hant":
+        return `變更存放庫`;
+      case "en-XA":
+        return `[Çĥáñĝé ŕéþöš ~~~~]`;
+      case "ar-XB":
+        return `‮Change repos‬`;
+    }
+    return `Change repos`;
+  }
+  function mainSessionEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثة سابقة`;
+      case "cs":
+        return `Dřívější konverzace`;
+      case "de":
+        return `Frühere Unterhaltung`;
+      case "es":
+        return `Conversación anterior`;
+      case "fr":
+        return `Conversation antérieure`;
+      case "ja":
+        return `以前の会話`;
+      case "ko":
+        return `이전 대화`;
+      case "pl":
+        return `Wcześniejsza rozmowa`;
+      case "pt-BR":
+        return `Conversa anterior`;
+      case "ru":
+        return `Прежний разговор`;
+      case "vi":
+        return `Cuộc trò chuyện trước đây`;
+      case "zh-Hans":
+        return `更早的对话`;
+      case "zh-Hant":
+        return `更早的對話`;
+      case "en-XA":
+        return `[Éáŕļîéŕ çöñṽéŕšáţîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Earlier conversation‬`;
+    }
+    return `Earlier conversation`;
+  }
   function mainSessionEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -107724,6 +108523,564 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Write a message or attach something first.‬`;
     }
     return `Write a message or attach something first.`;
+  }
+  function mainSessionFindRepo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث عن مستودع`;
+      case "cs":
+        return `Najít repozitář`;
+      case "de":
+        return `Repository suchen`;
+      case "es":
+        return `Buscar un repositorio`;
+      case "fr":
+        return `Trouver un dépôt`;
+      case "ja":
+        return `リポジトリを検索`;
+      case "ko":
+        return `저장소 찾기`;
+      case "pl":
+        return `Znajdź repozytorium`;
+      case "pt-BR":
+        return `Buscar um repositório`;
+      case "ru":
+        return `Найти репозиторий`;
+      case "vi":
+        return `Tìm kho lưu trữ`;
+      case "zh-Hans":
+        return `查找仓库`;
+      case "zh-Hant":
+        return `尋找存放庫`;
+      case "en-XA":
+        return `[Ƒîñð á ŕéþö ~~~~]`;
+      case "ar-XB":
+        return `‮Find a repo‬`;
+    }
+    return `Find a repo`;
+  }
+  function mainSessionFolderAdd(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `إضافة ${count} مستودع`;
+          case "one":
+            return `إضافة مستودع واحد`;
+          case "two":
+            return `إضافة مستودعين`;
+          case "few":
+            return `إضافة ${count} مستودعات`;
+          case "many":
+            return `إضافة ${count} مستودعًا`;
+          default:
+            return `إضافة ${count} مستودع`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Přidat ${count} repozitář`;
+          case "few":
+            return `Přidat ${count} repozitáře`;
+          case "many":
+            return `Přidat ${count} repozitáře`;
+          default:
+            return `Přidat ${count} repozitářů`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Repository hinzufügen`;
+          default:
+            return `${count} Repositorys hinzufügen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Agregar ${count} repositorio`;
+          case "many":
+            return `Agregar ${count} repositorios`;
+          default:
+            return `Agregar ${count} repositorios`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ajouter ${count} dépôt`;
+          case "many":
+            return `Ajouter ${count} dépôts`;
+          default:
+            return `Ajouter ${count} dépôts`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個のリポジトリを追加`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `저장소 ${count}개 추가`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Dodaj ${count} repozytorium`;
+          case "few":
+            return `Dodaj ${count} repozytoria`;
+          case "many":
+            return `Dodaj ${count} repozytoriów`;
+          default:
+            return `Dodaj ${count} repozytorium`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Adicionar ${count} repositório`;
+          case "many":
+            return `Adicionar ${count} repositórios`;
+          default:
+            return `Adicionar ${count} repositórios`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Добавить ${count} репозиторий`;
+          case "few":
+            return `Добавить ${count} репозитория`;
+          case "many":
+            return `Добавить ${count} репозиториев`;
+          default:
+            return `Добавить ${count} репозитория`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Thêm ${count} kho lưu trữ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `添加 ${count} 个仓库`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `加入 ${count} 個存放庫`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Åðð ${count} ŕéþö ~~~]`;
+          default:
+            return `[Åðð ${count} ŕéþöš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Add ‬${count}‮ repo‬`;
+          default:
+            return `‮Add ‬${count}‮ repos‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Add ${count} repo`;
+      default:
+        return `Add ${count} repos`;
+    }
+  }
+  function mainSessionFolderAdding(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ إضافة ${name}...`;
+      case "cs":
+        return `Přidává se ${name}...`;
+      case "de":
+        return `${name} wird hinzugefügt ...`;
+      case "es":
+        return `Agregando ${name}...`;
+      case "fr":
+        return `Ajout de ${name}...`;
+      case "ja":
+        return `${name} を追加中...`;
+      case "ko":
+        return `${name} 추가 중...`;
+      case "pl":
+        return `Dodawanie ${name}...`;
+      case "pt-BR":
+        return `Adicionando ${name}...`;
+      case "ru":
+        return `Добавляется ${name}…`;
+      case "vi":
+        return `Đang thêm ${name}…`;
+      case "zh-Hans":
+        return `正在添加 ${name}...`;
+      case "zh-Hant":
+        return `正在加入 ${name}…`;
+      case "en-XA":
+        return `[Åððîñĝ ${name}… ~~~]`;
+      case "ar-XB":
+        return `‮Adding ‬${name}‮…‬`;
+    }
+    return `Adding ${name}…`;
+  }
+  function mainSessionFolderAnother() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار مجلد آخر`;
+      case "cs":
+        return `Vybrat jinou složku`;
+      case "de":
+        return `Anderen Ordner wählen`;
+      case "es":
+        return `Elegir otra carpeta`;
+      case "fr":
+        return `Choisir un autre dossier`;
+      case "ja":
+        return `別のフォルダを選ぶ`;
+      case "ko":
+        return `다른 폴더 선택`;
+      case "pl":
+        return `Wybierz inny folder`;
+      case "pt-BR":
+        return `Escolher outra pasta`;
+      case "ru":
+        return `Выбрать другую папку`;
+      case "vi":
+        return `Chọn thư mục khác`;
+      case "zh-Hans":
+        return `选择其他文件夹`;
+      case "zh-Hant":
+        return `選擇其他資料夾`;
+      case "en-XA":
+        return `[Þîçķ áñöţĥéŕ ƒöļðéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick another folder‬`;
+    }
+    return `Pick another folder`;
+  }
+  function mainSessionFolderFailed(input2) {
+    const name = input2.name;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُضَف ${name}: ${why}`;
+      case "cs":
+        return `${name} se nepřidal: ${why}`;
+      case "de":
+        return `${name} wurde nicht hinzugefügt: ${why}`;
+      case "es":
+        return `No se agregó ${name}: ${why}`;
+      case "fr":
+        return `${name} n’a pas été ajouté : ${why}`;
+      case "ja":
+        return `${name} は追加されませんでした：${why}`;
+      case "ko":
+        return `${name}을(를) 추가하지 못했어요: ${why}`;
+      case "pl":
+        return `Nie dodano ${name}: ${why}`;
+      case "pt-BR":
+        return `${name} não foi adicionado: ${why}`;
+      case "ru":
+        return `${name} не добавлен: ${why}`;
+      case "vi":
+        return `Chưa thêm được ${name}: ${why}`;
+      case "zh-Hans":
+        return `${name} 未能添加：${why}`;
+      case "zh-Hant":
+        return `${name} 未能加入：${why}`;
+      case "en-XA":
+        return `[${name} ŵáš ñöţ áððéð: ${why} ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ was not added: ‬${why}`;
+    }
+    return `${name} was not added: ${why}`;
+  }
+  function mainSessionFolderHave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مضاف من قبل`;
+      case "cs":
+        return `Už přidáno`;
+      case "de":
+        return `Schon hinzugefügt`;
+      case "es":
+        return `Ya agregado`;
+      case "fr":
+        return `Déjà ajouté`;
+      case "ja":
+        return `追加済み`;
+      case "ko":
+        return `이미 추가됨`;
+      case "pl":
+        return `Już dodane`;
+      case "pt-BR":
+        return `Já adicionado`;
+      case "ru":
+        return `Уже добавлен`;
+      case "vi":
+        return `Đã thêm`;
+      case "zh-Hans":
+        return `已添加`;
+      case "zh-Hant":
+        return `已加入`;
+      case "en-XA":
+        return `[Åļŕéáðý áððéð ~~~~~]`;
+      case "ar-XB":
+        return `‮Already added‬`;
+    }
+    return `Already added`;
+  }
+  function mainSessionFolderLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بحث`;
+      case "cs":
+        return `Hledat`;
+      case "de":
+        return `Suchen`;
+      case "es":
+        return `Buscar`;
+      case "fr":
+        return `Chercher`;
+      case "ja":
+        return `探す`;
+      case "ko":
+        return `찾아보기`;
+      case "pl":
+        return `Szukaj`;
+      case "pt-BR":
+        return `Procurar`;
+      case "ru":
+        return `Искать`;
+      case "vi":
+        return `Tìm`;
+      case "zh-Hans":
+        return `查找`;
+      case "zh-Hant":
+        return `尋找`;
+      case "en-XA":
+        return `[Ļööķ ~~]`;
+      case "ar-XB":
+        return `‮Look‬`;
+    }
+    return `Look`;
+  }
+  function mainSessionFolderLooking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البحث عن مستودعات...`;
+      case "cs":
+        return `Hledají se repozitáře...`;
+      case "de":
+        return `Repositorys werden gesucht ...`;
+      case "es":
+        return `Buscando repositorios...`;
+      case "fr":
+        return `Recherche de dépôts...`;
+      case "ja":
+        return `リポジトリを探しています...`;
+      case "ko":
+        return `저장소를 찾는 중...`;
+      case "pl":
+        return `Szukanie repozytoriów...`;
+      case "pt-BR":
+        return `Procurando repositórios...`;
+      case "ru":
+        return `Поиск репозиториев…`;
+      case "vi":
+        return `Đang tìm kho lưu trữ…`;
+      case "zh-Hans":
+        return `正在查找仓库...`;
+      case "zh-Hant":
+        return `正在尋找存放庫…`;
+      case "en-XA":
+        return `[Ļööķîñĝ ƒöŕ ŕéþöš… ~~~~~~]`;
+      case "ar-XB":
+        return `‮Looking for repos…‬`;
+    }
+    return `Looking for repos…`;
+  }
+  function mainSessionFolderMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في هذا المجلد أكثر مما يتسع هنا. اختر مجلدًا أصغر لترى الباقي.`;
+      case "cs":
+        return `Tato složka obsahuje víc, než se sem vejde. Zbytek uvidíte, když vyberete menší složku.`;
+      case "de":
+        return `Dieser Ordner enthält mehr, als hier Platz hat. Wähl einen kleineren Ordner, um den Rest zu sehen.`;
+      case "es":
+        return `Esta carpeta contiene más de lo que cabe aquí. Elige una carpeta más pequeña para ver el resto.`;
+      case "fr":
+        return `Ce dossier contient plus que ce qui tient ici. Choisissez un dossier plus petit pour voir le reste.`;
+      case "ja":
+        return `このフォルダには、ここに収まらないほど多くのものがあります。残りを見るには、より小さいフォルダを選んでください。`;
+      case "ko":
+        return `이 폴더에는 여기에 다 담을 수 없을 만큼 많이 있어요. 나머지를 보려면 더 작은 폴더를 선택하세요.`;
+      case "pl":
+        return `Ten folder zawiera więcej, niż się tu mieści. Wybierz mniejszy folder, aby zobaczyć resztę.`;
+      case "pt-BR":
+        return `Esta pasta tem mais do que cabe aqui. Escolha uma pasta menor para ver o resto.`;
+      case "ru":
+        return `В этой папке больше, чем здесь помещается. Выберите папку поменьше, чтобы увидеть остальное.`;
+      case "vi":
+        return `Thư mục này chứa nhiều hơn chỗ có ở đây. Hãy chọn thư mục nhỏ hơn để xem phần còn lại.`;
+      case "zh-Hans":
+        return `这个文件夹里的内容太多，这里放不下。选择小一些的文件夹即可看到其余部分。`;
+      case "zh-Hant":
+        return `這個資料夾裡的內容太多，這裡放不下。選擇小一點的資料夾即可看到其餘部分。`;
+      case "en-XA":
+        return `[Ţĥîš ƒöļðéŕ ĥöļðš ɱöŕé ţĥáñ ƒîţš ĥéŕé. Þîçķ á šɱáļļéŕ ƒöļðéŕ ţö šéé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This folder holds more than fits here. Pick a smaller folder to see the rest.‬`;
+    }
+    return `This folder holds more than fits here. Pick a smaller folder to see the rest.`;
+  }
+  function mainSessionFolderNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا مستودعات git في هذا المجلد.`;
+      case "cs":
+        return `V této složce nejsou žádné repozitáře git.`;
+      case "de":
+        return `Keine Git-Repositorys in diesem Ordner.`;
+      case "es":
+        return `No hay repositorios de git en esta carpeta.`;
+      case "fr":
+        return `Aucun dépôt git dans ce dossier.`;
+      case "ja":
+        return `このフォルダに git リポジトリはありません。`;
+      case "ko":
+        return `이 폴더에는 git 저장소가 없어요.`;
+      case "pl":
+        return `W tym folderze nie ma repozytoriów git.`;
+      case "pt-BR":
+        return `Nenhum repositório git nesta pasta.`;
+      case "ru":
+        return `В этой папке нет репозиториев git.`;
+      case "vi":
+        return `Không có kho lưu trữ git nào trong thư mục này.`;
+      case "zh-Hans":
+        return `这个文件夹里没有 git 仓库。`;
+      case "zh-Hant":
+        return `這個資料夾裡沒有 git 存放庫。`;
+      case "en-XA":
+        return `[Ñö ĝîţ ŕéþöš îñ ţĥîš ƒöļðéŕ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No git repos in this folder.‬`;
+    }
+    return `No git repos in this folder.`;
+  }
+  function mainSessionFolderPath(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسار المجلد على ${name}`;
+      case "cs":
+        return `Cesta ke složce na počítači ${name}`;
+      case "de":
+        return `Ordnerpfad auf ${name}`;
+      case "es":
+        return `Ruta de la carpeta en ${name}`;
+      case "fr":
+        return `Chemin du dossier sur ${name}`;
+      case "ja":
+        return `${name} 上のフォルダのパス`;
+      case "ko":
+        return `${name}의 폴더 경로`;
+      case "pl":
+        return `Ścieżka folderu na komputerze ${name}`;
+      case "pt-BR":
+        return `Caminho da pasta em ${name}`;
+      case "ru":
+        return `Путь к папке на компьютере ${name}`;
+      case "vi":
+        return `Đường dẫn thư mục trên ${name}`;
+      case "zh-Hans":
+        return `${name} 上的文件夹路径`;
+      case "zh-Hant":
+        return `${name} 上的資料夾路徑`;
+      case "en-XA":
+        return `[Ƒöļðéŕ þáţĥ öñ ${name} ~~~~~]`;
+      case "ar-XB":
+        return `‮Folder path on ‬${name}`;
+    }
+    return `Folder path on ${name}`;
+  }
+  function mainSessionFolderTitle(input2) {
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المستودعات في ${folder}`;
+      case "cs":
+        return `Repozitáře ve složce ${folder}`;
+      case "de":
+        return `Repositorys in ${folder}`;
+      case "es":
+        return `Repositorios en ${folder}`;
+      case "fr":
+        return `Dépôts dans ${folder}`;
+      case "ja":
+        return `${folder} のリポジトリ`;
+      case "ko":
+        return `${folder}의 저장소`;
+      case "pl":
+        return `Repozytoria w ${folder}`;
+      case "pt-BR":
+        return `Repositórios em ${folder}`;
+      case "ru":
+        return `Репозитории в ${folder}`;
+      case "vi":
+        return `Kho lưu trữ trong ${folder}`;
+      case "zh-Hans":
+        return `${folder} 中的仓库`;
+      case "zh-Hant":
+        return `${folder} 中的存放庫`;
+      case "en-XA":
+        return `[Ŕéþöš îñ ${folder} ~~~]`;
+      case "ar-XB":
+        return `‮Repos in ‬${folder}`;
+    }
+    return `Repos in ${folder}`;
+  }
+  function mainSessionFromCrew(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key} · من الطاقم`;
+      case "cs":
+        return `${key} · od posádky`;
+      case "de":
+        return `${key} · von der Crew`;
+      case "es":
+        return `${key} · de la tripulación`;
+      case "fr":
+        return `${key} · de l’équipage`;
+      case "ja":
+        return `${key} · 乗組員から`;
+      case "ko":
+        return `${key} · 선원들이 보냄`;
+      case "pl":
+        return `${key} · od załogi`;
+      case "pt-BR":
+        return `${key} · da tripulação`;
+      case "ru":
+        return `${key} · от экипажа`;
+      case "vi":
+        return `${key} · từ thủy thủ đoàn`;
+      case "zh-Hans":
+        return `${key} · 来自船员`;
+      case "zh-Hant":
+        return `${key} · 來自船員`;
+      case "en-XA":
+        return `[${key} · ƒŕöɱ ţĥé çŕéŵ ~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ · from the crew‬`;
+    }
+    return `${key} · from the crew`;
   }
   function mainSessionGeneral() {
     switch (currentLanguage()) {
@@ -107760,75 +109117,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `General`;
   }
+  function mainSessionGeneralStays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى «عام» دائمًا كما هي. ابدأ محادثة جديدة لتختار مستودعاتها.`;
+      case "cs":
+        return `Obecné zůstává vždy tak, jak je. Repozitáře si vyberete v nové konverzaci.`;
+      case "de":
+        return `Allgemein bleibt immer, wie es ist. Beginn eine neue Unterhaltung, um ihre Repositorys zu wählen.`;
+      case "es":
+        return `General siempre se queda como está. Crea una conversación nueva para elegir sus repositorios.`;
+      case "fr":
+        return `Général reste toujours tel quel. Créez une nouvelle conversation pour choisir ses dépôts.`;
+      case "ja":
+        return `「全般」は常にこのままです。リポジトリを選ぶには新しい会話を作成してください。`;
+      case "ko":
+        return `일반은 항상 그대로 있어요. 저장소를 고르려면 새 대화를 만드세요.`;
+      case "pl":
+        return `Ogólna zawsze zostaje taka, jaka jest. Utwórz nową rozmowę, aby wybrać jej repozytoria.`;
+      case "pt-BR":
+        return `Geral sempre fica como está. Crie uma nova conversa para escolher os repositórios dela.`;
+      case "ru":
+        return `Общий всегда остаётся как есть. Создайте новый разговор, чтобы выбрать его репозитории.`;
+      case "vi":
+        return `Chung luôn giữ nguyên như vậy. Hãy tạo cuộc trò chuyện mới để chọn kho lưu trữ cho nó.`;
+      case "zh-Hans":
+        return `“通用”始终保持不变。要选择仓库，请新建一个对话。`;
+      case "zh-Hant":
+        return `「一般」一律保持不變。要選擇存放庫，請建立新對話。`;
+      case "en-XA":
+        return `[Ĝéñéŕáļ áļŵáýš šţáýš áš îţ îš. Ṁáķé á ñéŵ šéššîöñ ţö çĥööšé îţš ŕéþöš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮General always stays as it is. Make a new session to choose its repos.‬`;
+    }
+    return `General always stays as it is. Make a new session to choose its repos.`;
+  }
   function mainSessionGone() {
     switch (currentLanguage()) {
       case "ar":
-        return `أُزيل هذا المشروع، لذلك لم تعد محادثته تستقبل الرسائل.`;
+        return `لم تعد هذه المحادثة موجودة، لذلك لا تستقبل الرسائل.`;
       case "cs":
-        return `Tento projekt byl odebrán, takže jeho konverzace už nepřijímá zprávy.`;
+        return `Tato konverzace už neexistuje, takže nepřijímá zprávy.`;
       case "de":
-        return `Dieses Projekt wurde entfernt, deshalb nimmt seine Unterhaltung keine Nachrichten mehr an.`;
+        return `Diese Unterhaltung gibt es nicht mehr, deshalb nimmt sie keine Nachrichten mehr an.`;
       case "es":
-        return `Este proyecto se quitó, así que su conversación ya no recibe mensajes.`;
+        return `Esta conversación ya no existe, así que no recibe más mensajes.`;
       case "fr":
-        return `Ce projet a été retiré, sa conversation ne reçoit donc plus de messages.`;
+        return `Cette conversation n’existe plus, elle ne reçoit donc plus de messages.`;
       case "ja":
-        return `このプロジェクトは削除されたため、この会話にはもうメッセージを送れません。`;
+        return `この会話はもうないため、メッセージを送れません。`;
       case "ko":
-        return `이 프로젝트는 제거되어 이 대화는 더 이상 메시지를 받지 않습니다.`;
+        return `이 대화는 더 이상 없어서 메시지를 받지 않아요.`;
       case "pl":
-        return `Ten projekt został usunięty, więc jego rozmowa nie przyjmuje już wiadomości.`;
+        return `Tej rozmowy już nie ma, więc nie przyjmuje wiadomości.`;
       case "pt-BR":
-        return `Este projeto foi removido, então a conversa dele não recebe mais mensagens.`;
+        return `Esta conversa não existe mais, então não recebe mais mensagens.`;
       case "ru":
-        return `Этот проект убран, поэтому его разговор больше не принимает сообщения.`;
+        return `Этого разговора больше нет, поэтому он не принимает сообщения.`;
       case "vi":
-        return `Dự án này đã bị gỡ, nên cuộc trò chuyện của nó không nhận thêm tin nhắn.`;
+        return `Cuộc trò chuyện này không còn nữa, nên không nhận thêm tin nhắn.`;
       case "zh-Hans":
-        return `该项目已移除，因此它的对话不再接收消息。`;
+        return `这个对话已不存在，因此不再接收消息。`;
       case "zh-Hant":
-        return `這個專案已移除，因此它的對話不再接收訊息。`;
+        return `這個對話已不存在，因此不再接收訊息。`;
       case "en-XA":
-        return `[Ţĥîš þŕöĵéçţ ŵáš ŕéɱöṽéð, šö îţš çöñṽéŕšáţîöñ ţáķéš ñö ɱöŕé ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš šéššîöñ îš ĝöñé, šö îţ ţáķéš ñö ɱöŕé ɱéššáĝéš. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This project was removed, so its conversation takes no more messages.‬`;
+        return `‮This session is gone, so it takes no more messages.‬`;
     }
-    return `This project was removed, so its conversation takes no more messages.`;
+    return `This session is gone, so it takes no more messages.`;
   }
   function mainSessionHandedOver() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُلّمت إلى الطاقم`;
+        return `أُرسل إلى الطاقم`;
       case "cs":
-        return `Předáno posádce`;
+        return `Odesláno posádce`;
       case "de":
-        return `An die Crew übergeben`;
+        return `An die Crew geschickt`;
       case "es":
-        return `Entregado a la tripulación`;
+        return `Enviado a la tripulación`;
       case "fr":
-        return `Confié à l’équipage`;
+        return `Envoyé à l’équipage`;
       case "ja":
-        return `乗組員に引き渡し済み`;
+        return `乗組員に送信済み`;
       case "ko":
-        return `선원들에게 전달함`;
+        return `선원들에게 보냄`;
       case "pl":
-        return `Przekazano załodze`;
+        return `Wysłano do załogi`;
       case "pt-BR":
-        return `Entregue à tripulação`;
+        return `Enviado à tripulação`;
       case "ru":
-        return `Передано экипажу`;
+        return `Отправлено экипажу`;
       case "vi":
-        return `Đã giao cho thủy thủ đoàn`;
+        return `Đã gửi cho thủy thủ đoàn`;
       case "zh-Hans":
-        return `已交给船员`;
+        return `已发送给船员`;
       case "zh-Hant":
-        return `已交給船員`;
+        return `已傳送給船員`;
       case "en-XA":
-        return `[Ĥáñðéð ţö ţĥé çŕéŵ ~~~~~~]`;
+        return `[Šéñţ ţö ţĥé çŕéŵ ~~~~~~]`;
       case "ar-XB":
-        return `‮Handed to the crew‬`;
+        return `‮Sent to the crew‬`;
     }
-    return `Handed to the crew`;
+    return `Sent to the crew`;
   }
   function mainSessionKindAnswer() {
     switch (currentLanguage()) {
@@ -107938,37 +109330,253 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mainSessionKindValidate() {
     switch (currentLanguage()) {
       case "ar":
-        return `البحث عن السبب`;
+        return `تحقّق فقط، بلا تغييرات`;
       case "cs":
-        return `Najít příčinu`;
+        return `Jen ověřit, bez změn`;
       case "de":
-        return `Ursache finden`;
+        return `Nur prüfen, keine Änderungen`;
       case "es":
-        return `Encontrar la causa`;
+        return `Solo comprobar, sin cambios`;
       case "fr":
-        return `Trouver la cause`;
+        return `Vérifier seulement, sans rien changer`;
       case "ja":
-        return `原因の特定`;
+        return `検証のみ、変更なし`;
       case "ko":
-        return `원인 찾기`;
+        return `확인만, 변경 없음`;
       case "pl":
-        return `Znalezienie przyczyny`;
+        return `Tylko sprawdzenie, bez zmian`;
       case "pt-BR":
-        return `Encontrar a causa`;
+        return `Só verificar, sem mudanças`;
       case "ru":
-        return `Найти причину`;
+        return `Только проверить, без изменений`;
       case "vi":
-        return `Tìm nguyên nhân`;
+        return `Chỉ kiểm tra, không thay đổi`;
       case "zh-Hans":
-        return `查找原因`;
+        return `仅验证，不做更改`;
       case "zh-Hant":
-        return `找出原因`;
+        return `僅驗證，不做變更`;
       case "en-XA":
-        return `[Ƒîñð ţĥé çáûšé ~~~~~]`;
+        return `[Ṽáļîðáţé öñļý, ñö çĥáñĝéš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Find the cause‬`;
+        return `‮Validate only, no changes‬`;
     }
-    return `Find the cause`;
+    return `Validate only, no changes`;
+  }
+  function mainSessionLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام المتبقي`;
+      case "cs":
+        return `Zbývající využití`;
+      case "de":
+        return `Verbleibendes Kontingent`;
+      case "es":
+        return `Uso restante`;
+      case "fr":
+        return `Utilisation restante`;
+      case "ja":
+        return `残りの使用量`;
+      case "ko":
+        return `남은 사용량`;
+      case "pl":
+        return `Pozostały limit`;
+      case "pt-BR":
+        return `Uso restante`;
+      case "ru":
+        return `Остаток лимита`;
+      case "vi":
+        return `Hạn mức còn lại`;
+      case "zh-Hans":
+        return `剩余用量`;
+      case "zh-Hant":
+        return `剩餘用量`;
+      case "en-XA":
+        return `[Ûšáĝé ļéƒţ ~~~~]`;
+      case "ar-XB":
+        return `‮Usage left‬`;
+    }
+    return `Usage left`;
+  }
+  function mainSessionLeftLow(input2) {
+    const percent = input2.percent;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${provider}: بقي ${percent}، أوشك على النفاد`;
+      case "cs":
+        return `${provider}: zbývá ${percent}, dochází`;
+      case "de":
+        return `${provider}: noch ${percent}, wird knapp`;
+      case "es":
+        return `${provider}: queda ${percent}, se está agotando`;
+      case "fr":
+        return `${provider} : ${percent} restants, bientôt épuisé`;
+      case "ja":
+        return `${provider} 残り ${percent}、残りわずか`;
+      case "ko":
+        return `${provider} ${percent} 남음, 거의 다 씀`;
+      case "pl":
+        return `${provider}: zostało ${percent}, kończy się`;
+      case "pt-BR":
+        return `${provider}: restam ${percent}, quase no fim`;
+      case "ru":
+        return `${provider}: осталось ${percent}, заканчивается`;
+      case "vi":
+        return `${provider} còn ${percent}, sắp hết`;
+      case "zh-Hans":
+        return `${provider} 剩余 ${percent}，即将用完`;
+      case "zh-Hant":
+        return `${provider} 剩餘 ${percent}，即將用完`;
+      case "en-XA":
+        return `[${provider} ${percent} ļéƒţ, ŕûññîñĝ ļöŵ ~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ ‬${percent}‮ left, running low‬`;
+    }
+    return `${provider} ${percent} left, running low`;
+  }
+  function mainSessionLeftMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `+${count}`;
+      case "cs":
+        return `+${count}`;
+      case "de":
+        return `+${count}`;
+      case "es":
+        return `+${count}`;
+      case "fr":
+        return `+${count}`;
+      case "ja":
+        return `+${count}`;
+      case "ko":
+        return `+${count}`;
+      case "pl":
+        return `+${count}`;
+      case "pt-BR":
+        return `+${count}`;
+      case "ru":
+        return `+${count}`;
+      case "vi":
+        return `+${count}`;
+      case "zh-Hans":
+        return `+${count}`;
+      case "zh-Hant":
+        return `+${count}`;
+      case "en-XA":
+        return `[+${count} ~]`;
+      case "ar-XB":
+        return `‮+‬${count}`;
+    }
+    return `+${count}`;
+  }
+  function mainSessionLeftOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح الاستخدام في الإعدادات`;
+      case "cs":
+        return `Otevřít Využití v Nastavení`;
+      case "de":
+        return `Nutzung in den Einstellungen öffnen`;
+      case "es":
+        return `Abrir Uso en Configuración`;
+      case "fr":
+        return `Ouvrir Utilisation dans les Réglages`;
+      case "ja":
+        return `設定の使用量を開く`;
+      case "ko":
+        return `설정에서 사용량 열기`;
+      case "pl":
+        return `Otwórz Użycie w Ustawieniach`;
+      case "pt-BR":
+        return `Abrir Uso nos Ajustes`;
+      case "ru":
+        return `Открыть «Использование» в Настройках`;
+      case "vi":
+        return `Mở Sử dụng trong Cài đặt`;
+      case "zh-Hans":
+        return `在设置中打开用量`;
+      case "zh-Hant":
+        return `在設定中開啟用量`;
+      case "en-XA":
+        return `[Öþéñ ûšáĝé îñ Šéţţîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open usage in Settings‬`;
+    }
+    return `Open usage in Settings`;
+  }
+  function mainSessionLeftProvider(input2) {
+    const percent = input2.percent;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${provider}: بقي ${percent}`;
+      case "cs":
+        return `${provider}: zbývá ${percent}`;
+      case "de":
+        return `${provider}: noch ${percent}`;
+      case "es":
+        return `${provider}: queda ${percent}`;
+      case "fr":
+        return `${provider} : ${percent} restants`;
+      case "ja":
+        return `${provider} 残り ${percent}`;
+      case "ko":
+        return `${provider} ${percent} 남음`;
+      case "pl":
+        return `${provider}: zostało ${percent}`;
+      case "pt-BR":
+        return `${provider}: restam ${percent}`;
+      case "ru":
+        return `${provider}: осталось ${percent}`;
+      case "vi":
+        return `${provider} còn ${percent}`;
+      case "zh-Hans":
+        return `${provider} 剩余 ${percent}`;
+      case "zh-Hant":
+        return `${provider} 剩餘 ${percent}`;
+      case "en-XA":
+        return `[${provider} ${percent} ļéƒţ ~~]`;
+      case "ar-XB":
+        return `${provider}‮ ‬${percent}‮ left‬`;
+    }
+    return `${provider} ${percent} left`;
+  }
+  function mainSessionLeftUnread(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${provider}: لم يُقرأ`;
+      case "cs":
+        return `${provider}: nenačteno`;
+      case "de":
+        return `${provider}: nicht gelesen`;
+      case "es":
+        return `${provider}: sin leer`;
+      case "fr":
+        return `${provider} : non lu`;
+      case "ja":
+        return `${provider} 未読み取り`;
+      case "ko":
+        return `${provider} 읽지 못함`;
+      case "pl":
+        return `${provider}: nie odczytano`;
+      case "pt-BR":
+        return `${provider}: não lido`;
+      case "ru":
+        return `${provider}: не прочитано`;
+      case "vi":
+        return `${provider} chưa đọc được`;
+      case "zh-Hans":
+        return `${provider} 未读取`;
+      case "zh-Hant":
+        return `${provider} 未讀取`;
+      case "en-XA":
+        return `[${provider} ñöţ ŕéáð ~~~]`;
+      case "ar-XB":
+        return `${provider}‮ not read‬`;
+    }
+    return `${provider} not read`;
   }
   function mainSessionMessage() {
     switch (currentLanguage()) {
@@ -108009,37 +109617,274 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `راسل بشأن ${name}`;
+        return `رسالة إلى ${name}`;
       case "cs":
-        return `zpráva k projektu ${name}`;
+        return `Zpráva pro ${name}`;
       case "de":
-        return `Nachricht zu ${name}`;
+        return `Nachricht an ${name}`;
       case "es":
-        return `mensaje sobre ${name}`;
+        return `Mensaje a ${name}`;
       case "fr":
-        return `message au sujet de ${name}`;
+        return `Message à ${name}`;
       case "ja":
-        return `${name} についてのメッセージ`;
+        return `${name} にメッセージ`;
       case "ko":
-        return `${name}에 대한 메시지`;
+        return `${name}에 메시지 보내기`;
       case "pl":
-        return `wiadomość o ${name}`;
+        return `Wiadomość do ${name}`;
       case "pt-BR":
-        return `mensagem sobre ${name}`;
+        return `Mensagem para ${name}`;
       case "ru":
-        return `сообщение о ${name}`;
+        return `Сообщение для «${name}»`;
       case "vi":
-        return `tin nhắn về ${name}`;
+        return `Nhắn ${name}`;
       case "zh-Hans":
-        return `关于 ${name} 的消息`;
+        return `给 ${name} 发消息`;
       case "zh-Hant":
-        return `關於 ${name} 的訊息`;
+        return `傳訊息給 ${name}`;
       case "en-XA":
-        return `[ɱéššáĝé áƀöûţ ${name} ~~~~~]`;
+        return `[Ṁéššáĝé ${name} ~~~]`;
       case "ar-XB":
-        return `‮message about ‬${name}`;
+        return `‮Message ‬${name}`;
     }
-    return `message about ${name}`;
+    return `Message ${name}`;
+  }
+  function mainSessionName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاسم`;
+      case "cs":
+        return `Název`;
+      case "de":
+        return `Name`;
+      case "es":
+        return `Nombre`;
+      case "fr":
+        return `Nom`;
+      case "ja":
+        return `名前`;
+      case "ko":
+        return `이름`;
+      case "pl":
+        return `Nazwa`;
+      case "pt-BR":
+        return `Nome`;
+      case "ru":
+        return `Название`;
+      case "vi":
+        return `Tên`;
+      case "zh-Hans":
+        return `名称`;
+      case "zh-Hant":
+        return `名稱`;
+      case "en-XA":
+        return `[Ñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Name‬`;
+    }
+    return `Name`;
+  }
+  function mainSessionNeedsAnswer(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا شيء ينتظر إجابتك`;
+          case "one":
+            return `واحدة تنتظر إجابتك`;
+          case "two":
+            return `اثنتان تنتظران إجابتك`;
+          case "few":
+            return `${count} تنتظر إجابتك`;
+          case "many":
+            return `${count} تنتظر إجابتك`;
+          default:
+            return `${count} تنتظر إجابتك`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} čeká na vaši odpověď`;
+          case "few":
+            return `${count} čekají na vaši odpověď`;
+          case "many":
+            return `${count} čeká na vaši odpověď`;
+          default:
+            return `${count} čeká na vaši odpověď`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} braucht deine Antwort`;
+          default:
+            return `${count} brauchen deine Antwort`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} necesita tu respuesta`;
+          case "many":
+            return `${count} necesitan tu respuesta`;
+          default:
+            return `${count} necesitan tu respuesta`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} attend votre réponse`;
+          case "many":
+            return `${count} attendent votre réponse`;
+          default:
+            return `${count} attendent votre réponse`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件が回答を待っています`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개가 답변을 기다려요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} czeka na twoją odpowiedź`;
+          case "few":
+            return `${count} czekają na twoją odpowiedź`;
+          case "many":
+            return `${count} czeka na twoją odpowiedź`;
+          default:
+            return `${count} czeka na twoją odpowiedź`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} precisa da sua resposta`;
+          case "many":
+            return `${count} precisam da sua resposta`;
+          default:
+            return `${count} precisam da sua resposta`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ждёт вашего ответа`;
+          case "few":
+            return `${count} ждут вашего ответа`;
+          case "many":
+            return `${count} ждут вашего ответа`;
+          default:
+            return `${count} ждёт вашего ответа`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} mục cần bạn trả lời`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项需要你回答`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項需要你回答`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñééðš ýöûŕ áñšŵéŕ ~~~~~~]`;
+          default:
+            return `[${count} ñééð ýöûŕ áñšŵéŕ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ needs your answer‬`;
+          default:
+            return `${count}‮ need your answer‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} needs your answer`;
+      default:
+        return `${count} need your answer`;
+    }
+  }
+  function mainSessionNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثة جديدة`;
+      case "cs":
+        return `Nová konverzace`;
+      case "de":
+        return `Neue Unterhaltung`;
+      case "es":
+        return `Conversación nueva`;
+      case "fr":
+        return `Nouvelle conversation`;
+      case "ja":
+        return `新しい会話`;
+      case "ko":
+        return `새 대화`;
+      case "pl":
+        return `Nowa rozmowa`;
+      case "pt-BR":
+        return `Nova conversa`;
+      case "ru":
+        return `Новый разговор`;
+      case "vi":
+        return `Cuộc trò chuyện mới`;
+      case "zh-Hans":
+        return `新对话`;
+      case "zh-Hant":
+        return `新對話`;
+      case "en-XA":
+        return `[Ñéŵ šéššîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮New session‬`;
+    }
+    return `New session`;
+  }
+  function mainSessionNewAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثة واحدة تستطيع قراءة كل مستودع تختاره.`;
+      case "cs":
+        return `Jedna konverzace, která může číst každý vybraný repozitář.`;
+      case "de":
+        return `Eine Unterhaltung, die jedes gewählte Repository lesen kann.`;
+      case "es":
+        return `Una conversación que puede leer todos los repositorios que elijas.`;
+      case "fr":
+        return `Une conversation qui peut lire tous les dépôts choisis.`;
+      case "ja":
+        return `選んだすべてのリポジトリを読める会話です。`;
+      case "ko":
+        return `고른 모든 저장소를 읽을 수 있는 대화예요.`;
+      case "pl":
+        return `Jedna rozmowa, która może czytać każde wybrane repozytorium.`;
+      case "pt-BR":
+        return `Uma conversa que pode ler todos os repositórios que você escolher.`;
+      case "ru":
+        return `Один разговор, который может читать все выбранные репозитории.`;
+      case "vi":
+        return `Một cuộc trò chuyện đọc được mọi kho lưu trữ bạn chọn.`;
+      case "zh-Hans":
+        return `一个能读取你所选全部仓库的对话。`;
+      case "zh-Hant":
+        return `一個能讀取你所選全部存放庫的對話。`;
+      case "en-XA":
+        return `[Öñé çĥáţ ţĥáţ çáñ ŕéáð éṽéŕý ŕéþö ýöû þîçķ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One chat that can read every repo you pick.‬`;
+    }
+    return `One chat that can read every repo you pick.`;
   }
   function mainSessionNoModel() {
     switch (currentLanguage()) {
@@ -108076,6 +109921,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No signed-in model can answer here yet. Sign in to a provider in Settings.`;
   }
+  function mainSessionNoRepoMatches() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا مستودع يطابق.`;
+      case "cs":
+        return `Žádný repozitář neodpovídá.`;
+      case "de":
+        return `Kein Repository passt.`;
+      case "es":
+        return `Ningún repositorio coincide.`;
+      case "fr":
+        return `Aucun dépôt ne correspond.`;
+      case "ja":
+        return `一致するリポジトリはありません。`;
+      case "ko":
+        return `일치하는 저장소가 없어요.`;
+      case "pl":
+        return `Żadne repozytorium nie pasuje.`;
+      case "pt-BR":
+        return `Nenhum repositório corresponde.`;
+      case "ru":
+        return `Подходящих репозиториев нет.`;
+      case "vi":
+        return `Không có kho lưu trữ nào khớp.`;
+      case "zh-Hans":
+        return `没有匹配的仓库。`;
+      case "zh-Hant":
+        return `沒有相符的存放庫。`;
+      case "en-XA":
+        return `[Ñö ŕéþö ɱáţçĥéš. ~~~~~~]`;
+      case "ar-XB":
+        return `‮No repo matches.‬`;
+    }
+    return `No repo matches.`;
+  }
+  function mainSessionNoRepos() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا مستودعات`;
+      case "cs":
+        return `Žádné repozitáře`;
+      case "de":
+        return `Keine Repositorys`;
+      case "es":
+        return `Sin repositorios`;
+      case "fr":
+        return `Aucun dépôt`;
+      case "ja":
+        return `リポジトリなし`;
+      case "ko":
+        return `저장소 없음`;
+      case "pl":
+        return `Brak repozytoriów`;
+      case "pt-BR":
+        return `Sem repositórios`;
+      case "ru":
+        return `Без репозиториев`;
+      case "vi":
+        return `Không có kho lưu trữ`;
+      case "zh-Hans":
+        return `没有仓库`;
+      case "zh-Hant":
+        return `沒有存放庫`;
+      case "en-XA":
+        return `[Ñö ŕéþöš ~~~]`;
+      case "ar-XB":
+        return `‮No repos‬`;
+    }
+    return `No repos`;
+  }
+  function mainSessionNoReposYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا مستودعات في التطبيق بعد. أضف بعضها من مجلد.`;
+      case "cs":
+        return `V aplikaci zatím nejsou žádné repozitáře. Přidejte je ze složky.`;
+      case "de":
+        return `Noch keine Repositorys in der App. Füg welche aus einem Ordner hinzu.`;
+      case "es":
+        return `Aún no hay repositorios en la app. Agrega algunos desde una carpeta.`;
+      case "fr":
+        return `Aucun dépôt dans l’app pour l’instant. Ajoutez-en depuis un dossier.`;
+      case "ja":
+        return `アプリにはまだリポジトリがありません。フォルダから追加してください。`;
+      case "ko":
+        return `앱에 아직 저장소가 없어요. 폴더에서 추가하세요.`;
+      case "pl":
+        return `W aplikacji nie ma jeszcze repozytoriów. Dodaj je z folderu.`;
+      case "pt-BR":
+        return `Ainda não há repositórios no app. Adicione alguns de uma pasta.`;
+      case "ru":
+        return `В приложении пока нет репозиториев. Добавьте их из папки.`;
+      case "vi":
+        return `Ứng dụng chưa có kho lưu trữ nào. Hãy thêm từ một thư mục.`;
+      case "zh-Hans":
+        return `应用里还没有仓库。从文件夹添加一些吧。`;
+      case "zh-Hant":
+        return `App 裡還沒有存放庫。從資料夾加入一些吧。`;
+      case "en-XA":
+        return `[Ñö ŕéþöš îñ ţĥé áþþ ýéţ. Åðð šöɱé ƒŕöɱ á ƒöļðéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No repos in the app yet. Add some from a folder.‬`;
+    }
+    return `No repos in the app yet. Add some from a folder.`;
+  }
   function mainSessionNoTasksYet() {
     switch (currentLanguage()) {
       case "ar":
@@ -108111,6 +110061,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate is making tasks of it.`;
   }
+  function mainSessionNoneArchived() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا محادثات مؤرشفة.`;
+      case "cs":
+        return `Žádné archivované konverzace.`;
+      case "de":
+        return `Keine archivierten Unterhaltungen.`;
+      case "es":
+        return `No hay conversaciones archivadas.`;
+      case "fr":
+        return `Aucune conversation archivée.`;
+      case "ja":
+        return `アーカイブした会話はありません。`;
+      case "ko":
+        return `보관한 대화가 없어요.`;
+      case "pl":
+        return `Brak zarchiwizowanych rozmów.`;
+      case "pt-BR":
+        return `Nenhuma conversa arquivada.`;
+      case "ru":
+        return `В архиве нет разговоров.`;
+      case "vi":
+        return `Không có cuộc trò chuyện nào đã cất.`;
+      case "zh-Hans":
+        return `没有已归档的对话。`;
+      case "zh-Hant":
+        return `沒有已封存的對話。`;
+      case "en-XA":
+        return `[Ñö áŕçĥîṽéð šéššîöñš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No archived sessions.‬`;
+    }
+    return `No archived sessions.`;
+  }
+  function mainSessionNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ هذا التغيير. حاول مرة أخرى.`;
+      case "cs":
+        return `Změnu se nepodařilo uložit. Zkuste to znovu.`;
+      case "de":
+        return `Diese Änderung ließ sich nicht speichern. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudo guardar este cambio. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d’enregistrer cette modification. Réessayez.`;
+      case "ja":
+        return `この変更を保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 변경을 저장할 수 없었어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zapisać tej zmiany. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível salvar esta mudança. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить это изменение. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không lưu được thay đổi này. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法保存这项更改。请重试。`;
+      case "zh-Hant":
+        return `無法儲存這項變更。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé çöûļð ñöţ ƀé šáṽéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change could not be saved. Try again.‬`;
+    }
+    return `This change could not be saved. Try again.`;
+  }
   function mainSessionNothingYet() {
     switch (currentLanguage()) {
       case "ar":
@@ -108145,6 +110165,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.‬`;
     }
     return `Nothing here yet. Talk an idea through, and what you settle on goes to the crew as tasks.`;
+  }
+  function mainSessionOfferPress(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء محادثة: ${name}`;
+      case "cs":
+        return `Začít konverzaci: ${name}`;
+      case "de":
+        return `Unterhaltung beginnen: ${name}`;
+      case "es":
+        return `Empezar una conversación: ${name}`;
+      case "fr":
+        return `Commencer une conversation : ${name}`;
+      case "ja":
+        return `会話を始める：${name}`;
+      case "ko":
+        return `대화 시작: ${name}`;
+      case "pl":
+        return `Rozpocznij rozmowę: ${name}`;
+      case "pt-BR":
+        return `Começar uma conversa: ${name}`;
+      case "ru":
+        return `Начать разговор: ${name}`;
+      case "vi":
+        return `Bắt đầu cuộc trò chuyện: ${name}`;
+      case "zh-Hans":
+        return `开始对话：${name}`;
+      case "zh-Hant":
+        return `開始對話：${name}`;
+      case "en-XA":
+        return `[Šţáŕţ á šéššîöñ: ${name} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Start a session: ‬${name}`;
+    }
+    return `Start a session: ${name}`;
   }
   function mainSessionOutcomeDone() {
     switch (currentLanguage()) {
@@ -108251,6 +110307,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Failed`;
   }
+  function mainSessionPanelsHide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء اللوحات الجانبية`;
+      case "cs":
+        return `Skrýt postranní panely`;
+      case "de":
+        return `Seitenpanels ausblenden`;
+      case "es":
+        return `Ocultar los paneles laterales`;
+      case "fr":
+        return `Masquer les panneaux latéraux`;
+      case "ja":
+        return `サイドパネルを隠す`;
+      case "ko":
+        return `옆 패널 숨기기`;
+      case "pl":
+        return `Ukryj panele boczne`;
+      case "pt-BR":
+        return `Ocultar os painéis laterais`;
+      case "ru":
+        return `Скрыть боковые панели`;
+      case "vi":
+        return `Ẩn các bảng bên`;
+      case "zh-Hans":
+        return `隐藏侧边面板`;
+      case "zh-Hant":
+        return `隱藏側邊面板`;
+      case "en-XA":
+        return `[Ĥîðé šîðé þáñéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Hide side panels‬`;
+    }
+    return `Hide side panels`;
+  }
+  function mainSessionPanelsShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار اللوحات الجانبية`;
+      case "cs":
+        return `Zobrazit postranní panely`;
+      case "de":
+        return `Seitenpanels einblenden`;
+      case "es":
+        return `Mostrar los paneles laterales`;
+      case "fr":
+        return `Afficher les panneaux latéraux`;
+      case "ja":
+        return `サイドパネルを表示`;
+      case "ko":
+        return `옆 패널 표시`;
+      case "pl":
+        return `Pokaż panele boczne`;
+      case "pt-BR":
+        return `Mostrar os painéis laterais`;
+      case "ru":
+        return `Показать боковые панели`;
+      case "vi":
+        return `Hiện các bảng bên`;
+      case "zh-Hans":
+        return `显示侧边面板`;
+      case "zh-Hant":
+        return `顯示側邊面板`;
+      case "en-XA":
+        return `[Šĥöŵ šîðé þáñéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show side panels‬`;
+    }
+    return `Show side panels`;
+  }
+  function mainSessionPassAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصلت الإجابة`;
+      case "cs":
+        return `Zodpovězeno`;
+      case "de":
+        return `Beantwortet`;
+      case "es":
+        return `Respondido`;
+      case "fr":
+        return `Réponse reçue`;
+      case "ja":
+        return `回答あり`;
+      case "ko":
+        return `답변 받음`;
+      case "pl":
+        return `Jest odpowiedź`;
+      case "pt-BR":
+        return `Respondido`;
+      case "ru":
+        return `Ответ получен`;
+      case "vi":
+        return `Đã trả lời`;
+      case "zh-Hans":
+        return `已回答`;
+      case "zh-Hant":
+        return `已回答`;
+      case "en-XA":
+        return `[Åñšŵéŕéð ~~~]`;
+      case "ar-XB":
+        return `‮Answered‬`;
+    }
+    return `Answered`;
+  }
+  function mainSessionPassEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصل إجابة`;
+      case "cs":
+        return `Odpověď nepřišla`;
+      case "de":
+        return `Es kam keine Antwort`;
+      case "es":
+        return `No llegó respuesta`;
+      case "fr":
+        return `Aucune réponse reçue`;
+      case "ja":
+        return `回答はありませんでした`;
+      case "ko":
+        return `답변이 오지 않음`;
+      case "pl":
+        return `Odpowiedź nie nadeszła`;
+      case "pt-BR":
+        return `Nenhuma resposta chegou`;
+      case "ru":
+        return `Ответ не пришёл`;
+      case "vi":
+        return `Không có câu trả lời`;
+      case "zh-Hans":
+        return `没有收到回答`;
+      case "zh-Hant":
+        return `沒有收到回答`;
+      case "en-XA":
+        return `[Ñö áñšŵéŕ çáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮No answer came‬`;
+    }
+    return `No answer came`;
+  }
+  function mainSessionPassWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الإجابة`;
+      case "cs":
+        return `Čeká se na odpověď`;
+      case "de":
+        return `Wartet auf die Antwort`;
+      case "es":
+        return `Esperando la respuesta`;
+      case "fr":
+        return `En attente de la réponse`;
+      case "ja":
+        return `回答を待っています`;
+      case "ko":
+        return `답변을 기다리는 중`;
+      case "pl":
+        return `Oczekiwanie na odpowiedź`;
+      case "pt-BR":
+        return `Aguardando a resposta`;
+      case "ru":
+        return `Ожидается ответ`;
+      case "vi":
+        return `Đang chờ câu trả lời`;
+      case "zh-Hans":
+        return `正在等待回答`;
+      case "zh-Hant":
+        return `正在等待回答`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé áñšŵéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the answer‬`;
+    }
+    return `Waiting for the answer`;
+  }
+  function mainSessionPassedCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقل إلى فرد الطاقم المسؤول عنها`;
+      case "cs":
+        return `Předáno členovi posádky, který ji vede`;
+      case "de":
+        return `An ihr Crewmitglied weitergegeben`;
+      case "es":
+        return `Transmitido a su tripulante`;
+      case "fr":
+        return `Transmis à son équipier`;
+      case "ja":
+        return `担当の乗組員に伝達済み`;
+      case "ko":
+        return `담당 선원에게 전함`;
+      case "pl":
+        return `Przekazano członkowi załogi, który ją prowadzi`;
+      case "pt-BR":
+        return `Repassado ao tripulante dele`;
+      case "ru":
+        return `Передано её члену экипажа`;
+      case "vi":
+        return `Đã chuyển cho thủy thủ phụ trách thẻ`;
+      case "zh-Hans":
+        return `已转达给负责它的船员`;
+      case "zh-Hant":
+        return `已轉達給負責它的船員`;
+      case "en-XA":
+        return `[Þáššéð öñ ţö îţš çŕéŵɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed on to its crewmate‬`;
+    }
+    return `Passed on to its crewmate`;
+  }
+  function mainSessionPassedFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقل إلى نائب القبطان`;
+      case "cs":
+        return `Předáno vašemu prvnímu důstojníkovi`;
+      case "de":
+        return `An deinen ersten Offizier weitergegeben`;
+      case "es":
+        return `Transmitido a tu primer oficial`;
+      case "fr":
+        return `Transmis à votre second`;
+      case "ja":
+        return `一等航海士に伝達済み`;
+      case "ko":
+        return `일등항해사에게 전함`;
+      case "pl":
+        return `Przekazano twojemu pierwszemu oficerowi`;
+      case "pt-BR":
+        return `Repassado ao seu imediato`;
+      case "ru":
+        return `Передано вашему старпому`;
+      case "vi":
+        return `Đã chuyển cho thuyền phó của bạn`;
+      case "zh-Hans":
+        return `已转达给你的大副`;
+      case "zh-Hant":
+        return `已轉達給你的大副`;
+      case "en-XA":
+        return `[Þáššéð öñ ţö ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed on to your first mate‬`;
+    }
+    return `Passed on to your first mate`;
+  }
   function mainSessionPaused() {
     switch (currentLanguage()) {
       case "ar":
@@ -108356,6 +110657,419 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reading the conversation…`;
   }
+  function mainSessionRename() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة التسمية`;
+      case "cs":
+        return `Přejmenovat`;
+      case "de":
+        return `Umbenennen`;
+      case "es":
+        return `Cambiar el nombre`;
+      case "fr":
+        return `Renommer`;
+      case "ja":
+        return `名前を変更`;
+      case "ko":
+        return `이름 바꾸기`;
+      case "pl":
+        return `Zmień nazwę`;
+      case "pt-BR":
+        return `Renomear`;
+      case "ru":
+        return `Переименовать`;
+      case "vi":
+        return `Đổi tên`;
+      case "zh-Hans":
+        return `重命名`;
+      case "zh-Hant":
+        return `重新命名`;
+      case "en-XA":
+        return `[Ŕéñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Rename‬`;
+    }
+    return `Rename`;
+  }
+  function mainSessionReply() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد`;
+      case "cs":
+        return `Odpovědět`;
+      case "de":
+        return `Antworten`;
+      case "es":
+        return `Responder`;
+      case "fr":
+        return `Répondre`;
+      case "ja":
+        return `返信`;
+      case "ko":
+        return `답장`;
+      case "pl":
+        return `Odpowiedz`;
+      case "pt-BR":
+        return `Responder`;
+      case "ru":
+        return `Ответить`;
+      case "vi":
+        return `Trả lời`;
+      case "zh-Hans":
+        return `回复`;
+      case "zh-Hant":
+        return `回覆`;
+      case "en-XA":
+        return `[Ŕéþļý ~~]`;
+      case "ar-XB":
+        return `‮Reply‬`;
+    }
+    return `Reply`;
+  }
+  function mainSessionReplyWent(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذهب ردك إلى المحادثة الرئيسية لـ ${name}، وهي التي تجيب عنه.`;
+      case "cs":
+        return `Vaše odpověď šla do hlavní konverzace ${name}, která na ni odpoví.`;
+      case "de":
+        return `Deine Antwort ging an die Hauptunterhaltung von ${name}, die darauf antwortet.`;
+      case "es":
+        return `Tu respuesta fue a la conversación principal de ${name}, que la contestará.`;
+      case "fr":
+        return `Votre réponse est partie dans la conversation principale de ${name}, qui y répond.`;
+      case "ja":
+        return `返信は ${name} のメインの会話に送られ、そこで回答されます。`;
+      case "ko":
+        return `답장은 ${name}의 기본 대화로 갔고, 거기서 답해요.`;
+      case "pl":
+        return `Twoja odpowiedź trafiła do głównej rozmowy ${name}, która na nią odpowie.`;
+      case "pt-BR":
+        return `Sua resposta foi para a conversa principal de ${name}, que vai respondê-la.`;
+      case "ru":
+        return `Ваш ответ ушёл в основной разговор «${name}», там на него ответят.`;
+      case "vi":
+        return `Câu trả lời của bạn đã vào cuộc trò chuyện chính của ${name}, nơi sẽ hồi đáp.`;
+      case "zh-Hans":
+        return `你的回复已进入 ${name} 的主对话，由那里回答。`;
+      case "zh-Hant":
+        return `你的回覆已進入 ${name} 的主對話，由那裡回答。`;
+      case "en-XA":
+        return `[Ýöûŕ ŕéþļý ŵéñţ ţö ţĥé ɱáîñ çöñṽéŕšáţîöñ öƒ ${name}, ŵĥîçĥ áñšŵéŕš îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your reply went to the main conversation of ‬${name}‮, which answers it.‬`;
+    }
+    return `Your reply went to the main conversation of ${name}, which answers it.`;
+  }
+  function mainSessionRepos() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المستودعات`;
+      case "cs":
+        return `Repozitáře`;
+      case "de":
+        return `Repositorys`;
+      case "es":
+        return `Repositorios`;
+      case "fr":
+        return `Dépôts`;
+      case "ja":
+        return `リポジトリ`;
+      case "ko":
+        return `저장소`;
+      case "pl":
+        return `Repozytoria`;
+      case "pt-BR":
+        return `Repositórios`;
+      case "ru":
+        return `Репозитории`;
+      case "vi":
+        return `Kho lưu trữ`;
+      case "zh-Hans":
+        return `仓库`;
+      case "zh-Hant":
+        return `存放庫`;
+      case "en-XA":
+        return `[Ŕéþöš ~~]`;
+      case "ar-XB":
+        return `‮Repos‬`;
+    }
+    return `Repos`;
+  }
+  function mainSessionReposPicked(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لم يُحدَّد شيء`;
+          case "one":
+            return `حُدّد واحد`;
+          case "two":
+            return `حُدّد اثنان`;
+          case "few":
+            return `حُدّد ${count}`;
+          case "many":
+            return `حُدّد ${count}`;
+          default:
+            return `حُدّد ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Vybrán ${count}`;
+          case "few":
+            return `Vybrány ${count}`;
+          case "many":
+            return `Vybráno ${count}`;
+          default:
+            return `Vybráno ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ausgewählt`;
+          default:
+            return `${count} ausgewählt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} seleccionado`;
+          case "many":
+            return `${count} seleccionados`;
+          default:
+            return `${count} seleccionados`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} sélectionné`;
+          case "many":
+            return `${count} sélectionnés`;
+          default:
+            return `${count} sélectionnés`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個選択中`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 선택됨`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wybrano ${count}`;
+          case "few":
+            return `Wybrano ${count}`;
+          case "many":
+            return `Wybrano ${count}`;
+          default:
+            return `Wybrano ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} selecionado`;
+          case "many":
+            return `${count} selecionados`;
+          default:
+            return `${count} selecionados`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Выбран ${count}`;
+          case "few":
+            return `Выбрано ${count}`;
+          case "many":
+            return `Выбрано ${count}`;
+          default:
+            return `Выбрано ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đã chọn ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已选 ${count} 个`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已選 ${count} 個`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} šéļéçţéð ~~~]`;
+          default:
+            return `[${count} šéļéçţéð ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ selected‬`;
+          default:
+            return `${count}‮ selected‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} selected`;
+      default:
+        return `${count} selected`;
+    }
+  }
+  function mainSessionReposUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة مستودعاتك.`;
+      case "cs":
+        return `Vaše repozitáře se nepodařilo načíst.`;
+      case "de":
+        return `Deine Repositorys ließen sich nicht lesen.`;
+      case "es":
+        return `No se pudieron leer tus repositorios.`;
+      case "fr":
+        return `Impossible de lire vos dépôts.`;
+      case "ja":
+        return `リポジトリを読み取れませんでした。`;
+      case "ko":
+        return `저장소를 읽을 수 없었어요.`;
+      case "pl":
+        return `Nie udało się odczytać twoich repozytoriów.`;
+      case "pt-BR":
+        return `Não foi possível ler seus repositórios.`;
+      case "ru":
+        return `Не удалось прочитать ваши репозитории.`;
+      case "vi":
+        return `Không đọc được các kho lưu trữ của bạn.`;
+      case "zh-Hans":
+        return `无法读取你的仓库。`;
+      case "zh-Hant":
+        return `無法讀取你的存放庫。`;
+      case "en-XA":
+        return `[Ýöûŕ ŕéþöš çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your repos could not be read.‬`;
+    }
+    return `Your repos could not be read.`;
+  }
+  function mainSessionRepositoryGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحد هذه المستودعات لم يعد في التطبيق. اختر من جديد.`;
+      case "cs":
+        return `Jeden z těchto repozitářů už v aplikaci není. Vyberte znovu.`;
+      case "de":
+        return `Eines dieser Repositorys ist nicht mehr in der App. Wähl noch einmal.`;
+      case "es":
+        return `Uno de estos repositorios ya no está en la app. Elige de nuevo.`;
+      case "fr":
+        return `L’un de ces dépôts n’est plus dans l’app. Choisissez à nouveau.`;
+      case "ja":
+        return `このうち 1 つのリポジトリはもうアプリにありません。選び直してください。`;
+      case "ko":
+        return `이 저장소 중 하나가 더 이상 앱에 없어요. 다시 고르세요.`;
+      case "pl":
+        return `Jednego z tych repozytoriów nie ma już w aplikacji. Wybierz ponownie.`;
+      case "pt-BR":
+        return `Um destes repositórios não está mais no app. Escolha de novo.`;
+      case "ru":
+        return `Одного из этих репозиториев больше нет в приложении. Выберите заново.`;
+      case "vi":
+        return `Một trong các kho lưu trữ này không còn trong ứng dụng. Hãy chọn lại.`;
+      case "zh-Hans":
+        return `其中一个仓库已不在应用里。请重新选择。`;
+      case "zh-Hant":
+        return `其中一個存放庫已不在 App 裡。請重新選擇。`;
+      case "en-XA":
+        return `[Öñé öƒ ţĥéšé ŕéþöš îš ñö ļöñĝéŕ îñ ţĥé áþþ. Þîçķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One of these repos is no longer in the app. Pick again.‬`;
+    }
+    return `One of these repos is no longer in the app. Pick again.`;
+  }
+  function mainSessionSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "cs":
+        return `Uložit`;
+      case "de":
+        return `Speichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pl":
+        return `Zapisz`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function mainSessionStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء المحادثة`;
+      case "cs":
+        return `Začít konverzaci`;
+      case "de":
+        return `Unterhaltung beginnen`;
+      case "es":
+        return `Empezar la conversación`;
+      case "fr":
+        return `Commencer la conversation`;
+      case "ja":
+        return `会話を始める`;
+      case "ko":
+        return `대화 시작`;
+      case "pl":
+        return `Rozpocznij rozmowę`;
+      case "pt-BR":
+        return `Começar a conversa`;
+      case "ru":
+        return `Начать разговор`;
+      case "vi":
+        return `Bắt đầu trò chuyện`;
+      case "zh-Hans":
+        return `开始对话`;
+      case "zh-Hant":
+        return `開始對話`;
+      case "en-XA":
+        return `[Šţáŕţ šéššîöñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Start session‬`;
+    }
+    return `Start session`;
+  }
   function mainSessionStop() {
     switch (currentLanguage()) {
       case "ar":
@@ -108420,11 +111134,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `對話`;
       case "en-XA":
-        return `[Çöñṽéŕšáţîöñš ~~~~~]`;
+        return `[Šéššîöñš ~~~]`;
       case "ar-XB":
-        return `‮Conversations‬`;
+        return `‮Sessions‬`;
     }
-    return `Conversations`;
+    return `Sessions`;
   }
   function mainSessionToNewest() {
     switch (currentLanguage()) {
@@ -108460,6 +111174,536 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go to the newest‬`;
     }
     return `Go to the newest`;
+  }
+  function mainSessionToday(input2) {
+    const tokens = input2.tokens;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اليوم ${tokens} رموز`;
+      case "cs":
+        return `Dnes ${tokens} tokenů`;
+      case "de":
+        return `Heute ${tokens} Tokens`;
+      case "es":
+        return `Hoy ${tokens} tokens`;
+      case "fr":
+        return `Aujourd’hui ${tokens} jetons`;
+      case "ja":
+        return `今日 ${tokens} トークン`;
+      case "ko":
+        return `오늘 토큰 ${tokens}`;
+      case "pl":
+        return `Dziś ${tokens} tokenów`;
+      case "pt-BR":
+        return `Hoje ${tokens} tokens`;
+      case "ru":
+        return `Сегодня ${tokens} токенов`;
+      case "vi":
+        return `Hôm nay ${tokens} token`;
+      case "zh-Hans":
+        return `今天 ${tokens} token`;
+      case "zh-Hant":
+        return `今天 ${tokens} token`;
+      case "en-XA":
+        return `[Ţöðáý ${tokens} ţöķéñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Today ‬${tokens}‮ tokens‬`;
+    }
+    return `Today ${tokens} tokens`;
+  }
+  function mainSessionUsageCached(input2) {
+    const tokens = input2.tokens;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة إلى ${tokens} أُعيد استخدامها اليوم من الذاكرة المؤقتة`;
+      case "cs":
+        return `Dalších ${tokens} dnes znovu použito z mezipaměti`;
+      case "de":
+        return `Dazu heute ${tokens} aus dem Cache wiederverwendet`;
+      case "es":
+        return `Más ${tokens} reutilizados de la caché hoy`;
+      case "fr":
+        return `Plus ${tokens} réutilisés depuis le cache aujourd’hui`;
+      case "ja":
+        return `ほかに今日キャッシュから ${tokens} を再利用`;
+      case "ko":
+        return `오늘 캐시에서 ${tokens} 더 재사용`;
+      case "pl":
+        return `Do tego ${tokens} użytych dziś ponownie z pamięci podręcznej`;
+      case "pt-BR":
+        return `Mais ${tokens} reaproveitados do cache hoje`;
+      case "ru":
+        return `И ещё ${tokens} повторно взято из кеша сегодня`;
+      case "vi":
+        return `Cộng thêm ${tokens} dùng lại từ bộ nhớ đệm hôm nay`;
+      case "zh-Hans":
+        return `今天另有 ${tokens} 从缓存重复使用`;
+      case "zh-Hant":
+        return `今天另有 ${tokens} 從快取重複使用`;
+      case "en-XA":
+        return `[Þļûš ${tokens} ŕéûšéð ƒŕöɱ çáçĥé ţöðáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Plus ‬${tokens}‮ reused from cache today‬`;
+    }
+    return `Plus ${tokens} reused from cache today`;
+  }
+  function mainSessionUsageChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المحادثة اليوم`;
+      case "cs":
+        return `Tato konverzace dnes`;
+      case "de":
+        return `Diese Unterhaltung heute`;
+      case "es":
+        return `Esta conversación hoy`;
+      case "fr":
+        return `Cette conversation aujourd’hui`;
+      case "ja":
+        return `この会話（今日）`;
+      case "ko":
+        return `오늘 이 대화`;
+      case "pl":
+        return `Ta rozmowa dziś`;
+      case "pt-BR":
+        return `Esta conversa hoje`;
+      case "ru":
+        return `Этот разговор сегодня`;
+      case "vi":
+        return `Cuộc trò chuyện này hôm nay`;
+      case "zh-Hans":
+        return `今天这个对话`;
+      case "zh-Hant":
+        return `今天這個對話`;
+      case "en-XA":
+        return `[Ţĥîš çĥáţ ţöðáý ~~~~~]`;
+      case "ar-XB":
+        return `‮This chat today‬`;
+    }
+    return `This chat today`;
+  }
+  function mainSessionUsageCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طاقمها اليوم`;
+      case "cs":
+        return `Její posádka dnes`;
+      case "de":
+        return `Ihre Crew heute`;
+      case "es":
+        return `Su tripulación hoy`;
+      case "fr":
+        return `Son équipage aujourd’hui`;
+      case "ja":
+        return `その乗組員（今日）`;
+      case "ko":
+        return `오늘 이 대화의 선원들`;
+      case "pl":
+        return `Jej załoga dziś`;
+      case "pt-BR":
+        return `A tripulação dela hoje`;
+      case "ru":
+        return `Его экипаж сегодня`;
+      case "vi":
+        return `Thủy thủ đoàn của nó hôm nay`;
+      case "zh-Hans":
+        return `今天它的船员`;
+      case "zh-Hant":
+        return `今天它的船員`;
+      case "en-XA":
+        return `[Îţš çŕéŵ ţöðáý ~~~~~]`;
+      case "ar-XB":
+        return `‮Its crew today‬`;
+    }
+    return `Its crew today`;
+  }
+  function mainSessionUsageDay(input2) {
+    const chat = input2.chat;
+    const crew = input2.crew;
+    const day = input2.day;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${day}: هذه المحادثة ${chat}، طاقمها ${crew}`;
+      case "cs":
+        return `${day}: tato konverzace ${chat}, její posádka ${crew}`;
+      case "de":
+        return `${day}: diese Unterhaltung ${chat}, ihre Crew ${crew}`;
+      case "es":
+        return `${day}: esta conversación ${chat}, su tripulación ${crew}`;
+      case "fr":
+        return `${day} : cette conversation ${chat}, son équipage ${crew}`;
+      case "ja":
+        return `${day}：この会話 ${chat}、その乗組員 ${crew}`;
+      case "ko":
+        return `${day}: 이 대화 ${chat}, 선원들 ${crew}`;
+      case "pl":
+        return `${day}: ta rozmowa ${chat}, jej załoga ${crew}`;
+      case "pt-BR":
+        return `${day}: esta conversa ${chat}, a tripulação dela ${crew}`;
+      case "ru":
+        return `${day}: этот разговор ${chat}, его экипаж ${crew}`;
+      case "vi":
+        return `${day}: cuộc trò chuyện này ${chat}, thủy thủ đoàn của nó ${crew}`;
+      case "zh-Hans":
+        return `${day}：这个对话 ${chat}，它的船员 ${crew}`;
+      case "zh-Hant":
+        return `${day}：這個對話 ${chat}，它的船員 ${crew}`;
+      case "en-XA":
+        return `[${day}: ţĥîš çĥáţ ${chat}, îţš çŕéŵ ${crew} ~~~~~~~~]`;
+      case "ar-XB":
+        return `${day}‮: this chat ‬${chat}‮, its crew ‬${crew}`;
+    }
+    return `${day}: this chat ${chat}, its crew ${crew}`;
+  }
+  function mainSessionUsageDays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر 7 أيام`;
+      case "cs":
+        return `Posledních 7 dní`;
+      case "de":
+        return `Letzte 7 Tage`;
+      case "es":
+        return `Últimos 7 días`;
+      case "fr":
+        return `7 derniers jours`;
+      case "ja":
+        return `過去 7 日間`;
+      case "ko":
+        return `지난 7일`;
+      case "pl":
+        return `Ostatnie 7 dni`;
+      case "pt-BR":
+        return `Últimos 7 dias`;
+      case "ru":
+        return `Последние 7 дней`;
+      case "vi":
+        return `7 ngày qua`;
+      case "zh-Hans":
+        return `最近 7 天`;
+      case "zh-Hant":
+        return `最近 7 天`;
+      case "en-XA":
+        return `[Ļášţ 7 ðáýš ~~~~]`;
+      case "ar-XB":
+        return `‮Last 7 days‬`;
+    }
+    return `Last 7 days`;
+  }
+  function mainSessionUsageIncomplete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُبلغ أحد المزوّدين عن بعض الرموز، لذلك المجموع غير مكتمل.`;
+      case "cs":
+        return `Poskytovatel některé tokeny neuvedl, takže součet není úplný.`;
+      case "de":
+        return `Ein Anbieter hat einige Tokens nicht gemeldet, deshalb ist die Summe unvollständig.`;
+      case "es":
+        return `Un proveedor no informó algunos tokens, así que el total está incompleto.`;
+      case "fr":
+        return `Un fournisseur n’a pas communiqué certains jetons, le total est donc incomplet.`;
+      case "ja":
+        return `プロバイダーが一部のトークンを報告しなかったため、合計は不完全です。`;
+      case "ko":
+        return `제공업체가 일부 토큰을 알려주지 않아 합계가 완전하지 않아요.`;
+      case "pl":
+        return `Dostawca nie podał części tokenów, więc suma jest niepełna.`;
+      case "pt-BR":
+        return `Um provedor deixou de informar alguns tokens, então o total está incompleto.`;
+      case "ru":
+        return `Провайдер не сообщил часть токенов, поэтому сумма неполная.`;
+      case "vi":
+        return `Một nhà cung cấp không báo một số token, nên tổng chưa đầy đủ.`;
+      case "zh-Hans":
+        return `有服务商未报告部分 token，因此总数不完整。`;
+      case "zh-Hant":
+        return `有供應商未回報部分 token，因此總數不完整。`;
+      case "en-XA":
+        return `[Å þŕöṽîðéŕ ļéƒţ öûţ šöɱé ţöķéñš, šö ţĥé ţöţáļ îš îñçöɱþļéţé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A provider left out some tokens, so the total is incomplete.‬`;
+    }
+    return `A provider left out some tokens, so the total is incomplete.`;
+  }
+  function mainSessionUsageLeftOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رموز نائب القبطان نفسه غير محسوبة هنا.`;
+      case "cs":
+        return `Vlastní tokeny vašeho prvního důstojníka se zde nepočítají.`;
+      case "de":
+        return `Die eigenen Tokens deines ersten Offiziers sind hier nicht mitgezählt.`;
+      case "es":
+        return `Los tokens propios de tu primer oficial no se cuentan aquí.`;
+      case "fr":
+        return `Les jetons de votre second ne sont pas comptés ici.`;
+      case "ja":
+        return `一等航海士自身のトークンはここに含まれません。`;
+      case "ko":
+        return `일등항해사 자신의 토큰은 여기에 포함되지 않아요.`;
+      case "pl":
+        return `Własne tokeny twojego pierwszego oficera nie są tu liczone.`;
+      case "pt-BR":
+        return `Os tokens do próprio imediato não são contados aqui.`;
+      case "ru":
+        return `Токены самого старпома здесь не учтены.`;
+      case "vi":
+        return `Token của chính thuyền phó không được tính ở đây.`;
+      case "zh-Hans":
+        return `大副自己的 token 不计入这里。`;
+      case "zh-Hant":
+        return `大副自己的 token 不計入這裡。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé'š öŵñ ţöķéñš áŕé ñöţ çöûñţéð ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate's own tokens are not counted here.‬`;
+    }
+    return `Your first mate's own tokens are not counted here.`;
+  }
+  function mainSessionUsageTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام الرموز`;
+      case "cs":
+        return `Využití tokenů`;
+      case "de":
+        return `Token-Nutzung`;
+      case "es":
+        return `Uso de tokens`;
+      case "fr":
+        return `Utilisation des jetons`;
+      case "ja":
+        return `トークン使用量`;
+      case "ko":
+        return `토큰 사용량`;
+      case "pl":
+        return `Użycie tokenów`;
+      case "pt-BR":
+        return `Uso de tokens`;
+      case "ru":
+        return `Использование токенов`;
+      case "vi":
+        return `Lượng token đã dùng`;
+      case "zh-Hans":
+        return `token 用量`;
+      case "zh-Hant":
+        return `token 用量`;
+      case "en-XA":
+        return `[Ţöķéñ ûšáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮Token usage‬`;
+    }
+    return `Token usage`;
+  }
+  function mainSessionUsageToday() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اليوم`;
+      case "cs":
+        return `Dnes`;
+      case "de":
+        return `Heute`;
+      case "es":
+        return `Hoy`;
+      case "fr":
+        return `Aujourd’hui`;
+      case "ja":
+        return `今日`;
+      case "ko":
+        return `오늘`;
+      case "pl":
+        return `Dziś`;
+      case "pt-BR":
+        return `Hoje`;
+      case "ru":
+        return `Сегодня`;
+      case "vi":
+        return `Hôm nay`;
+      case "zh-Hans":
+        return `今天`;
+      case "zh-Hant":
+        return `今天`;
+      case "en-XA":
+        return `[Ţöðáý ~~]`;
+      case "ar-XB":
+        return `‮Today‬`;
+    }
+    return `Today`;
+  }
+  function mainSessionUsageUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة رموز هذه المحادثة.`;
+      case "cs":
+        return `Tokeny této konverzace se nepodařilo načíst.`;
+      case "de":
+        return `Die Tokens dieser Unterhaltung ließen sich nicht lesen.`;
+      case "es":
+        return `No se pudieron leer los tokens de esta conversación.`;
+      case "fr":
+        return `Impossible de lire les jetons de cette conversation.`;
+      case "ja":
+        return `この会話のトークンを読み取れませんでした。`;
+      case "ko":
+        return `이 대화의 토큰을 읽을 수 없었어요.`;
+      case "pl":
+        return `Nie udało się odczytać tokenów tej rozmowy.`;
+      case "pt-BR":
+        return `Não foi possível ler os tokens desta conversa.`;
+      case "ru":
+        return `Не удалось прочитать токены этого разговора.`;
+      case "vi":
+        return `Không đọc được token của cuộc trò chuyện này.`;
+      case "zh-Hans":
+        return `无法读取这个对话的 token。`;
+      case "zh-Hant":
+        return `無法讀取這個對話的 token。`;
+      case "en-XA":
+        return `[Ţĥîš šéššîöñ'š ţöķéñš çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This session's tokens could not be read.‬`;
+    }
+    return `This session's tokens could not be read.`;
+  }
+  function mainSessionViewBoard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوح`;
+      case "cs":
+        return `Nástěnka`;
+      case "de":
+        return `Board`;
+      case "es":
+        return `Tablero`;
+      case "fr":
+        return `Tableau`;
+      case "ja":
+        return `ボード`;
+      case "ko":
+        return `보드`;
+      case "pl":
+        return `Tablica`;
+      case "pt-BR":
+        return `Quadro`;
+      case "ru":
+        return `Доска`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `看板`;
+      case "zh-Hant":
+        return `看板`;
+      case "en-XA":
+        return `[Ɓöáŕð ~~]`;
+      case "ar-XB":
+        return `‮Board‬`;
+    }
+    return `Board`;
+  }
+  function mainSessionViewChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثة`;
+      case "cs":
+        return `Chat`;
+      case "de":
+        return `Chat`;
+      case "es":
+        return `Conversación`;
+      case "fr":
+        return `Discussion`;
+      case "ja":
+        return `チャット`;
+      case "ko":
+        return `채팅`;
+      case "pl":
+        return `Czat`;
+      case "pt-BR":
+        return `Conversa`;
+      case "ru":
+        return `Чат`;
+      case "vi":
+        return `Trò chuyện`;
+      case "zh-Hans":
+        return `聊天`;
+      case "zh-Hant":
+        return `聊天`;
+      case "en-XA":
+        return `[Çĥáţ ~~]`;
+      case "ar-XB":
+        return `‮Chat‬`;
+    }
+    return `Chat`;
+  }
+  function mainSessionViews() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُعرض`;
+      case "cs":
+        return `Co zobrazit`;
+      case "de":
+        return `Was gezeigt wird`;
+      case "es":
+        return `Qué mostrar`;
+      case "fr":
+        return `Ce qui s’affiche`;
+      case "ja":
+        return `表示するもの`;
+      case "ko":
+        return `표시할 항목`;
+      case "pl":
+        return `Co pokazać`;
+      case "pt-BR":
+        return `O que mostrar`;
+      case "ru":
+        return `Что показать`;
+      case "vi":
+        return `Nội dung hiển thị`;
+      case "zh-Hans":
+        return `显示内容`;
+      case "zh-Hant":
+        return `顯示內容`;
+      case "en-XA":
+        return `[Ŵĥáţ ţö šĥöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮What to show‬`;
+    }
+    return `What to show`;
+  }
+  function mainSessionWaitsForYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر إجابتك`;
+      case "cs":
+        return `Čeká na vaši odpověď`;
+      case "de":
+        return `Braucht deine Antwort`;
+      case "es":
+        return `Necesita tu respuesta`;
+      case "fr":
+        return `Attend votre réponse`;
+      case "ja":
+        return `回答が必要です`;
+      case "ko":
+        return `답변이 필요해요`;
+      case "pl":
+        return `Czeka na twoją odpowiedź`;
+      case "pt-BR":
+        return `Precisa da sua resposta`;
+      case "ru":
+        return `Ждёт вашего ответа`;
+      case "vi":
+        return `Cần bạn trả lời`;
+      case "zh-Hans":
+        return `需要你回答`;
+      case "zh-Hant":
+        return `需要你回答`;
+      case "en-XA":
+        return `[Ñééðš ýöûŕ áñšŵéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs your answer‬`;
+    }
+    return `Needs your answer`;
   }
   function mainSessionWorking() {
     switch (currentLanguage()) {
@@ -143907,6 +147151,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No reply is being written`;
   }
+  function refuseNoSessionsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا محادثات هنا للاختيار`;
+      case "cs":
+        return `Nejsou tu žádné konverzace na výběr`;
+      case "de":
+        return `Hier gibt es keine Unterhaltungen zur Auswahl`;
+      case "es":
+        return `Aquí no hay conversaciones para elegir`;
+      case "fr":
+        return `Aucune conversation à choisir ici`;
+      case "ja":
+        return `ここには選べる会話がありません`;
+      case "ko":
+        return `여기에는 고를 대화가 없습니다`;
+      case "pl":
+        return `Nie ma tu rozmów do wyboru`;
+      case "pt-BR":
+        return `Não há conversas para escolher aqui`;
+      case "ru":
+        return `Здесь нет разговоров для выбора`;
+      case "vi":
+        return `Ở đây không có cuộc trò chuyện nào để chọn`;
+      case "zh-Hans":
+        return `这里没有可选择的对话`;
+      case "zh-Hant":
+        return `這裡沒有可選擇的對話`;
+      case "en-XA":
+        return `[Ţĥîš ĥöɱé ĥáš ñö šéššîöñš ţö çĥööšé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This home has no sessions to choose‬`;
+    }
+    return `This home has no sessions to choose`;
+  }
   function refuseNoUpdateIsAvailable() {
     switch (currentLanguage()) {
       case "ar":
@@ -145479,11 +148758,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這是唯一一個對話`;
       case "en-XA":
-        return `[Ţĥîš îš ţĥé öñļý çöñṽéŕšáţîöñ ~~~~~~~~~~]`;
+        return `[Ţĥîš îš ţĥé öñļý šéššîöñ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮This is the only conversation‬`;
+        return `‮This is the only session‬`;
     }
-    return `This is the only conversation`;
+    return `This is the only session`;
   }
   function resetCommandDone() {
     switch (currentLanguage()) {
@@ -165120,6 +168399,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Search automations‬`;
     }
     return `Search automations`;
+  }
+  function settingsAutomationSession() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تذهب بطاقاتها إلى`;
+      case "cs":
+        return `Její karty jdou do`;
+      case "de":
+        return `Ihre Karten gehen an`;
+      case "es":
+        return `Sus tarjetas van a`;
+      case "fr":
+        return `Ses cartes vont à`;
+      case "ja":
+        return `カードの送り先`;
+      case "ko":
+        return `카드를 받을 곳`;
+      case "pl":
+        return `Jej karty trafiają do`;
+      case "pt-BR":
+        return `Os cartões dela vão para`;
+      case "ru":
+        return `Её карточки идут в`;
+      case "vi":
+        return `Thẻ của nó được gửi đến`;
+      case "zh-Hans":
+        return `它的卡片发送到`;
+      case "zh-Hant":
+        return `它的卡片傳送到`;
+      case "en-XA":
+        return `[Îţš çáŕðš ĝö ţö ~~~~~]`;
+      case "ar-XB":
+        return `‮Its cards go to‬`;
+    }
+    return `Its cards go to`;
   }
   function settingsAutomationSetUpByFirstMate() {
     switch (currentLanguage()) {
@@ -300488,7 +303802,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusMainMessage,
     commandHomeUpdate,
     commandHomeUpdateWords,
+    commandMainSessionArchived,
+    commandMainSessionNew,
     commandMainSessionNext,
+    commandMainSessionPanels,
     commandMainSessionPrevious,
     commandMainSessionStop,
     commandMessageDeleteToLineEnd,
@@ -301472,6 +304789,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fileReady,
     fileReadyAnnounce,
     fileStaysOnComputer,
+    findRepositoriesUnreadable,
     firstCrewmateCards,
     firstCrewmateHandoff,
     firstCrewmateLater,
@@ -301856,33 +305174,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     localYesUpdateThere,
     localYesWaitingOn,
     localYesWhy,
+    mainSessionAboutCard,
+    mainSessionAboutCardDrop,
+    mainSessionActions,
+    mainSessionAddFromFolder,
+    mainSessionAddRepo,
+    mainSessionArchive,
+    mainSessionArchiveAbout,
+    mainSessionArchivedBack,
+    mainSessionArchivedList,
+    mainSessionArchivedNoMessage,
+    mainSessionArchivedRunning,
+    mainSessionArchivedSaid,
     mainSessionAskBody,
     mainSessionAskTitle,
     mainSessionAskTitleGeneral,
+    mainSessionBringBack,
+    mainSessionCardGone,
     mainSessionCardUnread,
     mainSessionCardsWaiting,
+    mainSessionChangeRepos,
+    mainSessionEarlier,
     mainSessionEmpty,
+    mainSessionFindRepo,
+    mainSessionFolderAdd,
+    mainSessionFolderAdding,
+    mainSessionFolderAnother,
+    mainSessionFolderFailed,
+    mainSessionFolderHave,
+    mainSessionFolderLook,
+    mainSessionFolderLooking,
+    mainSessionFolderMore,
+    mainSessionFolderNone,
+    mainSessionFolderPath,
+    mainSessionFolderTitle,
+    mainSessionFromCrew,
     mainSessionGeneral,
+    mainSessionGeneralStays,
     mainSessionGone,
     mainSessionHandedOver,
     mainSessionKindAnswer,
     mainSessionKindChange,
     mainSessionKindDeploy,
     mainSessionKindValidate,
+    mainSessionLeft,
+    mainSessionLeftLow,
+    mainSessionLeftMore,
+    mainSessionLeftOpen,
+    mainSessionLeftProvider,
+    mainSessionLeftUnread,
     mainSessionMessage,
     mainSessionMessageAbout,
+    mainSessionName,
+    mainSessionNeedsAnswer,
+    mainSessionNew,
+    mainSessionNewAbout,
     mainSessionNoModel,
+    mainSessionNoRepoMatches,
+    mainSessionNoRepos,
+    mainSessionNoReposYet,
     mainSessionNoTasksYet,
+    mainSessionNoneArchived,
+    mainSessionNotSaved,
     mainSessionNothingYet,
+    mainSessionOfferPress,
     mainSessionOutcomeDone,
     mainSessionOutcomeDropped,
     mainSessionOutcomeFailed,
+    mainSessionPanelsHide,
+    mainSessionPanelsShow,
+    mainSessionPassAnswered,
+    mainSessionPassEnded,
+    mainSessionPassWaiting,
+    mainSessionPassedCrewmate,
+    mainSessionPassedFirstmate,
     mainSessionPaused,
     mainSessionReadFailed,
     mainSessionReading,
+    mainSessionRename,
+    mainSessionReply,
+    mainSessionReplyWent,
+    mainSessionRepos,
+    mainSessionReposPicked,
+    mainSessionReposUnread,
+    mainSessionRepositoryGone,
+    mainSessionSave,
+    mainSessionStart,
     mainSessionStop,
     mainSessionSwitcher,
     mainSessionToNewest,
+    mainSessionToday,
+    mainSessionUsageCached,
+    mainSessionUsageChat,
+    mainSessionUsageCrew,
+    mainSessionUsageDay,
+    mainSessionUsageDays,
+    mainSessionUsageIncomplete,
+    mainSessionUsageLeftOut,
+    mainSessionUsageTitle,
+    mainSessionUsageToday,
+    mainSessionUsageUnread,
+    mainSessionViewBoard,
+    mainSessionViewChat,
+    mainSessionViews,
+    mainSessionWaitsForYou,
     mainSessionWorking,
     menuBrowserCopy,
     menuBrowserPaste,
@@ -302774,6 +306169,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
     refuseNoReplyIsBeingWritten,
+    refuseNoSessionsHere,
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
     refuseNothingIsBeingFound,
@@ -303320,6 +306716,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationSave,
     settingsAutomationSaveDraft,
     settingsAutomationSearch,
+    settingsAutomationSession,
     settingsAutomationSetUpByFirstMate,
     settingsAutomationSetup,
     settingsAutomationStoppedNote,
@@ -308105,7 +311502,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusMainMessage": [],
     "commandHomeUpdate": [],
     "commandHomeUpdateWords": [],
+    "commandMainSessionArchived": [],
+    "commandMainSessionNew": [],
     "commandMainSessionNext": [],
+    "commandMainSessionPanels": [],
     "commandMainSessionPrevious": [],
     "commandMainSessionStop": [],
     "commandMessageDeleteToLineEnd": [],
@@ -309089,6 +312489,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "fileReady": [],
     "fileReadyAnnounce": ["name"],
     "fileStaysOnComputer": [],
+    "findRepositoriesUnreadable": ["folder"],
     "firstCrewmateCards": [],
     "firstCrewmateHandoff": [],
     "firstCrewmateLater": [],
@@ -309473,33 +312874,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "localYesUpdateThere": [],
     "localYesWaitingOn": ["computer"],
     "localYesWhy": [],
+    "mainSessionAboutCard": ["title"],
+    "mainSessionAboutCardDrop": [],
+    "mainSessionActions": [],
+    "mainSessionAddFromFolder": [],
+    "mainSessionAddRepo": [],
+    "mainSessionArchive": [],
+    "mainSessionArchiveAbout": [],
+    "mainSessionArchivedBack": [],
+    "mainSessionArchivedList": [],
+    "mainSessionArchivedNoMessage": [],
+    "mainSessionArchivedRunning": ["count"],
+    "mainSessionArchivedSaid": [],
     "mainSessionAskBody": [],
     "mainSessionAskTitle": ["project"],
     "mainSessionAskTitleGeneral": [],
+    "mainSessionBringBack": [],
+    "mainSessionCardGone": [],
     "mainSessionCardUnread": [],
     "mainSessionCardsWaiting": ["count"],
+    "mainSessionChangeRepos": [],
+    "mainSessionEarlier": [],
     "mainSessionEmpty": [],
+    "mainSessionFindRepo": [],
+    "mainSessionFolderAdd": ["count"],
+    "mainSessionFolderAdding": ["name"],
+    "mainSessionFolderAnother": [],
+    "mainSessionFolderFailed": ["name", "why"],
+    "mainSessionFolderHave": [],
+    "mainSessionFolderLook": [],
+    "mainSessionFolderLooking": [],
+    "mainSessionFolderMore": [],
+    "mainSessionFolderNone": [],
+    "mainSessionFolderPath": ["name"],
+    "mainSessionFolderTitle": ["folder"],
+    "mainSessionFromCrew": ["key"],
     "mainSessionGeneral": [],
+    "mainSessionGeneralStays": [],
     "mainSessionGone": [],
     "mainSessionHandedOver": [],
     "mainSessionKindAnswer": [],
     "mainSessionKindChange": [],
     "mainSessionKindDeploy": [],
     "mainSessionKindValidate": [],
+    "mainSessionLeft": [],
+    "mainSessionLeftLow": ["percent", "provider"],
+    "mainSessionLeftMore": ["count"],
+    "mainSessionLeftOpen": [],
+    "mainSessionLeftProvider": ["percent", "provider"],
+    "mainSessionLeftUnread": ["provider"],
     "mainSessionMessage": [],
     "mainSessionMessageAbout": ["name"],
+    "mainSessionName": [],
+    "mainSessionNeedsAnswer": ["count"],
+    "mainSessionNew": [],
+    "mainSessionNewAbout": [],
     "mainSessionNoModel": [],
+    "mainSessionNoRepoMatches": [],
+    "mainSessionNoRepos": [],
+    "mainSessionNoReposYet": [],
     "mainSessionNoTasksYet": [],
+    "mainSessionNoneArchived": [],
+    "mainSessionNotSaved": [],
     "mainSessionNothingYet": [],
+    "mainSessionOfferPress": ["name"],
     "mainSessionOutcomeDone": [],
     "mainSessionOutcomeDropped": [],
     "mainSessionOutcomeFailed": [],
+    "mainSessionPanelsHide": [],
+    "mainSessionPanelsShow": [],
+    "mainSessionPassAnswered": [],
+    "mainSessionPassEnded": [],
+    "mainSessionPassWaiting": [],
+    "mainSessionPassedCrewmate": [],
+    "mainSessionPassedFirstmate": [],
     "mainSessionPaused": [],
     "mainSessionReadFailed": [],
     "mainSessionReading": [],
+    "mainSessionRename": [],
+    "mainSessionReply": [],
+    "mainSessionReplyWent": ["name"],
+    "mainSessionRepos": [],
+    "mainSessionReposPicked": ["count"],
+    "mainSessionReposUnread": [],
+    "mainSessionRepositoryGone": [],
+    "mainSessionSave": [],
+    "mainSessionStart": [],
     "mainSessionStop": [],
     "mainSessionSwitcher": [],
     "mainSessionToNewest": [],
+    "mainSessionToday": ["tokens"],
+    "mainSessionUsageCached": ["tokens"],
+    "mainSessionUsageChat": [],
+    "mainSessionUsageCrew": [],
+    "mainSessionUsageDay": ["chat", "crew", "day"],
+    "mainSessionUsageDays": [],
+    "mainSessionUsageIncomplete": [],
+    "mainSessionUsageLeftOut": [],
+    "mainSessionUsageTitle": [],
+    "mainSessionUsageToday": [],
+    "mainSessionUsageUnread": [],
+    "mainSessionViewBoard": [],
+    "mainSessionViewChat": [],
+    "mainSessionViews": [],
+    "mainSessionWaitsForYou": [],
     "mainSessionWorking": [],
     "menuBrowserCopy": [],
     "menuBrowserPaste": [],
@@ -310391,6 +313869,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
     "refuseNoReplyIsBeingWritten": [],
+    "refuseNoSessionsHere": [],
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
     "refuseNothingIsBeingFound": [],
@@ -310937,6 +314416,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationSave": [],
     "settingsAutomationSaveDraft": [],
     "settingsAutomationSearch": [],
+    "settingsAutomationSession": [],
     "settingsAutomationSetUpByFirstMate": [],
     "settingsAutomationSetup": [],
     "settingsAutomationStoppedNote": [],
@@ -314794,7 +318274,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCancelWords());
       }
     },
-    // The main sessions' switcher (docs/renderer.md, "The home screen").
+    // The main sessions' sidebar (docs/renderer.md, "The home screen").
+    "main-sessions.new": {
+      get label() {
+        return commandMainSessionNew();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
+    "main-sessions.archived": {
+      get label() {
+        return commandMainSessionArchived();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: []
+    },
+    "main-sessions.panels": {
+      get label() {
+        return commandMainSessionPanels();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
     "main-sessions.previous": {
       get label() {
         return commandMainSessionPrevious();
@@ -329986,6 +333496,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     object({ kind: literal("card"), cardId: string().min(1) }),
     object({ kind: literal("already"), name: string().min(1) })
   ]);
+  const foundRepositorySchema = object({
+    path: string().min(1),
+    name: string().min(1),
+    /** The added repository it already is. */
+    repoId: string().optional()
+  });
+  object({
+    /** The folder that was searched, in full. */
+    folder: string(),
+    /** By path. */
+    found: array(foundRepositorySchema),
+    /** The search stopped at its bounds, so there may be more. */
+    more: literal(true).optional()
+  });
   union([
     string().trim().min(1),
     strictObject({ own: literal(true), key: string().trim().min(1).optional() })
@@ -334147,6 +337671,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** One dated start wait, shared with the first mate. Absent after starting. */
     queueWait: object({
       line: string(),
+      /** The line without its date, for a place with room for one short line. Absent on an older home. */
+      wait: string().optional(),
       since: number().optional(),
       /** The wait's saved fact, which a display in another language words with `since`. Absent on older waits. */
       said: saidPartSchema.optional()

@@ -53,6 +53,14 @@
 html[data-card-stack-open] {
   --prompt-floor: var(--prompt-floor-base);
 }
+/* On the main sessions' home the message box stands at the foot of the
+   conversation (home/home.css), above only the notices under it. */
+html[data-sessions-home] {
+  --prompt-floor-base: max(20px, calc(var(--prompt-notices) + var(--space-2)));
+}
+html[data-rails-folded-for-home] {
+  --prompt-floor: var(--prompt-floor-base);
+}
 html[data-card-stack-open][data-prompt-on-panels]
   [data-rail]
   > :is(
@@ -235,7 +243,7 @@ html[data-rails-folded] {
   --occupied-rail-left: 0px;
   --occupied-rail-right: 0px;
 }
-html[data-rails-folded]:not([data-rails-folded-for-settings])
+html[data-rails-folded]:not([data-rails-folded-for-settings], [data-rails-folded-for-home])
   [data-rail]:has(
     > :is([data-side-panel], [data-create-panel-slot], [data-rail-more]):not([hidden])
   ) {
@@ -279,23 +287,23 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
   width: 0;
   padding: 0;
 }
-/* Settings folds the rails another way (app/App.tsx, outside request
-   #2080): out of the row, so Settings keeps its own centred composition,
+/* Settings and the main sessions' home fold the rails another way (app/App.tsx,
+   outside request #2080): out of the row, so each keeps its own composition,
    at their own width and padding, so no panel folds, unfolds or moves
    behind it, and hidden at once both ways, with no slide. Their panels'
    pages run on and come back as they were; the rail is inert meanwhile
    (plugins/Rail.tsx), out of reach of Tab, F6 and the pointer. */
-html[data-rails-folded-for-settings] [data-rail] {
+html:is([data-rails-folded-for-settings], [data-rails-folded-for-home]) [data-rail] {
   position: absolute;
   top: 0;
   bottom: 0;
   visibility: hidden;
   transition: none;
 }
-html[data-rails-folded-for-settings] [data-rail="left"] {
+html:is([data-rails-folded-for-settings], [data-rails-folded-for-home]) [data-rail="left"] {
   inset-inline-start: 0;
 }
-html[data-rails-folded-for-settings] [data-rail="right"] {
+html:is([data-rails-folded-for-settings], [data-rails-folded-for-home]) [data-rail="right"] {
   inset-inline-end: 0;
 }
 /* An expanded panel beside the input (docs/renderer.md, "Expanded panels

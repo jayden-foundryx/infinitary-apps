@@ -5,6 +5,7 @@ import {
   type FmUsage,
   usageCostSourceSchema,
 } from "@shared/events";
+import { MAIN_SESSION_USAGE_DAYS, type MainSessionUsage } from "@shared/mainSession";
 import {
   OBSERVE_REREADS_SHOWN,
   type ObserveRequests,
@@ -36,6 +37,7 @@ import {
 } from "@shared/usage";
 import type { UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AppDatabase } from "./db";
+import { sessionDays } from "./sessionUsage";
 import { prepared } from "./statements";
 import { taskReadTable } from "./taskRecordFields";
 import { foldUsageDays, PRICED_RECORD, USAGE_DAY_SUMS } from "./usageDays";
@@ -811,6 +813,17 @@ export class UsageStore {
           kind: workKindOf(row.kind),
         },
       ]),
+    );
+  }
+
+  /** One main session's tokens, and its crew's, on each of the last seven local days. */
+  sessionDays(chat: string, crew: readonly string[], now: number): MainSessionUsage {
+    this.fold();
+    return sessionDays(
+      this.db,
+      chat,
+      crew,
+      localDates(localDayStart(now, 1 - MAIN_SESSION_USAGE_DAYS), now),
     );
   }
 

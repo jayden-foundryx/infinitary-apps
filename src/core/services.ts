@@ -1346,6 +1346,7 @@ export async function createServices(
     sessionFactories,
     crew: { jobs, approval: crewApproval, cards: cardStore, supervisor, decisions },
     recordUsage,
+    usage: usageStore,
     ticker,
     emit,
   });

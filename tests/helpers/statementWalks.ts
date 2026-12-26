@@ -353,7 +353,16 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     },
   "SELECT id FROM main_sessions ORDER BY created_at": {
     walks: ["SCAN main_sessions", "USE TEMP B-TREE FOR ORDER BY"],
-    reason: "one row per project the captain has written to, and the general one",
+    reason: "one row per session the captain made, and the general one",
+  },
+  "SELECT id, created_at, name, archived_at FROM main_sessions ORDER BY created_at DESC, rowid DESC":
+    {
+      walks: ["SCAN main_sessions", "USE TEMP B-TREE FOR ORDER BY"],
+      reason: "one row per session the captain made, and the general one",
+    },
+  "SELECT rule_id, session_id FROM main_session_automations": {
+    walks: ["SCAN main_session_automations"],
+    reason: "one row per automation the captain named a session for",
   },
   "SELECT entry_json FROM main_session_entries WHERE type = 'reply' AND json_extract(entry_json, '$.streaming') = 1":
     {

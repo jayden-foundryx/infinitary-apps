@@ -65,6 +65,13 @@ The captain's click saves it turned on, with `card` naming the card (`schedules.
 When it runs, its run raises that card through the put-offs (`raise` on the Scheduler) instead of waking the first mate, and is handled at once naming the card; the rule is then `completed` and leaves Automation on the next tick, whether it was a one-time or an event rule.
 Raising the card early on the captain's word, or the close of the card's own task, deletes the rule; a rule whose card was raised already runs and raises nothing.
 
+## Where a rule's cards go
+
+A card of a rule, or of a task it started, stands in General on the desktop home unless the captain names a main session for the rule: Its cards go to, on a saved rule in Settings → Automation (`src/renderer/src/settings/AutomationSession.tsx`, `inf:main-sessions:automation-session`).
+Only cards that come after the choice follow it; one that stands somewhere stays there.
+A session's record keeps the choice, not the rule's (`main_session_automations`, `docs/main-sessions.md`).
+A card on work a session handed over goes to that session whatever the rule says.
+
 ## A rule that ends a hold
 
 A started task's hold (`docs/report-sort.md`, "Holding a started task until a time") can end sooner on an event: the first mate's `update_task` `hold` with `on_event` makes one event rule tied to the task (`HoldRules` in `src/core/orchestrator/holdRules.ts`).

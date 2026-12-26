@@ -1,0 +1,175 @@
+/*
+ * New session, a session's repositories, and the repositories found in a
+ * folder (./SessionDialog.tsx; design skill
+ * components/cards/MainSession.prompt.md, "New session").
+ */
+.session-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
+  -webkit-app-region: no-drag;
+}
+.session-dialog {
+  box-sizing: border-box;
+  width: min(600px, 100%);
+  max-height: calc(100dvh - 2 * var(--space-4));
+  overflow-y: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--bg-1);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-1);
+  text-align: start;
+}
+.session-dialog form {
+  display: flex;
+  flex-direction: column;
+}
+.session-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.session-dialog-about {
+  margin: var(--space-1) 0 0;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+.session-dialog-about:empty {
+  margin: 0;
+}
+.session-dialog-label {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.session-dialog-count {
+  color: var(--accent);
+}
+.session-dialog-path {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 264px;
+  margin-top: var(--space-2);
+  overflow-y: auto;
+  /* Room for a row's focus ring, which the scroller would cut. */
+  padding: 3px;
+}
+.pick-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 9px var(--space-3);
+  border-radius: var(--radius-m);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.pick-row:hover {
+  background: var(--bg-3);
+}
+.pick-row[data-picked] {
+  background: var(--accent-dim);
+}
+.pick-row input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  background: transparent;
+  cursor: inherit;
+}
+.pick-row input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.pick-row input:checked::after {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 1px auto 0;
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  content: "";
+}
+.pick-row input[aria-disabled="true"] {
+  opacity: 0.5;
+}
+.pick-row:has(input[aria-disabled="true"]) {
+  color: var(--fg-3);
+  cursor: default;
+}
+.pick-name {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick-path {
+  flex: 1;
+  overflow: hidden;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick-empty {
+  margin: var(--space-3) 0;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+.session-dialog-folder {
+  align-self: flex-start;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.session-dialog-folder:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.session-dialog-error {
+  margin: var(--space-3) 0 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+.session-dialog-error p {
+  margin: 0;
+}
+.session-dialog-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

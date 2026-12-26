@@ -48,6 +48,8 @@ export type ActionAuthority = {
   appWake: "captain" | "captain-choice" | "scheduled" | "other";
   typed: boolean;
   spoken?: true;
+  /** A main session chose which of the captain's words these are (`CaptainOverrides.relayedAsk`). */
+  relayed?: true;
   asked: readonly string[];
   clicks: readonly ChoseOrigin[];
 };
@@ -63,13 +65,18 @@ export const NO_AUTHORITY: ActionAuthority = {
 };
 
 /** The captain's messages: full authority, with their words, `spoken` when any came from a call. */
-export function messageAuthority(words: readonly string[], spoken = false): ActionAuthority {
+export function messageAuthority(
+  words: readonly string[],
+  spoken = false,
+  relayed = false,
+): ActionAuthority {
   return {
     origin: "captain-turn",
     canCreate: true,
     appWake: "captain",
     typed: true,
     ...(spoken ? { spoken: true as const } : {}),
+    ...(relayed ? { relayed: true as const } : {}),
     asked: words,
     clicks: [],
   };

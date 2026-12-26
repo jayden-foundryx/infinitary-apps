@@ -194,6 +194,7 @@
           "ar-XB home/card-tradeoff-restored-pick",
           "ar-XB home/devices-tab-update-from-card",
           "ar-XB home/main-home",
+          "ar-XB home/main-home-cards",
           "ar-XB home/risk-chart",
           "ar-XB home/view-card-no-healthcheck",
           "ar-XB home/work-notice-folds",
@@ -211,6 +212,7 @@
           "pl home/card-tradeoff-restored-pick",
           "pl home/devices-tab-update-from-card",
           "pl home/main-home",
+          "pl home/main-home-cards",
           "pl home/risk-chart",
           "pl home/view-card-no-healthcheck",
           "pl home/work-notice-folds"
@@ -1172,6 +1174,7 @@
           "en-XA home/card-tradeoff-restored-pick",
           "en-XA home/devices-tab-update-from-card",
           "en-XA home/main-home",
+          "en-XA home/main-home-cards",
           "en-XA home/view-card-no-healthcheck",
           "en-XA home/work-notice-folds"
         ],

@@ -9,7 +9,7 @@ const facts: HandoverFacts = {
   title: "Blue header",
   goal: "The header is blue.",
   decisions: [],
-  project: "Harbor",
+  session: "Harbor",
   repositories: [{ id: "repo-app", name: "app" }],
 };
 
@@ -28,7 +28,7 @@ describe("the handover note", () => {
 
   it("names the validation a fix stands on, and leaves out what a handover does not hold", () => {
     expect(handoverNote({ ...facts, validatedBy: "FI-7" })).toContain("validated by FI-7");
-    const bare = handoverNote({ ...facts, project: undefined, repositories: [] });
+    const bare = handoverNote({ ...facts, session: undefined, repositories: [] });
     expect(bare).toContain("the general main session");
     expect(bare).not.toMatch(/Repositories:|Settled in|validated by/);
   });

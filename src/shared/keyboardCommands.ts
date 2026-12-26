@@ -351,7 +351,37 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCancelWords());
     },
   },
-  // The main sessions' switcher (docs/renderer.md, "The home screen").
+  // The main sessions' sidebar (docs/renderer.md, "The home screen").
+  "main-sessions.new": {
+    get label() {
+      return m.commandMainSessionNew();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "main-sessions.archived": {
+    get label() {
+      return m.commandMainSessionArchived();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "main-sessions.panels": {
+    get label() {
+      return m.commandMainSessionPanels();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
   "main-sessions.previous": {
     get label() {
       return m.commandMainSessionPrevious();

@@ -66,6 +66,7 @@ import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { NAMED_TASK_WORDS, type NamedTaskFacts } from "./namedTaskWakes";
 import { NOTICE_WORDS, type NoticeFacts } from "./noticeWakes";
 import { OUTAGE_WORDS, type OutageFacts } from "./outageWakes";
+import { type PassedOnFacts, passedOnNote } from "./passedOnNote";
 import { QUIET_LOOK_WORDS, type QuietLookFactsKind } from "./quietLook";
 import { REPORT_WORDS, type ReportFacts } from "./reportWakes";
 import { START_WORDS, type StartFacts } from "./startWakes";
@@ -154,6 +155,8 @@ type CarrierFacts =
       tagSuggestion?: TagSuggestionFacts;
       /** A main session handed these words over with the work they ask for (docs/main-sessions.md). */
       handover?: HandoverFacts;
+      /** A main session passed on this reply under a card (docs/main-sessions.md). */
+      passedOn?: PassedOnFacts;
       /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
       place?: CaptainInputPlace;
       /** Spoken on a call with the first mate (docs/live-voice.md). */
@@ -315,6 +318,7 @@ export function captainTurn(
   place?: CaptainInputPlace,
   spoken?: true,
   handover?: HandoverFacts,
+  passedOn?: PassedOnFacts,
 ): TypedWake {
   return {
     facts: {
@@ -328,6 +332,7 @@ export function captainTurn(
       ...(place ? { place } : {}),
       ...(spoken ? { spoken } : {}),
       ...(handover ? { handover } : {}),
+      ...(passedOn ? { passedOn } : {}),
     },
   };
 }
@@ -389,6 +394,8 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
     }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${facts.handover ? `\n\n${handoverNote(facts.handover)}` : ""}${
+      facts.passedOn ? `\n\n${passedOnNote(facts.passedOn)}` : ""
+    }${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX
         ? `\n\n${morePicturesFirstmateHint((facts.attachments?.length ?? 0) - TURN_IMAGES_MAX)}`
         : ""

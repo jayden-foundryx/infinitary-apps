@@ -6,8 +6,8 @@ source:
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
-  "#a-conversation-for-each-project":
-    "283f226cd290ebd8"
+  "#your-sessions":
+    "74e2439a7c56c1ba"
   "#talking-to-your-first-mate":
     "d095246c755bdbfe"
   "#take-back-a-message":
@@ -48,13 +48,24 @@ Todo lo que necesite los archivos de tu proyecto, una compilación o mirar qué 
 Cada tripulante trabaja en su propia copia de trabajo de tu proyecto, así que tus propios archivos se quedan como están.
 Consulta [Tareas y tripulantes](/es/tasks-and-crewmates/).
 
-## Una conversación para cada proyecto {#a-conversation-for-each-project}
+## Tus conversaciones {#your-sessions}
 
-En la ventana de tu computadora, cada uno de tus proyectos tiene su propia conversación, y **General** es para todo lo demás.
-Habla ahí de una idea, y lo que acuerden pasa a la tripulación como tareas.
-Las pestañas sobre la conversación muestran cuáles tienen algo nuevo o están trabajando.
-El tablero con todas tus tareas está al lado, salvo que la ventana sea demasiado estrecha para ambos.
-Los resultados vuelven a la conversación, y las tarjetas también, con sus botones.
+En la ventana de tu computadora hablas en conversaciones, que aparecen a la izquierda.
+Una conversación trata de los repositorios que elijas: puede leerlos todos, y lo que acuerden pasa a la tripulación como tareas.
+**General** siempre está ahí para todo lo demás, sin repositorios.
+
+- **Empieza una.**
+  Pulsa **Conversación nueva**, ponle un nombre y marca sus repositorios.
+  **Agregar repositorios desde una carpeta...** encuentra los que hay en una carpeta y agrega los que marques.
+- **Cámbiala.**
+  El menú junto a su nombre le cambia el nombre, cambia sus repositorios o la archiva, y lo hablado se queda.
+  Al archivarla no se pierde nada: sus tareas siguen, y **Conversaciones archivadas** la recupera.
+- **Mira su trabajo.**
+  El tablero junto a la conversación muestra sus tareas o todas, salvo que la ventana sea demasiado estrecha para los dos.
+  Los resultados y las tarjetas vuelven a la conversación, con sus botones.
+- **Mira lo que usa.**
+  Arriba están sus tokens de hoy, y al pulsarlos ves los últimos siete días.
+  La esquina inferior izquierda muestra cuánto queda de cada suscripción.
 
 ## Hablar con tu primer oficial {#talking-to-your-first-mate}
 

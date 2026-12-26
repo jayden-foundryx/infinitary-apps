@@ -230,6 +230,7 @@ export function ChatButton({
   collect,
   focusField,
   onOpen,
+  opensLabel,
 }: {
   cardId: string;
   collect?: CollectAnswers | undefined;
@@ -240,6 +241,8 @@ export function ChatButton({
    * Chat opens the thread beside the card, whose field takes the caret.
    */
   onOpen?: () => void;
+  /** What the button says in place of Chat, inside a conversation. */
+  opensLabel?: string;
 }) {
   const draft = useShellStore((s) => s.replyDrafts[cardId] ?? "");
   const images = useShellStore((s) => s.replyImages[cardId] ?? NO_REPLY_IMAGES);
@@ -271,7 +274,7 @@ export function ChatButton({
           onOpen();
         }}
       >
-        {m.cardChat()}
+        {opensLabel ?? m.cardChat()}
       </Button>
     );
   return (

@@ -1,7 +1,7 @@
 /*
  * The desktop home (docs/renderer.md, "The home screen"; design skill
- * components/cards/MainSession.prompt.md): the conversation with the main
- * session on the void, unboxed, and the board of every task beside it. Its
+ * components/cards/MainSession.prompt.md): the captain's sessions, the shown
+ * one's conversation on the void, unboxed, and the board beside it. Its
  * entries take the conversation's own shapes (app/conversation.css).
  */
 .home {
@@ -15,15 +15,24 @@
   visibility: hidden;
 }
 
+.home-side,
 .home-column,
 .home-board-place {
   position: absolute;
-  top: calc(52px + var(--space-2));
   display: flex;
   flex-direction: column;
   min-width: 0;
+  box-sizing: border-box;
+}
+.home[data-main-home="front"] :is(.home-side, .home-column, .home-board-place) {
+  pointer-events: auto;
+}
+/* The bar over the window's top drags it; what stands under it here does not. */
+.home :is(button, input, a) {
+  -webkit-app-region: no-drag;
 }
 .home-column {
+  top: 18px;
   /* Down to the message box, which grows upward from its foot. */
   bottom: calc(
     var(--prompt-floor) +
@@ -34,70 +43,127 @@
   );
   outline: none;
 }
-.home[data-main-home="front"] :is(.home-column, .home-board-place) {
-  pointer-events: auto;
+/* Clear of the bar wherever it holds something over the conversation: its
+   buttons with no board beside it, or the first mate's line at its start. */
+.home[data-home-alone] .home-column,
+html:has([data-topbar-start] > *) .home-column {
+  top: 52px;
 }
 .home-board-place {
-  /* Clear of the collapsed panels' headers at the window's foot. */
-  bottom: var(--space-8);
+  /* Under the bar's buttons, which stand over it. */
+  top: 52px;
+  bottom: 20px;
 }
 
-.home-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 36px;
-  border-bottom: 1px solid var(--line-1);
+/* The sessions. */
+.home-side {
+  top: 0;
+  bottom: 0;
+  /* A panel over it, such as the usage details, passes over the conversation. */
+  z-index: 1;
+  gap: 3px;
+  padding: 44px var(--space-3) 14px;
+  border-inline-end: 1px solid var(--line-1);
+  outline: none;
 }
-
-.home-switcher {
+/* Below a Mac's own window buttons, and the bar's own line where it has one. */
+html:has([data-topbar-start] > *) .home-side {
+  padding-top: 56px;
+}
+/* A named session's box says whom it writes to from its start, as a field does. */
+html[data-sessions-home] [data-voice-input-field]::placeholder {
+  text-align: start;
+}
+.home-side-label {
+  margin: var(--space-4) 0 var(--space-1);
+  padding: 0 10px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-side-none {
+  margin: var(--space-2) 10px;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+.home-sessions {
   display: flex;
-  flex: 1;
-  align-items: stretch;
-  gap: var(--space-1);
-  min-width: 0;
-  overflow-x: auto;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  /* Room for a focus ring, which the scroller would cut. */
+  margin: 0 -3px;
+  padding: 3px;
+  overflow-y: auto;
   scrollbar-width: none;
 }
 .home-session {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   flex: none;
-  align-items: center;
-  gap: 6px;
-  max-width: 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
   margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  padding: var(--space-2) 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
   background: none;
-  color: var(--fg-2);
+  color: var(--fg-1);
   font: inherit;
-  font-size: var(--text-sm);
+  text-align: start;
   cursor: pointer;
 }
 .home-session:hover {
-  color: var(--fg-1);
-}
-.home-session:focus-visible {
-  /* The strip scrolls, so a ring outside a tab would be cut. */
-  outline-offset: -2px;
+  background: var(--bg-3);
 }
 .home-session[aria-selected="true"] {
-  border-bottom-color: var(--accent);
-  color: var(--fg-1);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.home-session-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 .home-session-name {
+  flex: 1;
   overflow: hidden;
+  font-size: 13.5px;
+  font-weight: var(--weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.home-session-unread {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+.home-session-repos {
+  overflow: hidden;
+  color: var(--fg-3);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-count {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.home-count[data-home-count="waiting"] {
+  background: var(--hot);
 }
 .home-session-paused {
+  flex: none;
   width: 6px;
   height: 6px;
   border: 1px solid var(--warn);
@@ -119,6 +185,406 @@
 :is(.home-session, .home-working) .mark .d {
   fill: currentColor;
 }
+.home-side-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+}
+.home-side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--fg-3);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.home-side-row:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+
+/* What is left of the captain's usage, on one line. */
+.home-usage {
+  position: relative;
+  margin: var(--space-2) -2px 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-1);
+}
+.home-usage > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 3px 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--fg-3);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.home-usage > button:hover {
+  color: var(--fg-1);
+}
+.home-left {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.home-left-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-left-bar {
+  flex: none;
+  width: 24px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-3);
+}
+.home-left-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.home-left-figure {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.home-left-more {
+  flex: none;
+  font-family: var(--font-mono);
+}
+/* In the body, over the message box's layer. */
+.home-left-details {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: max-content 56px max-content minmax(0, 1fr);
+  column-gap: var(--space-2);
+  box-sizing: border-box;
+  width: 340px;
+  max-height: min(60vh, 420px);
+  padding: var(--space-3) var(--space-4);
+  overflow: hidden auto;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+.home-left-details :is(section, .home-left-account, .home-left-window) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.home-left-details :is(h3, p) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.home-left-details section + section {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
+.home-left-details h3 {
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.home-left-account {
+  row-gap: 2px;
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.home-left-window {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+.home-left-window > :is(.home-left-figure, :last-child) {
+  text-align: end;
+}
+.home-left-window .home-left-bar {
+  width: 56px;
+}
+.home-left-label {
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.home-left-none {
+  color: var(--fg-3);
+}
+
+/* The shown session's head. */
+.home-head {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-1);
+}
+.home-head-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 28px;
+}
+/* Chat or Board, in a window with room for one of them. */
+.home-views {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--line-1);
+  border-radius: 9px;
+}
+.home-views > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.home-views > button:hover {
+  color: var(--fg-1);
+}
+.home-views > button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--fg-1);
+}
+.home-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--fg-1);
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-rename {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+}
+.home-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 84px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.home-repo {
+  display: block;
+  box-sizing: border-box;
+  max-width: 220px;
+  margin: 0;
+  padding: 3px var(--space-2);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-repo-add {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  border-style: dashed;
+  color: var(--accent);
+  cursor: pointer;
+}
+.home-repo-add:hover {
+  background: var(--accent-dim);
+}
+.home-archived {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+.home-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+/* Its tokens: today's in the head, seven days on a press. */
+.home-tokens {
+  position: relative;
+  flex: none;
+}
+.home-tokens-today {
+  margin: 0;
+  padding: 3px var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+.home-tokens-today:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--line-2);
+  color: var(--fg-1);
+}
+.home-tokens-panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: 384px;
+  max-width: calc(100vw - var(--space-6));
+  padding: var(--space-4) 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.home-tokens-panel > * {
+  margin: 0;
+}
+.home-tokens-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--fg-3);
+}
+.home-tokens-head strong {
+  color: var(--fg-1);
+  font-weight: var(--weight-medium);
+}
+.home-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+  height: 142px;
+  padding: 0;
+  list-style: none;
+}
+.home-days li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+.home-day-total {
+  margin-bottom: 5px;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.home-days li[data-today] :is(.home-day-total, .home-day-name) {
+  color: var(--fg-1);
+}
+.home-day-crew {
+  border-radius: 3px 3px 0 0;
+  background: var(--accent-strong);
+}
+.home-day-chat {
+  margin-top: 2px;
+  background: var(--captain);
+}
+.home-day-name {
+  margin-top: 6px;
+  color: var(--fg-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.home-tokens-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
+.home-tokens-legend div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.home-tokens-legend div::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--captain);
+  content: "";
+}
+.home-tokens-legend div[data-part="crew"]::before {
+  background: var(--accent-strong);
+}
+.home-tokens-legend dd {
+  margin: 0;
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.home-tokens-note {
+  margin-top: var(--space-2);
+  color: var(--fg-3);
+  line-height: var(--leading-body);
+}
+/* What the total leaves out is said once the panel is pointed at or has focus. */
+.home-tokens-aside {
+  display: none;
+  border-radius: var(--radius-s);
+}
+.home-tokens:is(:focus-within, :hover) .home-tokens-aside {
+  display: block;
+}
 
 .home-panel {
   display: flex;
@@ -132,6 +598,10 @@
   overflow-y: auto;
   /* home/Talk.tsx keeps the reader's place itself. */
   overflow-anchor: none;
+  /* The thumb scrolls in the margin, clear of the captain's bubbles. */
+  scrollbar-gutter: stable;
+  margin-inline-end: -13px;
+  padding-inline-end: 10px;
 }
 /* The thin thumb every feed scrolls by (the design skill's styles.css). */
 .home-talk::-webkit-scrollbar {
@@ -153,12 +623,12 @@
 .home-entries {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 13px;
   min-height: 100%;
   box-sizing: border-box;
   /* A short conversation stands at the foot, beside the message box. */
   justify-content: flex-end;
-  padding: var(--space-4) var(--space-1);
+  padding: var(--space-4) 0 var(--space-2);
 }
 /* Words read out, or read beside a mark, never drawn. */
 .home-said {
@@ -180,6 +650,13 @@
 }
 .home-foot[data-home-state="paused"] {
   color: var(--warn);
+}
+/* With nothing to say the foot takes no room from the conversation. */
+.home-foot:not(:has(button, .home-working, [role="status"])) {
+  min-height: 0;
+}
+.home-foot-end {
+  margin-inline-start: auto;
 }
 .home-working {
   display: inline-flex;
@@ -212,10 +689,82 @@
   font-size: var(--text-xs);
 }
 
+/* The card the captain wrote about, over their words in the bubble, and what was passed on, under it. */
+.home-you {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+.home-you .conversation-bubble {
+  max-width: 85%;
+  padding: 7px 12px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--bg-3);
+  font-size: 13.5px;
+}
+.home-about {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 2px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-about:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.home-passed {
+  max-width: 82%;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+.home-passed p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--space-2);
+  margin: 0;
+}
+.home-passed[data-home-passed="waiting"] p:first-child span:last-child {
+  color: var(--fg-2);
+}
+
+/* The session's own mark, still: the first mate's works while a reply is written. */
+.home-mark {
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin: calc((13.5px * var(--leading-body) - 10px) / 2) 3px 0 2px;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+  rotate: 45deg;
+}
+.home-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.home-entries .conversation-mate {
+  max-width: 100%;
+}
 .home-prose {
   min-width: 0;
   color: var(--fg-1);
-  font-size: var(--text-base);
+  font-size: 13.5px;
   line-height: var(--leading-body);
   overflow-wrap: anywhere;
   user-select: text;
@@ -258,9 +807,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
+  padding: 12px 15px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
   background: var(--bg-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
@@ -278,7 +827,7 @@
 }
 .home-handover-title {
   color: var(--fg-1);
-  font-size: var(--text-base);
+  font-size: 14.5px;
   font-weight: var(--weight-medium);
 }
 .home-handover-goal {
@@ -288,8 +837,48 @@
 .home-card {
   overflow: hidden;
   border: 1px solid var(--line-2);
-  border-radius: var(--radius-l);
+  border-radius: 12px;
   background: var(--bg-1);
+}
+.home-card[data-home-waits] {
+  border-color: var(--hot);
+}
+.home-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 12px 15px 0;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+/* The card's own face, sized for a conversation: what it asks, why, and its choices. */
+.home-card[data-home-named] :is([data-card-head], [data-card-asked-row]) {
+  display: none !important;
+}
+.home-card [data-card-title] {
+  padding-inline: 15px !important;
+  font-size: 14.5px !important;
+  letter-spacing: normal !important;
+}
+.home-card[data-home-named] [data-card-title] {
+  padding-top: 4px !important;
+}
+.home-card [data-card-body] {
+  margin-top: 4px !important;
+  padding: 0 15px !important;
+}
+.home-card [data-card-actions] {
+  justify-content: flex-start !important;
+  padding: 4px 15px 14px !important;
+}
+.home-card [data-card-actions] button {
+  padding: 7px 13px !important;
+  font-size: 13px !important;
+}
+.home-card-head span:last-child {
+  color: var(--hot);
 }
 .home-tasks {
   display: flex;
@@ -321,6 +910,12 @@
   white-space: nowrap;
   cursor: pointer;
 }
+.home-task-state {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
 .home-task-title:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -331,10 +926,13 @@
   min-height: 0;
   overflow: hidden;
   border: 1px solid var(--line-1);
-  border-radius: var(--radius-l);
+  border-radius: 16px;
   background: var(--bg-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
+}
+.home-panel > .home-board {
+  margin-top: var(--space-3);
 }
 
 /* The first-run greeting inside the conversation, in its flow, never over it. */

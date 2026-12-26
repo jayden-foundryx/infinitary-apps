@@ -242,6 +242,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Secrets approvals (the phone's Settings row) | シークレットの承認 | Under This phone. |
 | send back (a change out of a batch) | 差し戻す | The usual word for returning work with a reason. |
 | server (a custom API's) | サーバー | Long-vowel mark, as for コンピューター. |
+| session (a chat on the home that holds the repositories the person picked) | 会話 | The home's list, dialog and board all use this word, the same as conversation. |
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
 | Settings | 設定 | macOS Japanese. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |

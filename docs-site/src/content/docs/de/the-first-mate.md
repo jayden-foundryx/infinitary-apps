@@ -6,8 +6,8 @@ source:
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
-  "#a-conversation-for-each-project":
-    "283f226cd290ebd8"
+  "#your-sessions":
+    "74e2439a7c56c1ba"
   "#talking-to-your-first-mate":
     "d095246c755bdbfe"
   "#take-back-a-message":
@@ -48,13 +48,24 @@ Alles, was die Dateien deines Projekts, einen Build oder einen Blick darauf brau
 Jedes Crewmitglied arbeitet in seiner eigenen Arbeitskopie deines Projekts, daher bleiben deine eigenen Dateien unverändert.
 Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/).
 
-## Eine Unterhaltung für jedes Projekt {#a-conversation-for-each-project}
+## Deine Unterhaltungen {#your-sessions}
 
-Im Fenster auf deinem Computer hat jedes deiner Projekte eine eigene Unterhaltung, und **Allgemein** ist für alles andere da.
-Besprich dort eine Idee, und worauf ihr euch einigt, geht als Aufgaben an die Crew.
-Die Tabs über der Unterhaltung zeigen, wo es etwas Neues gibt oder gerade gearbeitet wird.
-Das Board mit all deinen Aufgaben steht daneben, außer das Fenster ist zu schmal für beides.
-Ergebnisse kommen in die Unterhaltung zurück, und Karten auch, mit ihren Schaltflächen.
+Im Fenster auf deinem Computer sprichst du in Unterhaltungen, die links aufgelistet sind.
+Eine Unterhaltung dreht sich um die Repositorys, die du wählst: Sie kann alle lesen, und was ihr vereinbart, geht als Aufgaben an die Crew.
+**Allgemein** ist immer da, für alles andere und ohne Repositorys.
+
+- **Eine beginnen.**
+  Drück **Neue Unterhaltung**, gib ihr einen Namen und wähl ihre Repositorys.
+  **Repositorys aus einem Ordner hinzufügen ...** findet die Repositorys in einem Ordner und fügt die gewählten hinzu.
+- **Sie ändern.**
+  Das Menü neben ihrem Namen benennt sie um, ändert ihre Repositorys oder archiviert sie, und das Gespräch bleibt.
+  Beim Archivieren geht nichts verloren: Ihre Aufgaben gehen weiter, und **Archivierte Unterhaltungen** holt sie zurück.
+- **Ihre Arbeit sehen.**
+  Das Board neben der Unterhaltung zeigt ihre Aufgaben oder alle, außer das Fenster ist zu schmal für beides.
+  Ergebnisse und Karten kommen in die Unterhaltung zurück, mit ihren Knöpfen.
+- **Ihren Verbrauch sehen.**
+  Oben stehen ihre Tokens von heute, und ein Druck darauf zeigt die letzten sieben Tage.
+  Unten links steht, wie viel von jedem Abo noch übrig ist.
 
 ## Mit deinem ersten Offizier sprechen {#talking-to-your-first-mate}
 

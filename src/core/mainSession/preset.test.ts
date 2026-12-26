@@ -1,14 +1,9 @@
 import { expect, it } from "vitest";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
-import { mainSessionPrompt } from "../prompts/mainSession";
+import { mainSessionPrompt, sessionPlaceWords } from "../prompts/mainSession";
 import { mainSessionSpec } from "./preset";
 
 const place = {
-  project: "Harbor",
-  repositories: [
-    { id: "repo-app", name: "app", path: "/repos/app" },
-    { id: "repo-api", name: "api", path: null },
-  ],
   scratchDir: "/scratch/one/copies",
   tempDir: "/scratch/one/tmp",
 };
@@ -43,18 +38,26 @@ it("is a rolling conversation confined to reads, in a folder the host writes, th
   });
 });
 
-it("tells the session what it can read, what it cannot, and what is never its to do", () => {
+it("tells the session what is never its to do, and names no repository, so changing them keeps the conversation", () => {
   const told = mainSessionPrompt(place);
-  expect(told).toContain("the project Harbor");
-  expect(told).toContain("app (repo-app): /repos/app");
-  expect(told).toMatch(/api \(repo-api\): only on another computer/);
+  expect(told).toContain("the newest one is the whole list");
   expect(told).toContain("Never change anything in those folders");
   expect(told).toContain("Those copies and /scratch/one/tmp are the only places you can write");
   expect(told).toContain("Your commands hold no sign-in");
   expect(told).toContain("nothing you write counts as one");
   expect(told).toContain("it never lets you write elsewhere, push or deploy");
   expect(told).toContain("only they count as the captain's consent");
-  expect(mainSessionPrompt({ repositories: [], scratchDir: "/s", tempDir: "/t" })).toContain(
-    "No repository belongs to this session.",
-  );
+});
+
+it("lists the repositories it holds, and offers a session where it holds none", () => {
+  const app = { id: "repo-app", name: "app", path: "/repos/app" };
+  const api = { id: "repo-api", name: "api", path: null };
+  const held = sessionPlaceWords({ name: "Checkout", repositories: [app, api], added: [app, api] });
+  expect(held).toContain('the session "Checkout"');
+  expect(held).toContain("app (repo-app): /repos/app");
+  expect(held).toMatch(/api \(repo-api\): only on another computer/);
+  const general = sessionPlaceWords({ repositories: [], added: [app, api] });
+  expect(general).toContain("It holds no repository");
+  expect(general).toMatch(/call offer_session .*app \(repo-app\), api \(repo-api\)/);
+  expect(sessionPlaceWords({ repositories: [], added: [] })).toContain("They have added none");
 });

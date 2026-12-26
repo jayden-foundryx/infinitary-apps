@@ -18,6 +18,7 @@ import { switchOptionsSchema } from "../modelSwitch";
 import { messageFilesSchema, messagePicturesSchema, picturesFit } from "../pictureSets";
 import {
   folderOfferSchema,
+  foundRepositoriesSchema,
   projectAccountChoicesSchema,
   projectsFolderViewSchema,
   repoMoveResultSchema,
@@ -344,6 +345,16 @@ export const talkChannels = {
     reach: "views",
     request: z.tuple([]),
     response: z.array(repoViewSchema),
+  },
+  // The git repositories under a folder on the first mate's computer, for the
+  // captain to tick (docs/fleet.md, "Adding several from a folder"). It only
+  // looks: each ticked one is added through `inf:repos:setup`.
+  "inf:repos:find": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(4096)]),
+    response: foundRepositoriesSchema,
   },
   "inf:repos:setup": {
     effect: "change",

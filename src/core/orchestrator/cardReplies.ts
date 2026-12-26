@@ -23,11 +23,22 @@ import { keepFiles, keepImages } from "../attachments";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
 import { TaskService } from "../tasks/taskService";
 import { chromeValue, type NotePress, placedNotes } from "./cardSubmissionValue";
+import { currentCarefulApproval } from "./carefulRepair";
 import type { CrewCore } from "./crewCore";
+import { standingAuthorization } from "./mergeAuthorization";
 import { pictureSetRefusal, filesRefusal as taskFilesRefusal } from "./messageHandover";
+import type { PassedOnFacts } from "./passedOnNote";
 import type { ProjectFilter } from "./projectFilter";
 import { askedUnderCardLine } from "./threadWords";
 import type { TypedWake } from "./wakes";
+
+/** What a main session passes on to a card's author beside the captain's words. */
+export type PassedOnReply = {
+  facts: PassedOnFacts;
+  /** The files the captain sent, by the copies kept when they did. */
+  files: MessageFile[];
+  failed: (why: string) => void;
+};
 
 /**
  * The reply side of a card (docs/card-threads.md): a reply typed under a
@@ -72,6 +83,8 @@ export class CardReplies {
     /** The project filter the captain's window or phone sent with it; absent keeps the last one. */
     projectFilter?: ProjectFilter | null,
     attachedFiles?: readonly TurnFile[],
+    /** A main session passes these words on (docs/main-sessions.md, "Passing a reply on"). */
+    passedOn?: PassedOnReply,
   ): CardThread {
     const id = cardId.trim();
     // An ended card keeps its reply field (INF-3071): the words reach its
@@ -98,7 +111,8 @@ export class CardReplies {
     const typed = rawText.trim();
     const hasImages = Boolean(images?.length);
     const notes = sentNotes && placedNotes(this.core.cards.shown(id) ?? card, sentNotes);
-    const bare = !typed && !hasImages && !files?.length && !attachedFiles?.length;
+    const bare =
+      !typed && !hasImages && !files?.length && !attachedFiles?.length && !passedOn?.files.length;
     // Answers alone are a reply: the send key from a card's question sends them.
     if (bare && !notes?.length && !answers?.length) throw new Error("A reply needs some words.");
     if (typed.length > CARD_REPLY_MAX_CHARS) {
@@ -117,7 +131,11 @@ export class CardReplies {
     const cannotCross = this.filesRefusal(
       card,
       typed,
-      [...(files ?? []), ...keptTurnFiles],
+      [
+        ...(files ?? []),
+        ...keptTurnFiles,
+        ...(passedOn?.files ?? []).filter((file) => file.kind !== "reference"),
+      ],
       pressed?.closesTask === true,
     );
     if (cannotCross) throw cannotCross;
@@ -128,9 +146,16 @@ export class CardReplies {
       messageFiles,
       toFirstmate ? "firstmate" : "crewmate",
     );
-    const keptBinary = attachedFiles?.length
-      ? keepFiles(randomUUID(), attachedFiles, this.core.options.captainPlaces?.sourceComputer?.())
-      : [];
+    const keptBinary = [
+      ...(attachedFiles?.length
+        ? keepFiles(
+            randomUUID(),
+            attachedFiles,
+            this.core.options.captainPlaces?.sourceComputer?.(),
+          )
+        : []),
+      ...(passedOn?.files ?? []),
+    ];
     if (keptBinary.length) messageFiles.push(...keptBinary);
     const attached = toFirstmate
       ? withKeptFiles(textAttached, keptBinary, "firstmate")
@@ -192,7 +217,8 @@ export class CardReplies {
           asked.id,
           projectFilter,
           kept,
-          ...(place ? [place] : []),
+          ...(place || passedOn ? [place] : []),
+          ...(passedOn ? [passedOn.facts] : []),
         );
       return this.core.cards.thread(id);
     }
@@ -223,9 +249,13 @@ export class CardReplies {
           ...(this.core.cards.get(id) ? {} : { ended: true as const }),
           // A reply's files reach its crewmate apart from the captain's words.
           ...(given ? { files: given } : {}),
+          ...(passedOn ? { passedOn: passedOn.facts } : {}),
         },
       });
-      const failed = (message: string) => this.replyNotDelivered(taskId, card.title, message);
+      const failed = (message: string) => {
+        this.replyNotDelivered(taskId, card.title, message);
+        passedOn?.failed(message);
+      };
       void this.core.steer
         .steerReplyWithFiles(
           taskId,
@@ -247,6 +277,52 @@ export class CardReplies {
         );
     }
     return this.core.cards.thread(id);
+  }
+
+  /**
+   * The captain wrote about this card in a main session, which answers them
+   * (docs/main-sessions.md, "A merge already approved"). Where the card's
+   * change is approved, or may merge without their press, its crewmate reads
+   * the words at once, as a reply under the card always reached it: they
+   * hold the merge until it says what they change. Nothing goes on the
+   * card's thread, and a change nothing can merge yet is left alone.
+   */
+  holdMergeFor(
+    card: Card,
+    said: { words: string; notes?: CardNote[]; answers?: CardAnswer[] },
+    session: string | undefined,
+  ): void {
+    const task = card.taskId ? this.core.options.tasks.get(card.taskId) : undefined;
+    if (!task || this.replyToFirstmate(card, said.words, false)) return;
+    if (
+      !standingAuthorization(task.delivery) &&
+      !currentCarefulApproval(task) &&
+      !(task.delivery && this.core.facts.taskAutonomy(task.id))
+    )
+      return;
+    void this.core.steer
+      .steerCrewmate(
+        task.id,
+        {
+          facts: {
+            kind: "thread-reply",
+            card: { id: card.id, title: card.title },
+            words: said.words,
+            ...(said.notes?.length ? { notes: said.notes } : {}),
+            ...(said.answers?.length ? { answers: said.answers } : {}),
+            mergeHeld: session ? { session } : {},
+          },
+        },
+        "captain",
+        { via: "thread", cardId: card.id },
+      )
+      .catch((caught: unknown) =>
+        this.replyNotDelivered(
+          task.id,
+          card.title,
+          caught instanceof Error ? caught.message : String(caught),
+        ),
+      );
   }
 
   /** The feed's one line for a reply under the card titled `title` that did not reach its crewmate whole. */

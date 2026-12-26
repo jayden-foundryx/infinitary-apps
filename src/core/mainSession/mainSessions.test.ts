@@ -14,20 +14,22 @@ import {
   tick,
   toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
+import { seedHandover } from "../../../tests/helpers/mainSessionCards";
 import type { SessionResume } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { InboxStore } from "../storage/inboxStore";
-import { MainSessions, type MainSessionsOptions } from "./mainSessions";
+import { type MainSessionHolding, MainSessions, type MainSessionsOptions } from "./mainSessions";
 import { MainSessionStore } from "./store";
 
 /** Main sessions over the real record, inbox and first mate; only the models are played (docs/main-sessions.md). */
 fakeClockEachTest();
 
-const PROJECT = "project-1";
+const PROJECT = "session-1";
 const REPOSITORIES = [
   { id: "repo-app", name: "app", path: "/repos/app" },
   { id: "repo-api", name: "api", path: "/repos/api" },
 ];
+const OTHER = { id: "repo-docs", name: "docs", path: "/repos/docs" };
 
 type World = ReturnType<typeof world>;
 
@@ -42,10 +44,19 @@ function world(
   const first = setup(options.db ? { db: options.db } : {});
   const inbox = new InboxStore(first.db);
   const store = new MainSessionStore(first.db);
+  if (!store.has(PROJECT))
+    store.save({
+      id: PROJECT,
+      name: "Harbor",
+      createdAt: 1,
+      repositoryIds: REPOSITORIES.map((repo) => repo.id),
+    });
   const factory = options.sessions ?? fakeSessionFactory("pi", { resume: resumeAt("one") });
   const opened: BoundTool[][] = [];
   const pushes: MainSessionChange[] = [];
   const cutOff = vi.fn();
+  const endPrograms = vi.fn();
+  const holdings: MainSessionHolding[] = [];
   const removeFiles = vi.fn(async () => {});
   let cards: Card[] = [];
   const approvals = {
@@ -58,21 +69,38 @@ function world(
     inbox,
     tasks: first.tasks,
     now: () => Date.now(),
-    projects: () => [{ id: PROJECT, name: "Harbor", repositories: REPOSITORIES }],
+    repositories: () => [...REPOSITORIES, OTHER],
+    tokens: () => ({ days: [] }),
+    endPrograms,
     scratchDir: (id) => `/scratch/${id}`,
     stagingDir: (id) => `/staging/${id}`,
     removeFiles,
     firstmate: first.agent,
-    openCards: () => cards,
+    cards: {
+      shown: () => cards,
+      find: (id) => cards.find((card) => card.id === id),
+      isOpen: (id) => cards.some((card) => card.id === id),
+      holder: () => undefined,
+      rule: () => undefined,
+      read: () => undefined,
+      messages: () => [],
+      ending: () => undefined,
+      firstmateAnswers: () => false,
+      load: async () => ({ pictures: [], text: [], files: [] }),
+      passOn: () => 1,
+      holdMerge: () => {},
+    },
     approvals,
-    open: async (id, _project, tools) => {
+    open: async (id, holding, tools) => {
       opened.push(tools);
+      holdings.push(holding);
       const session = await factory.open({ owner: id } as Parameters<typeof factory.open>[0]);
       return {
         session,
         model: { provider: "fm-mock", id: "mock-1" },
         accountId: "account-1",
         resumed: options.resumed ?? false,
+        place: `[repositories] ${holding.repositories.map((repo) => repo.name).join(", ")}`,
       };
     },
     key: options.key ?? (() => "fm-mock/mock-1"),
@@ -92,6 +120,8 @@ function world(
     factory,
     pushes,
     cutOff,
+    endPrograms,
+    holdings,
     approvals,
     removeFiles,
     showCards: (next: Card[]) => {
@@ -166,12 +196,26 @@ async function validated(w: World): Promise<{ taskId: string; key: string }> {
 }
 
 describe("a main session's conversation", () => {
-  it("lists the general session first, then one for each project", () => {
+  it("lists General first, then the captain's own sessions, newest first", () => {
     const w = world();
     expect(w.sessions.list()).toEqual([
-      { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0 },
-      { id: PROJECT, name: "Harbor", state: "idle", unread: 0 },
+      { id: GENERAL_MAIN_SESSION, state: "idle", unread: 0, takesCards: true },
+      {
+        id: PROJECT,
+        name: "Harbor",
+        repositories: [
+          { id: "repo-app", name: "app" },
+          { id: "repo-api", name: "api" },
+        ],
+        createdAt: 1,
+        state: "idle",
+        unread: 0,
+        takesCards: true,
+      },
     ]);
+    const made = w.sessions.create({ name: "Loyalty", repositoryIds: ["repo-app", "repo-app"] });
+    expect(w.sessions.list().map((each) => each.name)).toEqual([undefined, "Loyalty", "Harbor"]);
+    expect(made).toMatchObject({ ok: true, session: { repositories: [{ id: "repo-app" }] } });
   });
 
   it("answers in prose, streams it and keeps the finished reply once", async () => {
@@ -328,7 +372,7 @@ describe("a main session's conversation", () => {
     expect(after.store.resume(PROJECT)).toEqual(resumeAt("one"));
   });
 
-  it("goes whole with the purge, and starts afresh after it", async () => {
+  it("goes whole with the purge, its session left empty to start afresh", async () => {
     const w = world();
     await validated(w);
     say(w, "And one more thing");
@@ -343,11 +387,12 @@ describe("a main session's conversation", () => {
     expect(playing(w).prompts[0]?.text).not.toContain("And one more thing");
   });
 
-  it("refuses an empty message and a project that is gone", () => {
+  it("refuses an empty message and a session that is gone", () => {
     const w = world();
     expect(say(w, "  ")).toMatchObject({ ok: false });
     expect(say(w, "Hi", "gone")).toMatchObject({ ok: false });
-    expect(w.store.ids()).toEqual([]);
+    expect(w.store.ids()).toEqual([PROJECT]);
+    expect(w.entries()).toEqual([]);
   });
 
   it("pages back from the oldest entry a view holds", async () => {
@@ -415,14 +460,14 @@ describe("a handover", () => {
     expect(w.store.handoversOf(PROJECT, 5)).toEqual([]);
   });
 
-  it("asks which repositories when the project holds several, and refuses another project's", async () => {
+  it("asks which repositories when the session holds several, and refuses one it does not hold", async () => {
     const w = world();
     say(w, "Do it");
     await tick();
     const base = { kind: "change", title: "T", goal: "G", messages: [messageId(w, "Do it")] };
     await expect(w.call("hand_over", base)).rejects.toThrow(/app, api/);
     await expect(w.call("hand_over", { ...base, repositories: ["other"] })).rejects.toThrow(
-      /not a repository of this project/,
+      /not a repository of this session/,
     );
   });
 
@@ -488,7 +533,7 @@ describe("a handover", () => {
     expect(after.store.openHandovers()).toEqual([]);
   });
 
-  it("refers once to a card of a task it handed over, and to no other", async () => {
+  it("refers once to a card of a task it handed over, and leaves other work's card to the general session", async () => {
     const w = world();
     const { taskId } = await validated(w);
     const own = crewCard("card-own", taskId, "Choose", "<p>Which?</p>");
@@ -498,6 +543,9 @@ describe("a handover", () => {
     await tick();
     expect(w.entries().filter((entry) => entry.type === "card")).toEqual([
       expect.objectContaining({ cardId: "card-own" }),
+    ]);
+    expect(w.entries(GENERAL_MAIN_SESSION)).toEqual([
+      expect.objectContaining({ type: "card", cardId: "card-other" }),
     ]);
     expect(await w.call("handed_over", {})).toContain("a card waiting on the captain");
   });
@@ -523,7 +571,7 @@ describe("an approval's card", () => {
     expect(playing(w).prompts.at(-1)?.text).toContain("[approval] Allowed.");
   });
 
-  it("is read again at the start and goes with its project or the purge", async () => {
+  it("is read again at the start and goes with its session or the purge", async () => {
     const w = world();
     w.sessions.start();
     expect(w.approvals.resume).toHaveBeenCalledOnce();
@@ -533,5 +581,111 @@ describe("an approval's card", () => {
     await w.sessions.purge();
     const all = w.approvals.withdrawGone.mock.lastCall?.[0] as (id: string) => boolean;
     expect(all(PROJECT)).toBe(true);
+  });
+});
+
+describe("the captain's sessions", () => {
+  it("makes one with no repository, and refuses a repository the app does not have", () => {
+    const w = world();
+    expect(w.sessions.create({ name: "Ideas", repositoryIds: [] })).toMatchObject({
+      ok: true,
+      session: { name: "Ideas", repositories: [] },
+    });
+    expect(w.sessions.create({ name: "Ghost", repositoryIds: ["gone"] })).toMatchObject({
+      ok: false,
+    });
+    expect(w.sessions.list()).toHaveLength(3);
+  });
+
+  it("leaves General as it is", async () => {
+    const w = world();
+    expect(await w.sessions.edit({ id: GENERAL_MAIN_SESSION, archived: true })).toMatchObject({
+      ok: false,
+    });
+    expect(await w.sessions.edit({ id: "gone", name: "X" })).toMatchObject({ ok: false });
+  });
+
+  it("opens the same conversation on the new repositories when they change", async () => {
+    const w = world();
+    say(w, "First");
+    await tick();
+    expect(playing(w).prompts[0]?.text).toContain("[repositories] app, api");
+    await answer(w, "Noted.");
+    await w.sessions.edit({ id: PROJECT, repositoryIds: ["repo-app", "repo-api", "repo-docs"] });
+    expect(w.endPrograms).not.toHaveBeenCalled();
+    say(w, "And the docs?");
+    await tick();
+    expect(w.factory.sessions).toHaveLength(2);
+    expect(w.holdings.at(-1)?.repositories.map((repo) => repo.name)).toEqual([
+      "app",
+      "api",
+      "docs",
+    ]);
+    expect(playing(w).prompts[0]?.text).toContain("[repositories] app, api, docs");
+    expect(w.store.resume(PROJECT)).toBeDefined();
+    expect(w.entries().map((entry) => entry.type)).toEqual(["captain", "reply", "captain"]);
+  });
+
+  it("ends a running turn that could read a repository taken out, and asks it again without it", async () => {
+    const w = world();
+    say(w, "Read the api");
+    await tick();
+    const first = playing(w);
+    const edited = w.sessions.edit({ id: PROJECT, repositoryIds: ["repo-app"] });
+    first.settle();
+    await edited;
+    await tick();
+    expect(w.endPrograms).toHaveBeenCalledWith(MainSessions.laneOf(PROJECT));
+    expect(w.factory.sessions).toHaveLength(2);
+    expect(w.holdings.at(-1)?.repositories.map((repo) => repo.name)).toEqual(["app"]);
+    expect(playing(w).prompts[0]?.text).toContain("Read the api");
+    expect(w.entries().filter((entry) => entry.type === "captain")).toHaveLength(1);
+  });
+
+  it("starts no turn while archived, and answers what waited once it is back", async () => {
+    const w = world();
+    const { taskId } = await validated(w);
+    await answer(w, "Handed over.");
+    const turns = playing(w).prompts.length;
+    expect(await w.sessions.edit({ id: PROJECT, archived: true })).toMatchObject({
+      ok: true,
+      session: { archivedAt: expect.any(Number), running: 1 },
+    });
+    expect(say(w, "Still there?")).toMatchObject({ ok: false });
+    w.tasks.close(taskId, { status: "done", reason: "answered", actor: "firstmate" });
+    await tick();
+    expect(w.entries().some((entry) => entry.type === "result")).toBe(true);
+    expect(w.factory.sessions.flatMap((session) => session.prompts)).toHaveLength(turns);
+    expect(await w.sessions.edit({ id: PROJECT, archived: false })).toMatchObject({ ok: true });
+    await tick();
+    expect(w.factory.sessions.flatMap((session) => session.prompts)).toHaveLength(turns + 1);
+    expect(w.sessions.list()[1]).not.toHaveProperty("archivedAt");
+  });
+
+  it("puts a suggested session under its reply, and makes none itself", async () => {
+    const w = world();
+    say(w, "Why does the sign-in fail?", GENERAL_MAIN_SESSION);
+    await tick();
+    await expect(
+      w.call("offer_session", { name: "Sign-in", repositories: ["nowhere"] }),
+    ).rejects.toThrow(/has not added nowhere.*app \(repo-app\)/);
+    await w.call("offer_session", { name: "Sign-in", repositories: ["app", "repo-api"] });
+    await answer(w, "That needs the code.");
+    expect(w.entries(GENERAL_MAIN_SESSION).at(-1)).toMatchObject({
+      type: "reply",
+      text: "That needs the code.",
+      offer: { name: "Sign-in", repositoryIds: ["repo-app", "repo-api"] },
+    });
+    expect(w.sessions.list()).toHaveLength(2);
+  });
+
+  it("counts a task two sessions handed over in the first of them alone", () => {
+    const w = world();
+    w.store.save({ id: "session-2", name: "Later", createdAt: 2, repositoryIds: [] });
+    seedHandover(w.store, PROJECT, ["task-a", "task-b"]);
+    seedHandover(w.store, "session-2", ["task-b", "task-c"]);
+    expect(w.sessions.tasksIn("session-2")).toEqual(["task-b", "task-c"]);
+    expect(w.store.countedTasksOf(PROJECT)).toEqual(["task-a", "task-b"]);
+    expect(w.store.countedTasksOf("session-2")).toEqual(["task-c"]);
   });
 });

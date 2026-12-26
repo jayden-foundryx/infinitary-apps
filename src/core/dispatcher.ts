@@ -70,7 +70,7 @@ import {
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
-import { sendToMainSession } from "./mainSession/message";
+import { replyInMainSession, sendToMainSession } from "./mainSession/message";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -92,6 +92,7 @@ import { taskRowChannels } from "./tasks/taskRowChannels";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, type ViewWindows } from "./viewWindows";
+import { findRepositories } from "./workspace/findRepositories";
 import { projectPageFile } from "./workspace/projectPage";
 
 /**
@@ -393,9 +394,27 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:pictures:sent": (owner, number) => services.tasks.capture.sentPicture(owner, number),
     "inf:conversation:state": () => ({ busy: services.firstmate.isBusy() }),
     "inf:main-sessions:list": () => services.mainSessions.list(),
+    "inf:main-sessions:create": (session) => services.mainSessions.create(session),
+    "inf:main-sessions:edit": (edit) => services.mainSessions.edit(edit),
+    "inf:main-sessions:tasks": ({ id }) => services.mainSessions.tasksIn(id),
+    "inf:main-sessions:usage": ({ id }) => services.mainSessions.usage(id),
+    "inf:main-sessions:automations": () => services.mainSessions.automations(),
+    "inf:main-sessions:automation-session": (named) => {
+      services.mainSessions.setAutomationSession(named);
+      return { ok: true as const };
+    },
     "inf:main-sessions:read": (request) => services.mainSessions.read(request),
     "inf:main-sessions:send": (message) =>
       sendToMainSession(services.mainSessions, message, services.captainPlaces.sourceComputer()),
+    "inf:main-sessions:card-reply": (reply) => {
+      const sent = replyInMainSession(
+        services.mainSessions,
+        reply,
+        services.captainPlaces.sourceComputer(),
+      );
+      if (sent.ok) services.supervisor.cardActions.fieldSent(reply.cardId);
+      return sent;
+    },
     "inf:main-sessions:mark-read": ({ id }) => {
       services.mainSessions.markRead(id);
       return { ok: true as const };
@@ -458,6 +477,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         : { ok: false as const, text: done.text };
     },
     "inf:repos:list": () => services.repos.list(),
+
+    "inf:repos:find": (path) => findRepositories(path, services.repos.list()),
 
     "inf:repos:setup": async (spec, accounts) => {
       try {

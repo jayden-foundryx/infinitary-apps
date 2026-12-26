@@ -76,9 +76,12 @@ To undo the fork's migrations by hand, with the app stopped, drop their tables a
 
 `main_sessions`, `main_session_entries`, `main_session_handovers` and `main_session_handover_tasks` hold the captain's conversations and what each handed over (`addMainSessions`, `src/core/storage/mainSessionMigration.ts`, docs/main-sessions.md).
 Only `MainSessionStore` writes them, and no published view reads them.
-A profile from before starts with none: a session's row appears when the captain first writes to it.
+A profile from before starts with General alone.
+`main_session_repositories` holds the repositories of each session the captain makes and `main_session_automations` the session a rule's cards go to; `main_sessions` holds its name and when it was archived (`ownSessionsMigration.ts`, the `own-sessions` entry).
+A row from when each project had one session has no name; the next start names it after its project and gives it that project's repositories, or deletes it when nothing was ever said in it (`src/core/mainSession/carryOver.ts`).
+The app does this at its start and not in the migration, since a fork migration may not read the original's tables.
 An older build refuses the profile ("The fork's own migrations"); with the migration undone, its first mate still has each task a handover became; rows waiting on a `main-session-` lane in the inbox stay there until a build that reads them, unless that older build's crew sweep clears them as guidance for a task that is gone.
-Dropping the four tables and the migration's entry reverses it, once the deploys' are gone.
+Dropping the two later tables, the two columns and the `own-sessions` entry reverses the later migration; dropping the first four tables and their entry then reverses the first, once the deploys' are gone.
 
 ## Deploy recipes, host keys and deploys
 

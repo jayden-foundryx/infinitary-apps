@@ -2323,6 +2323,26 @@
       <string>Ukončeno %1$ld souhlasů.</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Pokračuje %1$ld její úkol.</string>
+      <key>few</key>
+      <string>Pokračují %1$ld její úkoly.</string>
+      <key>many</key>
+      <string>Pokračuje %1$ld jejího úkolu.</string>
+      <key>other</key>
+      <string>Pokračuje %1$ld jejích úkolů.</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2341,6 +2361,66 @@
       <string>Čeká %1$ld karty</string>
       <key>other</key>
       <string>Čeká %1$ld karet</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Přidat %1$ld repozitář</string>
+      <key>few</key>
+      <string>Přidat %1$ld repozitáře</string>
+      <key>many</key>
+      <string>Přidat %1$ld repozitáře</string>
+      <key>other</key>
+      <string>Přidat %1$ld repozitářů</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld čeká na vaši odpověď</string>
+      <key>few</key>
+      <string>%1$ld čekají na vaši odpověď</string>
+      <key>many</key>
+      <string>%1$ld čeká na vaši odpověď</string>
+      <key>other</key>
+      <string>%1$ld čeká na vaši odpověď</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vybrán %1$ld</string>
+      <key>few</key>
+      <string>Vybrány %1$ld</string>
+      <key>many</key>
+      <string>Vybráno %1$ld</string>
+      <key>other</key>
+      <string>Vybráno %1$ld</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

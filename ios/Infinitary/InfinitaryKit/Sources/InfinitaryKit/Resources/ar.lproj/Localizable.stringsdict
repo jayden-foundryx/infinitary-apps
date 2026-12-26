@@ -2787,6 +2787,30 @@
       <string>أُنهيت %1$ld موافقة.</string>
     </dict>
   </dict>
+  <key>mainSessionArchivedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا مهام جارية لها.</string>
+      <key>one</key>
+      <string>تستمر مهمة واحدة من مهامها.</string>
+      <key>two</key>
+      <string>تستمر مهمتان من مهامها.</string>
+      <key>few</key>
+      <string>تستمر %1$ld من مهامها.</string>
+      <key>many</key>
+      <string>تستمر %1$ld من مهامها.</string>
+      <key>other</key>
+      <string>تستمر %1$ld من مهامها.</string>
+    </dict>
+  </dict>
   <key>mainSessionCardsWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2809,6 +2833,78 @@
       <string>%1$ld بطاقة في الانتظار</string>
       <key>other</key>
       <string>%1$ld بطاقة في الانتظار</string>
+    </dict>
+  </dict>
+  <key>mainSessionFolderAdd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>إضافة %1$ld مستودع</string>
+      <key>one</key>
+      <string>إضافة مستودع واحد</string>
+      <key>two</key>
+      <string>إضافة مستودعين</string>
+      <key>few</key>
+      <string>إضافة %1$ld مستودعات</string>
+      <key>many</key>
+      <string>إضافة %1$ld مستودعًا</string>
+      <key>other</key>
+      <string>إضافة %1$ld مستودع</string>
+    </dict>
+  </dict>
+  <key>mainSessionNeedsAnswer</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا شيء ينتظر إجابتك</string>
+      <key>one</key>
+      <string>واحدة تنتظر إجابتك</string>
+      <key>two</key>
+      <string>اثنتان تنتظران إجابتك</string>
+      <key>few</key>
+      <string>%1$ld تنتظر إجابتك</string>
+      <key>many</key>
+      <string>%1$ld تنتظر إجابتك</string>
+      <key>other</key>
+      <string>%1$ld تنتظر إجابتك</string>
+    </dict>
+  </dict>
+  <key>mainSessionReposPicked</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يُحدَّد شيء</string>
+      <key>one</key>
+      <string>حُدّد واحد</string>
+      <key>two</key>
+      <string>حُدّد اثنان</string>
+      <key>few</key>
+      <string>حُدّد %1$ld</string>
+      <key>many</key>
+      <string>حُدّد %1$ld</string>
+      <key>other</key>
+      <string>حُدّد %1$ld</string>
     </dict>
   </dict>
   <key>modelWhyUnplaced</key>

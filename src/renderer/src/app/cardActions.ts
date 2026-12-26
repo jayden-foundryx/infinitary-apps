@@ -50,6 +50,7 @@ import {
   fileOtherMacWords,
   isView,
 } from "../devices/viewWords";
+import { chooseSession, replyInMainSession, sessionNamed } from "../home/mainSessions";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { arrivalOf } from "../settings/accountArrival";
@@ -61,7 +62,7 @@ import { pressesSoFar } from "./presses";
 import { messageProjectFilter } from "./projectFocus";
 import { pickProjectFolder } from "./projectFolder";
 import { savedCardAnswers } from "./savedCardAnswers";
-import { withoutKey } from "./stack";
+import { hasHome, shownEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet } from "./store";
 
 /** What the captain does on a card: its actions, its answers, its close, and its thread with the replies under it. */
@@ -97,7 +98,7 @@ export type CardSlice = {
   sendingReplies: Record<string, true>;
   /** A rejected reply, by card, shown under the row until the next keystroke. */
   replyErrors: Record<string, string>;
-  replyNotices: Record<string, ComposerNotice>;
+  replyNotices: Record<string, ComposerNotice | { said: string }>;
   replyPastes: Record<string, PastedText[]>;
   attachReplyPaste: (cardId: string, text: string, name?: string) => void;
   removeReplyPaste: (cardId: string, id: string) => void;
@@ -157,7 +158,9 @@ export type CardSlice = {
   dismissReplyNotice: (cardId: string) => void;
   removeReplyImage: (cardId: string, id: string) => void;
   /**
-   * Send the captain's reply under a card; the core routes it to the author.
+   * Send the captain's reply on a card, which goes to the main session the
+   * card stands in and shows there; a first mate with no such sessions gives
+   * it to the card's author (docs/card-threads.md, "Where a reply goes").
    * `answersAlone` lets the body's changed answers go with no words, as the
    * send key from a question sends them (docs/card-threads.md, "Current
    * settings on replies").
@@ -166,6 +169,8 @@ export type CardSlice = {
     cardId: string,
     collect?: () => Promise<FrameAnswers | undefined>,
     answersAlone?: boolean,
+    /** Words that ride a press, such as Return control: they go to the card's author with it. */
+    toAuthor?: boolean,
   ) => Promise<void>;
   /** Collapse the thread beside a card into its foot; the messages stay on the record. */
   closeThread: (cardId: string) => void;
@@ -805,7 +810,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
               : withoutKey(s.replyImages, cardId),
         };
       }),
-    sendReply: async (cardId, collect, answersAlone = false) => {
+    sendReply: async (cardId, collect, answersAlone = false, toAuthor = false) => {
       const notes = get().replyNotes[cardId] ?? [];
       const draft = get().replyDrafts[cardId] ?? "";
       const text = composeTurnText(draft, []);
@@ -879,6 +884,14 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         if (empty && (!answers?.length || !reading?.picked)) return;
         const drawn = await marked;
         drawnFit([...images, ...drawn]);
+        const pictures = [
+          ...images.map((image) => ({
+            mimeType: image.mimeType,
+            data: image.data,
+            ...(image.name ? { name: image.name } : {}),
+          })),
+          ...drawn,
+        ];
         // The window's project filter rides a reply too: the first mate hears
         // it under its own card, a crewmate's ignores it (docs/project-focus.md).
         const filter = messageProjectFilter();
@@ -898,16 +911,34 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
                 ...(files.length ? { files } : {}),
                 ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
                 ...(answers?.length ? { answers } : {}),
-                images: [
-                  ...images.map((image) => ({
-                    mimeType: image.mimeType,
-                    data: image.data,
-                    ...(image.name ? { name: image.name } : {}),
-                  })),
-                  ...drawn,
-                ],
+                images: pictures,
               }
             : text;
+        // The card's main session takes it, and answers it (docs/main-sessions.md, "Cards").
+        const inMain = toAuthor
+          ? null
+          : await replyInMainSession({
+              cardId,
+              ...(text ? { text } : {}),
+              ...(notes.length ? { notes } : {}),
+              ...(files.length ? { files } : {}),
+              ...(attachedFiles.length ? { attachedFiles: attachedFiles.map(toTurnFile) } : {}),
+              ...(answers?.length ? { answers } : {}),
+              ...(pictures.length ? { images: pictures } : {}),
+            });
+        if (inMain) {
+          if (!inMain.ok) throw new Error(inMain.text);
+          forgetMarked(cardId, []);
+          if (hasHome(get()) && shownEntry(get())?.id === cardId) {
+            chooseSession(inMain.session);
+            get().goHome();
+            set((s) => ({ submitted: s.submitted + 1 }));
+          } else {
+            const said = m.mainSessionReplyWent({ name: sessionNamed(inMain.session) });
+            set((s) => ({ replyNotices: { ...s.replyNotices, [cardId]: { said } } }));
+          }
+          return;
+        }
         const thread = await window.infinitary.cards.reply(cardId, payload, submission);
         // The reply left with its marked pictures: this window keeps none of them.
         forgetMarked(cardId, []);

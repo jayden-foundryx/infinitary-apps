@@ -279,8 +279,8 @@ export type PanelTaskRow = {
    * waits for an app update. Absent otherwise, and on an older home.
    */
   waitChain?: { on: string; end?: string; until?: number; update?: true };
-  /** The home’s dated start-wait line, also read by the first mate. */
-  queueWait?: { line: string; since?: number };
+  /** The home’s dated start-wait line, also read by the first mate; `wait` is the same without its date. */
+  queueWait?: { line: string; since?: number; wait?: string };
   /**
    * Started work that went back to the backlog: when it went. It waits for Start with its work
    * kept. Absent otherwise, and on an older home.

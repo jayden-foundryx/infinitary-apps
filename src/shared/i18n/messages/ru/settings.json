@@ -303,6 +303,7 @@
   "settingsAutomationSave": "Сохранить",
   "settingsAutomationSaveDraft": "Сохранить черновик",
   "settingsAutomationSearch": "Поиск автоматизаций",
+  "settingsAutomationSession": "Её карточки идут в",
   "settingsAutomationSetUpByFirstMate": "настроена вашим старпомом",
   "settingsAutomationSetup": "Настройка",
   "settingsAutomationStoppedNote": "После сохранения она будет ждать событий интеграции, выбранной в поле «Когда».",

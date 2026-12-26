@@ -21,13 +21,24 @@ Anything that needs your project's files, a build or a look at what went wrong g
 Each crewmate works in its own working copy of your project, so your own files stay as they are.
 See [Tasks and crewmates](/tasks-and-crewmates/).
 
-## A conversation for each project
+## Your sessions
 
-In the window on your computer, each of your projects has its own conversation, and **General** is for everything else.
-Talk an idea through there, and what you agree on goes to the crew as tasks.
-The tabs above the conversation show which ones have something new or are working.
-The board of all your tasks stands beside it, unless the window is too narrow for both.
-Results come back into the conversation, and so do cards, with their buttons.
+In the window on your computer you talk in sessions, listed on the left.
+A session is a chat about the repos you choose: it can read all of them, and what you agree on goes to the crew as tasks.
+**General** is always there for everything else, with no repos.
+
+- **Start one.**
+  Press **New session**, name it and tick its repos.
+  **Add repos from a folder…** finds the ones in a folder and adds those you tick.
+- **Change it.**
+  The menu beside its name renames it, changes its repos or archives it, and the chat stays.
+  Archiving loses nothing: its tasks go on, and **Archived sessions** brings it back.
+- **See its work.**
+  The board beside the chat shows this session's tasks or all of them, unless the window is too narrow for both.
+  Results and cards come back into the chat, with their buttons.
+- **See what it uses.**
+  Its tokens today stand at the top, and a press shows the last seven days.
+  The bottom left corner shows how much of each subscription is left.
 
 ## Talking to your first mate
 

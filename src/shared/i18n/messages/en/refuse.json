@@ -24,6 +24,7 @@
   "refuseNoPictureIsOpen": "Open a picture or a file in a card first",
   "refuseNoReleaseNotesYet": "No release notes yet",
   "refuseNoReplyIsBeingWritten": "No reply is being written",
+  "refuseNoSessionsHere": "This home has no sessions to choose",
   "refuseNoUpdateIsAvailable": "No update is available",
   "refuseNoUpdateIsSavingWorkNow": "No update is saving work now",
   "refuseNothingIsBeingFound": "Nothing is being found in this card",
@@ -68,5 +69,5 @@
   "refuseThisCardTakesNoReply": "This card takes no reply",
   "refuseThisCardWasNeverShared": "This card was never shared as a link",
   "refuseThisIsTheOnlyCard": "This is the only card",
-  "refuseThisIsTheOnlyConversation": "This is the only conversation"
+  "refuseThisIsTheOnlyConversation": "This is the only session"
 }

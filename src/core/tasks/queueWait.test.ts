@@ -78,6 +78,8 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
 
       expect(f.line(early.id)).toMatchObject({
         line: expect.stringMatching(/^Waiting for the plan's parts to be filed · since /),
+        // The same without its date, for one short line.
+        wait: "Waiting for the plan's parts to be filed",
         since: answeredAt,
       });
       expect(f.line(late.id)?.since).toBe(linkedAt);

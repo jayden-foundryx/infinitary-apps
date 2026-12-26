@@ -27,7 +27,8 @@ export async function returnWordsOf(
     );
   };
   if (attached()) {
-    await shell.sendReply(cardId);
+    // They go with the press, to the crewmate that takes the browser back.
+    await shell.sendReply(cardId, undefined, false, true);
     if (attached()) return { held: true };
   }
   return { words: useShellStore.getState().replyDrafts[cardId]?.trim() ?? "" };

@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "62a80ff7d6df6a5b"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -155,7 +155,9 @@ Une réponse sous une carte affichée pendant que votre second est arrêté atte
 - Tapez-y et appuyez sur **Discuter** pour envoyer une réponse sans choisir.
 - Tapez-y et appuyez sur un choix pour envoyer vos mots avec ce choix.
 
-Une réponse va à celui qui a écrit la carte.
+Dans la fenêtre de votre ordinateur, une réponse va à la conversation où se trouve la carte, et c’est là qu’on vous répond.
+Vos mots sont transmis tels quels à l’auteur de la carte quand il doit agir.
+Depuis votre téléphone, une réponse va directement à celui qui a écrit la carte.
 Sur une carte qu’Infinitary affiche lui-même, une réponse va à l’équipier qui l’a demandée, sinon à votre second.
 La première réponse ouvre un fil à côté de la carte, et l’auteur y répond.
 Le champ et les boutons de la carte passent au pied du fil, avec **Discuter** toujours en dernier, après le choix principal.

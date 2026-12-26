@@ -68,6 +68,7 @@ import type { PersonalBriefFacts } from "./intentBrief";
 import type { BoundJob } from "./jobWakes";
 import type { MainBranchReading } from "./mainCheckWake";
 import type { MergedStory } from "./mergedStory";
+import type { PassedOnFacts } from "./passedOnNote";
 import type { ProjectFilter } from "./projectFilter";
 import type { PurgedFolderHolds } from "./purgedFolders";
 import type { IdleRule, ReportSortRule } from "./reportSort";
@@ -154,6 +155,8 @@ export type FirstmateHooks = {
     kept?: AttachmentRef[],
     /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
     captainPlace?: import("../devices/captainPlaces").CaptainInputPlace,
+    /** A main session passed the reply on (docs/main-sessions.md, "Passing a reply on"). */
+    passedOn?: PassedOnFacts,
   ) => void;
   /**
    * Rebind Firstmate to another provider (the rung-2 ladder move), or to
