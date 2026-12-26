@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "main-session-replies-wrap",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Long replies in a session wrap to the chat",
+      "body": "A reply holding a long line of code no longer runs off the side of the chat. Every line wraps, code included, so you read it without scrolling sideways.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

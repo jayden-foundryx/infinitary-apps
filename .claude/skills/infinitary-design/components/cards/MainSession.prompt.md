@@ -44,6 +44,7 @@ It follows `components/cards/Conversation` for the day line, the captain's bubbl
 
 - **A reply** is prose, unboxed: `--text-base` in `--fg-1`, bold in the medium weight, code in the mono font on `--bg-2`.
   It grows in place while it is written.
+  Every line wraps to the conversation's width, code too: nothing here scrolls sideways.
 - **A handover** is a quiet box, `--bg-1` with a `--line-1` border and `--radius-m`: "Sent to the crew" and its kind in mono `--text-xs`, its title, its outcome, then under a hairline each task with its status mark, key, title, repository and state.
 - **A card** says its task's key, who wrote it and "Needs your answer" over itself, with a `--warn` border while it waits, else `--line-2`, and `--radius-l`, its own buttons in its foot, no shadow, no pager and no key caps on its buttons.
   Once closed it is one line, and of more than three in a row only the newest three stand whole.

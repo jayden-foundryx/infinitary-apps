@@ -23,7 +23,8 @@ import { pressKey } from "./windowKeys";
  * task opens over the conversation and Escape gives the conversation back,
  * and the result returns to it.
  * Failure: a message goes to the first mate instead, the handed-over task or
- * its result never reaches the conversation, or the home is lost behind it.
+ * its result never reaches the conversation, a long line has to be scrolled
+ * sideways to be read, or the home is lost behind it.
  */
 const ASK = `${SPAWN_PROMPT_MARKER} ${HANDOVER_TITLE}`;
 
@@ -60,6 +61,11 @@ test("talking work through, handing it over, and hearing back, all on the home",
   await expect(talk.locator('[data-home-reply="written"] li')).toHaveCount(2);
   await expect(talk.locator("strong").first()).toHaveText("Titles only.");
   expect(DISCUSS_REPLY).toContain("**Titles only.**");
+  // Every line wraps, code too: nothing in the conversation scrolls sideways.
+  const code = talk.locator("[data-home-prose] pre");
+  await expect(code).toHaveCount(1);
+  for (const part of [talk, code])
+    expect(await part.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 
   // Section: agreed work is handed over, and its task stands in the conversation and on the board.
   await promptInput(page).fill(ASK);
